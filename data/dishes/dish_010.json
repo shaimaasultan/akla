@@ -1,0 +1,54 @@
+{
+  "dish_id": "dish_010",
+  "name": "Lentil Soup",
+  "description": "Warm and hearty lentil soup with spices and vegetables.",
+  "ingredients": [
+    "lentils",
+    "carrots",
+    "onion",
+    "celery",
+    "spices"
+  ],
+  "allergens": [],
+  "tags": [
+    "high-protein",
+    "indian",
+    "soup",
+    "vegan",
+    "vegetarian"
+  ],
+  "calories": {
+    "value": 310,
+    "confidence": 0.89
+  },
+  "nutritions": {
+    "protein_g": 18,
+    "carbs_g": 42,
+    "fat_g": 6,
+    "fiber_g": 12,
+    "sugar_g": 4,
+    "sodium_mg": 480
+  },
+  "restaurants": [
+    {
+      "place_id": "ChIJ222bbb222",
+      "restaurant_name": "Paramount Fine Foods",
+      "price": 5.99,
+      "currency": "CAD",
+      "menu_section": "Soups",
+      "menu_url": "https://paramountfinefoods.com/menu",
+      "restaurant_rating": 4.2,
+      "restaurant_address": "6435 Erin Mills Pkwy, Mississauga",
+      "restaurant_phone": "(905) 555-2222",
+      "restaurant_website": "https://paramountfinefoods.com"
+    }
+  ],
+  "images": [
+    {
+      "url": "./images/dish_010.png",
+      "source": "local",
+      "confidence": 1
+    }
+  ],
+  "collected_at": "2026-05-09T15:30:45Z"
+}

@@ -1,0 +1,56 @@
+{
+  "dish_id": "dish_007",
+  "name": "Breakfast Omelette",
+  "description": "Three-egg omelette with cheese, peppers, onions, and toast.",
+  "ingredients": [
+    "eggs",
+    "cheese",
+    "peppers",
+    "onions"
+  ],
+  "allergens": [
+    "eggs",
+    "dairy"
+  ],
+  "tags": [
+    "american",
+    "breakfast",
+    "high-protein",
+    "spicy",
+    "vegetarian"
+  ],
+  "calories": {
+    "value": 480,
+    "confidence": 0.9
+  },
+  "nutritions": {
+    "protein_g": 28,
+    "carbs_g": 22,
+    "fat_g": 32,
+    "fiber_g": 2,
+    "sugar_g": 3,
+    "sodium_mg": 620
+  },
+  "restaurants": [
+    {
+      "place_id": "ChIJ333ccc333",
+      "restaurant_name": "Sunset Grill",
+      "price": 11.49,
+      "currency": "CAD",
+      "menu_section": "Breakfast",
+      "menu_url": "https://sunsetgrill.ca/menu",
+      "restaurant_rating": 4.1,
+      "restaurant_address": "3050 Vega Blvd, Mississauga",
+      "restaurant_phone": "(905) 555-3333",
+      "restaurant_website": "https://sunsetgrill.ca"
+    }
+  ],
+  "images": [
+    {
+      "url": "./images/dish_007.png",
+      "source": "local",
+      "confidence": 1
+    }
+  ],
+  "collected_at": "2026-05-09T15:30:45Z"
+}

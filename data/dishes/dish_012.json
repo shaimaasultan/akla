@@ -1,0 +1,58 @@
+{
+  "dish_id": "dish_012",
+  "name": "Salmon Sushi Roll",
+  "description": "Premium sushi roll with fresh Atlantic salmon, avocado, cucumber, and rice wrapped in nori.",
+  "ingredients": [
+    "salmon",
+    "sushi rice",
+    "nori",
+    "avocado",
+    "cucumber",
+    "wasabi",
+    "soy sauce"
+  ],
+  "allergens": [
+    "fish",
+    "sesame"
+  ],
+  "tags": [
+    "healthy",
+    "high-protein",
+    "japanese",
+    "spicy"
+  ],
+  "calories": {
+    "value": 220,
+    "confidence": 0.85
+  },
+  "nutritions": {
+    "protein_g": 18,
+    "carbs_g": 24,
+    "fat_g": 6,
+    "fiber_g": 1,
+    "sugar_g": 1,
+    "sodium_mg": 420
+  },
+  "restaurants": [
+    {
+      "place_id": "ChIJ555eee555",
+      "restaurant_name": "Tokyo Sushi House",
+      "price": 14.99,
+      "currency": "CAD",
+      "menu_section": "Sushi Rolls",
+      "menu_url": "https://tokyosushihouse.ca/menu",
+      "restaurant_rating": 4.6,
+      "restaurant_address": "1200 Bay St, Toronto",
+      "restaurant_phone": "(416) 555-5555",
+      "restaurant_website": "https://tokyosushihouse.ca"
+    }
+  ],
+  "images": [
+    {
+      "url": "./images/dish_012.png",
+      "source": "local",
+      "confidence": 1
+    }
+  ],
+  "collected_at": "2026-05-10T11:45:00Z"
+}

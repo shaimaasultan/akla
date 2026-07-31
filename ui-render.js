@@ -1,0 +1,1209 @@
+// ui-render.js - Rendering engine for AKLA Global Menu Viewer
+// Completely redesigned for new top-bar filter layout
+// + Layout enhancements: thumbnails, grid/list toggle, sorting, pagination,
+//   skeleton loading, image gallery, nutrition bars, star ratings, avatars,
+//   dark mode, favorites, mobile tab bar.
+
+// Material Symbols icon names (see .msi in css/ui-modern.css). Using a single
+// icon font instead of color emoji so buttons/badges actually respond to the
+// theme's currentColor (hover/active states) instead of showing a fixed glyph.
+const TAG_ICONS = {
+  spicy: "local_fire_department",
+  healthy: "nutrition",
+  vegan: "eco",
+  sweet: "cake",
+  breakfast: "egg_alt",
+  lunch: "lunch_dining",
+  dinner: "dinner_dining",
+  snacks: "cookie",
+  drinks: "local_bar",
+  soup: "ramen_dining",
+  halal: "mosque",
+  "high-protein": "fitness_center",
+  fried: "fastfood",
+  vegetarian: "grass",
+  mediterranean: "tapas",
+  asian: "rice_bowl",
+  indian: "soup_kitchen",
+  italian: "local_pizza"
+};
+const TAG_ICON_FALLBACK = "label";
+
+// Wraps a Material Symbols icon name in the markup used to render it.
+function msi(name, extraClass) {
+  return `<span class="msi${extraClass ? ' ' + extraClass : ''}" aria-hidden="true">${name}</span>`;
+}
+
+const PAGE_SIZE = 9;
+
+let currentSelectedDishId = null;
+let allDishes = [];
+let allFilters = {
+  selectedTags: new Set(),
+  selectedAllergens: new Set(),
+  selectedNutrition: new Set(),
+  selectedStyles: new Set(),
+  maxPrice: 100,
+  maxCalories: 2000,
+  search: "",
+  restaurantSearch: "",
+  excludeIngredients: "",
+  favoritesOnly: false
+};
+
+let viewMode = "list";       // 'list' | 'grid'
+let sortBy = "name";         // 'name' | 'price' | 'calories' | 'rating'
+let favorites = new Set();   // dish_ids
+let currentPage = 1;
+let galleryIndex = 0;        // current image index in details gallery
+
+// Appearance: accent-color picker (6 presets, matches the Akla design)
+const ACCENT_PRESETS = [
+  { label: 'Saffron', color: '#E8643C' },
+  { label: 'Basil',   color: '#2E7D52' },
+  { label: 'Chili',   color: '#C8102E' },
+  { label: 'Ocean',   color: '#1E5BC6' },
+  { label: 'Plum',    color: '#7B4BE0' },
+  { label: 'Slate',   color: '#566273' }
+];
+let currentAccent = ACCENT_PRESETS[0].color;
+
+// ============================================================
+// Persistence helpers (localStorage)
+// ============================================================
+function loadPersistedState() {
+  try {
+    const favRaw = localStorage.getItem("akla_favorites");
+    if (favRaw) favorites = new Set(JSON.parse(favRaw));
+  } catch (e) { /* ignore */ }
+
+  try {
+    const vm = localStorage.getItem("akla_viewMode");
+    if (vm === "grid" || vm === "list") viewMode = vm;
+  } catch (e) { /* ignore */ }
+
+  try {
+    const theme = localStorage.getItem("akla_theme");
+    if (theme === "dark") {
+      document.documentElement.setAttribute("data-theme", "dark");
+    }
+  } catch (e) { /* ignore */ }
+
+  try {
+    const acc = localStorage.getItem("akla_accent");
+    if (acc) applyAccent(acc);
+  } catch (e) { /* ignore */ }
+}
+
+// ============================================================
+// Appearance popover: accent-color picker
+// ============================================================
+function applyAccent(color) {
+  currentAccent = color;
+  document.documentElement.style.setProperty('--accent', color);
+}
+
+function setAccent(color) {
+  applyAccent(color);
+  try { localStorage.setItem("akla_accent", color); } catch (e) { /* ignore */ }
+  renderAccentSwatches();
+}
+
+function renderAccentSwatches() {
+  const grid = document.getElementById('accentSwatchGrid');
+  if (!grid) return;
+  grid.innerHTML = ACCENT_PRESETS.map(p => `
+    <button type="button" class="accent-swatch${p.color === currentAccent ? ' active' : ''}"
+      style="background:${p.color};" data-color="${p.color}"
+      aria-label="${p.label}" title="${p.label}" aria-pressed="${p.color === currentAccent}"></button>
+  `).join('');
+  grid.querySelectorAll('.accent-swatch').forEach(btn => {
+    btn.onclick = (e) => { e.stopPropagation(); setAccent(btn.dataset.color); };
+  });
+}
+
+function syncModeSegmented() {
+  const isDark = document.documentElement.getAttribute("data-theme") === "dark";
+  const lightBtn = document.getElementById('modeLightBtn');
+  const darkBtn = document.getElementById('modeDarkBtn');
+  if (lightBtn) lightBtn.classList.toggle('active', !isDark);
+  if (darkBtn) darkBtn.classList.toggle('active', isDark);
+}
+
+function setDarkMode(isDark) {
+  const currentlyDark = document.documentElement.getAttribute("data-theme") === "dark";
+  if (isDark === currentlyDark) return;
+  toggleDarkMode();
+}
+
+function persistFavorites() {
+  try { localStorage.setItem("akla_favorites", JSON.stringify(Array.from(favorites))); } catch (e) {}
+}
+
+function persistViewMode() {
+  try { localStorage.setItem("akla_viewMode", viewMode); } catch (e) {}
+}
+
+function toggleDarkMode() {
+  const isDark = document.documentElement.getAttribute("data-theme") === "dark";
+  if (isDark) {
+    document.documentElement.removeAttribute("data-theme");
+    try { localStorage.setItem("akla_theme", "light"); } catch (e) {}
+  } else {
+    document.documentElement.setAttribute("data-theme", "dark");
+    try { localStorage.setItem("akla_theme", "dark"); } catch (e) {}
+  }
+  updateDarkModeButton();
+}
+
+function updateDarkModeButton() {
+  const btn = document.getElementById("darkModeBtn");
+  const isDark = document.documentElement.getAttribute("data-theme") === "dark";
+  if (btn) btn.innerHTML = isDark ? `${msi('light_mode')} Light` : `${msi('dark_mode')} Dark`;
+  syncModeSegmented();
+}
+
+function toggleFavorite(dishId, btnEl) {
+  if (favorites.has(dishId)) {
+    favorites.delete(dishId);
+  } else {
+    favorites.add(dishId);
+  }
+  persistFavorites();
+  if (btnEl) {
+    btnEl.classList.toggle("active", favorites.has(dishId));
+    btnEl.innerHTML = msi('favorite');
+  }
+  updateFavoritesToggleCount();
+  // Re-render details favorite button if currently selected
+  if (dishId === currentSelectedDishId) {
+    const detailFavBtn = document.getElementById("detailFavBtn");
+    if (detailFavBtn) {
+      detailFavBtn.classList.toggle("active", favorites.has(dishId));
+      detailFavBtn.innerHTML = `${msi('favorite')} ${favorites.has(dishId) ? 'Saved' : 'Save'}`;
+    }
+  }
+  if (allFilters.favoritesOnly) renderDishList();
+}
+
+function updateFavoritesToggleCount() {
+  const btn = document.getElementById("favoritesOnlyBtn");
+  if (!btn) return;
+  btn.innerHTML = `${msi('favorite')} Favorites (${favorites.size})`;
+}
+
+function toggleViewMode(mode) {
+  viewMode = mode;
+  persistViewMode();
+  const listBtn = document.getElementById("viewListBtn");
+  const gridBtn = document.getElementById("viewGridBtn");
+  if (listBtn) listBtn.classList.toggle("active", mode === "list");
+  if (gridBtn) gridBtn.classList.toggle("active", mode === "grid");
+  currentPage = 1;
+  renderDishList();
+}
+
+function setSortBy(value) {
+  sortBy = value;
+  currentPage = 1;
+  renderDishList();
+}
+
+function toggleFavoritesOnly() {
+  allFilters.favoritesOnly = !allFilters.favoritesOnly;
+  const btn = document.getElementById("favoritesOnlyBtn");
+  if (btn) btn.classList.toggle("active", allFilters.favoritesOnly);
+  currentPage = 1;
+  renderDishList();
+  updateActiveFilterChips();
+}
+
+// ============================================================
+// Skeleton loading helpers
+// ============================================================
+function renderDishListSkeleton(count = 6) {
+  const container = document.getElementById('dishesList');
+  if (!container) return;
+  container.classList.remove('dishes-grid');
+  let html = '';
+  for (let i = 0; i < count; i++) {
+    html += `
+      <div class="skeleton-item">
+        <div class="skeleton-thumb"></div>
+        <div class="skeleton-lines">
+          <div class="skeleton-line skeleton-line-title"></div>
+          <div class="skeleton-line skeleton-line-sub"></div>
+        </div>
+      </div>
+    `;
+  }
+  container.innerHTML = html;
+}
+
+function renderDetailsSkeleton() {
+  const container = document.getElementById('detailsContent');
+  if (!container) return;
+  container.innerHTML = `
+    <div class="skeleton-detail">
+      <div class="skeleton-line skeleton-line-title" style="width:60%;height:24px;"></div>
+      <div class="skeleton-image"></div>
+      <div class="skeleton-line" style="width:100%;"></div>
+      <div class="skeleton-line" style="width:90%;"></div>
+      <div class="skeleton-line" style="width:75%;"></div>
+    </div>
+  `;
+}
+
+// Initialize the app
+async function initializeApp() {
+  try {
+    console.log('Starting app initialization...');
+    loadPersistedState();
+    renderDishListSkeleton();
+
+    const index = await loadDishIndex();
+    allDishes = [];
+
+    for (const d of index.dishes) {
+      const full = await loadDish(d.dish_id);
+      full.restaurants_count = d.restaurants_count ?? 0;
+      full.min_price = d.min_price ?? full.min_price;
+      // Normalize calories: some files store calories as object {value: N}
+      if (full.calories && typeof full.calories === 'object' && full.calories.value != null) {
+        const num = Number(full.calories.value);
+        full.calories = isNaN(num) ? null : num;
+      } else if (full.calories != null) {
+        const num = Number(full.calories);
+        full.calories = isNaN(num) ? null : num;
+      } else {
+        full.calories = null;
+      }
+      // Best available rating across its restaurants (for sorting)
+      const ratings = (full.restaurants || []).map(r => r.restaurant_rating).filter(r => typeof r === 'number');
+      full.best_rating = ratings.length ? Math.max(...ratings) : null;
+      allDishes.push(full);
+    }
+
+    updateDarkModeButton();
+    renderAccentSwatches();
+    updateFavoritesToggleCount();
+    const listBtn = document.getElementById("viewListBtn");
+    const gridBtn = document.getElementById("viewGridBtn");
+    if (listBtn) listBtn.classList.toggle("active", viewMode === "list");
+    if (gridBtn) gridBtn.classList.toggle("active", viewMode === "grid");
+
+    await clearAllFilters();
+    return true;
+  } catch (error) {
+    console.error("Failed to initialize app:", error);
+    return false;
+  }
+}
+
+// Initialize filter menu checkboxes
+async function initializeFilterMenus() {
+  try {
+    const index = await loadDishIndex();
+
+    // Define which tags belong to styles vs nutrition
+    const STYLE_KEYWORDS = ['spicy', 'sweet', 'fried', 'healthy', 'grilled', 'steamed', 'baked',
+                            'asian', 'italian', 'mediterranean', 'halal', 'indian', 'mexican',
+                            'thai', 'japanese', 'vietnamese', 'american', 'middle-eastern'];
+    const NUTRITION_KEYWORDS = ['vegan', 'vegetarian', 'high-protein', 'breakfast', 'lunch',
+                                'dinner', 'snacks', 'soup', 'drinks'];
+
+    // Collect all unique values
+    const allTags = new Set();
+    const allAllergens = new Set();
+    const allNutrition = new Set();
+    const allStyles = new Set();
+
+    for (const dish of allDishes) {
+      (dish.tags || []).forEach(t => {
+        if (t) {
+          allTags.add(t);
+          // Categorize tags into styles and nutrition
+          const lowerT = t.toLowerCase();
+          if (STYLE_KEYWORDS.includes(lowerT)) {
+            allStyles.add(t);
+          }
+          if (NUTRITION_KEYWORDS.includes(lowerT)) {
+            allNutrition.add(t);
+          }
+        }
+      });
+      (dish.allergens || []).forEach(a => {
+        const allergen = typeof a === 'string' ? a : (a.name || a.type || a.allergen || '');
+        if (allergen) allAllergens.add(allergen);
+      });
+    }
+
+    // Populate Tags menu
+    populateFilterMenu('tags', Array.from(allTags).sort());
+
+    // Populate Allergens menu
+    populateFilterMenu('allergens', Array.from(allAllergens).sort());
+
+    // Populate Nutrition menu (dynamic from dishes)
+    populateFilterMenu('nutrition', Array.from(allNutrition).sort());
+
+    // Populate Styles menu (dynamic from dishes)
+    populateFilterMenu('styles', Array.from(allStyles).sort());
+  } catch (error) {
+    console.error('Error initializing filter menus:', error);
+  }
+}
+
+function populateFilterMenu(type, items) {
+  const menu = document.getElementById(`${type}-menu`);
+  if (!menu) {
+    console.warn(`Menu ${type}-menu not found in DOM`);
+    return;
+  }
+
+  menu.innerHTML = '';
+
+  items.forEach(item => {
+    if (!item) return;
+
+    const chip = document.createElement('button');
+    chip.type = 'button';
+    chip.className = 'chip-picker-item';
+    chip.dataset.filterType = type;
+    chip.dataset.value = item;
+
+    const iconName = TAG_ICONS[item.toLowerCase()] || TAG_ICON_FALLBACK;
+    chip.innerHTML = `${msi(iconName)} ${item}`;
+    chip.setAttribute('aria-pressed', 'false');
+
+    chip.addEventListener('click', () => {
+      const nowSelected = !chip.classList.contains('selected');
+      chip.classList.toggle('selected', nowSelected);
+      chip.setAttribute('aria-pressed', String(nowSelected));
+      updateFilterSelection(type, item, nowSelected);
+      renderDishList();
+    });
+
+    menu.appendChild(chip);
+  });
+}
+
+function updateFilterSelection(type, item, checked) {
+  const key = `selected${type.charAt(0).toUpperCase() + type.slice(1)}`;
+  if (checked) {
+    allFilters[key].add(item);
+  } else {
+    allFilters[key].delete(item);
+  }
+  updateFilterCounts();
+  updateActiveFilterChips();
+}
+
+function updateFilterCounts() {
+  const tagsCountEl = document.getElementById('tagsCount');
+  const allergensCountEl = document.getElementById('allergensCount');
+  const nutritionCountEl = document.getElementById('nutritionCount');
+  const stylesCountEl = document.getElementById('stylesCount');
+
+  if (tagsCountEl) tagsCountEl.textContent = allFilters.selectedTags.size > 0 ? allFilters.selectedTags.size : '';
+  if (allergensCountEl) allergensCountEl.textContent = allFilters.selectedAllergens.size > 0 ? allFilters.selectedAllergens.size : '';
+  if (nutritionCountEl) nutritionCountEl.textContent = allFilters.selectedNutrition.size > 0 ? allFilters.selectedNutrition.size : '';
+  if (stylesCountEl) stylesCountEl.textContent = allFilters.selectedStyles.size > 0 ? allFilters.selectedStyles.size : '';
+}
+
+function updateActiveFilterChips() {
+  const container = document.getElementById('activeFilters');
+  if (!container) return;
+
+  container.innerHTML = '';
+
+  let hasFilters = false;
+
+  // Favorites-only chip
+  if (allFilters.favoritesOnly) {
+    hasFilters = true;
+    const chip = createFilterChip(`${msi('favorite')} Favorites only`, () => {
+      allFilters.favoritesOnly = false;
+      const btn = document.getElementById('favoritesOnlyBtn');
+      if (btn) btn.classList.remove('active');
+      renderDishList();
+      updateActiveFilterChips();
+    });
+    container.appendChild(chip);
+  }
+
+  // Add price filter chip if not at max
+  if (allFilters.maxPrice < 100) {
+    hasFilters = true;
+    const chip = createFilterChip(`${msi('payments')} Max $${allFilters.maxPrice}`, () => {
+      const slider = document.getElementById('priceSlider');
+      const priceValue = document.getElementById('priceValue');
+      if (slider) slider.value = 100;
+      if (priceValue) priceValue.textContent = '$100';
+      allFilters.maxPrice = 100;
+      renderDishList();
+      updateActiveFilterChips();
+    });
+    container.appendChild(chip);
+  }
+
+  // Add calories chip if not at max
+  if (allFilters.maxCalories < 2000) {
+    hasFilters = true;
+    const chip = createFilterChip(`${msi('local_fire_department')} Max Cals ${allFilters.maxCalories} kcal`, () => {
+      const slider = document.getElementById('calorieSlider');
+      const calValue = document.getElementById('calorieValue');
+      if (slider) slider.value = 2000;
+      if (calValue) calValue.textContent = '2000 kcal';
+      allFilters.maxCalories = 2000;
+      renderDishList();
+      updateActiveFilterChips();
+    });
+    container.appendChild(chip);
+  }
+
+  // Add tag chips
+  allFilters.selectedTags.forEach(tag => {
+    hasFilters = true;
+    const chip = createFilterChip(`${msi(TAG_ICONS[tag.toLowerCase()] || TAG_ICON_FALLBACK)} ${tag}`, () => {
+      allFilters.selectedTags.delete(tag);
+      const item = document.querySelector(`#tags-menu .chip-picker-item[data-value="${tag}"]`);
+      if (item) { item.classList.remove('selected'); item.setAttribute('aria-pressed', 'false'); }
+      renderDishList();
+      updateFilterCounts();
+      updateActiveFilterChips();
+    });
+    container.appendChild(chip);
+  });
+
+  // Add allergen chips
+  allFilters.selectedAllergens.forEach(allergen => {
+    hasFilters = true;
+    const chip = createFilterChip(`${msi('warning')} ${allergen}`, () => {
+      allFilters.selectedAllergens.delete(allergen);
+      const item = document.querySelector(`#allergens-menu .chip-picker-item[data-value="${allergen}"]`);
+      if (item) { item.classList.remove('selected'); item.setAttribute('aria-pressed', 'false'); }
+      renderDishList();
+      updateFilterCounts();
+      updateActiveFilterChips();
+    });
+    container.appendChild(chip);
+  });
+
+  // Add nutrition chips
+  allFilters.selectedNutrition.forEach(nutrition => {
+    hasFilters = true;
+    const chip = createFilterChip(`${msi('nutrition')} ${nutrition}`, () => {
+      allFilters.selectedNutrition.delete(nutrition);
+      const item = document.querySelector(`#nutrition-menu .chip-picker-item[data-value="${nutrition}"]`);
+      if (item) { item.classList.remove('selected'); item.setAttribute('aria-pressed', 'false'); }
+      renderDishList();
+      updateFilterCounts();
+      updateActiveFilterChips();
+    });
+    container.appendChild(chip);
+  });
+
+  // Add styles chips
+  allFilters.selectedStyles.forEach(style => {
+    hasFilters = true;
+    const chip = createFilterChip(`${msi('palette')} ${style}`, () => {
+      allFilters.selectedStyles.delete(style);
+      const item = document.querySelector(`#styles-menu .chip-picker-item[data-value="${style}"]`);
+      if (item) { item.classList.remove('selected'); item.setAttribute('aria-pressed', 'false'); }
+      renderDishList();
+      updateFilterCounts();
+      updateActiveFilterChips();
+    });
+    container.appendChild(chip);
+  });
+
+  // Add search chip
+  if (allFilters.search) {
+    hasFilters = true;
+    const chip = createFilterChip(`${msi('search')} "${allFilters.search}"`, () => {
+      allFilters.search = '';
+      const searchBox = document.getElementById('searchBox');
+      if (searchBox) searchBox.value = '';
+      renderDishList();
+      updateActiveFilterChips();
+    });
+    container.appendChild(chip);
+  }
+
+  // Add restaurant search chip
+  if (allFilters.restaurantSearch) {
+    hasFilters = true;
+    const chip = createFilterChip(`${msi('storefront')} "${allFilters.restaurantSearch}"`, () => {
+      allFilters.restaurantSearch = '';
+      const restaurantSearchBox = document.getElementById('restaurantSearchBox');
+      if (restaurantSearchBox) restaurantSearchBox.value = '';
+      renderDishList();
+      updateActiveFilterChips();
+    });
+    container.appendChild(chip);
+  }
+
+  // Add excluded ingredients chip
+  if (allFilters.excludeIngredients) {
+    hasFilters = true;
+    const chip = createFilterChip(`${msi('block')} Exclude: ${allFilters.excludeIngredients}`, () => {
+      allFilters.excludeIngredients = '';
+      const box = document.getElementById('excludeIngredientsBox');
+      if (box) box.value = '';
+      renderDishList();
+      updateActiveFilterChips();
+    });
+    container.appendChild(chip);
+  }
+
+  if (!hasFilters) {
+    container.innerHTML = '<span style="color: #999; font-size: 12px;">No filters applied</span>';
+  }
+
+  // Mobile: collapse chips into a summary badge once there are several
+  const summaryEl = document.getElementById('activeFiltersSummary');
+  if (summaryEl) {
+    const count = container.querySelectorAll('.filter-chip').length;
+    summaryEl.textContent = count > 0 ? `${count} filter${count !== 1 ? 's' : ''} active` : 'No filters';
+  }
+}
+
+function createFilterChip(text, onClose) {
+  const chip = document.createElement('div');
+  chip.className = 'filter-chip';
+  chip.innerHTML = `${text} <span class="filter-chip-close">×</span>`;
+  chip.querySelector('.filter-chip-close').addEventListener('click', onClose);
+  return chip;
+}
+
+// Generate a deterministic background color + initials for a restaurant name
+function initialsAvatar(name) {
+  const safe = (name || '?').trim();
+  const initials = safe.split(/\s+/).slice(0, 2).map(w => w[0]?.toUpperCase() || '').join('') || '?';
+  let hash = 0;
+  for (let i = 0; i < safe.length; i++) hash = (hash * 31 + safe.charCodeAt(i)) >>> 0;
+  const hue = hash % 360;
+  return `<div class="restaurant-avatar" style="background: oklch(0.6 0.12 ${hue});">${initials}</div>`;
+}
+
+// Render a star-rating string (full/half/empty) for a numeric rating out of 5
+function renderStars(rating) {
+  if (rating == null || isNaN(rating)) return '<span class="star-rating star-rating-empty">No rating</span>';
+  const full = Math.floor(rating);
+  const half = (rating - full) >= 0.5;
+  let stars = '';
+  for (let i = 0; i < 5; i++) {
+    if (i < full) stars += '★';
+    else if (i === full && half) stars += '⯨';
+    else stars += '☆';
+  }
+  return `<span class="star-rating" title="${rating.toFixed(1)} / 5">${stars} <span class="star-rating-value">${rating.toFixed(1)}</span></span>`;
+}
+
+// Sort the given dish array in-place-safe (returns new array) according to sortBy
+function sortDishes(dishes) {
+  const arr = dishes.slice();
+  switch (sortBy) {
+    case 'price':
+      arr.sort((a, b) => (a.min_price ?? Infinity) - (b.min_price ?? Infinity));
+      break;
+    case 'calories':
+      arr.sort((a, b) => (a.calories ?? Infinity) - (b.calories ?? Infinity));
+      break;
+    case 'rating':
+      arr.sort((a, b) => (b.best_rating ?? -1) - (a.best_rating ?? -1));
+      break;
+    case 'name':
+    default:
+      arr.sort((a, b) => a.name.localeCompare(b.name));
+      break;
+  }
+  return arr;
+}
+
+// Render Dish List (Left Panel)
+async function renderDishList() {
+  const container = document.getElementById('dishesList');
+  if (!container) {
+    console.error('dishesList container not found');
+    return;
+  }
+
+  // Update filters from UI
+  const searchBox = document.getElementById('searchBox');
+  const priceSlider = document.getElementById('priceSlider');
+  const restaurantSearchBox = document.getElementById('restaurantSearchBox');
+  const excludeBox = document.getElementById('excludeIngredientsBox');
+  const calorieSlider = document.getElementById('calorieSlider');
+
+  allFilters.search = (searchBox?.value || '').toLowerCase();
+  allFilters.maxPrice = parseFloat(priceSlider?.value || 100);
+  allFilters.restaurantSearch = (restaurantSearchBox?.value || '').toLowerCase();
+  allFilters.excludeIngredients = (excludeBox?.value || '').toLowerCase();
+  allFilters.maxCalories = parseInt(calorieSlider?.value || allFilters.maxCalories, 10);
+
+  // Apply all filters
+  let filtered = allDishes.filter(dish => {
+    // Favorites filter
+    if (allFilters.favoritesOnly && !favorites.has(dish.dish_id)) {
+      return false;
+    }
+
+    // Search filter
+    if (allFilters.search && !dish.name.toLowerCase().includes(allFilters.search)
+    && !(dish.description && dish.description.toLowerCase().includes(allFilters.search))
+    && !((dish.ingredients || []).some(i => i.toLowerCase().includes(allFilters.search)))
+    && !((dish.tags || []).some(t => t.toLowerCase().includes(allFilters.search)))) {
+      return false;
+    }
+
+    // Restaurant name filter
+    if (allFilters.restaurantSearch) {
+      const dishRestaurants = (dish.restaurants || []).map(r => (r.restaurant_name || '').toLowerCase());
+      const hasMatchingRestaurant = dishRestaurants.some(name => name.includes(allFilters.restaurantSearch));
+      if (!hasMatchingRestaurant) return false;
+    }
+
+    // Tag filter (include selected tags)
+    if (allFilters.selectedTags.size > 0) {
+      const dishTags = (dish.tags || []).map(t => t.toLowerCase());
+      const hasSelectedTag = Array.from(allFilters.selectedTags).some(t =>
+        dishTags.includes(t.toLowerCase())
+      );
+      if (!hasSelectedTag) return false;
+    }
+
+    // Price filter
+    if (!isNaN(allFilters.maxPrice) && dish.min_price > allFilters.maxPrice) {
+      return false;
+    }
+
+    // Calories filter
+    if (!isNaN(allFilters.maxCalories) && dish.calories != null && dish.calories > allFilters.maxCalories) {
+      return false;
+    }
+
+    // Style tag filtering (OR across selected styles)
+    if (allFilters.selectedStyles.size > 0) {
+      const dishTags = (dish.tags || []).map(t => t.toLowerCase());
+      const hasSelectedStyle = Array.from(allFilters.selectedStyles).some(style =>
+        dishTags.includes(style.toLowerCase())
+      );
+      if (!hasSelectedStyle) return false;
+    }
+
+    // Only apply nutrition filter if user selected something
+    if (allFilters.selectedNutrition.size > 0) {
+        if (!dish.nutrition || !Array.isArray(dish.nutrition)) {
+            return false;
+        }
+        const dishNutrition = dish.nutrition.map(t => t.toLowerCase());
+        const hasSelectedNutrition = Array.from(allFilters.selectedNutrition)
+            .some(n => dishNutrition.includes(n.toLowerCase()));
+        if (!hasSelectedNutrition) return false;
+    }
+
+    // Allergen filter (exclude selected allergens)
+    if (allFilters.selectedAllergens.size > 0) {
+      const dishAllergens = (dish.allergens || []).map(a => {
+        if (typeof a === 'string') return a.toLowerCase();
+        if (a.name) return a.name.toLowerCase();
+        if (a.type) return a.type.toLowerCase();
+        if (a.allergen) return a.allergen.toLowerCase();
+        return '';
+      });
+
+      const hasExcludedAllergen = Array.from(allFilters.selectedAllergens).some(allergen =>
+        dishAllergens.includes(allergen.toLowerCase())
+      );
+      if (hasExcludedAllergen) return false;
+    }
+
+    // Excluded ingredients
+    if (allFilters.excludeIngredients) {
+      const excluded = allFilters.excludeIngredients.split(',')
+        .map(s => s.trim())
+        .filter(s => s.length > 0);
+
+      const dishIngredients = (dish.ingredients || []).map(i => i.toLowerCase());
+      const hasExcludedIngredient = excluded.some(ing =>
+        dishIngredients.includes(ing)
+      );
+      const dishAllergens = (dish.allergens || []).map(a => {
+        if (typeof a === 'string') return a.toLowerCase();
+        if (a.name) return a.name.toLowerCase();
+        if (a.type) return a.type.toLowerCase();
+        if (a.allergen) return a.allergen.toLowerCase();
+        return '';
+      });
+      const hasExcludedAllergen = excluded.some(allergen =>
+        dishAllergens.includes(allergen.toLowerCase())
+      );
+      if (hasExcludedAllergen || hasExcludedIngredient) return false;
+    }
+
+    return true;
+  });
+
+  filtered = sortDishes(filtered);
+
+  // Render dishes
+  container.innerHTML = '';
+  container.classList.toggle('dishes-grid', viewMode === 'grid');
+
+  if (filtered.length === 0) {
+    container.innerHTML = `
+      <div class="empty-state">
+        <div class="empty-state-icon">${msi('sentiment_dissatisfied')}</div>
+        <div>No dishes match your filters</div>
+      </div>
+    `;
+    updateStatusCounts(0, allDishes.length, 0);
+    return;
+  }
+
+  // Pagination ("load more" / infinite-scroll style)
+  if (currentPage < 1) currentPage = 1;
+  const visibleCount = Math.min(filtered.length, currentPage * PAGE_SIZE);
+  const visible = filtered.slice(0, visibleCount);
+
+  visible.forEach(dish => {
+    const item = document.createElement('div');
+    item.className = 'dish-item';
+    if (dish.dish_id === currentSelectedDishId) {
+      item.classList.add('selected');
+    }
+
+    const tags = (dish.tags || [])
+      .slice(0, 2)
+      .map(t => msi(TAG_ICONS[t.toLowerCase()] || TAG_ICON_FALLBACK))
+      .join('');
+
+    const thumbUrl = (dish.images && dish.images.length > 0) ? dish.images[0].url : null;
+    // Fallback icon is drawn via CSS ::before (see .dish-thumb-fallback) so the
+    // inline onerror handler doesn't need to embed HTML inside an attribute string.
+    const thumbHtml = thumbUrl
+      ? `<img class="dish-thumb" src="${thumbUrl}" alt="${dish.name}" loading="lazy" decoding="async" onerror="this.replaceWith(Object.assign(document.createElement('div'),{className:'dish-thumb dish-thumb-fallback'}))">`
+      : `<div class="dish-thumb dish-thumb-fallback"></div>`;
+
+    const isFav = favorites.has(dish.dish_id);
+
+    item.innerHTML = `
+      ${thumbHtml}
+      <div class="dish-item-body">
+        <div class="dish-name">${tags} ${dish.name}</div>
+        <div class="dish-price">$${dish.min_price ? dish.min_price.toFixed(2) : 'N/A'} CAD</div>
+        <div class="dish-tags">${dish.restaurants_count} restaurant${dish.restaurants_count !== 1 ? 's' : ''}${dish.calories != null ? ` · ${dish.calories} kcal` : ''}</div>
+      </div>
+      <button class="favorite-btn ${isFav ? 'active' : ''}" type="button" aria-label="Toggle favorite" title="Save to favorites">${msi('favorite')}</button>
+    `;
+
+    item.addEventListener('click', (e) => {
+      if (e.target.classList.contains('favorite-btn')) return;
+      selectDish(dish.dish_id, item);
+    });
+
+    const favBtn = item.querySelector('.favorite-btn');
+    favBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      toggleFavorite(dish.dish_id, favBtn);
+    });
+
+    container.appendChild(item);
+  });
+
+  // "Load more" control for pagination / infinite scroll
+  if (visibleCount < filtered.length) {
+    const loadMoreWrap = document.createElement('div');
+    loadMoreWrap.className = 'load-more-wrap';
+    loadMoreWrap.innerHTML = `<button id="loadMoreBtn" class="load-more-btn" type="button">Load More (${filtered.length - visibleCount} remaining)</button>`;
+    container.appendChild(loadMoreWrap);
+    document.getElementById('loadMoreBtn').addEventListener('click', () => {
+      currentPage += 1;
+      renderDishList();
+    });
+  }
+
+  // Update counts
+  updateStatusCounts(filtered.length, allDishes.length);
+}
+
+function selectDish(dishId, element) {
+  currentSelectedDishId = dishId;
+  galleryIndex = 0;
+
+  // Update highlighted dish
+  document.querySelectorAll('.dish-item').forEach(item => {
+    item.classList.remove('selected');
+  });
+  if (element) element.classList.add('selected');
+
+  // Render details and restaurants
+  renderDishDetails(dishId);
+  renderRestaurants(dishId);
+
+  // On mobile, jump to the details tab automatically
+  setActiveMobileTab('middle');
+}
+
+// Build an image gallery / carousel for a dish's image list
+function renderGallery(dish) {
+  const images = (dish.images || []).filter(img => img && img.url);
+  if (images.length === 0) return '';
+
+  if (images.length === 1) {
+    return `
+      <div class="detail-section">
+        <div class="detail-section-title">Photo</div>
+        <img src="${images[0].url}" alt="${dish.name}" class="small-image-box" loading="lazy" decoding="async" onerror="this.style.display='none'">
+      </div>
+    `;
+  }
+
+  const dots = images.map((_, i) => `<span class="gallery-dot ${i === galleryIndex ? 'active' : ''}" data-index="${i}"></span>`).join('');
+
+  return `
+    <div class="detail-section">
+      <div class="detail-section-title">Photos (${galleryIndex + 1}/${images.length})</div>
+      <div class="gallery-wrap">
+        <button class="gallery-nav gallery-prev" type="button" aria-label="Previous photo">‹</button>
+        <img src="${images[galleryIndex].url}" alt="${dish.name}" class="small-image-box gallery-image" loading="lazy" decoding="async" onerror="this.style.display='none'">
+        <button class="gallery-nav gallery-next" type="button" aria-label="Next photo">›</button>
+      </div>
+      <div class="gallery-dots">${dots}</div>
+    </div>
+  `;
+}
+
+function wireGalleryControls(dish) {
+  const images = (dish.images || []).filter(img => img && img.url);
+  if (images.length <= 1) return;
+
+  const container = document.getElementById('detailsContent');
+  if (!container) return;
+
+  const prevBtn = container.querySelector('.gallery-prev');
+  const nextBtn = container.querySelector('.gallery-next');
+  if (prevBtn) prevBtn.addEventListener('click', () => {
+    galleryIndex = (galleryIndex - 1 + images.length) % images.length;
+    renderDishDetails(dish.dish_id);
+  });
+  if (nextBtn) nextBtn.addEventListener('click', () => {
+    galleryIndex = (galleryIndex + 1) % images.length;
+    renderDishDetails(dish.dish_id);
+  });
+  container.querySelectorAll('.gallery-dot').forEach(dot => {
+    dot.addEventListener('click', () => {
+      galleryIndex = parseInt(dot.dataset.index, 10);
+      renderDishDetails(dish.dish_id);
+    });
+  });
+}
+
+// Build a simple horizontal nutrition bar chart from a nutritions object
+function renderNutritionBars(nutritions) {
+  if (!nutritions || typeof nutritions !== 'object') return '';
+
+  const entries = Object.entries(nutritions).filter(([, v]) => typeof v === 'number');
+  if (entries.length === 0) return '';
+
+  const max = Math.max(...entries.map(([, v]) => v), 1);
+
+  const bars = entries.map(([key, value]) => {
+    const pct = Math.max(4, Math.round((value / max) * 100));
+    const label = key.replace(/_/g, ' ').replace('g', ' g').replace('mg', ' mg');
+    return `
+      <div class="nutrition-bar-row">
+        <div class="nutrition-bar-label">${label}</div>
+        <div class="nutrition-bar-track">
+          <div class="nutrition-bar-fill" style="width:${pct}%; background:var(--accent);"></div>
+        </div>
+        <div class="nutrition-bar-value">${value}</div>
+      </div>
+    `;
+  }).join('');
+
+  return `<div class="nutrition-bars">${bars}</div>`;
+}
+
+// Render Dish Details (Center Panel)
+async function renderDishDetails(dishId) {
+  const container = document.getElementById('detailsContent');
+  if (!container) return;
+
+  renderDetailsSkeleton();
+
+  try {
+    const dish = await loadDish(dishId);
+
+    let html = '';
+
+    const isFav = favorites.has(dishId);
+    html += `
+      <div class="detail-section detail-header-row">
+        <div class="card-header">${dish.name}</div>
+        <button id="detailFavBtn" class="favorite-btn detail-favorite-btn ${isFav ? 'active' : ''}" type="button">${msi('favorite')} ${isFav ? 'Saved' : 'Save'}</button>
+      </div>
+    `;
+
+    // Description
+    if (dish.description) {
+      html += `
+        <div class="detail-section">
+          <div class="detail-section-title">Description</div>
+          <div class="detail-item">${dish.description}</div>
+        </div>
+      `;
+    }
+
+    // Image gallery
+    html += renderGallery(dish);
+
+    // Ingredients
+    if (dish.ingredients && dish.ingredients.length > 0) {
+      html += `
+        <div class="detail-section">
+          <div class="detail-section-title">Ingredients</div>
+          <div class="ingredient-list">
+            ${dish.ingredients.map(ing => `<span class="tag-badge">${ing}</span>`).join(' | ')}
+          </div>
+        </div>
+      `;
+    }
+
+    // Allergens
+    if (dish.allergens && dish.allergens.length > 0) {
+      html += `
+        <div class="detail-section">
+          <div class="detail-section-title">${msi('warning')} Allergens</div>
+          <div class="allergen-list">
+            ${dish.allergens.map(a => {
+              const name = typeof a === 'string' ? a : (a.name || a.type || a.allergen || 'Unknown');
+              return `<span class="tag-badge allergen">${name}</span>`;
+            }).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    // Tags
+    if (dish.tags && dish.tags.length > 0) {
+      html += `
+        <div class="detail-section">
+          <div class="detail-section-title">Tags</div>
+          <div class="tag-list">
+            ${dish.tags.map(tag => `<span class="tag-badge">${msi(TAG_ICONS[tag.toLowerCase()] || TAG_ICON_FALLBACK)} ${tag}</span>`).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    // Nutrition Info - bar chart visualization
+    if (dish.nutritions && typeof dish.nutritions === 'object') {
+      html += `
+        <div class="detail-section">
+          <div class="detail-section-title">Nutrition</div>
+          ${renderNutritionBars(dish.nutritions)}
+        </div>
+      `;
+    }
+
+    container.innerHTML = html;
+
+    // Wire up interactive bits
+    wireGalleryControls(dish);
+    const detailFavBtn = document.getElementById('detailFavBtn');
+    if (detailFavBtn) {
+      detailFavBtn.addEventListener('click', () => toggleFavorite(dishId, null));
+    }
+  } catch (error) {
+    console.error("Error rendering dish details:", error);
+    container.innerHTML = '<div class="empty-state"><div>Error loading dish details</div></div>';
+  }
+}
+
+// Render Restaurants (Right Panel)
+async function renderRestaurants(dishId) {
+  const container = document.getElementById('restaurantsList');
+  if (!container) return;
+
+  container.innerHTML = `
+    <div class="skeleton-item">
+      <div class="skeleton-thumb" style="border-radius:50%;"></div>
+      <div class="skeleton-lines">
+        <div class="skeleton-line skeleton-line-title"></div>
+        <div class="skeleton-line skeleton-line-sub"></div>
+      </div>
+    </div>
+  `;
+
+  try {
+    const dish = await loadDish(dishId);
+    const restaurants = dish.restaurants || [];
+
+    if (restaurants.length === 0) {
+      container.innerHTML = '<div class="empty-state"><div>No restaurants available</div></div>';
+      return;
+    }
+
+    container.innerHTML = '';
+
+    for (const r of restaurants) {
+      try {
+        const restaurant = await loadRestaurant(r.place_id);
+
+        const card = document.createElement('div');
+        card.className = 'restaurant-card';
+
+        const rating = (typeof restaurant.rating === 'number') ? restaurant.rating : r.restaurant_rating;
+
+        let html = `
+          <div class="restaurant-card-header">
+            ${initialsAvatar(restaurant.name || r.restaurant_name)}
+            <div>
+              <div class="restaurant-name">${restaurant.name || r.restaurant_name}</div>
+              ${renderStars(rating)}
+            </div>
+          </div>
+        `;
+
+        // Website link
+        if (restaurant.website) {
+          html += `
+            <div class="restaurant-section">
+              <div class="restaurant-section-title">Website</div>
+              <a href="${restaurant.website}" target="_blank" class="restaurant-link">${msi('language')} Visit Website</a>
+            </div>
+          `;
+        }
+
+        // Phone number
+        if (restaurant.phone) {
+          html += `
+            <div class="restaurant-section">
+              <div class="restaurant-section-title">Phone</div>
+              <a href="tel:${restaurant.phone}" class="restaurant-link">${msi('call')} ${restaurant.phone}</a>
+            </div>
+          `;
+        }
+
+        // Location/Maps
+        if (restaurant.address) {
+          html += `
+            <div class="restaurant-section">
+              <div class="restaurant-section-title">Location</div>
+              <a href="https://maps.google.com/?q=${encodeURIComponent(restaurant.address)}" target="_blank" class="restaurant-link">${msi('location_on')} ${restaurant.address}</a>
+            </div>
+          `;
+        }
+
+        // Price for this dish
+        if (r.price) {
+          html += `<div class="price-range">${msi('payments')} $${r.price.toFixed(2)}</div>`;
+        }
+
+        card.innerHTML = html;
+        container.appendChild(card);
+      } catch (err) {
+        console.error(`Failed to load restaurant ${r.place_id}:`, err);
+      }
+    }
+  } catch (error) {
+    console.error("Error rendering restaurants:", error);
+    container.innerHTML = '<div class="empty-state"><div>Error loading restaurants</div></div>';
+  }
+}
+
+// Update status counts in header
+function updateStatusCounts(shown = 0, total = 0, restaurants = 0) {
+  const dishCountEl = document.getElementById('dishCount');
+  const totalDishesEl = document.getElementById('totalDishes');
+  const restaurantCountEl = document.getElementById('restaurantCount');
+
+  if (dishCountEl) dishCountEl.textContent = shown;
+  if (totalDishesEl) totalDishesEl.textContent = total;
+
+  if (restaurants === 0 && shown > 0) {
+    // Count unique restaurants from filtered dishes
+    const uniqueRestaurants = new Set();
+    allDishes.forEach(dish => {
+      (dish.restaurants || []).forEach(r => {
+        if (r.place_id) uniqueRestaurants.add(r.place_id);
+      });
+    });
+    restaurants = uniqueRestaurants.size;
+  }
+
+  if (restaurantCountEl) restaurantCountEl.textContent = restaurants;
+}
+
+function applyTimeBasedAutoFilter() {
+  try {
+    if (allFilters.selectedTags.size > 0) return;
+    const hour = new Date().getHours();
+    let suggested = null;
+    if (hour >= 5 && hour < 12) suggested = 'breakfast';
+    else if (hour >= 12 && hour < 17) suggested = '';
+    else suggested = 'dinner';
+    if (!suggested) return;
+    allFilters.selectedTags.add(suggested);
+    const item = document.querySelector(`#tags-menu .chip-picker-item[data-value="${suggested}"]`);
+    if (item) { item.classList.add('selected'); item.setAttribute('aria-pressed', 'true'); }
+    updateFilterCounts();
+    updateActiveFilterChips();
+  } catch (e) {
+    console.warn('Auto-filter failed:', e);
+  }
+}
+
+async function clearAllFilters() {
+  // Clear filter state
+  allFilters.selectedTags.clear();
+  allFilters.selectedAllergens.clear();
+  allFilters.selectedNutrition.clear();
+  allFilters.selectedStyles.clear();
+  allFilters.maxPrice = 100;
+  allFilters.maxCalories = 2000;
+  allFilters.search = '';
+  allFilters.restaurantSearch = '';
+  allFilters.excludeIngredients = '';
+  allFilters.favoritesOnly = false;
+  currentSelectedDishId = null;
+  currentPage = 1;
+
+  // Reset UI controls
+  document.querySelectorAll('.chip-picker-item.selected').forEach(item => {
+    item.classList.remove('selected');
+    item.setAttribute('aria-pressed', 'false');
+  });
+  const priceSlider = document.getElementById('priceSlider');
+  const calorieSlider = document.getElementById('calorieSlider');
+  const searchBox = document.getElementById('searchBox');
+  const restaurantSearchBox = document.getElementById('restaurantSearchBox');
+  const excludeBox = document.getElementById('excludeIngredientsBox');
+  const favBtn = document.getElementById('favoritesOnlyBtn');
+  if (priceSlider) priceSlider.value = 100;
+  if (calorieSlider) calorieSlider.value = 2000;
+  if (searchBox) searchBox.value = '';
+  if (restaurantSearchBox) restaurantSearchBox.value = '';
+  if (excludeBox) excludeBox.value = '';
+  if (favBtn) favBtn.classList.remove('active');
+  updateFilterCounts();
+  updateActiveFilterChips();
+  await renderDishList();
+}
+
+// ============================================================
+// Mobile bottom tab bar
+// ============================================================
+function setActiveMobileTab(sectionId) {
+  if (window.innerWidth > 768) return; // only meaningful on mobile
+  ['left', 'middle', 'right'].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) el.classList.toggle('mobile-active-panel', id === sectionId);
+  });
+  document.querySelectorAll('.mobile-tab-btn').forEach(btn => {
+    btn.classList.toggle('active', btn.dataset.target === sectionId);
+  });
+}

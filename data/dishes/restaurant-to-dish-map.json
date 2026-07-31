@@ -1,0 +1,43 @@
+{
+  "ChIJ111aaa111": [
+    "dish_003",
+    "dish_004"
+  ],
+  "ChIJ222bbb222": [
+    "dish_001",
+    "dish_002",
+    "dish_005",
+    "dish_006",
+    "dish_009",
+    "dish_010"
+  ],
+  "ChIJ333ccc333": [
+    "dish_001",
+    "dish_002",
+    "dish_007",
+    "dish_008",
+    "dish_009",
+    "dish_010"
+  ],
+  "ChIJ444ddd444": [
+    "dish_011",
+    "dish_015"
+  ],
+  "ChIJ555eee555": [
+    "dish_016",
+    "dish_017",
+    "dish_018",
+    "dish_019",
+    "dish_012"
+  ],
+  "ChIJ666fff666": [
+    "dish_015",
+    "dish_013"
+  ],
+  "ChIJ777ggg777": ["dish_014"],
+  "ChIJ888hhh888": [
+    "dish_015" 
+  ],
+  "ChIJ999iii999": ["dish_016"],
+  "tags": []
+}

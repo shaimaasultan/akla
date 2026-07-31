@@ -1,0 +1,57 @@
+{
+  "dish_id": "dish_011",
+  "name": "Margherita Pizza",
+  "description": "Classic Italian pizza with fresh mozzarella, basil, and tomato sauce on thin crust.",
+  "ingredients": [
+    "wheat flour",
+    "tomato sauce",
+    "mozzarella",
+    "basil",
+    "olive oil",
+    "salt"
+  ],
+  "allergens": [
+    "gluten",
+    "dairy"
+  ],
+  "tags": [
+    "Mediterranean",
+    "fried",
+    "italian",
+    "vegetarian"
+  ],
+  "calories": {
+    "value": 285,
+    "confidence": 0.88
+  },
+  "nutritions": {
+    "protein_g": 12,
+    "carbs_g": 36,
+    "fat_g": 8,
+    "fiber_g": 2,
+    "sugar_g": 3,
+    "sodium_mg": 580
+  },
+  "restaurants": [
+    {
+      "place_id": "ChIJ444ddd444",
+      "restaurant_name": "Bella Italia Pizzeria",
+      "price": 16.99,
+      "currency": "CAD",
+      "menu_section": "Pizzas",
+      "menu_url": "https://bellaitaliaonline.com/menu",
+      "restaurant_rating": 4.5,
+      "restaurant_address": "789 King St E, Toronto",
+      "restaurant_phone": "(416) 555-4444",
+      "restaurant_website": "https://bellaitaliaonline.com"
+    }
+  ],
+  "images": [
+    {
+      "url": "./images/dish_011.png",
+      "source": "local",
+      "confidence": 1
+    }
+  ],
+  "collected_at": "2026-05-10T10:20:30Z"
+}

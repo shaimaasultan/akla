@@ -1,0 +1,17 @@
+{
+  "place_id": "ChIJ222bbb222",
+  "name": "Paramount Fine Foods",
+  "website": "https://paramountfinefoods.com",
+  "menu_url": "https://paramountfinefoods.com/menu",
+  "google_maps_url": "https://maps.google.com/",
+  "phone": "(905) 555-2222",
+  "rating": 4.2,
+  "opening_hours": {
+    "weekday_text": [
+      "Monday: 11:00 AM – 11:00 PM",
+      "Tuesday: 11:00 AM – 11:00 PM"
+    ]
+  },
+  "address": "6435 Erin Mills Pkwy, Mississauga",
+  "collected_at": "2026-05-09T15:30:28Z"
+}

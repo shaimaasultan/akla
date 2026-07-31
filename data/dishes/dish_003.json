@@ -1,0 +1,54 @@
+{
+  "dish_id": "dish_003",
+  "name": "Chicken Pho",
+  "description": "Vietnamese noodle soup with chicken, herbs, and aromatic broth.",
+  "ingredients": [
+    "chicken",
+    "rice noodles",
+    "ginger",
+    "onion",
+    "cilantro"
+  ],
+  "allergens": [],
+  "tags": [
+    "soup",
+    "vietnamese",
+    "spicy",
+    "high-protein",
+    "dinner"
+  ],
+  "calories": {
+    "value": 450,
+    "confidence": 0.82
+  },
+  "nutritions": {
+    "protein_g": 28,
+    "carbs_g": 52,
+    "fat_g": 10,
+    "fiber_g": 2,
+    "sugar_g": 3,
+    "sodium_mg": 900
+  },
+  "restaurants": [
+    {
+      "place_id": "ChIJ111aaa111",
+      "restaurant_name": "Pho Mi 99",
+      "price": 13.99,
+      "currency": "CAD",
+      "menu_section": "Pho",
+      "menu_url": "https://phomi99.ca/menu",
+      "restaurant_rating": 4.4,
+      "restaurant_address": "455 Dundas St W, Mississauga",
+      "restaurant_phone": "(905) 555-1111",
+      "restaurant_website": "https://phomi99.ca"
+    }
+  ],
+  "images": [
+    {
+      "url": "./images/dish_003.jpg",
+      "source": "local",
+      "confidence": 1.0
+    }
+  ],
+  "collected_at": "2026-05-09T15:30:45Z"
+}

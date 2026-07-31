@@ -1,0 +1,57 @@
+{
+  "dish_id": "dish_015",
+  "name": "Birria Tacos",
+  "description": "Mexican-style tacos with slow-cooked beef birria, fresh onion, cilantro, and lime served with consomé.",
+  "ingredients": [
+    "beef chuck",
+    "guajillo chili",
+    "ancho chili",
+    "corn tortilla",
+    "onion",
+    "cilantro",
+    "lime",
+    "cumin",
+    "oregano"
+  ],
+  "allergens": [],
+  "tags": [
+    "halal",
+    "high-protein",
+    "mexican",
+    "spicy"
+  ],
+  "calories": {
+    "value": 340,
+    "confidence": 0.83
+  },
+  "nutritions": {
+    "protein_g": 28,
+    "carbs_g": 32,
+    "fat_g": 12,
+    "fiber_g": 3,
+    "sugar_g": 1,
+    "sodium_mg": 520
+  },
+  "restaurants": [
+    {
+      "place_id": "ChIJ888hhh888",
+      "restaurant_name": "Mercado Mexican Kitchen",
+      "price": 12.49,
+      "currency": "CAD",
+      "menu_section": "Tacos",
+      "menu_url": "https://mercadokitchen.ca/menu",
+      "restaurant_rating": 4.2,
+      "restaurant_address": "1515 Dundas St W, Toronto",
+      "restaurant_phone": "(416) 555-8888",
+      "restaurant_website": "https://mercadokitchen.ca"
+    }
+  ],
+  "images": [
+    {
+      "url": "./images/dish_015.png",
+      "source": "ai-generated",
+      "confidence": 0.84
+    }
+  ],
+  "collected_at": "2026-05-10T14:00:15Z"
+}

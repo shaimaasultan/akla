@@ -1,0 +1,68 @@
+{
+  "dish_id": "dish_001",
+  "name": "Chicken Shawarma Plate",
+  "description": "Marinated chicken served with rice, garlic sauce, pickles, and pita.",
+  "ingredients": [
+    "chicken",
+    "rice",
+    "garlic",
+    "lemon",
+    "olive oil"
+  ],
+  "allergens": [
+    "garlic"
+  ],
+  "tags": [
+    "dinner",
+    "fried",
+    "halal",
+    "high-protein",
+    "middle-eastern"
+  ],
+  "calories": {
+    "value": 620,
+    "confidence": 0.85
+  },
+  "nutritions": {
+    "protein_g": 38,
+    "carbs_g": 55,
+    "fat_g": 18,
+    "fiber_g": 4,
+    "sugar_g": 3,
+    "sodium_mg": 820
+  },
+  "restaurants": [
+    {
+      "place_id": "ChIJ222bbb222",
+      "restaurant_name": "Paramount Fine Foods",
+      "price": 14.49,
+      "currency": "CAD",
+      "menu_section": "Plates",
+      "menu_url": "https://paramountfinefoods.com/menu",
+      "restaurant_rating": 4.2,
+      "restaurant_address": "6435 Erin Mills Pkwy, Mississauga",
+      "restaurant_phone": "(905) 555-2222",
+      "restaurant_website": "https://paramountfinefoods.com"
+    },
+    {
+      "place_id": "ChIJ333ccc333",
+      "restaurant_name": "Sunset Grill",
+      "price": 12.99,
+      "currency": "CAD",
+      "menu_section": "Lunch Specials",
+      "menu_url": "https://sunsetgrill.ca/menu",
+      "restaurant_rating": 4.1,
+      "restaurant_address": "3050 Vega Blvd, Mississauga",
+      "restaurant_phone": "(905) 555-3333",
+      "restaurant_website": "https://sunsetgrill.ca"
+    }
+  ],
+  "images": [
+    {
+      "url": "./images/dish_001.jpg",
+      "source": "local",
+      "confidence": 1
+    }
+  ],
+  "collected_at": "2026-05-09T15:30:45Z"
+}

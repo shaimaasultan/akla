@@ -1,0 +1,62 @@
+{
+  "dish_id": "dish_014",
+  "name": "Buddha Bowl with Quinoa",
+  "description": "Nutritious bowl with quinoa, roasted vegetables, chickpeas, tahini dressing, and hemp seeds.",
+  "ingredients": [
+    "quinoa",
+    "chickpeas",
+    "broccoli",
+    "sweet potato",
+    "kale",
+    "tahini",
+    "lemon",
+    "hemp seeds"
+  ],
+  "allergens": [
+    "sesame",
+    "soy"
+  ],
+  "tags": [
+    "gluten-free",
+    "healthy",
+    "high-protein",
+    "middle-eastern",
+    "sweet",
+    "vegan",
+    "vegetarian"
+  ],
+  "calories": {
+    "value": 420,
+    "confidence": 0.86
+  },
+  "nutritions": {
+    "protein_g": 16,
+    "carbs_g": 52,
+    "fat_g": 14,
+    "fiber_g": 9,
+    "sugar_g": 8,
+    "sodium_mg": 320
+  },
+  "restaurants": [
+    {
+      "place_id": "ChIJ777ggg777",
+      "restaurant_name": "Green Leaf Cafe",
+      "price": 15.99,
+      "currency": "CAD",
+      "menu_section": "Bowls",
+      "menu_url": "https://greenleafcafe.com/menu",
+      "restaurant_rating": 4.4,
+      "restaurant_address": "450 Spadina Ave, Toronto",
+      "restaurant_phone": "(416) 555-7777",
+      "restaurant_website": "https://greenleafcafe.com"
+    }
+  ],
+  "images": [
+    {
+      "url": "./images/dish_014.png",
+      "source": "ai-generated",
+      "confidence": 0.88
+    }
+  ],
+  "collected_at": "2026-05-10T13:30:45Z"
+}

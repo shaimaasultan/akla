@@ -1,0 +1,55 @@
+{
+  "dish_id": "dish_006",
+  "name": "Falafel Wrap",
+  "description": "Crispy falafel wrapped with tahini, lettuce, tomatoes, and pickles.",
+  "ingredients": [
+    "chickpeas",
+    "tahini",
+    "lettuce",
+    "tomato",
+    "pickles"
+  ],
+  "allergens": [
+    "sesame"
+  ],
+  "tags": [
+    "high-protein",
+    "middle-eastern",
+    "vegan",
+    "vegetarian"
+  ],
+  "calories": {
+    "value": 510,
+    "confidence": 0.8
+  },
+  "nutritions": {
+    "protein_g": 16,
+    "carbs_g": 60,
+    "fat_g": 18,
+    "fiber_g": 10,
+    "sugar_g": 4,
+    "sodium_mg": 700
+  },
+  "restaurants": [
+    {
+      "place_id": "ChIJ222bbb222",
+      "restaurant_name": "Paramount Fine Foods",
+      "price": 6.99,
+      "currency": "CAD",
+      "menu_section": "Wraps",
+      "menu_url": "https://paramountfinefoods.com/menu",
+      "restaurant_rating": 4.2,
+      "restaurant_address": "6435 Erin Mills Pkwy, Mississauga",
+      "restaurant_phone": "(905) 555-2222",
+      "restaurant_website": "https://paramountfinefoods.com"
+    }
+  ],
+  "images": [
+    {
+      "url": "./images/dish_006.png",
+      "source": "local",
+      "confidence": 1
+    }
+  ],
+  "collected_at": "2026-05-09T15:30:45Z"
+}

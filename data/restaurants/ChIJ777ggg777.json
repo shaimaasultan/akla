@@ -1,0 +1,23 @@
+{
+  "place_id": "ChIJ777ggg777",
+  "name": "Green Leaf Cafe",
+  "website": "https://greenleafcafe.com",
+  "menu_url": "https://greenleafcafe.com/menu",
+  "google_maps_url": "https://maps.google.com/",
+  "phone": "(416) 555-7777",
+  "rating": 4.4,
+  "opening_hours": {
+    "weekday_text": [
+      "Monday: 7:00 AM – 8:00 PM",
+      "Tuesday: 7:00 AM – 8:00 PM",
+      "Wednesday: 7:00 AM – 8:00 PM",
+      "Thursday: 7:00 AM – 9:00 PM",
+      "Friday: 7:00 AM – 9:00 PM",
+      "Saturday: 8:00 AM – 9:00 PM",
+      "Sunday: 8:00 AM – 8:00 PM"
+    ]
+  },
+  "address": "450 Spadina Ave, Toronto",
+  "collected_at": "2026-05-10T13:00:00Z",
+  "source": "google_places"
+}

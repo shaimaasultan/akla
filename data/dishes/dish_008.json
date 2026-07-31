@@ -1,0 +1,58 @@
+{
+  "dish_id": "dish_008",
+  "name": "Pancake Stack",
+  "description": "Fluffy pancakes served with maple syrup and butter.",
+  "ingredients": [
+    "flour",
+    "eggs",
+    "milk",
+    "sugar",
+    "butter"
+  ],
+  "allergens": [
+    "gluten",
+    "eggs",
+    "dairy"
+  ],
+  "tags": [
+    "american",
+    "breakfast",
+    "high-protein",
+    "sweet",
+    "vegetarian"
+  ],
+  "calories": {
+    "value": 650,
+    "confidence": 0.87
+  },
+  "nutritions": {
+    "protein_g": 12,
+    "carbs_g": 88,
+    "fat_g": 24,
+    "fiber_g": 3,
+    "sugar_g": 22,
+    "sodium_mg": 780
+  },
+  "restaurants": [
+    {
+      "place_id": "ChIJ333ccc333",
+      "restaurant_name": "Sunset Grill",
+      "price": 10.99,
+      "currency": "CAD",
+      "menu_section": "Breakfast",
+      "menu_url": "https://sunsetgrill.ca/menu",
+      "restaurant_rating": 4.1,
+      "restaurant_address": "3050 Vega Blvd, Mississauga",
+      "restaurant_phone": "(905) 555-3333",
+      "restaurant_website": "https://sunsetgrill.ca"
+    }
+  ],
+  "images": [
+    {
+      "url": "./images/dish_008.png",
+      "source": "local",
+      "confidence": 1
+    }
+  ],
+  "collected_at": "2026-05-09T15:30:45Z"
+}

@@ -1,0 +1,27 @@
+{
+  "name": "akla-global-menu-viewer",
+  "version": "2.0.0",
+  "description": "AKLA - Global Menu Viewer with Auto-Tagging System",
+  "main": "ui-loader.js",
+  "scripts": {
+    "auto-tag": "node autoTagDishes.js",
+    "auto-tag:watch": "nodemon autoTagDishes.js --watch data/dishes",
+    "validate": "node -c autoTagDishes.js && echo 'Syntax OK'",
+    "lint": "eslint *.js || true"
+  },
+  "keywords": [
+    "menu",
+    "dishes",
+    "restaurants",
+    "tagging",
+    "auto-tagging"
+  ],
+  "author": "AKLA Team",
+  "license": "MIT",
+  "devDependencies": {
+    "nodemon": "^2.0.20"
+  },
+  "engines": {
+    "node": ">=14.0.0"
+  }
+}

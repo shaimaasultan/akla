@@ -1,0 +1,152 @@
+/* ============================================================
+   DEPRECATED / UNUSED
+   ui.html now links only to css/ui-modern.css. This file is kept
+   for reference but is not loaded anywhere and its class names
+   conflict with ui-modern.css. Safe to delete once confirmed unused
+   elsewhere; do not add new styles here.
+   ============================================================ */
+
+/* --- Global & Body Styling --- */
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; /* Cleaner font choice */
+    background-color: #f9f9f9; /* Light, clean background */
+    color: #333;
+    margin: 0;
+    padding: 20px; /* Add some breathing room around the content */
+}
+
+/* --- Layout Structure (Adjusting existing structure) --- */
+#main {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr); /* Ensure three equal columns on desktop */
+    gap: 20px; /* Add space between the columns */
+}
+
+/* --- Panel Styling (Left, Middle, Right) --- */
+#left, #middle, #right {
+    background-color: #ffffff; /* Clean white background for panels */
+    border-radius: 10px; /* Soft rounded corners */
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.05); /* Subtle shadow for depth */
+    padding: 20px; /* Ensure content inside has space */
+}
+
+/* --- Headings and Titles --- */
+h3 {
+    font-size: 1.4em;
+    color: #667eea; /* Use the accent color for titles */
+    border-bottom: 2px solid #eee; /* Subtle separator */
+    padding-bottom: 10px;
+    margin-top: 0;
+}
+
+/* --- Search and Input Controls --- */
+#searchBox,
+#excludeIngredientsBox {
+    width: 100%;
+    padding: 12px; /* Increased padding for easier tapping/clicking */
+    margin-bottom: 15px;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    box-sizing: border-box; /* Crucial for width calculations */
+}
+
+#searchBox:focus,
+#excludeIngredientsBox:focus {
+    border-color: #667eea; /* Highlight focus with the accent color */
+    outline: none;
+}
+
+/* --- Buttons (Filters and Actions) --- */
+.filter-buttons button {
+    flex: 1;
+    padding: 12px 8px; /* Slightly larger, more appealing padding */
+    border: 1px solid #ccc;
+    background-color: #f4f4f4;
+    cursor: pointer;
+    transition: background-color 0.3s, border-color 0.3s; /* Smooth hover effect */
+    font-weight: 500;
+}
+
+.filter-buttons button:hover,
+.filter-buttons button:focus {
+    background-color: #e8e8e8;
+    border-color: #667eea; /* Highlight on hover */
+}
+
+/* --- Restaurant Info List --- */
+.restaurant-info {
+    display: flex;
+    align-items: center;
+    gap: 10px; /* Slightly increased gap */
+    margin: 10px 0;
+    font-size: 0.95em;
+    color: #555;
+}
+
+.restaurant-info strong {
+    color: #333;
+}
+
+a {
+    color: #667eea; /* Accent color for links */
+    text-decoration: none;
+    font-weight: 600; /* Slightly bolder links */
+    transition: color 0.2s ease-in-out;
+}
+
+a:hover {
+    color: #764ba2; /* Deeper, richer hover color */
+    text-decoration: underline;
+}
+
+
+/* --- Scrollbar Styling (Refining the look) --- */
+::-webkit-scrollbar {
+    width: 8px; /* Slightly thicker scrollbar for better visibility */
+}
+
+::-webkit-scrollbar-track {
+    background: #f1f1f1;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #b3b3b3; /* Gray thumb color */
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #999;
+}
+
+
+/* --- Responsive Layout (Refining Mobile View) --- */
+@media (max-width: 1200px) {
+    #main {
+        /* Adjusting the grid to flow better on medium screens */
+        grid-template-columns: 1fr 2fr; /* Dishes/Details wider, Restaurants narrower */
+    }
+    #left { width: 100%; } /* Make dishes full width initially */
+    #middle { width: 100%; }
+    #right { width: 100%; }
+}
+
+@media (max-width: 768px) {
+    #main {
+        /* Stacking the content vertically on smaller screens */
+        grid-template-columns: 1fr; /* Single column layout for mobile */
+    }
+    #left, #middle, #right {
+        width: 100%; /* Full width stacking */
+    }
+
+    /* Hide non-essential elements or simplify navigation on small screens */
+    #filterPanel {
+        text-align: center;
+    }
+    /* You can adjust the filter buttons to be more stacked vertically if desired */
+}
+
+/* --- Dropdown Menu (Keep functionality simple) --- */
+.style-dropdown-menu {
+    display: none; /* Keep hidden by default unless explicitly clicked */
+}

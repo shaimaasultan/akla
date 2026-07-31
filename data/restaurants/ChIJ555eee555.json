@@ -1,0 +1,23 @@
+{
+  "place_id": "ChIJ555eee555",
+  "name": "Tokyo Sushi House",
+  "website": "https://tokyosushihouse.ca",
+  "menu_url": "https://tokyosushihouse.ca/menu",
+  "google_maps_url": "https://maps.google.com/",
+  "phone": "(416) 555-5555",
+  "rating": 4.6,
+  "opening_hours": {
+    "weekday_text": [
+      "Monday: 11:30 AM – 10:30 PM",
+      "Tuesday: 11:30 AM – 10:30 PM",
+      "Wednesday: 11:30 AM – 10:30 PM",
+      "Thursday: 11:30 AM – 11:00 PM",
+      "Friday: 11:30 AM – 11:30 PM",
+      "Saturday: 12:00 PM – 11:30 PM",
+      "Sunday: 12:00 PM – 10:00 PM"
+    ]
+  },
+  "address": "1200 Bay St, Toronto",
+  "collected_at": "2026-05-10T11:00:00Z",
+  "source": "google_places"
+}

@@ -1,0 +1,17 @@
+{
+  "place_id": "ChIJ333ccc333",
+  "name": "Sunset Grill",
+  "website": "https://sunsetgrill.ca",
+  "menu_url": "https://sunsetgrill.ca/menu",
+  "google_maps_url": "https://maps.google.com/",
+  "phone": "(905) 555-3333",
+  "rating": 4.1,
+  "opening_hours": {
+    "weekday_text": [
+      "Monday: 7:00 AM – 3:00 PM",
+      "Tuesday: 7:00 AM – 3:00 PM"
+    ]
+  },
+  "address": "3050 Vega Blvd, Mississauga",
+  "collected_at": "2026-05-09T15:30:35Z"
+}

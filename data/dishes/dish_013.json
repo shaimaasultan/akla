@@ -1,0 +1,59 @@
+{
+  "dish_id": "dish_013",
+  "name": "Thai Basil Chicken Stir-Fry",
+  "description": "Spicy Thai dish with chicken, fresh basil, chilies, and jasmine rice.",
+  "ingredients": [
+    "chicken breast",
+    "thai basil",
+    "red chili",
+    "garlic",
+    "jasmine rice",
+    "fish sauce",
+    "lime",
+    "palm oil"
+  ],
+  "allergens": [
+    "fish"
+  ],
+  "tags": [
+    "fried",
+    "gluten-free",
+    "high-protein",
+    "italian",
+    "spicy"
+  ],
+  "calories": {
+    "value": 380,
+    "confidence": 0.82
+  },
+  "nutritions": {
+    "protein_g": 35,
+    "carbs_g": 42,
+    "fat_g": 9,
+    "fiber_g": 2,
+    "sugar_g": 2,
+    "sodium_mg": 680
+  },
+  "restaurants": [
+    {
+      "place_id": "ChIJ666fff666",
+      "restaurant_name": "Bangkok Street Kitchen",
+      "price": 13.49,
+      "currency": "CAD",
+      "menu_section": "Stir-Fries",
+      "menu_url": "https://bangkokstreet.ca/menu",
+      "restaurant_rating": 4.3,
+      "restaurant_address": "2300 Bloor St W, Toronto",
+      "restaurant_phone": "(416) 555-6666",
+      "restaurant_website": "https://bangkokstreet.ca"
+    }
+  ],
+  "images": [
+    {
+      "url": "./images/dish_013.png",
+      "source": "local",
+      "confidence": 1
+    }
+  ],
+  "collected_at": "2026-05-10T12:15:20Z"
+}

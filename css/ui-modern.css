@@ -1,0 +1,2051 @@
+
+
+/* Add more styles here */
+/* ============================================================
+   AKLA Global Menu Viewer - Modern UI/UX Enhancement
+   Comprehensive styling with Flexbox/Grid, modern typography,
+   and professional visual hierarchy
+   ============================================================ */
+
+/* ============================================================
+   1. DESIGN SYSTEM & ROOT VARIABLES
+   ============================================================ */
+
+:root {
+  /* ----------------------------------------------------------
+     Accent system (Akla design): --accent is the single source
+     of truth, swappable at runtime via setAccent() in
+     ui-render.js / the Appearance popover. Six presets are
+     offered: Saffron, Basil, Chili, Ocean, Plum, Slate.
+     ---------------------------------------------------------- */
+  --accent: #E8643C; /* Saffron (default) */
+  --accent-soft: color-mix(in oklab, var(--accent) 11%, white);
+  --accent-line: color-mix(in oklab, var(--accent) 34%, white);
+
+  /* Color Palette (derived from --accent so the whole UI recolors
+     instantly when the user picks a different preset) */
+  --primary-color: var(--accent);
+  --primary-dark: color-mix(in oklab, var(--accent) 82%, black);
+  --primary-light: color-mix(in oklab, var(--accent) 55%, white);
+  --secondary-color: color-mix(in oklab, var(--accent) 70%, #2d2210);
+  --accent-color: var(--accent);
+  --success-color: #2E7D52;
+  --warning-color: #c98a1f;
+  --danger-color: #C8102E;
+
+  /* Neutral Colors (OKLCH, warm-neutral like the Akla design) */
+  --bg-primary: #ffffff;
+  --bg-secondary: oklch(0.972 0.005 75);
+  --bg-tertiary: oklch(0.94 0.007 78);
+  --text-primary: oklch(0.26 0.013 58);
+  --text-secondary: oklch(0.52 0.013 58);
+  --text-light: oklch(0.66 0.011 58);
+  --border-color: oklch(0.9 0.007 78);
+
+  /* Spacing Scale */
+  --spacing-xs: 4px;
+  --spacing-sm: 8px;
+  --spacing-md: 12px;
+  --spacing-lg: 16px;
+  --spacing-xl: 24px;
+  --spacing-xxl: 32px;
+
+  /* Typography */
+  --font-primary: 'Hanken Grotesk', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', sans-serif;
+  --font-mono: 'Monaco', 'Courier New', monospace;
+
+  /* Sizing */
+  --border-radius-sm: 4px;
+  --border-radius-md: 8px;
+  --border-radius-lg: 16px;
+  --border-radius-pill: 999px;
+
+  /* Shadows (warm-tinted, like the Akla design) */
+  --shadow-sm: 0 2px 10px rgba(70, 50, 30, 0.07);
+  --shadow-md: 0 8px 26px rgba(70, 50, 30, 0.09);
+  --shadow-lg: 0 14px 36px rgba(70, 50, 30, 0.13);
+  --shadow-inset: inset 0 1px 3px rgba(0, 0, 0, 0.06);
+
+  /* Transitions */
+  --transition-fast: 0.15s ease-in-out;
+  --transition-normal: 0.3s ease-in-out;
+  --transition-slow: 0.5s ease-in-out;
+}
+
+/* ============================================================
+   2. GLOBAL & RESET STYLES
+   ============================================================ */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-primary);
+  background-color: var(--bg-secondary);
+  color: var(--text-primary);
+  line-height: 1.5;
+  font-size: 15px;
+  padding: 0;
+  margin: 0;
+}
+
+/* ============================================================
+   2b. ICON FONT (Material Symbols Outlined)
+   Every icon in the UI is rendered through this single font
+   instead of color emoji, so icons inherit currentColor and
+   actually respond to the hover/active states already defined
+   on buttons/chips throughout this file.
+   ============================================================ */
+
+.msi {
+  font-family: 'Material Symbols Outlined';
+  font-weight: normal;
+  font-style: normal;
+  font-size: 1.15em;
+  line-height: 1;
+  letter-spacing: normal;
+  text-transform: none;
+  display: inline-block;
+  white-space: nowrap;
+  word-wrap: normal;
+  direction: ltr;
+  vertical-align: -0.2em;
+  -webkit-font-smoothing: antialiased;
+  font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 20;
+}
+
+/* Filled variant for "active/selected" states (favorites, toggles) */
+.active > .msi,
+.active .msi {
+  font-variation-settings: 'FILL' 1, 'wght' 500, 'GRAD' 0, 'opsz' 20;
+}
+
+/* ============================================================
+   3. TYPOGRAPHY & HEADINGS
+   ============================================================ */
+
+h1, h2, h3, h4, h5, h6 {
+  font-weight: 600;
+  line-height: 1.4;
+  margin: 0;
+  color: var(--text-primary);
+}
+
+h1 {
+  font-size: 2rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+h2 {
+  font-size: 1.5rem;
+  font-weight: 700;
+}
+
+h3 {
+  font-size: 1.25rem;
+  font-weight: 600;
+}
+
+h4 {
+  font-size: 1.1rem;
+  font-weight: 600;
+}
+
+p {
+  margin: var(--spacing-md) 0;
+  color: var(--text-secondary);
+}
+
+small {
+  font-size: 0.875rem;
+  color: var(--text-light);
+}
+
+/* ============================================================
+   4. HEADER / TOP BAR
+   ============================================================ */
+
+#topBar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spacing-lg);
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  padding: var(--spacing-lg) var(--spacing-xxl);
+  border-radius: 0;
+  border-bottom: 1px solid var(--border-color);
+  box-shadow: var(--shadow-sm);
+  margin-bottom: var(--spacing-xl);
+}
+
+#topBar h1 {
+  font-size: 1.4rem;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  color: var(--text-primary);
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+}
+
+/* Accent "dot" after the wordmark, echoing the design's logo treatment */
+#topBar h1::after {
+  content: "";
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--accent);
+  margin-left: 2px;
+}
+
+#counts {
+  display: flex;
+  gap: var(--spacing-md);
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-color);
+  padding: var(--spacing-sm) var(--spacing-lg);
+  border-radius: var(--border-radius-pill);
+}
+
+#counts span {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+  font-weight: 500;
+}
+
+#counts strong {
+  color: var(--text-primary);
+}
+
+/* ============================================================
+   5. TOOLBAR & FILTERS
+   ============================================================ */
+
+#toolbar {
+  background: var(--bg-primary);
+  border-radius: var(--border-radius-md);
+  box-shadow: var(--shadow-sm);
+  padding: var(--spacing-lg);
+  margin-bottom: var(--spacing-xl);
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-lg);
+}
+
+/* ============================================================
+   6. FILTER BUILDER ("build your dish" chip picker)
+   ============================================================ */
+
+.prepare-btn {
+  display: inline-flex;
+  align-self: flex-start;
+  align-items: center;
+  gap: var(--spacing-sm);
+  padding: var(--spacing-md) var(--spacing-xl);
+  background-color: var(--accent);
+  color: white;
+  border: none;
+  border-radius: var(--border-radius-pill);
+  font-weight: 600;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  box-shadow: var(--shadow-sm);
+}
+
+.prepare-btn:hover {
+  background-color: var(--primary-dark);
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-md);
+}
+
+.prepare-btn .filter-group-count {
+  background-color: white;
+  color: var(--primary-color);
+}
+
+.prepare-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 17, 24, 0.55);
+  backdrop-filter: blur(2px);
+  z-index: 1990;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--spacing-xl) var(--spacing-md);
+  overflow-y: auto;
+  animation: prepareFadeIn var(--transition-normal);
+}
+
+.prepare-modal-backdrop[hidden] {
+  display: none;
+}
+
+@keyframes prepareFadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes prepareModalIn {
+  from { opacity: 0; transform: translateY(8px) scale(0.98); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+/* The box itself: shrink-to-fit its content (no fixed width/height), capped
+   so it never overflows the viewport on small screens or huge tag lists. */
+.prepare-modal {
+  position: relative;
+  z-index: 2000;
+  background: var(--bg-primary);
+  border-radius: var(--border-radius-lg);
+  box-shadow: var(--shadow-lg), 0 0 0 1px var(--border-color);
+  width: fit-content;
+  max-width: min(1100px, 95vw);
+  max-height: min(680px, 88vh);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  animation: prepareModalIn var(--transition-normal);
+}
+
+.prepare-modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spacing-lg);
+  padding: var(--spacing-lg) var(--spacing-xl);
+  border-bottom: 1px solid var(--border-color);
+  background: var(--bg-primary);
+}
+
+.prepare-modal-header h2 {
+  margin: 0;
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  white-space: nowrap;
+}
+
+.prepare-modal-close {
+  flex-shrink: 0;
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-color);
+  font-size: 1rem;
+  line-height: 1;
+  cursor: pointer;
+  color: var(--text-secondary);
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: all var(--transition-fast);
+}
+
+.prepare-modal-close:hover {
+  background-color: var(--primary-color);
+  border-color: var(--primary-color);
+  color: white;
+  transform: rotate(90deg);
+}
+
+.prepare-modal-footer {
+  padding: var(--spacing-md) var(--spacing-xl);
+  border-top: 1px solid var(--border-color);
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--spacing-md);
+  background: var(--bg-primary);
+}
+
+.prepare-done-btn {
+  background-color: var(--accent);
+  color: white;
+  border: none;
+  border-radius: var(--border-radius-pill);
+  padding: var(--spacing-sm) var(--spacing-xl);
+  font-weight: 600;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  box-shadow: var(--shadow-sm);
+}
+
+.prepare-done-btn:hover {
+  background-color: var(--primary-dark);
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-md);
+}
+
+/* Content area: cards laid out with flex-wrap. Under a width:fit-content
+   ancestor, a wrapping flex row sizes itself to fit all cards on one line
+   (so the box hugs 1-2 groups tightly) and only wraps to extra rows once
+   the modal's max-width cap is hit (so it never overflows with lots of
+   content). This shrink-then-cap behavior is what CSS grid's auto-fit
+   cannot do inside a fit-content parent (it always collapses to 1 column). */
+#filterBuilder {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacing-lg);
+  align-content: start;
+  padding: var(--spacing-xl);
+  overflow-y: auto;
+  min-height: 0;
+}
+
+.filter-group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-sm);
+  flex: 0 0 260px;
+  width: 260px;
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-color);
+  border-radius: var(--border-radius-lg);
+  padding: var(--spacing-md);
+}
+
+.filter-group-title {
+  font-weight: 600;
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-xs);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  padding-bottom: var(--spacing-xs);
+  border-bottom: 1px solid var(--border-color);
+}
+
+.filter-group-count {
+  background-color: var(--accent);
+  color: white;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  padding: 0 6px;
+  min-width: 18px;
+  height: 18px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+}
+
+.chip-picker {
+  display: flex;
+  flex-wrap: wrap;
+  align-content: flex-start;
+  gap: var(--spacing-sm);
+  max-height: 240px;
+  overflow-y: auto;
+  padding: var(--spacing-xs) 2px;
+}
+
+.chip-picker-item {
+  display: inline-flex;
+  align-items: center;
+  padding: var(--spacing-xs) var(--spacing-md);
+  background-color: var(--bg-primary);
+  border: 1.5px solid var(--border-color);
+  border-radius: var(--border-radius-pill, 999px);
+  font-weight: 500;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  color: var(--text-primary);
+  font-size: 0.85rem;
+  white-space: nowrap;
+  user-select: none;
+}
+
+.chip-picker-item:hover {
+  border-color: var(--accent-line);
+  background-color: var(--accent-soft);
+  color: var(--text-primary);
+  transform: translateY(-1px);
+}
+
+.chip-picker-item.selected {
+  background-color: var(--accent);
+  color: white;
+  border-color: var(--accent);
+  box-shadow: var(--shadow-sm);
+}
+
+.chip-picker-item.selected::before {
+  content: "✓ ";
+}
+
+/* ============================================================
+   7. PRICE & CALORIE SLIDERS
+   ============================================================ */
+
+.price-filter-container {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--spacing-lg);
+  padding: var(--spacing-lg);
+  background: var(--bg-secondary);
+  border-radius: var(--border-radius-pill);
+}
+
+.price-slider-label {
+  font-weight: 600;
+  color: var(--text-primary);
+  font-size: 0.95rem;
+  white-space: nowrap;
+}
+
+input[type="range"] {
+  flex: 1;
+  min-width: 150px;
+  height: 6px;
+  border-radius: 3px;
+  background: var(--border-color);
+  outline: none;
+  -webkit-appearance: none;
+  cursor: pointer;
+}
+
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--primary-color);
+  cursor: pointer;
+  box-shadow: var(--shadow-sm);
+  transition: all var(--transition-fast);
+}
+
+input[type="range"]::-webkit-slider-thumb:hover {
+  background: var(--primary-dark);
+  box-shadow: var(--shadow-md);
+  transform: scale(1.15);
+}
+
+input[type="range"]::-moz-range-thumb {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--primary-color);
+  cursor: pointer;
+  border: none;
+  box-shadow: var(--shadow-sm);
+  transition: all var(--transition-fast);
+}
+
+input[type="range"]::-moz-range-thumb:hover {
+  background: var(--primary-dark);
+  box-shadow: var(--shadow-md);
+  transform: scale(1.15);
+}
+
+.price-value {
+  font-weight: 600;
+  color: var(--primary-color);
+  min-width: 80px;
+  font-size: 0.95rem;
+}
+
+/* ============================================================
+   8. ACTIVE FILTERS DISPLAY
+   ============================================================ */
+
+#activeFiltersContainer {
+  margin-bottom: var(--spacing-xl);
+  padding: var(--spacing-lg);
+  background: var(--bg-primary);
+  border-radius: var(--border-radius-lg);
+  border-left: 4px solid var(--accent);
+}
+
+#activeFilters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacing-md);
+  min-height: 28px;
+  align-items: center;
+}
+
+.filter-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+  padding: var(--spacing-sm) var(--spacing-lg);
+  background: var(--accent);
+  color: white;
+  border-radius: var(--border-radius-pill);
+  font-size: 0.8rem;
+  font-weight: 600;
+  box-shadow: var(--shadow-sm);
+}
+
+.filter-chip button {
+  background: none;
+  border: none;
+  color: white;
+  cursor: pointer;
+  font-weight: bold;
+  padding: 0;
+  margin-left: var(--spacing-sm);
+  font-size: 1.2rem;
+  line-height: 1;
+  transition: transform var(--transition-fast);
+}
+
+.filter-chip button:hover {
+  transform: scale(1.3);
+}
+
+.no-filters-text {
+  color: var(--text-light);
+  font-style: italic;
+}
+
+/* ============================================================
+   9. MAIN CONTENT LAYOUT
+   ============================================================ */
+
+#main {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--spacing-xl);
+  margin-bottom: var(--spacing-xxl);
+}
+
+#left, #middle, #right {
+  display: flex;
+  flex-direction: column;
+  background-color: var(--bg-primary);
+  border: 1px solid var(--border-color);
+  border-radius: var(--border-radius-lg);
+  box-shadow: var(--shadow-sm);
+  padding: var(--spacing-xl);
+  transition: box-shadow var(--transition-normal);
+}
+
+#left:hover, #middle:hover, #right:hover {
+  box-shadow: var(--shadow-md);
+}
+
+#left h3, #middle h3, #right h3 {
+  color: var(--text-primary);
+  font-size: 1.05rem;
+  font-weight: 700;
+  margin-bottom: var(--spacing-lg);
+  padding-bottom: var(--spacing-lg);
+  border-bottom: 1px solid var(--border-color);
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-md);
+}
+
+/* ============================================================
+   10. SEARCH & INPUT CONTROLS
+   ============================================================ */
+
+#searchControls {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-md);
+  margin-bottom: var(--spacing-lg);
+}
+
+#searchBox,
+#restaurantSearchBox,
+#excludeIngredientsBox {
+  width: 100%;
+  padding: var(--spacing-md) var(--spacing-lg);
+  border: 1.5px solid var(--border-color);
+  border-radius: var(--border-radius-pill);
+  font-size: 0.9rem;
+  font-family: var(--font-primary);
+  transition: all var(--transition-fast);
+  background-color: var(--bg-secondary);
+}
+
+#searchBox:focus,
+#restaurantSearchBox:focus,
+#excludeIngredientsBox:focus {
+  outline: none;
+  border-color: var(--accent-line);
+  box-shadow: 0 0 0 3px var(--accent-soft);
+  background-color: var(--bg-primary);
+}
+
+#searchBox::placeholder,
+#restaurantSearchBox::placeholder,
+#excludeIngredientsBox::placeholder {
+  color: var(--text-light);
+}
+
+/* ============================================================
+   11. BUTTONS & CONTROLS
+   ============================================================ */
+
+button {
+  font-family: var(--font-primary);
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: inherit;
+  border: none;
+  border-radius: var(--border-radius-pill);
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  padding: var(--spacing-md) var(--spacing-lg);
+}
+
+button:active {
+  transform: scale(0.98);
+}
+
+/* Primary Button */
+#refreshBtn {
+  width: 100%;
+  background: var(--bg-secondary);
+  color: var(--text-secondary);
+  border: 1.5px solid var(--border-color);
+  margin-bottom: var(--spacing-lg);
+  box-shadow: none;
+}
+
+#refreshBtn:hover {
+  border-color: var(--accent-line);
+  color: var(--text-primary);
+  transform: translateY(-1px);
+}
+
+#refreshBtn:active {
+  transform: translateY(0);
+}
+
+/* Dish List Buttons */
+.dish-item {
+  padding: var(--spacing-lg);
+  margin-bottom: var(--spacing-md);
+  background: var(--bg-secondary);
+  border: 1.5px solid var(--border-color);
+  border-radius: var(--border-radius-lg);
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  border-left: 4px solid transparent;
+}
+
+.dish-item:hover {
+  border-color: var(--accent-line);
+  background: var(--bg-primary);
+  box-shadow: var(--shadow-sm);
+  transform: translateX(2px);
+}
+
+.dish-item.active {
+  background: var(--accent-soft);
+  border-color: var(--accent-line);
+  border-left-color: var(--accent);
+  box-shadow: var(--shadow-sm);
+}
+
+.dish-item-title {
+  font-weight: 600;
+  color: var(--text-primary);
+  font-size: 0.95rem;
+  margin-bottom: var(--spacing-sm);
+}
+
+.dish-item-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.85rem;
+  color: var(--text-light);
+  gap: var(--spacing-md);
+}
+
+.dish-price {
+  font-weight: 700;
+  color: var(--success-color);
+}
+
+/* ============================================================
+   12. DETAILS PANEL
+   ============================================================ */
+
+#detailsContent {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-lg);
+}
+
+.detail-section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-md);
+  padding: var(--spacing-lg);
+  background: var(--bg-secondary);
+  border-radius: var(--border-radius-lg);
+}
+
+.detail-section h4 {
+  color: var(--text-primary);
+  margin-bottom: var(--spacing-md);
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-md);
+}
+
+.detail-label {
+  font-weight: 600;
+  color: var(--text-primary);
+  font-size: 0.9rem;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.detail-value {
+  color: var(--text-secondary);
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+
+.tags-container {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacing-md);
+}
+
+.tag {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+  padding: var(--spacing-sm) var(--spacing-lg);
+  background: var(--accent-soft);
+  border: 1px solid var(--accent-line);
+  color: var(--text-primary);
+  border-radius: var(--border-radius-pill);
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.allergen {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+  padding: var(--spacing-sm) var(--spacing-lg);
+  background: color-mix(in oklab, var(--danger-color) 12%, white);
+  border: 1px solid color-mix(in oklab, var(--danger-color) 35%, white);
+  color: var(--danger-color);
+  border-radius: var(--border-radius-pill);
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+/* ============================================================
+   13. RESTAURANTS PANEL
+   ============================================================ */
+
+.restaurant-item {
+  padding: var(--spacing-lg);
+  margin-bottom: var(--spacing-md);
+  background: var(--bg-secondary);
+  border-radius: var(--border-radius-lg);
+  border-left: 4px solid var(--accent);
+  transition: all var(--transition-fast);
+}
+
+.restaurant-item:hover {
+  box-shadow: var(--shadow-sm);
+  transform: translateX(4px);
+  background: var(--bg-primary);
+}
+
+.restaurant-name {
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: var(--spacing-sm);
+}
+
+.restaurant-info {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-md);
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  margin: var(--spacing-sm) 0;
+}
+
+.restaurant-info strong {
+  color: var(--text-primary);
+  font-weight: 600;
+}
+
+/* ============================================================
+   13b. RENDER-ENGINE MARKUP BRIDGE
+   ui-render.js builds its HTML with its own class names (dish-name,
+   card-header, detail-section-title, restaurant-card, etc.) which did
+   not previously exist in this stylesheet, leaving the details and
+   restaurant panels effectively unstyled. These rules style exactly
+   the markup the renderer emits, reusing the design tokens above.
+   ============================================================ */
+
+/* -- Dish list items (renderDishList) -- */
+.dish-name {
+  font-weight: 600;
+  color: var(--text-primary);
+  font-size: 0.95rem;
+  margin-bottom: var(--spacing-sm);
+}
+
+.dish-tags {
+  font-size: 0.8rem;
+  color: var(--text-light);
+}
+
+.dish-item.selected {
+  background: linear-gradient(135deg, rgba(102, 126, 234, 0.1), rgba(240, 147, 251, 0.1));
+  border-color: var(--primary-color);
+  border-left-color: var(--primary-color);
+  box-shadow: var(--shadow-md);
+}
+
+.empty-state-icon {
+  margin-bottom: var(--spacing-md);
+  color: var(--text-light);
+}
+
+.empty-state-icon .msi {
+  font-size: 2.5rem;
+}
+
+/* -- Dish details panel (renderDishDetails) -- */
+.card-header {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: var(--spacing-sm);
+}
+
+.detail-section-title {
+  font-weight: 600;
+  font-size: 0.9rem;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: var(--primary-color);
+  margin-bottom: var(--spacing-sm);
+}
+
+.detail-item {
+  color: var(--text-secondary);
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+
+/* Dish photo frame: fixed aspect ratio + cover crop so the layout never
+   reflows regardless of source image dimensions. */
+.small-image-box {
+  display: block;
+  width: 100%;
+  max-width: 320px;
+  aspect-ratio: 4 / 3;
+  height: auto;
+  object-fit: cover;
+  border-radius: var(--border-radius-lg);
+  box-shadow: var(--shadow-md);
+  float: none;
+  margin: 0;
+}
+
+.ingredient-list,
+.tag-list,
+.allergen-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacing-md);
+}
+
+.tag-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+  padding: var(--spacing-sm) var(--spacing-lg);
+  background: var(--accent-soft);
+  border: 1px solid var(--accent-line);
+  color: var(--text-primary);
+  border-radius: var(--border-radius-pill);
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.tag-badge.allergen {
+  background: color-mix(in oklab, var(--danger-color) 12%, white);
+  border-color: color-mix(in oklab, var(--danger-color) 35%, white);
+  color: var(--danger-color);
+}
+
+.nutritions-container {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--spacing-md);
+}
+
+.nutritions-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--spacing-xs);
+  padding: var(--spacing-lg) var(--spacing-sm);
+  background: var(--bg-secondary);
+  border-radius: var(--border-radius-lg);
+  text-align: center;
+}
+
+.nutritions-value {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--accent);
+}
+
+.nutritions-label {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: var(--text-light);
+}
+
+/* -- Restaurants panel (renderRestaurants) -- */
+.restaurant-card {
+  padding: var(--spacing-lg);
+  margin-bottom: var(--spacing-md);
+  background: var(--bg-secondary);
+  border-radius: var(--border-radius-lg);
+  border-left: 4px solid var(--accent);
+  transition: all var(--transition-fast);
+}
+
+.restaurant-card:hover {
+  box-shadow: var(--shadow-sm);
+  transform: translateX(4px);
+  background: var(--bg-primary);
+}
+
+.restaurant-section {
+  margin: var(--spacing-md) 0;
+}
+
+.restaurant-section-title {
+  font-weight: 600;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: var(--text-light);
+  margin-bottom: var(--spacing-xs);
+}
+
+.restaurant-link {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+  color: var(--accent);
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+.restaurant-link:hover {
+  color: var(--secondary-color);
+}
+
+.price-range {
+  display: inline-flex;
+  margin-top: var(--spacing-sm);
+  font-weight: 700;
+  color: var(--success-color);
+  font-size: 1rem;
+}
+
+/* ============================================================
+   14. LINKS & TEXT
+   ============================================================ */
+
+a {
+  color: var(--primary-color);
+  text-decoration: none;
+  font-weight: 600;
+  transition: color var(--transition-fast);
+  cursor: pointer;
+}
+
+a:hover {
+  color: var(--secondary-color);
+  text-decoration: underline;
+}
+
+a:active {
+  color: var(--primary-dark);
+}
+
+/* ============================================================
+   15. SCROLLBAR STYLING
+   ============================================================ */
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-secondary);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border-color);
+  border-radius: var(--border-radius-md);
+  transition: background var(--transition-fast);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--accent);
+}
+
+/* ============================================================
+   16. RESPONSIVE DESIGN
+   ============================================================ */
+
+/* Tablet & Large Tablets (1200px - 1024px) */
+@media (max-width: 1200px) {
+  #main {
+    grid-template-columns: 1fr 2fr;
+    gap: var(--spacing-lg);
+  }
+
+  #left {
+    grid-row: 1 / 3;
+  }
+
+  #middle {
+    grid-column: 2;
+  }
+
+  #right {
+    grid-column: 2;
+  }
+}
+
+/* Tablets & Medium Screens (1024px - 768px) */
+@media (max-width: 1024px) {
+  #topBar {
+    padding: var(--spacing-lg) var(--spacing-xl);
+  }
+
+  #topBar h1 {
+    font-size: 1.5rem;
+  }
+
+  #counts {
+    flex-direction: column;
+    gap: var(--spacing-sm);
+  }
+
+  #main {
+    grid-template-columns: 1fr;
+    gap: var(--spacing-lg);
+  }
+
+  #toolbar {
+    padding: var(--spacing-md);
+  }
+
+  .price-filter-container {
+    flex-direction: column;
+    align-items: stretch;
+    border-radius: var(--border-radius-lg);
+  }
+
+  input[type="range"] {
+    min-width: auto;
+  }
+}
+
+/* Mobile Devices (768px and below) */
+@media (max-width: 768px) {
+  body {
+    padding: var(--spacing-lg);
+  }
+
+  #topBar {
+    padding: var(--spacing-lg);
+    flex-direction: column;
+    text-align: center;
+    gap: var(--spacing-md);
+  }
+
+  #topBar h1 {
+    font-size: 1.3rem;
+  }
+
+  #counts {
+    justify-content: center;
+  }
+
+  #toolbar {
+    padding: var(--spacing-lg);
+    flex-direction: column;
+  }
+
+  .filter-group {
+    flex: 1 1 100%;
+    width: auto;
+  }
+
+  .prepare-modal {
+    width: 94vw;
+    max-width: 94vw;
+    max-height: 90vh;
+  }
+
+  .chip-picker {
+    max-height: 160px;
+  }
+
+  .price-filter-container {
+    flex-direction: column;
+    border-radius: var(--border-radius-lg);
+  }
+
+  #main {
+    gap: var(--spacing-lg);
+  }
+
+  #left, #middle, #right {
+    padding: var(--spacing-lg);
+  }
+
+  .dish-item {
+    padding: var(--spacing-md);
+  }
+
+  .detail-section {
+    padding: var(--spacing-md);
+  }
+
+  .tags-container {
+    gap: var(--spacing-sm);
+  }
+
+  .tag, .allergen {
+    font-size: 0.8rem;
+    padding: var(--spacing-xs) var(--spacing-md);
+  }
+}
+
+/* Small Mobile Devices (480px and below) */
+@media (max-width: 480px) {
+  body {
+    padding: var(--spacing-md);
+  }
+
+  #topBar {
+    padding: var(--spacing-md);
+  }
+
+  #topBar h1 {
+    font-size: 1.1rem;
+  }
+
+  h3 {
+    font-size: 1.1rem;
+  }
+
+  #toolbar {
+    padding: var(--spacing-md);
+  }
+
+  .chip-picker-item {
+    font-size: 0.85rem;
+    padding: var(--spacing-xs) var(--spacing-md);
+  }
+
+  .price-slider-label {
+    font-size: 0.85rem;
+  }
+
+  .price-value {
+    min-width: 60px;
+    font-size: 0.85rem;
+  }
+
+  .dish-item {
+    padding: var(--spacing-md);
+    margin-bottom: var(--spacing-sm);
+  }
+
+  .detail-section {
+    padding: var(--spacing-md);
+  }
+}
+
+/* ============================================================
+   17. UTILITY CLASSES & HELPERS
+   ============================================================ */
+
+.loading {
+  opacity: 0.6;
+  pointer-events: none;
+}
+
+.empty-state {
+  text-align: center;
+  padding: var(--spacing-xxl);
+  color: var(--text-light);
+}
+
+.empty-state h4 {
+  color: var(--text-secondary);
+  margin-bottom: var(--spacing-lg);
+}
+
+.flex-center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.flex-between {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.mt-sm { margin-top: var(--spacing-sm); }
+.mt-md { margin-top: var(--spacing-md); }
+.mt-lg { margin-top: var(--spacing-lg); }
+
+.mb-sm { margin-bottom: var(--spacing-sm); }
+.mb-md { margin-bottom: var(--spacing-md); }
+.mb-lg { margin-bottom: var(--spacing-lg); }
+
+.gap-sm { gap: var(--spacing-sm); }
+.gap-md { gap: var(--spacing-md); }
+.gap-lg { gap: var(--spacing-lg); }
+
+/* ============================================================
+   18. PRINT STYLES
+   ============================================================ */
+
+@media print {
+  body {
+    background: white;
+  }
+
+  #toolbar,
+  .chip-picker-item,
+  #refreshBtn {
+    display: none;
+  }
+
+  #main {
+    gap: 1in;
+  }
+}
+
+/* ============================================================
+   19. DARK MODE
+   Overrides the design-token palette when [data-theme="dark"]
+   is set on <html> by toggleDarkMode() in ui-render.js. Every
+   component already consumes these tokens, so dark mode falls
+   out automatically with no per-component overrides needed.
+   The accent color itself (--accent) is intentionally NOT
+   overridden here, so whichever of the 6 Appearance presets the
+   user picked stays consistent between light and dark mode,
+   exactly like the Akla design's Light/Dark segmented control.
+   ============================================================ */
+
+html[data-theme="dark"] {
+  --bg-primary: oklch(0.212 0.007 60);
+  --bg-secondary: oklch(0.158 0.006 60);
+  --bg-tertiary: oklch(0.258 0.008 60);
+  --text-primary: oklch(0.96 0.004 78);
+  --text-secondary: oklch(0.74 0.008 78);
+  --text-light: oklch(0.58 0.008 78);
+  --border-color: oklch(0.325 0.009 60);
+  --accent-soft: color-mix(in oklab, var(--accent) 20%, oklch(0.22 0.007 60));
+  --accent-line: color-mix(in oklab, var(--accent) 42%, oklch(0.22 0.007 60));
+  --shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.4);
+  --shadow-md: 0 8px 28px rgba(0, 0, 0, 0.5);
+  --shadow-lg: 0 14px 36px rgba(0, 0, 0, 0.55);
+}
+
+html[data-theme="dark"] body {
+  background-color: var(--bg-secondary);
+}
+
+html[data-theme="dark"] .tag,
+html[data-theme="dark"] .tag-badge:not(.allergen) {
+  color: var(--text-primary);
+}
+
+/* ============================================================
+   20. STICKY HEADER & TOOLBAR
+   ============================================================ */
+
+#topBar {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+}
+
+#toolbar {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+}
+
+#activeFiltersContainer {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  background: var(--bg-secondary);
+}
+
+/* Hidden by default (desktop); the mobile media query below makes this
+   visible as a tappable summary badge that replaces the full chip list. */
+#activeFiltersSummary {
+  display: none;
+}
+
+/* When stacked (toolbar appears right below topBar) keep both pinned in order */
+@media (min-width: 769px) {
+  #toolbar { top: 0; }
+}
+
+/* ============================================================
+   21. HEADER ACTION BUTTONS (favorites / dark mode toggle)
+   ============================================================ */
+
+#headerActions {
+  display: flex;
+  gap: var(--spacing-sm);
+  align-items: center;
+  position: relative;
+}
+
+.header-action-btn {
+  background: var(--bg-secondary);
+  color: var(--text-secondary);
+  border: 1.5px solid var(--border-color);
+  border-radius: var(--border-radius-pill);
+  padding: var(--spacing-sm) var(--spacing-md);
+  font-size: 0.85rem;
+  white-space: nowrap;
+}
+
+.header-action-btn:hover {
+  border-color: var(--accent-line);
+  color: var(--text-primary);
+}
+
+.header-action-btn.active {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+}
+
+/* Icon-only square button (palette / appearance trigger) */
+.header-icon-btn {
+  background: var(--bg-secondary);
+  color: var(--text-secondary);
+  border: 1.5px solid var(--border-color);
+  border-radius: 50%;
+  width: 38px;
+  height: 38px;
+  padding: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1rem;
+  flex-shrink: 0;
+}
+
+.header-icon-btn:hover {
+  border-color: var(--accent-line);
+  color: var(--text-primary);
+}
+
+.header-icon-btn.active {
+  background: var(--accent-soft);
+  border-color: var(--accent-line);
+  color: var(--accent);
+}
+
+/* ============================================================
+   21b. APPEARANCE POPOVER (accent-color picker)
+   ============================================================ */
+
+.appearance-popover {
+  position: absolute;
+  top: calc(100% + 10px);
+  right: 0;
+  z-index: 80;
+  width: 240px;
+  background: var(--bg-primary);
+  border: 1px solid var(--border-color);
+  border-radius: var(--border-radius-lg);
+  box-shadow: var(--shadow-lg);
+  padding: var(--spacing-lg);
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-md);
+}
+
+.appearance-popover[hidden] {
+  display: none;
+}
+
+.appearance-popover-title {
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-light);
+}
+
+.mode-segmented {
+  display: flex;
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-color);
+  border-radius: var(--border-radius-pill);
+  padding: 3px;
+  gap: 3px;
+}
+
+.mode-segmented button {
+  flex: 1;
+  background: transparent;
+  color: var(--text-secondary);
+  border-radius: var(--border-radius-pill);
+  padding: var(--spacing-xs) var(--spacing-sm);
+  font-size: 0.8rem;
+}
+
+.mode-segmented button.active {
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  box-shadow: var(--shadow-sm);
+}
+
+.accent-swatch-grid {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: var(--spacing-sm);
+}
+
+.accent-swatch {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 2px solid transparent;
+  cursor: pointer;
+  position: relative;
+  padding: 0;
+  box-shadow: var(--shadow-sm);
+}
+
+.accent-swatch.active {
+  border-color: var(--text-primary);
+}
+
+.accent-swatch.active::after {
+  content: "✓";
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-shadow: 0 1px 2px rgba(0,0,0,0.4);
+}
+
+/* ============================================================
+   22. VIEW TOGGLE, SORT CONTROLS & THUMBNAILS
+   ============================================================ */
+
+#viewSortControls {
+  display: flex;
+  gap: var(--spacing-md);
+  align-items: center;
+  margin-bottom: var(--spacing-lg);
+  flex-wrap: wrap;
+}
+
+#viewToggle {
+  display: flex;
+  border: 1.5px solid var(--border-color);
+  border-radius: var(--border-radius-pill);
+  overflow: hidden;
+  padding: 2px;
+  background: var(--bg-secondary);
+}
+
+.view-toggle-btn {
+  background: transparent;
+  color: var(--text-secondary);
+  border-radius: var(--border-radius-pill);
+  padding: var(--spacing-sm) var(--spacing-md);
+  font-size: 0.8rem;
+}
+
+.view-toggle-btn.active {
+  background: var(--accent);
+  color: #fff;
+}
+
+#sortSelect {
+  flex: 1;
+  min-width: 160px;
+  padding: var(--spacing-sm) var(--spacing-md);
+  border: 1.5px solid var(--border-color);
+  border-radius: var(--border-radius-pill);
+  font-family: var(--font-primary);
+  font-size: 0.8rem;
+  background-color: var(--bg-secondary);
+  color: var(--text-primary);
+}
+
+/* Dish item layout becomes a row with thumbnail + body + favorite button */
+.dish-item {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-md);
+}
+
+.dish-item-body {
+  flex: 1;
+  min-width: 0;
+}
+
+.dish-thumb {
+  width: 56px;
+  height: 56px;
+  flex-shrink: 0;
+  border-radius: var(--border-radius-md);
+  object-fit: cover;
+  background: var(--bg-tertiary);
+  box-shadow: var(--shadow-sm);
+}
+
+.dish-thumb-fallback {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-light);
+}
+
+.dish-thumb-fallback::before {
+  font-family: 'Material Symbols Outlined';
+  font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 20;
+  content: "restaurant";
+  font-size: 1.6rem;
+}
+
+.favorite-btn {
+  background: transparent;
+  border: none;
+  font-size: 1.1rem;
+  padding: var(--spacing-xs);
+  border-radius: 50%;
+  flex-shrink: 0;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-light);
+}
+
+.favorite-btn:hover {
+  background: rgba(0, 0, 0, 0.06);
+}
+
+.favorite-btn.active {
+  transform: scale(1.1);
+  color: var(--danger-color);
+}
+
+.detail-favorite-btn {
+  margin-left: auto;
+  background: var(--bg-secondary);
+  border: 1.5px solid var(--border-color);
+  border-radius: var(--border-radius-md);
+  padding: var(--spacing-sm) var(--spacing-md);
+  font-size: 0.85rem;
+}
+
+.detail-favorite-btn.active {
+  border-color: var(--danger-color);
+  color: var(--danger-color);
+}
+
+.detail-header-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spacing-md);
+  background: transparent;
+  padding: 0;
+}
+
+/* Grid view: dish list becomes a responsive card grid */
+.dishes-grid {
+  display: grid !important;
+  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+  gap: var(--spacing-md);
+}
+
+.dishes-grid .dish-item {
+  flex-direction: column;
+  align-items: stretch;
+  text-align: center;
+  position: relative;
+}
+
+.dishes-grid .dish-thumb {
+  width: 100%;
+  height: 100px;
+}
+
+.dishes-grid .favorite-btn {
+  position: absolute;
+  top: var(--spacing-sm);
+  right: var(--spacing-sm);
+  background: rgba(255, 255, 255, 0.85);
+}
+
+.load-more-wrap {
+  display: flex;
+  justify-content: center;
+  margin-top: var(--spacing-lg);
+  grid-column: 1 / -1;
+}
+
+.load-more-btn {
+  background: var(--bg-secondary);
+  border: 1.5px solid var(--accent);
+  color: var(--accent);
+  padding: var(--spacing-sm) var(--spacing-xl);
+}
+
+.load-more-btn:hover {
+  background: var(--accent);
+  color: #fff;
+}
+
+/* ============================================================
+   23. SKELETON LOADING STATES
+   ============================================================ */
+
+@keyframes skeleton-shimmer {
+  0% { background-position: -200px 0; }
+  100% { background-position: calc(200px + 100%) 0; }
+}
+
+.skeleton-item {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-md);
+  padding: var(--spacing-lg);
+  margin-bottom: var(--spacing-md);
+  background: var(--bg-secondary);
+  border-radius: var(--border-radius-md);
+}
+
+.skeleton-thumb {
+  width: 56px;
+  height: 56px;
+  border-radius: var(--border-radius-md);
+  flex-shrink: 0;
+  background: linear-gradient(90deg, var(--bg-tertiary) 25%, var(--border-color) 37%, var(--bg-tertiary) 63%);
+  background-size: 400px 100%;
+  animation: skeleton-shimmer 1.4s ease-in-out infinite;
+}
+
+.skeleton-lines {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-sm);
+}
+
+.skeleton-line {
+  height: 12px;
+  border-radius: var(--border-radius-sm);
+  background: linear-gradient(90deg, var(--bg-tertiary) 25%, var(--border-color) 37%, var(--bg-tertiary) 63%);
+  background-size: 400px 100%;
+  animation: skeleton-shimmer 1.4s ease-in-out infinite;
+}
+
+.skeleton-line-title { width: 70%; }
+.skeleton-line-sub { width: 45%; }
+
+.skeleton-detail {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-md);
+  padding: var(--spacing-lg);
+}
+
+.skeleton-image {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  border-radius: var(--border-radius-lg);
+  background: linear-gradient(90deg, var(--bg-tertiary) 25%, var(--border-color) 37%, var(--bg-tertiary) 63%);
+  background-size: 400px 100%;
+  animation: skeleton-shimmer 1.4s ease-in-out infinite;
+}
+
+/* ============================================================
+   24. IMAGE GALLERY / CAROUSEL
+   ============================================================ */
+
+.gallery-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.gallery-image {
+  width: 100%;
+}
+
+.gallery-nav {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background: rgba(0, 0, 0, 0.45);
+  color: #fff;
+  border: none;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  font-size: 1.2rem;
+  line-height: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+}
+
+.gallery-nav:hover {
+  background: rgba(0, 0, 0, 0.7);
+}
+
+.gallery-prev { left: var(--spacing-sm); }
+.gallery-next { right: var(--spacing-sm); }
+
+.gallery-dots {
+  display: flex;
+  justify-content: center;
+  gap: var(--spacing-sm);
+  margin-top: var(--spacing-sm);
+}
+
+.gallery-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--border-color);
+  cursor: pointer;
+}
+
+.gallery-dot.active {
+  background: var(--accent);
+}
+
+/* ============================================================
+   25. NUTRITION BAR CHART
+   ============================================================ */
+
+.nutrition-bars {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-sm);
+}
+
+.nutrition-bar-row {
+  display: grid;
+  grid-template-columns: 90px 1fr 50px;
+  align-items: center;
+  gap: var(--spacing-sm);
+  font-size: 0.8rem;
+}
+
+.nutrition-bar-label {
+  color: var(--text-secondary);
+  text-transform: capitalize;
+}
+
+.nutrition-bar-track {
+  height: 10px;
+  background: var(--bg-tertiary);
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+.nutrition-bar-fill {
+  height: 100%;
+  border-radius: 6px;
+  transition: width var(--transition-normal);
+}
+
+.nutrition-bar-value {
+  text-align: right;
+  color: var(--text-primary);
+  font-weight: 600;
+}
+
+/* ============================================================
+   26. STAR RATINGS & RESTAURANT AVATARS
+   ============================================================ */
+
+.restaurant-card-header {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-md);
+  margin-bottom: var(--spacing-sm);
+}
+
+.restaurant-avatar {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  font-weight: 700;
+  font-size: 0.95rem;
+  box-shadow: var(--shadow-sm);
+}
+
+.star-rating {
+  color: #f5a623;
+  font-size: 0.95rem;
+  letter-spacing: 1px;
+}
+
+.star-rating-empty {
+  color: var(--text-light);
+  font-size: 0.8rem;
+  letter-spacing: normal;
+}
+
+.star-rating-value {
+  color: var(--text-secondary);
+  font-size: 0.8rem;
+  margin-left: var(--spacing-xs);
+}
+
+/* ============================================================
+   27. MOBILE BOTTOM TAB BAR
+   ============================================================ */
+
+#mobileTabBar {
+  display: none;
+}
+
+@media (max-width: 768px) {
+  #mobileTabBar {
+    display: flex;
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    z-index: 60;
+    background: var(--bg-primary);
+    box-shadow: 0 -4px 12px rgba(0, 0, 0, 0.1);
+    padding: var(--spacing-sm) 0;
+  }
+
+  .mobile-tab-btn {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+    background: transparent;
+    border-radius: 0;
+    color: var(--text-light);
+    font-size: 1.1rem;
+    padding: var(--spacing-xs);
+  }
+
+  .mobile-tab-btn span {
+    font-size: 0.65rem;
+    font-weight: 600;
+  }
+
+  .mobile-tab-btn.active {
+    color: var(--accent);
+  }
+
+  /* Leave room at the bottom so content isn't hidden behind the tab bar */
+  body {
+    padding-bottom: 70px;
+  }
+
+  /* Only the active panel is shown; others are hidden until selected */
+  #main {
+    display: block;
+  }
+
+  #left, #middle, #right {
+    display: none;
+  }
+
+  #left.mobile-active-panel,
+  #middle.mobile-active-panel,
+  #right.mobile-active-panel {
+    display: flex;
+  }
+
+  /* Collapse the active-filter chip list into a tappable summary badge */
+  #activeFiltersSummary {
+    display: block;
+    cursor: pointer;
+    font-size: 0.8rem;
+    color: var(--text-secondary);
+    padding: var(--spacing-sm) var(--spacing-md);
+    background: var(--bg-tertiary);
+    border-radius: var(--border-radius-md);
+  }
+
+  #activeFiltersContainer.expanded #activeFiltersSummary {
+    display: none;
+  }
+
+  #activeFiltersContainer:not(.expanded) #activeFilters {
+    display: none;
+  }
+}

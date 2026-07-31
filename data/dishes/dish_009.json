@@ -1,0 +1,64 @@
+{
+  "dish_id": "dish_009",
+  "name": "Grilled Chicken Salad",
+  "description": "Fresh greens topped with grilled chicken, tomatoes, cucumbers, and vinaigrette.",
+  "ingredients": [
+    "chicken",
+    "lettuce",
+    "tomato",
+    "cucumber",
+    "vinaigrette"
+  ],
+  "allergens": [],
+  "tags": [
+    "healthy",
+    "high-protein",
+    "thai"
+  ],
+  "calories": {
+    "value": 420,
+    "confidence": 0.84
+  },
+  "nutritions": {
+    "protein_g": 32,
+    "carbs_g": 18,
+    "fat_g": 22,
+    "fiber_g": 4,
+    "sugar_g": 5,
+    "sodium_mg": 540
+  },
+  "restaurants": [
+    {
+      "place_id": "ChIJ222bbb222",
+      "restaurant_name": "Paramount Fine Foods",
+      "price": 13.49,
+      "currency": "CAD",
+      "menu_section": "Salads",
+      "menu_url": "https://paramountfinefoods.com/menu",
+      "restaurant_rating": 4.2,
+      "restaurant_address": "6435 Erin Mills Pkwy, Mississauga",
+      "restaurant_phone": "(905) 555-2222",
+      "restaurant_website": "https://paramountfinefoods.com"
+    },
+    {
+      "place_id": "ChIJ333ccc333",
+      "restaurant_name": "Sunset Grill",
+      "price": 12.49,
+      "currency": "CAD",
+      "menu_section": "Lunch",
+      "menu_url": "https://sunsetgrill.ca/menu",
+      "restaurant_rating": 4.1,
+      "restaurant_address": "3050 Vega Blvd, Mississauga",
+      "restaurant_phone": "(905) 555-3333",
+      "restaurant_website": "https://sunsetgrill.ca"
+    }
+  ],
+  "images": [
+    {
+      "url": "./images/dish_009.png",
+      "source": "local",
+      "confidence": 1
+    }
+  ],
+  "collected_at": "2026-05-09T15:30:45Z"
+}

@@ -1,0 +1,18 @@
+{
+  "place_id": "ChIJ111aaa111",
+  "name": "Pho Mi 99",
+  "website": "https://phomi99.ca",
+  "menu_url": "https://phomi99.ca/menu",
+  "google_maps_url": "https://maps.google.com/?cid=111111",
+  "phone": "(905) 555-1111",
+  "rating": 4.4,
+  "opening_hours": {
+    "weekday_text": [
+      "Monday: 11:00 AM – 10:00 PM",
+      "Tuesday: 11:00 AM – 10:00 PM"
+    ]
+  },
+  "address": "455 Dundas St W, Mississauga",
+  "collected_at": "2026-05-09T15:30:20Z",
+  "source": "google_places"
+}

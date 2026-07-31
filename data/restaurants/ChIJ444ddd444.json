@@ -1,0 +1,23 @@
+{
+  "place_id": "ChIJ444ddd444",
+  "name": "Bella Italia Pizzeria",
+  "website": "https://bellaitaliaonline.com",
+  "menu_url": "https://bellaitaliaonline.com/menu",
+  "google_maps_url": "https://maps.google.com/",
+  "phone": "(416) 555-4444",
+  "rating": 4.5,
+  "opening_hours": {
+    "weekday_text": [
+      "Monday: 11:00 AM – 11:00 PM",
+      "Tuesday: 11:00 AM – 11:00 PM",
+      "Wednesday: 11:00 AM – 11:00 PM",
+      "Thursday: 11:00 AM – 11:00 PM",
+      "Friday: 11:00 AM – 12:00 AM",
+      "Saturday: 12:00 PM – 12:00 AM",
+      "Sunday: 12:00 PM – 11:00 PM"
+    ]
+  },
+  "address": "789 King St E, Toronto",
+  "collected_at": "2026-05-10T10:00:00Z",
+  "source": "google_places"
+}

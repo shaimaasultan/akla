@@ -1,0 +1,61 @@
+{
+  "dish_id": "dish_018",
+  "name": "Crispy Fish & Chips",
+  "description": "Beer-battered cod with crispy golden chips and tartar sauce.",
+  "ingredients": [
+    "cod",
+    "wheat flour",
+    "beer",
+    "potato",
+    "egg",
+    "tartar sauce",
+    "lemon",
+    "salt"
+  ],
+  "allergens": [
+    "fish",
+    "gluten",
+    "eggs",
+    "dairy"
+  ],
+  "tags": [
+    "breakfast",
+    "fried",
+    "high-protein",
+    "vegetarian"
+  ],
+  "calories": {
+    "value": 520,
+    "confidence": 0.8
+  },
+  "nutritions": {
+    "protein_g": 30,
+    "carbs_g": 48,
+    "fat_g": 22,
+    "fiber_g": 3,
+    "sugar_g": 0,
+    "sodium_mg": 840
+  },
+  "restaurants": [
+    {
+      "place_id": "ChIJ222bbb222",
+      "restaurant_name": "Paramount Fine Foods",
+      "price": 16.99,
+      "currency": "CAD",
+      "menu_section": "Mains",
+      "menu_url": "https://paramountfinefoods.com/menu",
+      "restaurant_rating": 4.2,
+      "restaurant_address": "6435 Erin Mills Pkwy, Mississauga",
+      "restaurant_phone": "(905) 555-2222",
+      "restaurant_website": "https://paramountfinefoods.com"
+    }
+  ],
+  "images": [
+    {
+      "url": "./images/dish_018.png",
+      "source": "ai-generated",
+      "confidence": 0.83
+    }
+  ],
+  "collected_at": "2026-05-10T16:00:30Z"
+}

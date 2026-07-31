@@ -1,0 +1,59 @@
+{
+  "dish_id": "dish_019",
+  "name": "Acai Bowl with Granola",
+  "description": "Breakfast superfood bowl with acai berry base, granola, fresh berries, coconut flakes, and honey.",
+  "ingredients": [
+    "acai berry",
+    "granola",
+    "blueberry",
+    "strawberry",
+    "coconut flakes",
+    "honey",
+    "almond butter"
+  ],
+  "allergens": [
+    "tree nuts",
+    "coconut"
+  ],
+  "tags": [
+    "breakfast",
+    "healthy",
+    "sweet",
+    "thai",
+    "vegetarian"
+  ],
+  "calories": {
+    "value": 350,
+    "confidence": 0.81
+  },
+  "nutritions": {
+    "protein_g": 12,
+    "carbs_g": 52,
+    "fat_g": 10,
+    "fiber_g": 6,
+    "sugar_g": 28,
+    "sodium_mg": 140
+  },
+  "restaurants": [
+    {
+      "place_id": "ChIJ777ggg777",
+      "restaurant_name": "Green Leaf Cafe",
+      "price": 12.99,
+      "currency": "CAD",
+      "menu_section": "Breakfast",
+      "menu_url": "https://greenleafcafe.com/menu",
+      "restaurant_rating": 4.4,
+      "restaurant_address": "450 Spadina Ave, Toronto",
+      "restaurant_phone": "(416) 555-7777",
+      "restaurant_website": "https://greenleafcafe.com"
+    }
+  ],
+  "images": [
+    {
+      "url": "./images/dish_019.png",
+      "source": "ai-generated",
+      "confidence": 0.86
+    }
+  ],
+  "collected_at": "2026-05-10T16:30:45Z"
+}

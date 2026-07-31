@@ -1,0 +1,59 @@
+{
+  "dish_id": "dish_016",
+  "name": "Greek Salad with Feta",
+  "description": "Fresh Mediterranean salad with tomato, cucumber, red onion, Kalamata olives, feta cheese, and olive oil vinaigrette.",
+  "ingredients": [
+    "tomato",
+    "cucumber",
+    "red onion",
+    "kalamata olives",
+    "feta cheese",
+    "olive oil",
+    "red wine vinegar",
+    "oregano"
+  ],
+  "allergens": [
+    "dairy"
+  ],
+  "tags": [
+    "fried",
+    "gluten-free",
+    "healthy",
+    "mediterranean",
+    "vegetarian"
+  ],
+  "calories": {
+    "value": 180,
+    "confidence": 0.87
+  },
+  "nutritions": {
+    "protein_g": 8,
+    "carbs_g": 12,
+    "fat_g": 12,
+    "fiber_g": 3,
+    "sugar_g": 7,
+    "sodium_mg": 640
+  },
+  "restaurants": [
+    {
+      "place_id": "ChIJ999iii999",
+      "restaurant_name": "Mediterranean Grill",
+      "price": 11.99,
+      "currency": "CAD",
+      "menu_section": "Salads",
+      "menu_url": "https://medgrill.ca/menu",
+      "restaurant_rating": 4.5,
+      "restaurant_address": "2100 Queen St W, Toronto",
+      "restaurant_phone": "(416) 555-9999",
+      "restaurant_website": "https://medgrill.ca"
+    }
+  ],
+  "images": [
+    {
+      "url": "./images/dish_016.png",
+      "source": "ai-generated",
+      "confidence": 0.89
+    }
+  ],
+  "collected_at": "2026-05-10T14:45:30Z"
+}

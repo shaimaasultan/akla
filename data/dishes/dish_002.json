@@ -1,0 +1,67 @@
+{
+  "dish_id": "dish_002",
+  "name": "Beef Shawarma Wrap",
+  "description": "Thinly sliced marinated beef wrapped with tahini, tomatoes, and pickles.",
+  "ingredients": [
+    "beef",
+    "tahini",
+    "tomato",
+    "pickles"
+  ],
+  "allergens": [
+    "sesame"
+  ],
+  "tags": [
+    "dinner",
+    "fried",
+    "halal",
+    "high-protein",
+    "middle-eastern"
+  ],
+  "calories": {
+    "value": 540,
+    "confidence": 0.78
+  },
+  "nutritions": {
+    "protein_g": 32,
+    "carbs_g": 48,
+    "fat_g": 20,
+    "fiber_g": 3,
+    "sugar_g": 4,
+    "sodium_mg": 760
+  },
+  "restaurants": [
+    {
+      "place_id": "ChIJ222bbb222",
+      "restaurant_name": "Paramount Fine Foods",
+      "price": 9.49,
+      "currency": "CAD",
+      "menu_section": "Wraps",
+      "menu_url": "https://paramountfinefoods.com/menu",
+      "restaurant_rating": 4.2,
+      "restaurant_address": "6435 Erin Mills Pkwy, Mississauga",
+      "restaurant_phone": "(905) 555-2222",
+      "restaurant_website": "https://paramountfinefoods.com"
+    },
+    {
+      "place_id": "ChIJ333ccc333",
+      "restaurant_name": "Sunset Grill",
+      "price": 8.99,
+      "currency": "CAD",
+      "menu_section": "Lunch Specials",
+      "menu_url": "https://sunsetgrill.ca/menu",
+      "restaurant_rating": 4.1,
+      "restaurant_address": "3050 Vega Blvd, Mississauga",
+      "restaurant_phone": "(905) 555-3333",
+      "restaurant_website": "https://sunsetgrill.ca"
+    }
+  ],
+  "images": [
+    {
+      "url": "./images/dish_002.jpg",
+      "source": "local",
+      "confidence": 1
+    }
+  ],
+  "collected_at": "2026-05-09T15:30:45Z"
+}

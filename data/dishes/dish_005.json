@@ -1,0 +1,56 @@
+{
+  "dish_id": "dish_005",
+  "name": "Hummus Plate",
+  "description": "Creamy chickpea hummus served with warm pita and olive oil.",
+  "ingredients": [
+    "chickpeas",
+    "tahini",
+    "olive oil",
+    "lemon",
+    "garlic"
+  ],
+  "allergens": [
+    "sesame"
+  ],
+  "tags": [
+    "fried",
+    "high-protein",
+    "middle-eastern",
+    "vegan",
+    "vegetarian"
+  ],
+  "calories": {
+    "value": 380,
+    "confidence": 0.88
+  },
+  "nutritions": {
+    "protein_g": 12,
+    "carbs_g": 32,
+    "fat_g": 22,
+    "fiber_g": 8,
+    "sugar_g": 2,
+    "sodium_mg": 420
+  },
+  "restaurants": [
+    {
+      "place_id": "ChIJ222bbb222",
+      "restaurant_name": "Paramount Fine Foods",
+      "price": 7.99,
+      "currency": "CAD",
+      "menu_section": "Appetizers",
+      "menu_url": "https://paramountfinefoods.com/menu",
+      "restaurant_rating": 4.2,
+      "restaurant_address": "6435 Erin Mills Pkwy, Mississauga",
+      "restaurant_phone": "(905) 555-2222",
+      "restaurant_website": "https://paramountfinefoods.com"
+    }
+  ],
+  "images": [
+    {
+      "url": "./images/dish_005.png",
+      "source": "local",
+      "confidence": 1
+    }
+  ],
+  "collected_at": "2026-05-09T15:30:45Z"
+}

@@ -1,0 +1,68 @@
+{
+  "dish_id": "dish_020",
+  "name": "Korean Beef Bibimbap",
+  "description": "Korean rice bowl with assorted vegetables, beef, fried egg, and gochujang sauce.",
+  "ingredients": [
+    "short-grain rice",
+    "beef sirloin",
+    "spinach",
+    "carrot",
+    "zucchini",
+    "mushroom",
+    "egg",
+    "gochujang",
+    "sesame oil"
+  ],
+  "allergens": [
+    "eggs",
+    "sesame",
+    "soy"
+  ],
+  "tags": [
+    "asian",
+    "breakfast",
+    "fried",
+    "high-protein",
+    "spicy"
+  ],
+  "nutrition": [
+    "high protein",
+    "low fat",
+    "high fiber",
+    "low calorie"
+  ],
+  "calories": {
+    "value": 480,
+    "confidence": 0.82
+  },
+  "nutritions": {
+    "protein_g": 32,
+    "carbs_g": 52,
+    "fat_g": 16,
+    "fiber_g": 4,
+    "sugar_g": 6,
+    "sodium_mg": 780
+  },
+  "restaurants": [
+    {
+      "place_id": "ChIJ555eee555",
+      "restaurant_name": "Tokyo Sushi House",
+      "price": 14.99,
+      "currency": "CAD",
+      "menu_section": "Rice Bowls",
+      "menu_url": "https://tokyosushihouse.ca/menu",
+      "restaurant_rating": 4.6,
+      "restaurant_address": "1200 Bay St, Toronto",
+      "restaurant_phone": "(416) 555-5555",
+      "restaurant_website": "https://tokyosushihouse.ca"
+    }
+  ],
+  "images": [
+    {
+      "url": "./images/dish_020.png",
+      "source": "ai-generated",
+      "confidence": 0.87
+    }
+  ],
+  "collected_at": "2026-05-10T17:15:00Z"
+}

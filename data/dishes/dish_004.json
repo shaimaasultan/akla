@@ -1,0 +1,52 @@
+{
+  "dish_id": "dish_004",
+  "name": "Beef Pho",
+  "description": "Traditional Vietnamese beef noodle soup with aromatic herbs and spices.",
+  "ingredients": [
+    "beef",
+    "rice noodles",
+    "ginger",
+    "star anise",
+    "onion"
+  ],
+  "allergens": [],
+  "tags": [
+    "high-protein",
+    "soup",
+    "vietnamese"
+  ],
+  "calories": {
+    "value": 520,
+    "confidence": 0.83
+  },
+  "nutritions": {
+    "protein_g": 30,
+    "carbs_g": 58,
+    "fat_g": 12,
+    "fiber_g": 2,
+    "sugar_g": 4,
+    "sodium_mg": 980
+  },
+  "restaurants": [
+    {
+      "place_id": "ChIJ111aaa111",
+      "restaurant_name": "Pho Mi 99",
+      "price": 14.99,
+      "currency": "CAD",
+      "menu_section": "Pho",
+      "menu_url": "https://phomi99.ca/menu",
+      "restaurant_rating": 4.4,
+      "restaurant_address": "455 Dundas St W, Mississauga",
+      "restaurant_phone": "(905) 555-1111",
+      "restaurant_website": "https://phomi99.ca"
+    }
+  ],
+  "images": [
+    {
+      "url": "./images/dish_004.jpg",
+      "source": "local",
+      "confidence": 1
+    }
+  ],
+  "collected_at": "2026-05-09T15:30:45Z"
+}

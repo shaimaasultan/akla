@@ -1,0 +1,65 @@
+{
+  "dish_id": "dish_021",
+  "name": "Vegetable Biryani",
+  "description": "Fragrant Indian rice dish with mixed vegetables, basmati rice, and aromatic spices.",
+  "ingredients": [
+    "basmati rice",
+    "carrot",
+    "peas",
+    "potato",
+    "cauliflower",
+    "onion",
+    "ginger",
+    "garlic",
+    "cumin",
+    "cinnamon",
+    "bay leaf"
+  ],
+  "allergens": [],
+  "tags": [
+    "gluten-free",
+    "indian",
+    "vegan",
+    "vegetarian"
+  ],
+  "nutrition": [
+    "high protein",
+    "low fat",
+    "high fiber",
+    "low calorie"
+  ],
+  "calories": {
+    "value": 320,
+    "confidence": 0.8
+  },
+  "nutritions": {
+    "protein_g": 8,
+    "carbs_g": 58,
+    "fat_g": 4,
+    "fiber_g": 5,
+    "sugar_g": 4,
+    "sodium_mg": 420
+  },
+  "restaurants": [
+    {
+      "place_id": "ChIJ333ccc333",
+      "restaurant_name": "Sunset Grill",
+      "price": 13.99,
+      "currency": "CAD",
+      "menu_section": "Rice Dishes",
+      "menu_url": "https://sunsetgrill.ca/menu",
+      "restaurant_rating": 4.1,
+      "restaurant_address": "3050 Vega Blvd, Mississauga",
+      "restaurant_phone": "(905) 555-3333",
+      "restaurant_website": "https://sunsetgrill.ca"
+    }
+  ],
+  "images": [
+    {
+      "url": "./images/dish_021.png",
+      "source": "ai-generated",
+      "confidence": 0.84
+    }
+  ],
+  "collected_at": "2026-05-10T18:00:20Z"
+}

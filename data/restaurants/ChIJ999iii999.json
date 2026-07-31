@@ -1,0 +1,23 @@
+{
+  "place_id": "ChIJ999iii999",
+  "name": "Mediterranean Grill",
+  "website": "https://medgrill.ca",
+  "menu_url": "https://medgrill.ca/menu",
+  "google_maps_url": "https://maps.google.com/",
+  "phone": "(416) 555-9999",
+  "rating": 4.5,
+  "opening_hours": {
+    "weekday_text": [
+      "Monday: 11:00 AM – 10:00 PM",
+      "Tuesday: 11:00 AM – 10:00 PM",
+      "Wednesday: 11:00 AM – 10:00 PM",
+      "Thursday: 11:00 AM – 10:30 PM",
+      "Friday: 11:00 AM – 11:00 PM",
+      "Saturday: 12:00 PM – 11:00 PM",
+      "Sunday: 12:00 PM – 10:00 PM"
+    ]
+  },
+  "address": "2100 Queen St W, Toronto",
+  "collected_at": "2026-05-10T15:00:00Z",
+  "source": "google_places"
+}

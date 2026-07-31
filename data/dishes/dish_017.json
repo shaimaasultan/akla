@@ -1,0 +1,59 @@
+{
+  "dish_id": "dish_017",
+  "name": "Chicken Tikka Masala",
+  "description": "Indian curry with tandoori chicken, tomato-cream sauce, served with basmati rice.",
+  "ingredients": [
+    "chicken breast",
+    "yogurt",
+    "tomato",
+    "cream",
+    "ginger",
+    "garlic",
+    "garam masala",
+    "cumin",
+    "basmati rice"
+  ],
+  "allergens": [
+    "dairy"
+  ],
+  "tags": [
+    "halal",
+    "high-protein",
+    "indian",
+    "spicy"
+  ],
+  "calories": {
+    "value": 450,
+    "confidence": 0.84
+  },
+  "nutritions": {
+    "protein_g": 32,
+    "carbs_g": 48,
+    "fat_g": 16,
+    "fiber_g": 2,
+    "sugar_g": 5,
+    "sodium_mg": 720
+  },
+  "restaurants": [
+    {
+      "place_id": "ChIJ111aaa111",
+      "restaurant_name": "Pho Mi 99",
+      "price": 15.49,
+      "currency": "CAD",
+      "menu_section": "Curries",
+      "menu_url": "https://phomi99.ca/menu",
+      "restaurant_rating": 4.4,
+      "restaurant_address": "455 Dundas St W, Mississauga",
+      "restaurant_phone": "(905) 555-1111",
+      "restaurant_website": "https://phomi99.ca"
+    }
+  ],
+  "images": [
+    {
+      "url": "./images/dish_017.png",
+      "source": "ai-generated",
+      "confidence": 0.85
+    }
+  ],
+  "collected_at": "2026-05-10T15:20:00Z"
+}
