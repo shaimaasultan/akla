@@ -1,0 +1,116 @@
+# Akla — Global Menu Viewer
+
+A browsable, filterable menu explorer for dishes across multiple restaurants, with a local
+admin panel for managing dish data and automatic tagging.
+
+![Akla screenshot](Screenshot%202026-06-30%20132144.png)
+
+## Features
+
+### Public site (`ui.html`)
+- Search and filter dishes by tags, allergens, nutrition, style, price, and calories
+- List/grid view, sorting, favorites (saved locally), dark mode, and an accent-color picker
+- Per-dish restaurant details: price, rating, phone, website, map link
+- Responsive layout with a mobile bottom tab bar
+
+### Admin panel (`admin/`)
+- Dishes table with search/filter, create, edit, and delete
+- Auto-Tag Runner — preview tag changes before writing them to disk
+- Tag Rules editor — edit the auto-tagger's keyword lists from the browser instead of source code
+- Run History log of every auto-tag pass
+- Automatically regenerates the dish index and restaurant/dish maps after every change, so the
+  public site never sees stale data
+
+## Tech stack
+
+- **Frontend:** vanilla HTML/CSS/JS, no build step — Hanken Grotesk (Google Fonts) and Material
+  Symbols icons
+- **Admin backend:** Node.js + Express + Multer, local-only (no auth — see [Security](#security))
+- **Data:** flat JSON files under `data/`, no database
+
+## Project structure
+
+```
+Akla/
+├── ui.html                          Public site entry point
+├── ui-loader.js / ui-controller.js / ui-render.js   Public site logic
+├── css/ui-modern.css                Design system + all public site styles
+├── config.js                        Data root path
+├── data/
+│   ├── dishes/                      One JSON file per dish, plus the generated index/maps
+│   └── restaurants/                 One JSON file per restaurant
+├── images/                          Dish photos
+├── autoTagDishs/                    CLI auto-tagging script + wrapper scripts (bat/ps1/py)
+├── admin/                           Admin panel
+│   ├── server.js                    Express app + JSON API
+│   ├── admin.html / admin.js / admin.css
+│   └── lib/                         rebuildIndex.js, tagRules.json, history.js
+└── package.json
+```
+
+## Getting started
+
+**Prerequisite:** Node.js >= 14 (only needed for the admin panel and the CLI auto-tagger).
+
+### 1. View the public site
+
+The site fetches its data as JSON, so opening `ui.html` directly via `file://` won't work in most
+browsers (blocked by CORS) — serve the folder instead:
+
+```bash
+npx serve .
+```
+
+Then open `http://localhost:<port>/ui.html`.
+
+### 2. Run the admin panel
+
+```bash
+npm install
+npm run admin
+```
+
+Open `http://localhost:4000/admin.html`. This also serves the public site at
+`http://localhost:4000/ui.html`, so you don't need a separate static server while it's running.
+
+### 3. Run the auto-tagger from the CLI (optional)
+
+```bash
+npm run auto-tag
+```
+
+Rewrites `tags` on every dish in `data/dishes/` based on the keyword rules in
+`admin/lib/tagRules.json`. If you want to review what would change before it's written, use the
+admin panel's Auto-Tag Runner tab instead.
+
+## Data model
+
+Each dish lives in its own `data/dishes/dish_XXX.json` file (schema documented in
+`data/dishes/Contract.json`), embedding the restaurants that serve it along with a per-restaurant
+price. Restaurants live separately in `data/restaurants/<place_id>.json`.
+
+Three files are **generated** — don't edit them by hand:
+
+- `data/dishes/global-dishes.json` — the dish list index the public site loads on startup
+- `data/dishes/dish-to-restaurant-map.json` / `restaurant-to-dish-map.json` — reverse lookups
+
+They're rebuilt automatically by the admin panel after every create, edit, delete, or auto-tag
+action.
+
+## Scripts
+
+| Command | Description |
+|---|---|
+| `npm run admin` | Start the admin panel (Express server on port 4000) |
+| `npm run auto-tag` | Run the auto-tagger once from the CLI |
+| `npm run auto-tag:watch` | Re-run the auto-tagger whenever `data/dishes/` changes |
+| `npm run validate` | Syntax-check the auto-tagger script |
+
+## Security
+
+The admin panel has no authentication and is intended to run on your own machine only — don't
+expose port 4000 to a network or the internet as-is.
+
+## License
+
+MIT
