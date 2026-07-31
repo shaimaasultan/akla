@@ -4,9 +4,10 @@
   "description": "AKLA - Global Menu Viewer with Auto-Tagging System",
   "main": "ui-loader.js",
   "scripts": {
-    "auto-tag": "node autoTagDishes.js",
-    "auto-tag:watch": "nodemon autoTagDishes.js --watch data/dishes",
-    "validate": "node -c autoTagDishes.js && echo 'Syntax OK'",
+    "admin": "node admin/server.js",
+    "auto-tag": "node autoTagDishs/autoTagDishes.js",
+    "auto-tag:watch": "nodemon autoTagDishs/autoTagDishes.js --watch data/dishes",
+    "validate": "node -c autoTagDishs/autoTagDishes.js && echo 'Syntax OK'",
     "lint": "eslint *.js || true"
   },
   "keywords": [
@@ -23,5 +24,9 @@
   },
   "engines": {
     "node": ">=14.0.0"
+  },
+  "dependencies": {
+    "express": "^5.2.1",
+    "multer": "^2.2.0"
   }
 }

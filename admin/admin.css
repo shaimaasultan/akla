@@ -1,0 +1,562 @@
+/* ============================================================
+   AKLA ADMIN PANEL
+   Layout-only rules; colors/spacing/type come from css/ui-modern.css
+   tokens (--accent, --spacing-*, --border-radius-*, --text-*, --bg-*).
+   ============================================================ */
+
+body {
+  padding-bottom: var(--spacing-xxl);
+}
+
+#adminTopBar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spacing-lg);
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  padding: var(--spacing-lg) var(--spacing-xxl);
+  border-bottom: 1px solid var(--border-color);
+  box-shadow: var(--shadow-sm);
+  margin-bottom: var(--spacing-xl);
+}
+
+#adminTopBar h1 {
+  font-size: 1.4rem;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  color: var(--text-primary);
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+}
+
+/* Accent "dot" after the wordmark, echoing the public site's logo treatment */
+#adminTopBar h1::after {
+  content: "";
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--accent);
+  margin-left: 2px;
+}
+
+.admin-public-link {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-xs);
+  color: var(--text-secondary);
+  font-weight: 600;
+  font-size: 0.85rem;
+  text-decoration: none;
+}
+
+.admin-public-link:hover {
+  color: var(--accent);
+}
+
+/* Tab bar sits in its own card, same treatment as the public site's #toolbar,
+   so it doesn't read as bare buttons floating on the page background. */
+#adminTabs {
+  display: flex;
+  gap: var(--spacing-sm);
+  background: var(--bg-primary);
+  border-radius: var(--border-radius-md);
+  box-shadow: var(--shadow-sm);
+  padding: var(--spacing-lg);
+  margin: 0 var(--spacing-xl) var(--spacing-xl);
+  flex-wrap: wrap;
+}
+
+.admin-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-xs);
+  background: var(--bg-secondary);
+  color: var(--text-secondary);
+  border: 1.5px solid var(--border-color);
+  border-radius: var(--border-radius-pill);
+  padding: var(--spacing-sm) var(--spacing-lg);
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.admin-tab:hover {
+  border-color: var(--accent-line);
+  color: var(--text-primary);
+}
+
+.admin-tab.active {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+}
+
+#adminMain {
+  padding: 0 var(--spacing-xl);
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.admin-panel {
+  background: var(--bg-primary);
+  border: 1px solid var(--border-color);
+  border-radius: var(--border-radius-lg);
+  box-shadow: var(--shadow-sm);
+  padding: var(--spacing-xl);
+  margin-bottom: var(--spacing-xl);
+  transition: box-shadow var(--transition-normal);
+}
+
+.admin-panel:hover {
+  box-shadow: var(--shadow-md);
+}
+
+/* Matches #left/#middle/#right h3 treatment on the public site, so every
+   panel reads as the same "section card" pattern used there. */
+.admin-panel-header {
+  color: var(--text-primary);
+  font-size: 1.05rem;
+  font-weight: 700;
+  margin: 0 0 var(--spacing-lg);
+  padding-bottom: var(--spacing-lg);
+  border-bottom: 1px solid var(--border-color);
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-md);
+}
+
+.admin-hint {
+  color: var(--text-secondary);
+  font-size: 0.85rem;
+  margin: 0;
+}
+
+/* ---------- Toolbar ---------- */
+
+.admin-toolbar {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-md);
+  flex-wrap: wrap;
+  margin-bottom: var(--spacing-lg);
+}
+
+.admin-toolbar-spacer {
+  flex: 1;
+}
+
+#dishSearchBox {
+  padding: var(--spacing-sm) var(--spacing-md);
+  border: 1.5px solid var(--border-color);
+  border-radius: var(--border-radius-pill);
+  font-family: var(--font-primary);
+  min-width: 220px;
+}
+
+.admin-check-filter {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-xs);
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  white-space: nowrap;
+}
+
+/* ---------- Buttons ---------- */
+
+.admin-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-xs);
+  background: var(--bg-secondary);
+  color: var(--text-secondary);
+  border: 1.5px solid var(--border-color);
+  border-radius: var(--border-radius-pill);
+  padding: var(--spacing-sm) var(--spacing-lg);
+  font-size: 0.85rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.admin-btn:hover:not(:disabled) {
+  border-color: var(--accent-line);
+  color: var(--text-primary);
+}
+
+.admin-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.admin-btn-primary {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+}
+
+.admin-btn-small {
+  padding: var(--spacing-xs) var(--spacing-md);
+  font-size: 0.8rem;
+}
+
+.admin-btn-icon {
+  padding: var(--spacing-xs);
+  border-radius: 50%;
+  width: 32px;
+  height: 32px;
+  justify-content: center;
+}
+
+.admin-btn-danger:hover:not(:disabled) {
+  border-color: var(--danger-color);
+  color: var(--danger-color);
+}
+
+/* ---------- Table ---------- */
+
+.admin-table-wrap {
+  overflow-x: auto;
+}
+
+.admin-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.85rem;
+}
+
+.admin-table th {
+  text-align: left;
+  padding: var(--spacing-sm) var(--spacing-md);
+  color: var(--text-light);
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  border-bottom: 1.5px solid var(--border-color);
+  white-space: nowrap;
+}
+
+.admin-table td {
+  padding: var(--spacing-sm) var(--spacing-md);
+  border-bottom: 1px solid var(--border-color);
+  vertical-align: middle;
+}
+
+.admin-table tbody tr:hover {
+  background: var(--bg-secondary);
+}
+
+.admin-col-check {
+  width: 32px;
+}
+
+.admin-table-empty {
+  text-align: center;
+  color: var(--text-light);
+  padding: var(--spacing-xl);
+}
+
+.admin-thumb {
+  width: 44px;
+  height: 44px;
+  border-radius: var(--border-radius-md);
+  object-fit: cover;
+  background: var(--bg-tertiary);
+  display: block;
+}
+
+.admin-thumb-fallback {
+  width: 44px;
+  height: 44px;
+  border-radius: var(--border-radius-md);
+  background: var(--bg-tertiary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-light);
+}
+
+.admin-name-cell {
+  font-weight: 600;
+  color: var(--text-primary);
+  max-width: 220px;
+}
+
+.admin-tag-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  max-width: 260px;
+}
+
+.admin-tag-chip {
+  display: inline-block;
+  padding: 2px 8px;
+  background: var(--accent-soft);
+  border: 1px solid var(--accent-line);
+  border-radius: var(--border-radius-pill);
+  font-size: 0.72rem;
+  white-space: nowrap;
+}
+
+.admin-tag-chip.allergen {
+  background: color-mix(in oklab, var(--danger-color) 12%, white);
+  border-color: color-mix(in oklab, var(--danger-color) 35%, white);
+  color: var(--danger-color);
+}
+
+.admin-row-actions {
+  display: flex;
+  gap: var(--spacing-xs);
+  justify-content: flex-end;
+}
+
+.admin-flag-row {
+  outline: 2px solid color-mix(in oklab, var(--warning-color) 50%, transparent);
+  outline-offset: -2px;
+}
+
+/* ---------- Auto-tag diff view ---------- */
+
+.admin-diff-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-md);
+}
+
+.admin-diff-card {
+  border: 1.5px solid var(--border-color);
+  border-radius: var(--border-radius-md);
+  padding: var(--spacing-md) var(--spacing-lg);
+}
+
+.admin-diff-card.unchanged {
+  opacity: 0.55;
+}
+
+.admin-diff-name {
+  font-weight: 600;
+  margin-bottom: var(--spacing-xs);
+}
+
+.admin-diff-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  font-size: 0.8rem;
+}
+
+.admin-diff-tag {
+  padding: 2px 8px;
+  border-radius: var(--border-radius-pill);
+  font-size: 0.75rem;
+}
+
+.admin-diff-tag.added {
+  background: color-mix(in oklab, var(--success-color) 15%, white);
+  color: var(--success-color);
+}
+
+.admin-diff-tag.removed {
+  background: color-mix(in oklab, var(--danger-color) 12%, white);
+  color: var(--danger-color);
+  text-decoration: line-through;
+}
+
+.admin-diff-none {
+  color: var(--text-light);
+  font-size: 0.8rem;
+}
+
+/* ---------- Tag rules editor ---------- */
+
+.admin-rule-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: var(--spacing-lg);
+  margin-bottom: var(--spacing-xl);
+}
+
+.admin-rule-card {
+  border: 1.5px solid var(--border-color);
+  border-radius: var(--border-radius-md);
+  padding: var(--spacing-md);
+}
+
+.admin-rule-card > span {
+  display: block;
+  font-weight: 700;
+  margin-bottom: var(--spacing-sm);
+  font-size: 0.85rem;
+}
+
+/* ---------- Dish form ---------- */
+
+.admin-form-grid {
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  gap: var(--spacing-lg);
+  margin-bottom: var(--spacing-lg);
+}
+
+.admin-form-grid-narrow {
+  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+}
+
+.admin-field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-xs);
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+.admin-field-wide {
+  grid-column: span 1;
+}
+
+.admin-field input,
+.admin-field textarea {
+  padding: var(--spacing-sm) var(--spacing-md);
+  border: 1.5px solid var(--border-color);
+  border-radius: var(--border-radius-md);
+  font-family: var(--font-primary);
+  font-weight: 400;
+  color: var(--text-primary);
+  resize: vertical;
+}
+
+.admin-field-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: var(--spacing-lg);
+  margin-bottom: var(--spacing-lg);
+  align-items: start;
+}
+
+h4 {
+  margin: var(--spacing-lg) 0 var(--spacing-sm);
+}
+
+/* Chip input: a text box that turns each Enter-terminated entry into a
+   removable pill; the array lives in admin.js state, not the DOM. */
+.admin-chip-field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-xs);
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+.admin-chip-input {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+  padding: var(--spacing-sm);
+  border: 1.5px solid var(--border-color);
+  border-radius: var(--border-radius-md);
+  min-height: 42px;
+}
+
+.admin-chip-input input {
+  border: none;
+  outline: none;
+  flex: 1;
+  min-width: 100px;
+  font-family: var(--font-primary);
+  font-size: 0.85rem;
+  font-weight: 400;
+  padding: 4px;
+}
+
+.admin-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  background: var(--accent-soft);
+  border: 1px solid var(--accent-line);
+  border-radius: var(--border-radius-pill);
+  padding: 3px 6px 3px 10px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.admin-chip button {
+  background: none;
+  border: none;
+  padding: 2px;
+  color: inherit;
+  display: inline-flex;
+  font-size: 0.7rem;
+}
+
+.admin-restaurant-rows {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-sm);
+  margin-bottom: var(--spacing-md);
+}
+
+.admin-restaurant-row {
+  display: flex;
+  gap: var(--spacing-sm);
+  align-items: center;
+}
+
+.admin-restaurant-row select {
+  flex: 1;
+  padding: var(--spacing-sm) var(--spacing-md);
+  border: 1.5px solid var(--border-color);
+  border-radius: var(--border-radius-md);
+  font-family: var(--font-primary);
+}
+
+.admin-restaurant-row input {
+  width: 100px;
+  padding: var(--spacing-sm) var(--spacing-md);
+  border: 1.5px solid var(--border-color);
+  border-radius: var(--border-radius-md);
+  font-family: var(--font-primary);
+}
+
+.admin-image-preview {
+  width: 80px;
+  height: 80px;
+  border-radius: var(--border-radius-md);
+  object-fit: cover;
+}
+
+.admin-form-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--spacing-md);
+  margin-top: var(--spacing-xl);
+}
+
+/* ---------- Toast ---------- */
+
+.admin-toast {
+  position: fixed;
+  bottom: var(--spacing-xl);
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--text-primary);
+  color: var(--bg-primary);
+  padding: var(--spacing-md) var(--spacing-xl);
+  border-radius: var(--border-radius-pill);
+  box-shadow: var(--shadow-lg);
+  font-weight: 600;
+  font-size: 0.85rem;
+  z-index: 100;
+}
+
+.admin-toast.error {
+  background: var(--danger-color);
+  color: #fff;
+}

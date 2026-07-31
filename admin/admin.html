@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Akla Admin</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..24,400,0..1,0" rel="stylesheet">
+  <link rel="stylesheet" href="../css/ui-modern.css">
+  <link rel="stylesheet" href="./admin.css">
+  <link rel="icon" type="image/svg+xml" href="../images/favicon.svg">
+</head>
+<body>
+
+<header id="adminTopBar">
+  <h1><span class="msi" aria-hidden="true">tune</span> Akla Admin</h1>
+  <a class="admin-public-link" href="../ui.html" target="_blank" rel="noopener">
+    <span class="msi" aria-hidden="true">open_in_new</span> View public site
+  </a>
+</header>
+
+<nav id="adminTabs" role="tablist" aria-label="Admin sections">
+  <button class="admin-tab active" type="button" data-tab="dishes" role="tab" aria-selected="true">
+    <span class="msi" aria-hidden="true">restaurant</span> Dishes
+  </button>
+  <button class="admin-tab" type="button" data-tab="autotag" role="tab" aria-selected="false">
+    <span class="msi" aria-hidden="true">sell</span> Auto-Tag Runner
+  </button>
+  <button class="admin-tab" type="button" data-tab="tagrules" role="tab" aria-selected="false">
+    <span class="msi" aria-hidden="true">rule</span> Tag Rules
+  </button>
+  <button class="admin-tab" type="button" data-tab="history" role="tab" aria-selected="false">
+    <span class="msi" aria-hidden="true">history</span> Run History
+  </button>
+  <button class="admin-tab" type="button" data-tab="dishform" role="tab" aria-selected="false">
+    <span class="msi" aria-hidden="true">add_circle</span> <span id="dishFormTabLabel">New Dish</span>
+  </button>
+</nav>
+
+<main id="adminMain">
+
+  <!-- ============================= DISHES ============================= -->
+  <section id="tab-dishes" class="admin-panel active" role="tabpanel">
+    <h3 class="admin-panel-header"><span class="msi" aria-hidden="true">restaurant</span> Dishes</h3>
+    <div class="admin-toolbar">
+      <input id="dishSearchBox" type="text" placeholder="Search dishes...">
+      <label class="admin-check-filter">
+        <input type="checkbox" id="filterUntagged"> No tags
+      </label>
+      <label class="admin-check-filter">
+        <input type="checkbox" id="filterNoImage"> No image
+      </label>
+      <label class="admin-check-filter">
+        <input type="checkbox" id="filterNoRestaurants"> No restaurants
+      </label>
+      <span class="admin-toolbar-spacer"></span>
+      <button id="autotagSelectedBtn" class="admin-btn" type="button" disabled>
+        <span class="msi" aria-hidden="true">sell</span> Auto-Tag Selected (<span id="selectedCount">0</span>)
+      </button>
+      <button id="newDishBtn" class="admin-btn admin-btn-primary" type="button">
+        <span class="msi" aria-hidden="true">add</span> New Dish
+      </button>
+    </div>
+
+    <div class="admin-table-wrap">
+      <table class="admin-table">
+        <thead>
+          <tr>
+            <th class="admin-col-check"><input type="checkbox" id="selectAllDishes" aria-label="Select all dishes"></th>
+            <th></th>
+            <th>Name</th>
+            <th>Tags</th>
+            <th>Allergens</th>
+            <th>Calories</th>
+            <th>Restaurants</th>
+            <th>Price</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody id="dishesTableBody">
+          <tr><td colspan="9" class="admin-table-empty">Loading dishes…</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ============================= AUTO-TAG RUNNER ============================= -->
+  <section id="tab-autotag" class="admin-panel" role="tabpanel" hidden>
+    <h3 class="admin-panel-header"><span class="msi" aria-hidden="true">sell</span> Auto-Tag Runner</h3>
+    <div class="admin-toolbar">
+      <button id="previewAllBtn" class="admin-btn" type="button">
+        <span class="msi" aria-hidden="true">visibility</span> Preview All Dishes
+      </button>
+      <button id="previewSelectedBtn" class="admin-btn" type="button" disabled>
+        <span class="msi" aria-hidden="true">visibility</span> Preview Selected (<span id="autotagSelectedCount">0</span>)
+      </button>
+      <span class="admin-toolbar-spacer"></span>
+      <button id="applyBtn" class="admin-btn admin-btn-primary" type="button" disabled>
+        <span class="msi" aria-hidden="true">check</span> Apply Changes
+      </button>
+    </div>
+    <p class="admin-hint">Preview computes new tags without writing anything to disk. Review the
+      diff, then Apply to save only the dishes that actually change.</p>
+    <div id="autotagResults" class="admin-diff-list"></div>
+  </section>
+
+  <!-- ============================= TAG RULES ============================= -->
+  <section id="tab-tagrules" class="admin-panel" role="tabpanel" hidden>
+    <h3 class="admin-panel-header"><span class="msi" aria-hidden="true">rule</span> Tag Rules</h3>
+    <div class="admin-toolbar">
+      <p class="admin-hint">Keywords the auto-tagger looks for in a dish's ingredients (or name,
+        for cuisines) to apply a tag. Edits here take effect immediately for both this panel and
+        the command-line script.</p>
+      <span class="admin-toolbar-spacer"></span>
+      <button id="saveTagRulesBtn" class="admin-btn admin-btn-primary" type="button">
+        <span class="msi" aria-hidden="true">save</span> Save Tag Rules
+      </button>
+    </div>
+    <h3>Tags by keyword</h3>
+    <div id="tagRulesKeywordTags" class="admin-rule-grid"></div>
+    <h3>Cuisines by keyword</h3>
+    <div id="tagRulesCuisines" class="admin-rule-grid"></div>
+  </section>
+
+  <!-- ============================= RUN HISTORY ============================= -->
+  <section id="tab-history" class="admin-panel" role="tabpanel" hidden>
+    <h3 class="admin-panel-header"><span class="msi" aria-hidden="true">history</span> Run History</h3>
+    <div class="admin-table-wrap">
+      <table class="admin-table">
+        <thead>
+          <tr>
+            <th>When</th>
+            <th>Processed</th>
+            <th>Updated</th>
+            <th>Skipped</th>
+            <th>Tags applied</th>
+          </tr>
+        </thead>
+        <tbody id="historyTableBody">
+          <tr><td colspan="5" class="admin-table-empty">Loading history…</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ============================= NEW / EDIT DISH ============================= -->
+  <section id="tab-dishform" class="admin-panel" role="tabpanel" hidden>
+    <h3 class="admin-panel-header"><span class="msi" aria-hidden="true">add_circle</span> <span id="dishFormPanelTitle">New Dish</span></h3>
+    <form id="dishForm">
+      <input type="hidden" id="dishFormMode" value="create">
+      <input type="hidden" id="dishFormId" value="">
+
+      <div class="admin-form-grid">
+        <label class="admin-field">
+          <span>Name</span>
+          <input id="fName" type="text" required>
+        </label>
+        <label class="admin-field admin-field-wide">
+          <span>Description</span>
+          <textarea id="fDescription" rows="2"></textarea>
+        </label>
+      </div>
+
+      <div class="admin-field-row">
+        <div class="admin-chip-field">
+          <span>Ingredients</span>
+          <div id="fIngredients" class="admin-chip-input" data-placeholder="Add ingredient, press Enter"></div>
+        </div>
+        <div class="admin-chip-field">
+          <span>Allergens</span>
+          <div id="fAllergens" class="admin-chip-input" data-placeholder="Add allergen, press Enter"></div>
+        </div>
+        <div class="admin-chip-field">
+          <span>Tags</span>
+          <div id="fTags" class="admin-chip-input" data-placeholder="Add tag, press Enter"></div>
+        </div>
+      </div>
+
+      <h4>Calories</h4>
+      <div class="admin-form-grid admin-form-grid-narrow">
+        <label class="admin-field">
+          <span>Value</span>
+          <input id="fCaloriesValue" type="number" min="0">
+        </label>
+        <label class="admin-field">
+          <span>Confidence (0-1)</span>
+          <input id="fCaloriesConfidence" type="number" min="0" max="1" step="0.05" value="0.8">
+        </label>
+      </div>
+
+      <h4>Nutrition</h4>
+      <div class="admin-form-grid admin-form-grid-narrow">
+        <label class="admin-field"><span>Protein (g)</span><input id="fProtein" type="number" min="0"></label>
+        <label class="admin-field"><span>Carbs (g)</span><input id="fCarbs" type="number" min="0"></label>
+        <label class="admin-field"><span>Fat (g)</span><input id="fFat" type="number" min="0"></label>
+        <label class="admin-field"><span>Fiber (g)</span><input id="fFiber" type="number" min="0"></label>
+        <label class="admin-field"><span>Sugar (g)</span><input id="fSugar" type="number" min="0"></label>
+        <label class="admin-field"><span>Sodium (mg)</span><input id="fSodium" type="number" min="0"></label>
+      </div>
+
+      <h4>Served at</h4>
+      <div id="fRestaurants" class="admin-restaurant-rows"></div>
+      <button id="addRestaurantRowBtn" class="admin-btn admin-btn-small" type="button">
+        <span class="msi" aria-hidden="true">add</span> Add restaurant
+      </button>
+
+      <h4>Photo</h4>
+      <div class="admin-field-row">
+        <img id="fImagePreview" class="admin-image-preview" hidden alt="Current dish photo">
+        <input id="fImage" type="file" accept="image/*">
+      </div>
+
+      <div class="admin-form-actions">
+        <button id="dishFormCancelBtn" class="admin-btn" type="button">Cancel</button>
+        <button id="dishFormSubmitBtn" class="admin-btn admin-btn-primary" type="submit">
+          <span class="msi" aria-hidden="true">check</span> <span id="dishFormSubmitLabel">Create Dish</span>
+        </button>
+      </div>
+    </form>
+  </section>
+
+</main>
+
+<div id="adminToast" class="admin-toast" hidden></div>
+
+<script src="./admin.js"></script>
+</body>
+</html>

@@ -3,204 +3,333 @@
     {
       "dish_id": "dish_001",
       "name": "Chicken Shawarma Plate",
-      "tags": ["halal", "high-protein"],
+      "tags": [
+        "dinner",
+        "fried",
+        "halal",
+        "high-protein",
+        "middle-eastern"
+      ],
       "restaurants_count": 2,
       "min_price": 12.99,
       "max_price": 14.49,
-      "thumbnail": null
+      "thumbnail": "./images/dish_001.jpg"
     },
     {
       "dish_id": "dish_002",
       "name": "Beef Shawarma Wrap",
-      "tags": ["halal"],
+      "tags": [
+        "dinner",
+        "fried",
+        "halal",
+        "high-protein",
+        "middle-eastern"
+      ],
       "restaurants_count": 2,
       "min_price": 8.99,
       "max_price": 9.49,
-      "thumbnail": null
+      "thumbnail": "./images/dish_002.jpg"
     },
     {
       "dish_id": "dish_003",
       "name": "Chicken Pho",
-      "tags": ["soup"],
+      "tags": [
+        "soup",
+        "vietnamese",
+        "spicy",
+        "high-protein",
+        "dinner"
+      ],
       "restaurants_count": 1,
       "min_price": 13.99,
       "max_price": 13.99,
-      "thumbnail": null
+      "thumbnail": "./images/dish_003.jpg"
     },
     {
       "dish_id": "dish_004",
       "name": "Beef Pho",
-      "tags": ["soup"],
+      "tags": [
+        "high-protein",
+        "soup",
+        "vietnamese"
+      ],
       "restaurants_count": 1,
       "min_price": 14.99,
       "max_price": 14.99,
-      "thumbnail": null
+      "thumbnail": "./images/dish_004.jpg"
     },
     {
       "dish_id": "dish_005",
       "name": "Hummus Plate",
-      "tags": ["vegan"],
+      "tags": [
+        "fried",
+        "high-protein",
+        "middle-eastern",
+        "vegan",
+        "vegetarian"
+      ],
       "restaurants_count": 1,
       "min_price": 7.99,
       "max_price": 7.99,
-      "thumbnail": null
+      "thumbnail": "./images/dish_005.png"
     },
     {
       "dish_id": "dish_006",
       "name": "Falafel Wrap",
-      "tags": ["vegan"],
+      "tags": [
+        "high-protein",
+        "middle-eastern",
+        "vegan",
+        "vegetarian"
+      ],
       "restaurants_count": 1,
       "min_price": 6.99,
       "max_price": 6.99,
-      "thumbnail": null
+      "thumbnail": "./images/dish_006.png"
     },
     {
       "dish_id": "dish_007",
       "name": "Breakfast Omelette",
-      "tags": ["breakfast"],
+      "tags": [
+        "american",
+        "breakfast",
+        "high-protein",
+        "spicy",
+        "vegetarian"
+      ],
       "restaurants_count": 1,
       "min_price": 11.49,
       "max_price": 11.49,
-      "thumbnail": null
+      "thumbnail": "./images/dish_007.png"
     },
     {
       "dish_id": "dish_008",
       "name": "Pancake Stack",
-      "tags": ["breakfast", "sweet"],
+      "tags": [
+        "american",
+        "breakfast",
+        "high-protein",
+        "sweet",
+        "vegetarian"
+      ],
       "restaurants_count": 1,
       "min_price": 10.99,
       "max_price": 10.99,
-      "thumbnail": null
+      "thumbnail": "./images/dish_008.png"
     },
     {
       "dish_id": "dish_009",
       "name": "Grilled Chicken Salad",
-      "tags": ["healthy"],
+      "tags": [
+        "healthy",
+        "high-protein",
+        "thai"
+      ],
       "restaurants_count": 2,
       "min_price": 12.49,
       "max_price": 13.49,
-      "thumbnail": null
+      "thumbnail": "./images/dish_009.png"
     },
     {
       "dish_id": "dish_010",
       "name": "Lentil Soup",
-      "tags": ["vegan", "soup"],
+      "tags": [
+        "high-protein",
+        "indian",
+        "soup",
+        "vegan",
+        "vegetarian"
+      ],
       "restaurants_count": 1,
       "min_price": 5.99,
       "max_price": 5.99,
-      "thumbnail": null
+      "thumbnail": "./images/dish_010.png"
     },
     {
       "dish_id": "dish_011",
       "name": "Margherita Pizza",
-      "tags": ["vegetarian", "Mediterranean"],
+      "tags": [
+        "Mediterranean",
+        "fried",
+        "italian",
+        "vegetarian"
+      ],
       "restaurants_count": 1,
       "min_price": 16.99,
       "max_price": 16.99,
-      "thumbnail": null
+      "thumbnail": "./images/dish_011.png"
     },
     {
       "dish_id": "dish_012",
       "name": "Salmon Sushi Roll",
-      "tags": ["healthy", "high-protein"],
+      "tags": [
+        "healthy",
+        "high-protein",
+        "japanese",
+        "spicy"
+      ],
       "restaurants_count": 1,
       "min_price": 14.99,
       "max_price": 14.99,
-      "thumbnail": null
+      "thumbnail": "./images/dish_012.png"
     },
     {
       "dish_id": "dish_013",
       "name": "Thai Basil Chicken Stir-Fry",
-      "tags": ["spicy", "high-protein"],
+      "tags": [
+        "fried",
+        "gluten-free",
+        "high-protein",
+        "italian",
+        "spicy"
+      ],
       "restaurants_count": 1,
       "min_price": 13.49,
       "max_price": 13.49,
-      "thumbnail": null
+      "thumbnail": "./images/dish_013.png"
     },
     {
       "dish_id": "dish_014",
       "name": "Buddha Bowl with Quinoa",
-      "tags": ["vegan", "healthy"],
+      "tags": [
+        "gluten-free",
+        "healthy",
+        "high-protein",
+        "middle-eastern",
+        "sweet",
+        "vegan",
+        "vegetarian"
+      ],
       "restaurants_count": 1,
       "min_price": 15.99,
       "max_price": 15.99,
-      "thumbnail": null
+      "thumbnail": "./images/dish_014.png"
     },
     {
       "dish_id": "dish_015",
       "name": "Birria Tacos",
-      "tags": ["halal", "high-protein", "spicy"],
+      "tags": [
+        "halal",
+        "high-protein",
+        "mexican",
+        "spicy"
+      ],
       "restaurants_count": 1,
       "min_price": 12.49,
       "max_price": 12.49,
-      "thumbnail": null
+      "thumbnail": "./images/dish_015.png"
     },
     {
       "dish_id": "dish_016",
       "name": "Greek Salad with Feta",
-      "tags": ["vegetarian", "healthy"],
+      "tags": [
+        "fried",
+        "gluten-free",
+        "healthy",
+        "mediterranean",
+        "vegetarian"
+      ],
       "restaurants_count": 1,
       "min_price": 11.99,
       "max_price": 11.99,
-      "thumbnail": null
+      "thumbnail": "./images/dish_016.png"
     },
     {
       "dish_id": "dish_017",
       "name": "Chicken Tikka Masala",
-      "tags": ["halal", "high-protein", "spicy"],
+      "tags": [
+        "halal",
+        "high-protein",
+        "indian",
+        "spicy"
+      ],
       "restaurants_count": 1,
       "min_price": 15.49,
       "max_price": 15.49,
-      "thumbnail": null
+      "thumbnail": "./images/dish_017.png"
     },
     {
       "dish_id": "dish_018",
       "name": "Crispy Fish & Chips",
-      "tags": ["fried", "high-protein"],
+      "tags": [
+        "breakfast",
+        "fried",
+        "high-protein",
+        "vegetarian"
+      ],
       "restaurants_count": 1,
       "min_price": 16.99,
       "max_price": 16.99,
-      "thumbnail": null
+      "thumbnail": "./images/dish_018.png"
     },
     {
       "dish_id": "dish_019",
       "name": "Acai Bowl with Granola",
-      "tags": ["breakfast", "healthy", "vegan"],
+      "tags": [
+        "breakfast",
+        "healthy",
+        "sweet",
+        "thai",
+        "vegetarian"
+      ],
       "restaurants_count": 1,
       "min_price": 12.99,
       "max_price": 12.99,
-      "thumbnail": null
+      "thumbnail": "./images/dish_019.png"
     },
     {
       "dish_id": "dish_020",
       "name": "Korean Beef Bibimbap",
-      "tags": ["spicy", "high-protein"],
+      "tags": [
+        "asian",
+        "breakfast",
+        "fried",
+        "high-protein",
+        "spicy"
+      ],
       "restaurants_count": 1,
       "min_price": 14.99,
       "max_price": 14.99,
-      "thumbnail": null
+      "thumbnail": "./images/dish_020.png"
     },
     {
       "dish_id": "dish_021",
       "name": "Vegetable Biryani",
-      "tags": ["vegan"],
+      "tags": [
+        "gluten-free",
+        "indian",
+        "vegan",
+        "vegetarian"
+      ],
       "restaurants_count": 1,
       "min_price": 13.99,
       "max_price": 13.99,
-      "thumbnail": null
+      "thumbnail": "./images/dish_021.png"
     }
   ],
   "tags": [
-    "vegan",
-    "halal",
-    "spicy",
-    "breakfast",
-    "healthy",
-    "soup",
-    "sweet",
-    "high-protein",
-    "vegetarian",
     "Mediterranean",
-    "fried"
+    "american",
+    "asian",
+    "breakfast",
+    "dinner",
+    "fried",
+    "gluten-free",
+    "halal",
+    "healthy",
+    "high-protein",
+    "indian",
+    "italian",
+    "japanese",
+    "mediterranean",
+    "mexican",
+    "middle-eastern",
+    "soup",
+    "spicy",
+    "sweet",
+    "thai",
+    "vegan",
+    "vegetarian",
+    "vietnamese"
   ]
 }

@@ -1,8 +1,17 @@
 const fs = require("fs");
 const path = require("path");
 
-const DISH_DIR = "./data/dishes";
-const RESULTS_LOG = "./auto-tag-results.json";
+// Anchor all paths to this file's location, not the process cwd — this script
+// is documented/run both from the repo root and from inside this folder.
+const REPO_ROOT = path.resolve(__dirname, "..");
+const DISH_DIR = path.join(REPO_ROOT, "data", "dishes");
+const RESULTS_LOG = path.join(__dirname, "auto-tag-results.json");
+const TAG_RULES_PATH = path.join(__dirname, "..", "admin", "lib", "tagRules.json");
+
+// Keyword lists live in admin/lib/tagRules.json so the CLI and the admin
+// server's Tag Rules editor share one source of truth.
+const tagRules = JSON.parse(fs.readFileSync(TAG_RULES_PATH, "utf8"));
+const { keywordTags, classifierWords, cuisineKeywords: CUISINE_KEYWORDS } = tagRules;
 
 // ANSI color codes for console output
 const colors = {
@@ -25,87 +34,6 @@ const stats = {
   errorLog: []
 };
 
-// Keyword lists
-const SPICY_WORDS = ["chili", "chilli", "pepper", "jalapeno", "jalapeño", "harissa", "sriracha", "spicy", "hot", "cayenne", "wasabi", "ghost pepper"];
-const SWEET_WORDS = ["sugar", "honey", "syrup", "chocolate", "caramel", "sweet", "dessert", "cake", "candy", "maple"];
-const FRIED_WORDS = ["fried", "deep fried", "falafel", "tempura", "crispy", "oil", "breaded"];
-const HEALTHY_WORDS = [
-  "salad", "grilled", "steamed", "baked", "quinoa", "kale", "avocado", "brown rice", "whole grain",
-  "light", "low fat", "low-carb", "high-protein", "lean", "fresh", "vegetable", "raw"
-];
-const VEGAN_WORDS = [
-  "tofu", "tempeh", "seitan", "lentils", "beans", "chickpeas", "falafel", "vegan", "plant-based",
-  "dairy-free", "egg-free", "vegetable", "nuts", "seeds", "hummus"
-];
-const HALAL_WORDS = ["halal", "zabihah", "zabiha"];
-const SOUP_WORDS = ["soup", "broth", "pho", "ramen", "stew", "consomé"];
-const DRINKS_WORDS = ["drink", "juice", "smoothie", "beverage", "cocktail", "tea", "coffee", "shake"];
-const SNACKS_WORDS = ["snack", "appetizer", "starter", "chips", "nuts", "popcorn", "appetiser"];
-const LUNCH_WORDS = ["lunch", "sandwich", "wrap", "bowl", "plate"];
-const DINNER_WORDS = ["dinner", "entrée", "main", "entree"];
-
-const BREAKFAST_WORDS = [
-  "egg", "eggs", "pancake", "waffle", "toast", "omelette", "breakfast", "cereal", "oatmeal",
-  "sausage", "bacon", "hash brown", "omelet", "french toast"
-];
-const HIGH_PROTEIN_WORDS = [
-  "chicken", "beef", "turkey", "tuna", "salmon", "egg", "eggs", "protein", "high-protein",
-  "greek yogurt", "lentils", "beans", "steak", "fish", "shrimp", "prawn"
-];
-const MEAT_WORDS = [
-  "chicken", "beef", "lamb", "pork", "bacon", "ham", "sausage", "turkey", "veal", "shrimp",
-  "prawn", "fish", "salmon", "tuna", "steak", "burger", "meat", "poultry"
-];
-const DAIRY_WORDS = [
-  "milk", "cheese", "butter", "cream", "yogurt", "ghee", "mozzarella", "parmesan", "feta",
-  "cheddar", "ricotta", "paneer"
-];
-const EGG_WORDS = ["egg", "eggs", "omelette", "mayonnaise", "mayo", "omelet"];
-const PORK_WORDS = ["pork", "bacon", "ham", "pepperoni", "salami", "prosciutto"];
-const ALCOHOL_WORDS = ["wine", "beer", "vodka", "rum", "whiskey", "brandy", "liqueur", "beer"];
-const VEGETARIAN_WORDS = ["vegetarian", "veggie", "meatless", "no meat"];
-
-const CUISINE_KEYWORDS = {
-  "middle-eastern": [
-    "shawarma", "falafel", "tahini", "hummus", "pita", "kebab", "tabbouleh", "fattoush", "zaatar",
-    "sumac", "lebanese", "syrian", "israeli", "arab", "mediterranean", "gyro"
-  ],
-  "vietnamese": [
-    "pho", "banh mi", "vermicelli", "nuoc cham", "lemongrass", "spring roll", "rice noodle",
-    "vietnam", "hanoi", "saigon"
-  ],
-  "italian": [
-    "pasta", "spaghetti", "lasagna", "risotto", "parmesan", "mozzarella", "basil", "marinara",
-    "gnocchi", "pizza", "ravioli", "italy", "roman", "bolognese"
-  ],
-  "indian": [
-    "curry", "masala", "tikka", "biryani", "naan", "dal", "paneer", "garam masala", "tandoori",
-    "samosa", "chapati", "india", "bollywood", "spice"
-  ],
-  "japanese": [
-    "ramen", "sushi", "tempura", "miso", "teriyaki", "udon", "soba", "katsu", "tonkatsu",
-    "sashimi", "japan", "tokyo", "wasabi"
-  ],
-  "mexican": [
-    "taco", "burrito", "quesadilla", "salsa", "guacamole", "enchilada", "chipotle", "jalapeno",
-    "tortilla", "carne", "mexico", "spanish"
-  ],
-  "american": [
-    "burger", "fries", "bbq", "pancake", "omelette", "hot dog", "fried chicken", "usa",
-    "american", "diner"
-  ],
-  "mediterranean": [
-    "olive oil", "feta", "tzatziki", "gyro", "grilled fish", "olives", "halloumi", "greece",
-    "spain", "portugal"
-  ],
-  "asian": [
-    "ginger", "soy", "sesame", "stir-fry", "wok", "rice", "noodle", "tofu", "lemongrass"
-  ],
-  "thai": [
-    "thai", "pad", "tom", "basil", "coconut", "lemongrass", "fish sauce", "bangkok"
-  ]
-};
-
 function detectCuisine(name, ingredients) {
   const text = (name + " " + ingredients.join(" ")).toLowerCase();
 
@@ -124,14 +52,14 @@ function hasAny(words, ingredients) {
 }
 
 function isVegan(ingredients) {
-  if (hasAny(MEAT_WORDS, ingredients)) return false;
-  if (hasAny(DAIRY_WORDS, ingredients)) return false;
-  if (hasAny(EGG_WORDS, ingredients)) return false;
+  if (hasAny(classifierWords.meat, ingredients)) return false;
+  if (hasAny(classifierWords.dairy, ingredients)) return false;
+  if (hasAny(classifierWords.egg, ingredients)) return false;
   return true;
 }
 
 function isVegetarian(ingredients) {
-  if (hasAny(MEAT_WORDS, ingredients)) return false;
+  if (hasAny(classifierWords.meat, ingredients)) return false;
   return true;
 }
 
@@ -140,11 +68,11 @@ function isHalal(ingredients, tags, name) {
   const lower = allText.toLowerCase();
 
   // Explicit halal mention wins
-  if (lower.includes("halal") || lower.includes("zabihah")) return true;
+  if (classifierWords.halalDetect.some(w => lower.includes(w))) return true;
 
   // If pork or alcohol present → not halal
-  if (hasAny(PORK_WORDS, ingredients)) return false;
-  if (hasAny(ALCOHOL_WORDS, ingredients)) return false;
+  if (hasAny(classifierWords.pork, ingredients)) return false;
+  if (hasAny(classifierWords.alcohol, ingredients)) return false;
 
   // If meat present but no pork/alcohol → "likely halal" only if explicitly tagged later
   return false; // keep conservative unless explicitly marked
@@ -153,29 +81,20 @@ function isHalal(ingredients, tags, name) {
 function isSoup(ingredients, name) {
   const text = (name || "") + " " + ingredients.join(" ");
   const lower = text.toLowerCase();
-  return ["soup", "broth", "pho", "ramen", "stew"].some(w => lower.includes(w));
+  return classifierWords.soupDetect.some(w => lower.includes(w));
 }
 
 function isBreakfast(ingredients, name, tags) {
   const text = (name || "") + " " + ingredients.join(" ") + " " + (tags || []).join(" ");
   const lower = text.toLowerCase();
-  const breakfastWords = [
-    "breakfast", "pancake", "waffle", "toast", "omelette",
-    "cereal", "oatmeal", "hash brown"
-  ];
-  if (breakfastWords.some(w => lower.includes(w))) return true;
-  if (hasAny(EGG_WORDS, ingredients) && lower.includes("morning")) return true;
+  if (classifierWords.breakfastDetect.some(w => lower.includes(w))) return true;
+  if (hasAny(classifierWords.egg, ingredients) && lower.includes("morning")) return true;
   return false;
 }
 
 function isHighProtein(ingredients) {
   // Heuristic: if it has meat/eggs/beans/lentils, call it high-protein
-  const PROTEIN_WORDS = [
-    "chicken", "beef", "lamb", "turkey", "fish", "salmon", "tuna",
-    "egg", "eggs", "lentils", "beans", "chickpeas", "tofu", "tempeh",
-    "shrimp", "prawn", "steak", "protein", "greek yogurt"
-  ];
-  return hasAny(PROTEIN_WORDS, ingredients);
+  return hasAny(classifierWords.highProteinDetect, ingredients);
 }
 
 
@@ -195,20 +114,9 @@ function autoTagDish(dish) {
   if (cuisine) tags.add(cuisine);
 
   // Basic keyword matching
-  if (containsAny(ingredients, SPICY_WORDS)) tags.add("spicy");
-  if (containsAny(ingredients, SWEET_WORDS)) tags.add("sweet");
-  if (containsAny(ingredients, FRIED_WORDS)) tags.add("fried");
-  if (containsAny(ingredients, HEALTHY_WORDS)) tags.add("healthy");
-  if (containsAny(ingredients, VEGAN_WORDS)) tags.add("vegan");
-  if (containsAny(ingredients, HALAL_WORDS)) tags.add("halal");
-  if (containsAny(ingredients, SOUP_WORDS)) tags.add("soup");
-  if (containsAny(ingredients, BREAKFAST_WORDS)) tags.add("breakfast");
-  if (containsAny(ingredients, HIGH_PROTEIN_WORDS)) tags.add("high-protein");
-  if (containsAny(ingredients, DRINKS_WORDS)) tags.add("drinks");
-  if (containsAny(ingredients, SNACKS_WORDS)) tags.add("snacks");
-  if (containsAny(ingredients, LUNCH_WORDS)) tags.add("lunch");
-  if (containsAny(ingredients, DINNER_WORDS)) tags.add("dinner");
-  if (containsAny(ingredients, VEGETARIAN_WORDS)) tags.add("vegetarian");
+  for (const [tag, words] of Object.entries(keywordTags)) {
+    if (containsAny(ingredients, words)) tags.add(tag);
+  }
 
   // Smart detection functions
   if (isVegan(ingredients)) tags.add("vegan");
@@ -228,7 +136,7 @@ function autoTagDish(dish) {
   // Ensure no invalid tags
   const validTags = Array.from(tags);
   dish.tags = validTags.sort();
-  
+
   return dish;
 }
 
@@ -236,7 +144,7 @@ function autoTagDish(dish) {
 function processAllDishes() {
   console.log(`\n${colors.bright}${colors.cyan}🍽️  AKLA Auto-Tagging System${colors.reset}`);
   console.log(`${colors.cyan}${'='.repeat(50)}${colors.reset}\n`);
-  
+
   const startTime = Date.now();
 
   try {
@@ -277,7 +185,7 @@ function processAllDishes() {
 
         if (addedTags.length > 0 || removedTags.length > 0) {
           stats.updated++;
-          
+
           // Log added/removed tags
           if (addedTags.length > 0) {
             addedTags.forEach(tag => {
@@ -286,7 +194,7 @@ function processAllDishes() {
           }
 
           fs.writeFileSync(fullPath, JSON.stringify(updated, null, 2));
-          
+
           console.log(`${colors.green}✓${colors.reset} ${file}`);
           if (addedTags.length > 0) {
             console.log(`  ${colors.bright}Added:${colors.reset} ${addedTags.join(", ")}`);
@@ -313,14 +221,14 @@ function processAllDishes() {
 
   // Print summary
   printSummary(startTime);
-  
+
   // Save results to log file
   saveResults();
 }
 
 function printSummary(startTime) {
   const duration = Date.now() - startTime;
-  
+
   console.log(`\n${colors.cyan}${'='.repeat(50)}${colors.reset}`);
   console.log(`${colors.bright}Summary Report${colors.reset}`);
   console.log(`${colors.cyan}${'='.repeat(50)}${colors.reset}\n`);
@@ -370,4 +278,4 @@ if (require.main === module) {
 }
 
 // Export for use as a module
-module.exports = { autoTagDish, processAllDishes };
+module.exports = { autoTagDish, processAllDishes, DISH_DIR, TAG_RULES_PATH };

@@ -1,29 +1,12 @@
 {
-  "timestamp": "2026-06-02T16:11:16.612Z",
-  "duration": 1780416676612,
+  "timestamp": "2026-07-31T02:00:17.664Z",
+  "duration": 1785463217665,
   "stats": {
     "processed": 21,
-    "updated": 20,
-    "skipped": 1,
+    "updated": 0,
+    "skipped": 21,
     "errors": 0
   },
-  "tagsApplied": {
-    "middle-eastern": 4,
-    "vietnamese": 1,
-    "high-protein": 3,
-    "vegetarian": 9,
-    "american": 2,
-    "thai": 2,
-    "indian": 3,
-    "fried": 4,
-    "italian": 2,
-    "japanese": 1,
-    "spicy": 1,
-    "sweet": 2,
-    "mexican": 1,
-    "mediterranean": 1,
-    "breakfast": 2,
-    "asian": 1
-  },
+  "tagsApplied": {},
   "errors": null
 }
