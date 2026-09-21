@@ -3,7 +3,7 @@
 A browsable, filterable menu explorer for dishes across multiple restaurants, with a local
 admin panel for managing dish data and automatic tagging.
 
-![Akla screenshot](Screenshot%202026-06-30%20132144.png)
+![Akla screenshot](Screenshot%202026-09-21%20132144.png)
 
 ## Features
 
