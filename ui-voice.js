@@ -320,7 +320,7 @@ function buildVoiceVocab(dishes) {
 
 // "That's it", "I'm done", "stop listening" ... ends a continuous listening session.
 // Returns the request that came before the phrase (if any) and whether to stop.
-const VOICE_STOP_AT_END = /\b(?:that'?s (?:it|all)|thats (?:it|all)|that is (?:it|all)|stop listening|i'?m (?:done|finished)|im (?:done|finished)|i am (?:done|finished)|we'?re done|all done)[\s.!,]*$/i;
+const VOICE_STOP_AT_END = /\b(?:that'?s (?:it|all)|thats (?:it|all)|that is (?:it|all)|stop listening|i'?m (?:done|finished)|im (?:done|finished)|i am (?:done|finished)|we'?re done|all done|(?<![\w-])(?<!well )(?:done|stop|finished))[\s.!,]*$/i;
 const VOICE_STOP_ALONE = /^\s*(?:ok(?:ay)?\s+)?(?:stop|done|finished|thank you|thanks)[\s.!,]*$/i;
 
 function splitVoiceStop(text) {
@@ -351,11 +351,21 @@ if (typeof document !== 'undefined') (function voiceUi() {
   const summaryEl = $('voiceSummary');
   if (!btn || !popover || !form || !input) return;
 
-  const LISTENING_HINT = 'Listening… say what you want, and "that\'s it" when you\'re done.';
+  const LISTENING_HINT = 'Listening… say what you want, then "done" or "stop" when you\'re finished.';
   const IDLE_LIMIT_MS = 90 * 1000;      // the mic switches itself off after this long without speech
 
   // The mic stays on for a whole session (several requests in a row) until "that's it",
   // the mic/chef-hat button, closing the panel, or a long silence.
+  // A spoken welcome plays first (the mic starts only after it, so it can't hear itself)
+  const GREETING_FIRST = 'Welcome to Akla! Tell me what you\'d like to eat, and any preferences, like your diet, budget or allergies. When you\'re finished, just say "done" or "stop".';
+  const GREETING_AGAIN = 'I\'m listening. What would you like? Say "done" when you\'re finished.';
+  const synth = window.speechSynthesis || null;
+  const SOUND_KEY = 'akla_voice_sound';
+  let soundOn = true;
+  try { soundOn = localStorage.getItem(SOUND_KEY) !== 'off'; } catch (e) { /* storage unavailable: keep the default */ }
+  let sessionId = 0;              // late callbacks from an older session must not start a new run
+  let skipGreeting = null;        // set while the greeting is playing: ends it early
+
   let recognition = null;
   let sessionActive = false;      // the user wants the mic on
   let sessionApplied = false;     // something was already applied in this session (later requests add)
@@ -394,7 +404,10 @@ if (typeof document !== 'undefined') (function voiceUi() {
   // Turn the microphone off. `message` (optional) is shown in the panel.
   function endSession(message) {
     sessionActive = false;
+    sessionId++;
     clearTimeout(idleTimer);
+    if (synth) synth.cancel();      // stop a greeting that is still playing
+    skipGreeting = null;
     if (recognition) {
       const r = recognition;
       recognition = null;
@@ -413,8 +426,57 @@ if (typeof document !== 'undefined') (function voiceUi() {
     restartStamps = [];
     input.value = '';
     summaryEl.textContent = '';
-    startRecognizer();
+    greetThenListen();
+  }
+
+  // Say a short welcome, then start listening. If speaking isn't possible (muted, unsupported,
+  // blocked, no voice), it goes straight to listening.
+  function greetThenListen() {
+    const id = sessionId;
+    const beginListening = () => {
+      if (!sessionActive || id !== sessionId) return;
+      skipGreeting = null;
+      startRecognizer();
+      bumpIdleTimer();
+    };
+
+    let greeted = false;
+    try { greeted = sessionStorage.getItem('akla_voice_greeted') === '1'; } catch (e) { /* ignore */ }
+    const text = greeted ? GREETING_AGAIN : GREETING_FIRST;
+
+    if (!soundOn || !synth || typeof SpeechSynthesisUtterance === 'undefined') { beginListening(); return; }
+
+    setListeningUi(false);
+    setStatus(text);
     bumpIdleTimer();
+
+    let finished = false, started = false;
+    const finish = () => {
+      if (finished) return;
+      finished = true;
+      clearTimeout(startGuard);
+      clearTimeout(capGuard);
+      beginListening();
+    };
+    const utterance = new SpeechSynthesisUtterance(text);
+    utterance.lang = 'en-US';
+    utterance.rate = 1;
+    const voice = synth.getVoices().find(v => /^en[-_]/i.test(v.lang) && v.default) ||
+                  synth.getVoices().find(v => /^en[-_]/i.test(v.lang));
+    if (voice) utterance.voice = voice;
+    utterance.onstart = () => { started = true; };
+    utterance.onend = finish;
+    utterance.onerror = finish;
+    // (a timer from an older session must not cancel a newer session's speech: hence the id checks)
+    const startGuard = setTimeout(() => { if (id === sessionId && !started) { synth.cancel(); finish(); } }, 2000);   // silent failure
+    const capGuard = setTimeout(() => { if (id === sessionId) { synth.cancel(); finish(); } }, 20000);                // never hang
+    skipGreeting = () => { if (id === sessionId) { synth.cancel(); finish(); } };
+
+    try {
+      sessionStorage.setItem('akla_voice_greeted', '1');
+      synth.cancel();
+      synth.speak(utterance);
+    } catch (e) { finish(); }
   }
 
   // The browser ends a recognition run after some silence, so the run is restarted while the
@@ -583,6 +645,26 @@ if (typeof document !== 'undefined') (function voiceUi() {
   }
 
   // ---- wiring ----
+  const soundBtn = $('voiceSoundBtn');
+  function renderSoundBtn() {
+    if (!soundBtn) return;
+    soundBtn.innerHTML = `<span class="msi" aria-hidden="true">${soundOn ? 'volume_up' : 'volume_off'}</span>`;
+    soundBtn.setAttribute('aria-pressed', String(!soundOn));
+    const label = soundOn ? 'Turn the spoken welcome off' : 'Turn the spoken welcome on';
+    soundBtn.title = label;
+    soundBtn.setAttribute('aria-label', label);
+  }
+  if (soundBtn) {
+    if (!synth) soundBtn.hidden = true;
+    renderSoundBtn();
+    soundBtn.addEventListener('click', () => {
+      soundOn = !soundOn;
+      try { localStorage.setItem(SOUND_KEY, soundOn ? 'on' : 'off'); } catch (e) { /* not saved */ }
+      renderSoundBtn();
+      if (!soundOn && skipGreeting) skipGreeting();     // muted mid-greeting: stop talking, start listening
+    });
+  }
+
   const supported = !!SpeechRecognitionCtor;
   if (!supported) {
     micBtn.hidden = true;
@@ -600,7 +682,8 @@ if (typeof document !== 'undefined') (function voiceUi() {
   });
 
   micBtn.addEventListener('click', () => {
-    if (sessionActive) endSession('The mic is off. Tap it to talk again.');
+    if (skipGreeting) skipGreeting();                 // greeting playing: skip it and listen now
+    else if (sessionActive) endSession('The mic is off. Tap it to talk again.');
     else startSession();
   });
 

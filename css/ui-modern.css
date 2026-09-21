@@ -2935,3 +2935,35 @@ html[data-theme="dark"] :where(.dish-item, .restaurant-card, .restaurant-tile):h
     height: 34px;
   }
 }
+
+/* Voice panel heading row: title left, sound on/off right */
+.voice-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spacing-sm);
+}
+
+.voice-head .appearance-popover-title {
+  margin: 0;
+}
+
+.voice-sound {
+  flex: 0 0 auto;
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--bg-secondary);
+  color: var(--text-secondary);
+  border: 1.5px solid var(--border-color);
+  font-size: 0.95rem;
+}
+
+.voice-sound:hover {
+  border-color: var(--accent-line);
+  color: var(--text-primary);
+}
