@@ -27,7 +27,7 @@ admin panel for managing dish data and automatic tagging.
   Chrome, Edge and Safari — Chrome sends the audio to Google), and typing works everywhere
 - A **recipe button** (skillet icon) in the header suggests meals you can cook with the ingredients you
   have. Say or type them — "chicken, rice and garlic", "also tomatoes", "drop garlic", "vegan, no nuts,
-  under 30 minutes" — and the Recipe ideas page lists what you can cook now, what is one or two
+  under 30 minutes, serves 4" — and the Recipe ideas page lists what you can cook now, what is one or two
   ingredients away (with what's missing), and more. Open a recipe for its ingredients (ticked if you have
   them) and method. It works like the chef hat: spoken welcome, the mic stays on until "done" or "stop",
   "reset" to start over. A **Recipes** tab (next to Dishes) lists every recipe, with search by name or ingredient, List/Grid and

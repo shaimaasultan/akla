@@ -349,7 +349,7 @@ function parseVoiceRemoval(rawText, vocab) {
   const m = normalised.match(lead);
   if (!m) return null;
 
-  const rem = { price: false, calories: false, favorites: false, sort: false, restaurant: false, search: false, time: false,
+  const rem = { price: false, calories: false, favorites: false, sort: false, restaurant: false, search: false, time: false, servings: false,
                 tags: [], allergens: [], exclude: [], texts: [], addText: null };
   let r = ' ' + m[1].trim() + ' ';
 
@@ -362,6 +362,7 @@ function parseVoiceRemoval(rawText, vocab) {
   take(new RegExp(`\\b(?:max(?:imum)? )?(?:prices?|budget|costs?|dollars?)${limit}\\b`), () => { rem.price = true; });
   take(new RegExp(`\\b(?:max(?:imum)? )?(?:calories|calorie|kcal|cals?)${limit}\\b`), () => { rem.calories = true; });
   take(/\b(?:time|minutes|duration)(?: (?:limit|filter|cap))?\b/, () => { rem.time = true; });
+  take(/\b(?:servings?|portions?|people|persons?|guests)(?: (?:limit|filter|cap|size))?\b/, () => { rem.servings = true; });
   take(/\bfavou?rites?(?: only)?\b/, () => { rem.favorites = true; });
   take(/\b(?:sort(?:ing|ed)?|order(?:ing)?)\b/, () => { rem.sort = true; });
   take(/\bsearch(?: (?:text|box|term|word|words))?\b/, () => { rem.search = true; });
@@ -404,7 +405,7 @@ function parseVoiceRemoval(rawText, vocab) {
     if (allergen && !rem.allergens.includes(allergen)) rem.allergens.push(allergen);
     if (!tag && !allergen) rem.texts.push(phrase);
   });
-  const nothing = !(rem.price || rem.calories || rem.favorites || rem.sort || rem.restaurant || rem.search || rem.time ||
+  const nothing = !(rem.price || rem.calories || rem.favorites || rem.sort || rem.restaurant || rem.search || rem.time || rem.servings ||
     rem.tags.length || rem.allergens.length || rem.texts.length || rem.addText);
   return nothing ? null : rem;
 }

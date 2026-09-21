@@ -36,7 +36,7 @@ const RECIPE_SYNONYMS = {
 const RECIPE_FILLER = new Set(('i ive have got we are is there what can make cook with using use some any a an the of my please ' +
   'show me give suggest recipe recipes meal meals dish dishes idea ideas something anything ingredient ingredients fridge pantry ' +
   'left over overs leftover leftovers only just also then need want like id to for from in on at that its it and or plus about ' +
-  'tell find get how whats do does could would should minutes minute mins hour hours done stop finished thanks thank').split(' '));
+  'tell find get how whats do does could would should minutes minute mins hour hours done stop finished thanks thank cooking').split(' '));
 const RECIPE_UNITS = new Set(('g gram grams kg kilo kilos cup cups tbsp tsp tablespoon tablespoons teaspoon teaspoons piece pieces ' +
   'clove cloves slice slices can cans pound pounds lb lbs oz ounce ounces ml l liter litre bunch handful pinch').split(' '));
 
@@ -83,20 +83,36 @@ function extractRecipeTime(text) {
   return { minutes, rest: s };
 }
 
-// Read a request such as "chicken, rice and garlic, vegan, no nuts, under 30 minutes".
+// "serves 4", "servings 3", "for 2 people", "3 servings", "feed 6" -> how many people (and the text without it).
+// The recipes are filtered to those that serve at least that many. (Number words are already digits here.)
+function extractRecipeServings(text) {
+  let s = String(text);
+  let servings = null;
+  const take = (re, fn) => { s = s.replace(re, (...m) => { servings = fn(m); return ' '; }); };
+  const people = '(?:people|persons?|guests|adults|diners|of us|servings?|portions?)';
+  take(/\b(?:serves?|serving|servings|feeds?|feeding)\s+(?:at least\s+|for\s+|up to\s+)?(\d+)\b(?:\s+(?:people|persons?|guests|adults|diners))?/, m => parseInt(m[1], 10));
+  if (servings === null) take(new RegExp(`\\b(\\d+)\\s*${people}\\b`), m => parseInt(m[1], 10));
+  // "for 3" only counts with a people word or at the end of a phrase, so "for 3 tomatoes" is left alone
+  if (servings === null) take(new RegExp(`\\bfor\\s+(\\d+)(?=\\s+${people}\\b|\\s*(?:,|$))(?:\\s+${people}\\b)?`), m => parseInt(m[1], 10));
+  return { servings: servings > 0 ? servings : null, rest: s };
+}
+
+// Read a request such as "chicken, rice and garlic, vegan, no nuts, under 30 minutes, serves 4".
 //   spec.clear / spec.removal (drop X) / spec.additive ("also ...")
 //   spec.ingredients: what you have; spec.unknown: words no recipe uses
-//   spec.tags, spec.allergens (to avoid), spec.exclude (ingredients to avoid), spec.maxMinutes
+//   spec.tags, spec.allergens (to avoid), spec.exclude (ingredients to avoid), spec.maxMinutes, spec.servings
 function parseRecipeQuery(rawText, vocab) {
   const spec = { clear: false, additive: false, removal: null, ingredients: [], unknown: [],
-                 tags: [], allergens: [], exclude: [], maxMinutes: null };
+                 tags: [], allergens: [], exclude: [], maxMinutes: null, servings: null };
 
   if (parseVoiceQuery(rawText, RECIPE_NO_DISH_VOCAB).clear) { spec.clear = true; return spec; }
   const rem = parseVoiceRemoval(rawText, vocab);
   if (rem) { spec.removal = rem; return spec; }
 
-  const { minutes, rest } = extractRecipeTime(rawText);
+  const { minutes, rest: afterTime } = extractRecipeTime(rawText);
   spec.maxMinutes = minutes;
+  const { servings, rest } = extractRecipeServings(afterTime);
+  spec.servings = servings;
 
   // tags ("vegan", "quick"), allergens and ingredients to avoid ("no nuts", "without onion"), "also ..."
   const parsed = parseVoiceQuery(rest, vocab);
@@ -173,6 +189,7 @@ function recipePassesFilters(recipe, f) {
   if ((f.allergens || []).some(a => allergens.includes(a.toLowerCase()))) return false;
   if ((f.exclude || []).some(e => (recipe.ingredients || []).some(ing => recipeIngredientMatches(e, ing)))) return false;
   if (f.maxMinutes != null && (recipe.total_minutes || 0) > f.maxMinutes) return false;
+  if (f.servings != null && (recipe.servings || 0) < f.servings) return false;      // serves at least that many
   return true;
 }
 
@@ -186,7 +203,7 @@ const RECIPE_SORTS = {
   servings: (a, b) => (b.recipe.servings || 0) - (a.recipe.servings || 0) || a.recipe.name.localeCompare(b.recipe.name)
 };
 
-// state = { ingredients, tags, allergens, exclude, maxMinutes, search }
+// state = { ingredients, tags, allergens, exclude, maxMinutes, servings, search }
 // With ingredients, only recipes that use at least one are listed; without, every recipe that passes
 // the filters is. Returns { rows, ready, almost, more }: rows sorted by `sort`; ready / almost / more
 // group the same rows by how many ingredients are missing (0 / 1-2 / more), best match first.
@@ -207,7 +224,7 @@ function suggestRecipes(recipes, state, sort = 'best') {
 
 if (typeof module !== 'undefined' && module.exports) {
   module.exports = { recipeIngredientMatches, buildRecipeVocab, parseRecipeQuery, extractRecipeTime, matchRecipe,
-                     recipePassesFilters, recipeMatchesSearch, suggestRecipes, RECIPE_PANTRY, RECIPE_SORTS };
+                     recipePassesFilters, recipeMatchesSearch, suggestRecipes, extractRecipeServings, RECIPE_PANTRY, RECIPE_SORTS };
 }
 
 // ============================================================
@@ -216,7 +233,7 @@ if (typeof module !== 'undefined' && module.exports) {
 if (typeof document !== 'undefined') (function recipesUi() {
   const $ = id => document.getElementById(id);
   const STATE_KEY = 'akla_recipe_state';
-  const emptyState = () => ({ ingredients: [], tags: [], allergens: [], exclude: [], maxMinutes: null, search: '' });
+  const emptyState = () => ({ ingredients: [], tags: [], allergens: [], exclude: [], maxMinutes: null, servings: null, search: '' });
   const SORT_KEY = 'akla_recipe_sort';
   let recipeSort = 'best';
   try { const saved = sessionStorage.getItem(SORT_KEY); if (saved && RECIPE_SORTS[saved]) recipeSort = saved; } catch (e) { /* default */ }
@@ -228,7 +245,7 @@ if (typeof document !== 'undefined') (function recipesUi() {
   } catch (e) { /* no saved state */ }
   const save = () => { try { sessionStorage.setItem(STATE_KEY, JSON.stringify(state)); } catch (e) { /* not saved */ } };
   const hasAny = () => state.ingredients.length > 0 || state.tags.length > 0 || state.allergens.length > 0 ||
-    state.exclude.length > 0 || state.maxMinutes != null || !!state.search;
+    state.exclude.length > 0 || state.maxMinutes != null || state.servings != null || !!state.search;
 
   let index = null, vocab = null, panel = null;
   async function ensureIndex() {
@@ -261,6 +278,7 @@ if (typeof document !== 'undefined') (function recipesUi() {
     state.allergens.forEach(a => add(`${msi('block')} No ${escapeHtml(a)}`, () => { state.allergens = state.allergens.filter(x => x !== a); }));
     state.exclude.forEach(e => add(`${msi('block')} No ${escapeHtml(e)}`, () => { state.exclude = state.exclude.filter(x => x !== e); }));
     if (state.maxMinutes != null) add(`${msi('schedule')} Under ${minutesText(state.maxMinutes)}`, () => { state.maxMinutes = null; });
+    if (state.servings != null) add(`${msi('group')} ${state.servings}+ servings`, () => { state.servings = null; });
     if (state.search) add(`${msi('search')} "${escapeHtml(state.search)}"`, () => { state.search = ''; });
     if (!hasAny()) bar.innerHTML = '<span class="no-filters-text">No filters applied</span>';
 
@@ -462,6 +480,9 @@ if (typeof document !== 'undefined') (function recipesUi() {
       if (rem.time) {
         if (state.maxMinutes != null) { state.maxMinutes = null; dropped.push('time limit'); } else missing.push('time limit');
       }
+      if (rem.servings) {
+        if (state.servings != null) { state.servings = null; dropped.push('servings'); } else missing.push('servings');
+      }
       rem.texts.forEach(phrase => {
         const hit = [
           dropFrom('ingredients', x => voiceSameThing(phrase, x), phrase),
@@ -479,7 +500,7 @@ if (typeof document !== 'undefined') (function recipesUi() {
       return dropped.length > 0;
     }
 
-    const understood = spec.ingredients.length || spec.tags.length || spec.allergens.length || spec.exclude.length || spec.maxMinutes != null;
+    const understood = spec.ingredients.length || spec.tags.length || spec.allergens.length || spec.exclude.length || spec.maxMinutes != null || spec.servings != null;
     if (!understood) {
       say('I didn\'t catch any ingredients. Try "chicken, rice and garlic".',
           spec.unknown.length ? `No recipe uses: ${spec.unknown.join(', ')}` : '');
@@ -495,12 +516,14 @@ if (typeof document !== 'undefined') (function recipesUi() {
     addAll('allergens', spec.allergens);
     addAll('exclude', spec.exclude);
     if (spec.maxMinutes != null) state.maxMinutes = spec.maxMinutes;
+    if (spec.servings != null) state.servings = spec.servings;
     save();
 
     const { ready, almost, more } = suggestRecipes(index.recipes, state);
     const total = ready.length + almost.length + more.length;
     const parts = [...spec.ingredients, ...spec.tags, ...spec.allergens.map(a => `no ${a}`), ...spec.exclude.map(e => `no ${e}`)];
     if (spec.maxMinutes != null) parts.push(`under ${minutesText(spec.maxMinutes)}`);
+    if (spec.servings != null) parts.push(`serves ${spec.servings}+`);
     say(`${adding ? 'Added' : 'Got it'}: ${parts.join(', ')}`,
         [total ? `${total} recipe idea${total !== 1 ? 's' : ''}, ${ready.length} ready to cook` : 'No recipe matches yet',
          spec.unknown.length ? `No recipe uses: ${spec.unknown.join(', ')}` : ''].filter(Boolean).join(' · '));
