@@ -289,6 +289,15 @@ function parseVoiceQuery(rawText, vocab) {
       if (inData(leftover.slice(i, i + n).join(' '))) { searchWords = leftover.slice(i, i + n); break; }
     }
   }
+  // No exact word? Try a differently spelled / misheard one ("humous" -> "hummus")
+  if (!searchWords.length) {
+    const looseWords = new Map();
+    haystack.split(/[^a-z]+/).filter(w => w.length >= 4).forEach(w => { const k = voiceLooseKey(w); if (!looseWords.has(k)) looseWords.set(k, w); });
+    for (const w of leftover) {
+      const hit = w.length >= 4 && looseWords.get(voiceLooseKey(w));
+      if (hit) { searchWords = [hit]; leftover.splice(leftover.indexOf(w), 1, hit); break; }
+    }
+  }
   if (searchWords.length) {
     spec.search = searchWords.join(' ');
     spec.ignored = leftover.filter(w => !searchWords.includes(w));
@@ -318,6 +327,85 @@ function buildVoiceVocab(dishes) {
   };
 }
 
+// A forgiving key for comparing how a word sounds/is spelled: "hummus", "humous", "houmous" and
+// "hommus" all give "hms". Only used to compare a spoken word with a small set of known words.
+function voiceLooseKey(word) {
+  const letters = String(word || '').toLowerCase().replace(/[^a-z]/g, '');
+  if (!letters) return '';
+  return letters[0] + letters.slice(1).replace(/[aeiouy]/g, '').replace(/(.)\1+/g, '$1');
+}
+
+// ---- Removing one filter: "remove hummus", "take off vegan", "drop the price limit" ----
+// Returns null when the text is not a removal. Otherwise the things to remove:
+//   price / calories / favorites / sort / restaurant / search : whole filters, by name
+//   tags, allergens : names in the data
+//   texts : any other spoken phrase ("hummus"); the page matches it against what is applied
+//   addText : a request that follows ("... and add spicy"), to be applied afterwards
+function parseVoiceRemoval(rawText, vocab) {
+  const lead = /^\s*(?:(?:ok|okay|hey|now|please|can you|could you|go ahead and|and|also|then) )*(?:remove|drop|delete|clear|take off|take out|get rid of|turn off|switch off|cancel|forget(?: about)?|ignore|no more(?! than)|undo|stop filtering by|stop looking for|stop using)\b(.*)$/;
+  const normalised = voiceNormalise(rawText);
+  const m = normalised.match(lead);
+  if (!m) return null;
+
+  const rem = { price: false, calories: false, favorites: false, sort: false, restaurant: false, search: false,
+                tags: [], allergens: [], exclude: [], texts: [], addText: null };
+  let r = ' ' + m[1].trim() + ' ';
+
+  // "... and add spicy": the second half is an ordinary request
+  const addSplit = r.match(/\b(?:and |then )?(?:add|also add|now add|and also|and then add)\b(.*)$/);
+  if (addSplit) { rem.addText = addSplit[1].trim() || null; r = r.slice(0, addSplit.index) + ' '; }
+
+  const take = (re, fn) => { let hit = false; r = r.replace(re, () => { hit = true; if (fn) fn(); return ' '; }); return hit; };
+  const limit = '(?: (?:limit|filter|cap|slider|setting))?';
+  take(new RegExp(`\\b(?:max(?:imum)? )?(?:price|budget|cost|dollars?)${limit}\\b`), () => { rem.price = true; });
+  take(new RegExp(`\\b(?:calories|calorie|kcal|cals)${limit}\\b`), () => { rem.calories = true; });
+  take(/\bfavou?rites?(?: only)?\b/, () => { rem.favorites = true; });
+  take(/\b(?:sort(?:ing|ed)?|order(?:ing)?)\b/, () => { rem.sort = true; });
+  take(/\bsearch(?: (?:text|box|term|word|words))?\b/, () => { rem.search = true; });
+
+  // a restaurant by name, or just "the restaurant filter"
+  for (const name of vocab.restaurants || []) {
+    const n = voiceNormalise(name).trim();
+    const noDigits = n.split(' ').filter(w => !/^\d+$/.test(w)).join(' ');
+    const variants = [n, noDigits].filter(v => v.includes(' ') || v === n);
+    if (variants.some(v => take(new RegExp(`\\b${voiceEscapeRegExp(v)}\\b`), () => { rem.restaurant = true; }))) break;
+  }
+  take(/\brestaurants?(?: name)?\b/, () => { rem.restaurant = true; });
+
+  // tags / allergens / ingredients / plain words
+  const tagByLower = new Map((vocab.tags || []).map(t => [t.toLowerCase(), t]));
+  const allergenByLower = new Map((vocab.allergens || []).map(a => [a.toLowerCase(), a]));
+  const phraseToTag = new Map();
+  for (const [lower, original] of tagByLower) {
+    phraseToTag.set(lower, original);
+    phraseToTag.set(lower.replace(/-/g, ' '), original);
+    phraseToTag.set(lower + 's', original);
+  }
+  for (const [phrase, tag] of Object.entries(VOICE_TAG_SYNONYMS)) {
+    if (tagByLower.has(tag)) phraseToTag.set(phrase, tagByLower.get(tag));
+  }
+  const filler = new Set(['the', 'my', 'a', 'an', 'filter', 'filters', 'limit', 'from', 'for', 'please', 'any', 'anymore',
+    'too', 'also', 'only', 'out', 'off', 'again', 'it', 'that', 'this', 'one', 'of', 'to', 'in', 'on', 'now', 'then']);
+  r.split(/\s*(?:,|\band\b|\bor\b)\s*/).forEach(piece => {
+    const words = piece.trim().split(' ').filter(w => w && !filler.has(w));
+    if (!words.length) return;
+    // "remove no nuts" / "remove without onions": drop the negation, the filter is about "nuts"
+    while (words.length > 1 && (words[0] === 'no' || words[0] === 'without')) words.shift();
+    let phrase = words.join(' ');
+    const base = phrase.replace(/ free$/, '');                     // "gluten free" -> "gluten"
+    const single = voiceSingular(base);
+    const tag = phraseToTag.get(phrase) || phraseToTag.get(base) || phraseToTag.get(single);
+    const canonical = VOICE_ALLERGEN_SYNONYMS[base] || VOICE_ALLERGEN_SYNONYMS[single] || base;
+    const allergen = allergenByLower.get(canonical);
+    if (tag && !rem.tags.includes(tag)) rem.tags.push(tag);
+    if (allergen && !rem.allergens.includes(allergen)) rem.allergens.push(allergen);
+    if (!tag && !allergen) rem.texts.push(phrase);
+  });
+  const nothing = !(rem.price || rem.calories || rem.favorites || rem.sort || rem.restaurant || rem.search ||
+    rem.tags.length || rem.allergens.length || rem.texts.length || rem.addText);
+  return nothing ? null : rem;
+}
+
 // "That's it", "I'm done", "stop listening" ... ends a continuous listening session.
 // Returns the request that came before the phrase (if any) and whether to stop.
 const VOICE_STOP_AT_END = /\b(?:that'?s (?:it|all)|thats (?:it|all)|that is (?:it|all)|stop listening|i'?m (?:done|finished)|im (?:done|finished)|i am (?:done|finished)|we'?re done|all done|(?<![\w-])(?<!well )(?:done|stop|finished))[\s.!,]*$/i;
@@ -332,7 +420,7 @@ function splitVoiceStop(text) {
 }
 
 if (typeof module !== 'undefined' && module.exports) {
-  module.exports = { parseVoiceQuery, buildVoiceVocab, voiceNormalise, splitVoiceStop };
+  module.exports = { parseVoiceQuery, parseVoiceRemoval, buildVoiceVocab, voiceNormalise, splitVoiceStop, voiceLooseKey };
 }
 
 // ============================================================
@@ -586,9 +674,106 @@ if (typeof document !== 'undefined') (function voiceUi() {
     if (currentRoute.view !== 'dishes' && currentRoute.view !== 'search') navigate('dishes');
   }
 
+  // ---- "drop hummus": remove just one filter from what is applied ----
+  const norm = v => String(v || '').toLowerCase().trim();
+  // Is the spoken phrase the same thing as this applied value? (exact, contained, or spelled differently)
+  const sameThing = (phrase, value) => {
+    const p = norm(phrase), v = norm(value);
+    if (!p || !v) return false;
+    if (v === p || v === voiceSingular(p) || voiceSingular(v) === p) return true;
+    // whole-word match, singular or plural ("onions" also matches "green onion" and "red onions")
+    if (new RegExp(`\\b${voiceEscapeRegExp(voiceSingular(p))}s?\\b`).test(v)) return true;
+    return p.length >= 4 && voiceLooseKey(p) === voiceLooseKey(v);
+  };
+
+  function deselectPickerItem(type, value) {
+    const menu = $(`${type}-menu`);
+    if (menu) {
+      menu.querySelectorAll('.chip-picker-item').forEach(item => {
+        if (norm(item.dataset.value) === norm(value)) {
+          item.classList.remove('selected');
+          item.setAttribute('aria-pressed', 'false');
+        }
+      });
+    }
+    updateFilterSelection(type, value, false);
+  }
+
+  // Returns the list of things removed (empty when nothing matched) and the phrases not found
+  function removeFilters(rem) {
+    const removed = [], missing = [];
+    const dropFromSets = (types, key, matches) => {
+      let hit = false;
+      types.forEach(type => {
+        const set = allFilters[`selected${type[0].toUpperCase()}${type.slice(1)}`];
+        [...set].filter(v => matches(v)).forEach(v => { deselectPickerItem(type, v); hit = true; });
+      });
+      return hit;
+    };
+
+    // A phrase like "gluten free" can be both a tag and an allergen: only complain if neither is applied
+    const namedItems = [...rem.tags, ...rem.allergens];
+    let namedHit = false;
+    rem.tags.forEach(t => {
+      if (dropFromSets(['tags', 'styles', 'nutrition'], t, v => norm(v) === norm(t))) { removed.push(t); namedHit = true; }
+    });
+    rem.allergens.forEach(a => {
+      if (dropFromSets(['allergens'], a, v => norm(v) === norm(a))) { removed.push(`no ${a}`); namedHit = true; }
+    });
+    if (namedItems.length && !namedHit) missing.push(...namedItems);
+
+    if (rem.price) {
+      if (allFilters.maxPrice < 100) { setSlider('priceSlider', 100); removed.push('price limit'); } else missing.push('price limit');
+    }
+    if (rem.calories) {
+      if (allFilters.maxCalories < 2000) { setSlider('calorieSlider', 2000); removed.push('calorie limit'); } else missing.push('calorie limit');
+    }
+    if (rem.favorites) {
+      if (allFilters.favoritesOnly) { allFilters.favoritesOnly = false; $('favoritesOnlyBtn')?.classList.remove('active'); removed.push('favorites only'); }
+      else missing.push('favorites only');
+    }
+    if (rem.sort) { sortBy = 'name'; const sel = $('sortSelect'); if (sel) sel.value = 'name'; removed.push('sorting'); }
+    if (rem.restaurant) {
+      const box = $('restaurantSearchBox');
+      if (box && box.value) { removed.push(`restaurant "${box.value}"`); box.value = ''; } else missing.push('restaurant filter');
+    }
+    if (rem.search) {
+      const box = $('searchBox');
+      if (box && box.value) { removed.push(`"${box.value}"`); box.value = ''; } else missing.push('search');
+    }
+
+    // Any other phrase ("hummus"): look for it everywhere it could be applied
+    rem.texts.forEach(phrase => {
+      let hit = false;
+      const search = $('searchBox'), restaurant = $('restaurantSearchBox'), exclude = $('excludeIngredientsBox');
+      if (search && search.value && sameThing(phrase, search.value)) {
+        // a multi-word search ("basil chicken") loses only the spoken word
+        const words = search.value.split(/\s+/);
+        const rest = words.filter(w => !sameThing(phrase, w));
+        removed.push(`"${phrase}"`);
+        search.value = rest.length && rest.length < words.length ? rest.join(' ') : '';
+        hit = true;
+      }
+      if (restaurant && restaurant.value && sameThing(phrase, restaurant.value)) {
+        removed.push(`restaurant "${restaurant.value}"`); restaurant.value = ''; hit = true;
+      }
+      if (exclude && exclude.value) {
+        const entries = exclude.value.split(',').map(x => x.trim()).filter(Boolean);
+        const keep = entries.filter(e => !sameThing(phrase, e));
+        if (keep.length < entries.length) { exclude.value = keep.join(', '); removed.push(`no ${phrase}`); hit = true; }
+      }
+      ['tags', 'styles', 'nutrition', 'allergens'].forEach(type => {
+        if (dropFromSets([type], phrase, v => sameThing(phrase, v))) { removed.push(phrase); hit = true; }
+      });
+      if (!hit) missing.push(phrase);
+    });
+    return { removed: [...new Set(removed)], missing };
+  }
+
   // Returns false (nothing understood), true (applied) or 'cleared'
   async function applyText(text, options = {}) {
-    const spec = parseVoiceQuery(text, buildVoiceVocab(allDishes));
+    const vocab = buildVoiceVocab(allDishes);
+    const spec = parseVoiceQuery(text, vocab);
     if (options.additive) spec.additive = true;
     const status = () => sessionActive ? ` · ${LISTENING_HINT}` : '';
 
@@ -598,6 +783,24 @@ if (typeof document !== 'undefined') (function voiceUi() {
       summaryEl.textContent = '';
       showResults();
       return 'cleared';
+    }
+
+    // "drop hummus" / "remove vegan": take one filter off and leave the rest
+    const rem = parseVoiceRemoval(text, vocab);
+    if (rem) {
+      const { removed, missing } = removeFilters(rem);
+      updateFilterCounts();
+      const prepared = allFilters.selectedTags.size + allFilters.selectedStyles.size +
+        allFilters.selectedNutrition.size + allFilters.selectedAllergens.size;
+      if ($('prepareCount')) $('prepareCount').textContent = prepared > 0 ? prepared : '';
+      currentPage = 1;
+      await renderDishList();
+      updateActiveFilterChips();
+      setStatus((removed.length ? `Dropped: ${removed.join(', ')}` : 'Nothing to drop for that.') + status());
+      summaryEl.textContent = missing.length ? `Not in your filters: ${missing.join(', ')}` : '';
+      if (rem.addText) return applyText(rem.addText, { additive: true });
+      showResults();
+      return removed.length > 0;
     }
 
     const parts = describe(spec);

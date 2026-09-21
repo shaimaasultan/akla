@@ -22,8 +22,8 @@ admin panel for managing dish data and automatic tagging.
   dollars without nuts from Sunset Grill" — and turns it into the normal filters (tags, allergens, price,
   calories, restaurant, favorites, sorting). The mic stays on so you can keep talking — the first request starts fresh and each
   next one adds to it — until you say "done" or "stop" (or tap the mic). A spoken welcome plays first (with a sound on/off
-  button in the panel), and the mic only starts after it. Say "reset" (or "clear filters") to clear
-  everything; the mic also switches itself off after a quiet minute or when you leave the tab. Voice uses the browser's speech recognition (English;
+  button in the panel), and the mic only starts after it. Say "drop hummus" (or "drop vegan", "drop the price limit", ...) to
+  remove just one filter, and "reset" (or "clear filters") to clear everything; the mic also switches itself off after a quiet minute or when you leave the tab. Voice uses the browser's speech recognition (English;
   Chrome, Edge and Safari — Chrome sends the audio to Google), and typing works everywhere
 - Every page has its own URL (`#/dishes`, `#/dish/<id>`, `#/restaurant/<id>`, …), so the browser's
   Back button, refresh and shared links all work
