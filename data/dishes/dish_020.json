@@ -23,12 +23,6 @@
     "high-protein",
     "spicy"
   ],
-  "nutrition": [
-    "high protein",
-    "low fat",
-    "high fiber",
-    "low calorie"
-  ],
   "calories": {
     "value": 480,
     "confidence": 0.82

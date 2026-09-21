@@ -290,9 +290,10 @@ async function initializeApp() {
       const full = await loadDish(d.dish_id);
       full.restaurants_count = d.restaurants_count ?? 0;
       full.min_price = d.min_price ?? full.min_price;
-      // Normalize calories: some files store calories as object {value: N}
+      // Normalize calories: some files store calories as object {value: N, confidence: 0-1}
       if (full.calories && typeof full.calories === 'object' && full.calories.value != null) {
         const num = Number(full.calories.value);
+        full.calories_confidence = full.calories.confidence ?? null;
         full.calories = isNaN(num) ? null : num;
       } else if (full.calories != null) {
         const num = Number(full.calories);
@@ -830,15 +831,14 @@ async function renderDishList() {
       if (!hasSelectedStyle) return false;
     }
 
-    // Only apply nutrition filter if user selected something
+    // Nutrition filter (OR across selected): its options ("vegan", "high-protein", "dinner", ...)
+    // are built from the dishes' tags, so that is what they are matched against
     if (allFilters.selectedNutrition.size > 0) {
-        if (!dish.nutrition || !Array.isArray(dish.nutrition)) {
-            return false;
-        }
-        const dishNutrition = dish.nutrition.map(t => t.toLowerCase());
-        const hasSelectedNutrition = Array.from(allFilters.selectedNutrition)
-            .some(n => dishNutrition.includes(n.toLowerCase()));
-        if (!hasSelectedNutrition) return false;
+      const dishNutrition = [...(dish.tags || []), ...(Array.isArray(dish.nutrition) ? dish.nutrition : [])]
+        .map(t => String(t).toLowerCase());
+      const hasSelectedNutrition = Array.from(allFilters.selectedNutrition)
+        .some(n => dishNutrition.includes(n.toLowerCase()));
+      if (!hasSelectedNutrition) return false;
     }
 
     // Allergen filter (exclude selected allergens)
@@ -994,30 +994,26 @@ function wireGalleryControls(dish) {
   });
 }
 
-// Build a simple horizontal nutrition bar chart from a nutritions object
-function renderNutritionBars(nutritions) {
-  if (!nutritions || typeof nutritions !== 'object') return '';
-
-  const entries = Object.entries(nutritions).filter(([, v]) => typeof v === 'number');
-  if (entries.length === 0) return '';
-
-  const max = Math.max(...entries.map(([, v]) => v), 1);
-
-  const bars = entries.map(([key, value]) => {
-    const pct = Math.max(4, Math.round((value / max) * 100));
-    const label = key.replace(/_/g, ' ').replace('g', ' g').replace('mg', ' mg');
-    return `
-      <div class="nutrition-bar-row">
-        <div class="nutrition-bar-label">${label}</div>
-        <div class="nutrition-bar-track">
-          <div class="nutrition-bar-fill" style="width:${pct}%; background:var(--accent);"></div>
-        </div>
-        <div class="nutrition-bar-value">${value}</div>
-      </div>
-    `;
-  }).join('');
-
-  return `<div class="nutrition-bars">${bars}</div>`;
+// Calories + nutrition, shared by the dish page and the recipe page: four cards (kcal, protein,
+// carbs, fat) and a line for fiber / sugar / sodium. `nutrition` = { protein_g, carbs_g, fat_g,
+// fiber_g, sugar_g, sodium_mg }. (The old bar chart scaled every bar to the biggest number, which
+// was sodium in mg, so protein and fat looked like slivers.)
+function nutritionBodyHtml(kcal, nutrition) {
+  const n = nutrition && typeof nutrition === 'object' ? nutrition : null;
+  if (kcal == null || !n) return '';
+  const has = v => typeof v === 'number' && !isNaN(v);
+  const card = (value, label) =>
+    `<div class="nutritions-card"><span class="nutritions-value">${value}</span><span class="nutritions-label">${label}</span></div>`;
+  const cards = [card(kcal, 'kcal')];
+  if (has(n.protein_g)) cards.push(card(n.protein_g + ' g', 'protein'));
+  if (has(n.carbs_g)) cards.push(card(n.carbs_g + ' g', 'carbs'));
+  if (has(n.fat_g)) cards.push(card(n.fat_g + ' g', 'fat'));
+  const extras = [['Fiber', n.fiber_g, 'g'], ['Sugar', n.sugar_g, 'g'], ['Sodium', n.sodium_mg, 'mg']]
+    .filter(([, v]) => has(v))
+    .map(([label, v, unit]) => `<li><span>${label}</span><strong>${v} ${unit}</strong></li>`).join('');
+  return `
+    <div class="nutrition-grid">${cards.join('')}</div>
+    ${extras ? `<ul class="nutrition-list">${extras}</ul>` : ''}`;
 }
 
 // Render Dish Details (Center Panel)
@@ -1094,12 +1090,17 @@ async function renderDishDetails(dishId) {
       `;
     }
 
-    // Nutrition Info - bar chart visualization
-    if (dish.nutritions && typeof dish.nutritions === 'object') {
+    // Nutrition Info: calories + macros (a confidence below 0.9 means the numbers are estimates)
+    // (calories arrives as {value, confidence} from the dish file, or as a plain number from the list)
+    const cal = dish.calories && typeof dish.calories === 'object'
+      ? dish.calories : { value: dish.calories, confidence: dish.calories_confidence };
+    const nutritionBody = nutritionBodyHtml(cal.value, dish.nutritions);
+    if (nutritionBody) {
+      const estimated = !(cal.confidence >= 0.9);
       html += `
         <div class="detail-section">
-          <div class="detail-section-title">Nutrition</div>
-          ${renderNutritionBars(dish.nutritions)}
+          <div class="detail-section-title">Nutrition <span class="nutrition-note">per dish${estimated ? ' \u00b7 estimated' : ''}</span></div>
+          ${nutritionBody}
         </div>
       `;
     }

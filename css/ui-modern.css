@@ -1969,48 +1969,6 @@ html[data-theme="dark"] .tag-badge:not(.allergen) {
 }
 
 /* ============================================================
-   25. NUTRITION BAR CHART
-   ============================================================ */
-
-.nutrition-bars {
-  display: flex;
-  flex-direction: column;
-  gap: var(--spacing-sm);
-}
-
-.nutrition-bar-row {
-  display: grid;
-  grid-template-columns: 90px 1fr 50px;
-  align-items: center;
-  gap: var(--spacing-sm);
-  font-size: 0.8rem;
-}
-
-.nutrition-bar-label {
-  color: var(--text-secondary);
-  text-transform: capitalize;
-}
-
-.nutrition-bar-track {
-  height: 10px;
-  background: var(--bg-tertiary);
-  border-radius: 6px;
-  overflow: hidden;
-}
-
-.nutrition-bar-fill {
-  height: 100%;
-  border-radius: 6px;
-  transition: width var(--transition-normal);
-}
-
-.nutrition-bar-value {
-  text-align: right;
-  color: var(--text-primary);
-  font-weight: 600;
-}
-
-/* ============================================================
    26. STAR RATINGS & RESTAURANT AVATARS
    ============================================================ */
 
@@ -3575,20 +3533,20 @@ html[data-theme="dark"] .recipe-card:hover {
   margin-bottom: var(--spacing-xl);
 }
 
-.recipe-nutrition-note {
+.nutrition-note {
   margin-left: var(--spacing-sm);
   font-size: 0.75rem;
   font-weight: 500;
   color: var(--text-light);
 }
 
-.recipe-nutrition-grid {
+.nutrition-grid {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: var(--spacing-md);
 }
 
-.recipe-nutrition-list {
+.nutrition-list {
   list-style: none;
   margin: var(--spacing-md) 0 0;
   padding: 0;
@@ -3599,17 +3557,23 @@ html[data-theme="dark"] .recipe-card:hover {
   color: var(--text-secondary);
 }
 
-.recipe-nutrition-list li {
+.nutrition-list li {
   display: inline-flex;
   gap: var(--spacing-sm);
 }
 
-.recipe-nutrition-list strong {
+.nutrition-list strong {
   color: var(--text-primary);
 }
 
 @media (max-width: 480px) {
-  .recipe-nutrition-grid {
+  .nutrition-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
+}
+
+/* The dish page's "Nutrition" heading is a small section title: keep the note quiet beside it */
+.detail-section-title .nutrition-note {
+  text-transform: none;
+  letter-spacing: 0;
 }

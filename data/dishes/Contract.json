@@ -18,7 +18,7 @@
     "value": "number | null",
     "confidence": "number (0–1)"
   },
-  "nutrition": {
+  "nutritions": {
     "protein_g": "number | null",
     "carbs_g": "number | null",
     "fat_g": "number | null",

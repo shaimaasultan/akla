@@ -22,12 +22,6 @@
     "vegan",
     "vegetarian"
   ],
-  "nutrition": [
-    "high protein",
-    "low fat",
-    "high fiber",
-    "low calorie"
-  ],
   "calories": {
     "value": 320,
     "confidence": 0.8

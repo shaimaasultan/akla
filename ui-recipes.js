@@ -456,24 +456,12 @@ if (typeof document !== 'undefined') (function recipesUi() {
     const steps = (recipe.instructions || []).map(s => `<li>${escapeHtml(s)}</li>`).join('');
 
     // Calories and nutrition per serving (estimated from the ingredients unless set by hand)
-    const nu = recipe.nutrition;
-    const kcal = recipe.calories && recipe.calories.value;
+    const nutritionBody = nutritionBodyHtml(recipe.calories && recipe.calories.value, recipe.nutrition);   // from ui-render.js
     const estimated = !(recipe.calories && recipe.calories.confidence >= 0.9);
-    const cardOf = (value, label) => `<div class="nutritions-card"><span class="nutritions-value">${value}</span><span class="nutritions-label">${label}</span></div>`;
-    const nutritionHtml = (kcal != null && nu) ? `
+    const nutritionHtml = nutritionBody ? `
       <div class="view-panel recipe-nutrition">
-        <h3>${msi('nutrition')} Nutrition <span class="recipe-nutrition-note">per serving${estimated ? ' · estimated' : ''}</span></h3>
-        <div class="recipe-nutrition-grid">
-          ${cardOf(kcal, 'kcal')}
-          ${cardOf(nu.protein_g + ' g', 'protein')}
-          ${cardOf(nu.carbs_g + ' g', 'carbs')}
-          ${cardOf(nu.fat_g + ' g', 'fat')}
-        </div>
-        <ul class="recipe-nutrition-list">
-          <li><span>Fiber</span><strong>${nu.fiber_g} g</strong></li>
-          <li><span>Sugar</span><strong>${nu.sugar_g} g</strong></li>
-          <li><span>Sodium</span><strong>${nu.sodium_mg} mg</strong></li>
-        </ul>
+        <h3>${msi('nutrition')} Nutrition <span class="nutrition-note">per serving${estimated ? ' · estimated' : ''}</span></h3>
+        ${nutritionBody}
       </div>` : '';
 
     // The recipe's picture (beside the title on wide screens, above it on phones); if the file is
