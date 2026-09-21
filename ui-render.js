@@ -1282,6 +1282,12 @@ async function clearAllFilters() {
   const favBtn = document.getElementById('favoritesOnlyBtn');
   if (priceSlider) priceSlider.value = 100;
   if (calorieSlider) calorieSlider.value = 2000;
+  const priceLabel = document.getElementById('priceValue');
+  const calorieLabel = document.getElementById('calorieValue');
+  if (priceLabel) priceLabel.textContent = '$100';
+  if (calorieLabel) calorieLabel.textContent = '2000 kcal';
+  const prepareCountEl = document.getElementById('prepareCount');
+  if (prepareCountEl) prepareCountEl.textContent = '';
   if (searchBox) searchBox.value = '';
   if (restaurantSearchBox) restaurantSearchBox.value = '';
   if (excludeBox) excludeBox.value = '';

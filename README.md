@@ -18,6 +18,11 @@ admin panel for managing dish data and automatic tagging.
   the nav bar next to the tabs on wide screens, and inside Search & Filter on smaller ones. Opening a
   dish shows its own page with where to eat, and each dish card has a small link straight to its
   restaurant
+- A chef-hat button in the header lets you **say (or type) what you want** — e.g. "vegan under 15
+  dollars without nuts from Sunset Grill" — and turns it into the normal filters (tags, allergens, price,
+  calories, restaurant, favorites, sorting). It starts a new search each time; begin with "also…" to add to
+  the current filters, or say "reset" (or "clear filters"). Voice uses the browser's speech recognition (English;
+  Chrome, Edge and Safari — Chrome sends the audio to Google), and typing works everywhere
 - Every page has its own URL (`#/dishes`, `#/dish/<id>`, `#/restaurant/<id>`, …), so the browser's
   Back button, refresh and shared links all work
 - Responsive layout that works from phones to wide desktops
@@ -43,6 +48,7 @@ admin panel for managing dish data and automatic tagging.
 Akla/
 ├── ui.html                          Public site entry point
 ├── ui-loader.js / ui-controller.js / ui-render.js   Public site logic
+├── ui-voice.js                      Chef-hat voice/text request -> filters (parser + UI)
 ├── ui-theme.js                      Saved theme/accent + contrast tuning (shared with the admin)
 ├── css/ui-modern.css                Design system + all public site styles
 ├── config.js                        Data root path

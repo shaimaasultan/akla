@@ -8,11 +8,11 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..24,400,0..1,0" rel="stylesheet">
-  <link rel="stylesheet" href="./css/ui-modern.css?v=2026-09-tools16">
+  <link rel="stylesheet" href="./css/ui-modern.css?v=2026-09-tools20">
   <link rel="icon" type="image/svg+xml" href="./images/favicon.svg">
   <!-- Applies the saved theme + accent before the first paint (no light flash for dark-mode
        users) and defines tuneAccent(), which keeps accent colours readable in both themes -->
-  <script src="./ui-theme.js?v=2026-09-tools16"></script>
+  <script src="./ui-theme.js?v=2026-09-tools20"></script>
 </head>
 <body>
 
@@ -25,8 +25,24 @@
   </div>
   <div id="headerActions">
     <button id="favoritesOnlyBtn" class="header-action-btn" type="button" aria-label="Show favorites only" title="Show favorites only"><span class="msi" aria-hidden="true">favorite</span><span class="hdr-label"> Favorites </span><span class="hdr-count is-zero">0</span></button>
+    <button id="voiceBtn" class="header-icon-btn voice-btn" type="button" aria-haspopup="dialog" aria-controls="voicePopover" aria-expanded="false" aria-label="Say what you want" title="Say what you want"><span class="msi" aria-hidden="true">chef_hat</span></button>
     <button id="appearanceBtn" class="header-icon-btn" type="button" aria-haspopup="dialog" aria-controls="appearancePopover" aria-label="Appearance settings"><span class="msi" aria-hidden="true">palette</span></button>
     <button id="darkModeBtn" class="header-action-btn" type="button" aria-label="Toggle dark mode" title="Toggle dark mode"><span class="msi" aria-hidden="true">dark_mode</span><span class="hdr-label"> Dark</span></button>
+
+    <!-- Chef-hat panel: say (or type) what you want; ui-voice.js turns it into filters -->
+    <div id="voicePopover" class="appearance-popover voice-popover" role="dialog" aria-label="Say what you want" hidden>
+      <div class="appearance-popover-title">What are you craving?</div>
+      <div class="voice-row">
+        <button id="voiceMicBtn" class="voice-mic" type="button" aria-pressed="false" aria-label="Start or stop listening"><span class="msi" aria-hidden="true">mic</span></button>
+        <div id="voiceStatus" class="voice-status" role="status" aria-live="polite">Tap the mic and say what you want.</div>
+      </div>
+      <form id="voiceForm" class="voice-form" autocomplete="off">
+        <input id="voiceText" type="text" placeholder="e.g. vegan under 15 dollars, no nuts" aria-label="Your request">
+        <button id="voiceApplyBtn" type="submit" class="voice-apply">Apply</button>
+      </form>
+      <div id="voiceSummary" class="voice-summary"></div>
+      <div class="voice-hint">Say "also…" to add to what's applied, or "reset" to clear everything.</div>
+    </div>
 
     <div id="appearancePopover" class="appearance-popover" role="dialog" aria-label="Appearance" hidden>
       <div class="appearance-popover-title">Mode</div>
@@ -205,10 +221,11 @@
   </section>
 </main>
 
-<script src="config.js?v=2026-09-tools16"></script>
-<script src="ui-loader.js?v=2026-09-tools16"></script>
-<script src="ui-controller.js?v=2026-09-tools16"></script>
-<script src="ui-render.js?v=2026-09-tools16"></script>
+<script src="config.js?v=2026-09-tools20"></script>
+<script src="ui-loader.js?v=2026-09-tools20"></script>
+<script src="ui-controller.js?v=2026-09-tools20"></script>
+<script src="ui-render.js?v=2026-09-tools20"></script>
+<script src="ui-voice.js?v=2026-09-tools20"></script>
 
 <script>
   document.getElementById("refreshBtn").onclick = async () => {
