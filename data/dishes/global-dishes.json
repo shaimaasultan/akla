@@ -5,7 +5,6 @@
       "name": "Chicken Shawarma Plate",
       "tags": [
         "dinner",
-        "fried",
         "halal",
         "high-protein",
         "middle-eastern"
@@ -20,7 +19,6 @@
       "name": "Beef Shawarma Wrap",
       "tags": [
         "dinner",
-        "fried",
         "halal",
         "high-protein",
         "middle-eastern"
@@ -34,11 +32,10 @@
       "dish_id": "dish_003",
       "name": "Chicken Pho",
       "tags": [
-        "soup",
-        "vietnamese",
-        "spicy",
+        "dinner",
         "high-protein",
-        "dinner"
+        "soup",
+        "vietnamese"
       ],
       "restaurants_count": 1,
       "min_price": 13.99,
@@ -62,8 +59,6 @@
       "dish_id": "dish_005",
       "name": "Hummus Plate",
       "tags": [
-        "fried",
-        "high-protein",
         "middle-eastern",
         "vegan",
         "vegetarian"
@@ -77,7 +72,7 @@
       "dish_id": "dish_006",
       "name": "Falafel Wrap",
       "tags": [
-        "high-protein",
+        "fried",
         "middle-eastern",
         "vegan",
         "vegetarian"
@@ -94,7 +89,6 @@
         "american",
         "breakfast",
         "high-protein",
-        "spicy",
         "vegetarian"
       ],
       "restaurants_count": 1,
@@ -108,7 +102,6 @@
       "tags": [
         "american",
         "breakfast",
-        "high-protein",
         "sweet",
         "vegetarian"
       ],
@@ -122,8 +115,7 @@
       "name": "Grilled Chicken Salad",
       "tags": [
         "healthy",
-        "high-protein",
-        "thai"
+        "high-protein"
       ],
       "restaurants_count": 2,
       "min_price": 12.49,
@@ -134,7 +126,7 @@
       "dish_id": "dish_010",
       "name": "Lentil Soup",
       "tags": [
-        "high-protein",
+        "healthy",
         "indian",
         "soup",
         "vegan",
@@ -149,9 +141,8 @@
       "dish_id": "dish_011",
       "name": "Margherita Pizza",
       "tags": [
-        "Mediterranean",
-        "fried",
         "italian",
+        "mediterranean",
         "vegetarian"
       ],
       "restaurants_count": 1,
@@ -164,9 +155,7 @@
       "name": "Salmon Sushi Roll",
       "tags": [
         "healthy",
-        "high-protein",
-        "japanese",
-        "spicy"
+        "japanese"
       ],
       "restaurants_count": 1,
       "min_price": 14.99,
@@ -177,11 +166,10 @@
       "dish_id": "dish_013",
       "name": "Thai Basil Chicken Stir-Fry",
       "tags": [
-        "fried",
         "gluten-free",
         "high-protein",
-        "italian",
-        "spicy"
+        "spicy",
+        "thai"
       ],
       "restaurants_count": 1,
       "min_price": 13.49,
@@ -194,9 +182,6 @@
       "tags": [
         "gluten-free",
         "healthy",
-        "high-protein",
-        "middle-eastern",
-        "sweet",
         "vegan",
         "vegetarian"
       ],
@@ -223,7 +208,6 @@
       "dish_id": "dish_016",
       "name": "Greek Salad with Feta",
       "tags": [
-        "fried",
         "gluten-free",
         "healthy",
         "mediterranean",
@@ -252,10 +236,8 @@
       "dish_id": "dish_018",
       "name": "Crispy Fish & Chips",
       "tags": [
-        "breakfast",
         "fried",
-        "high-protein",
-        "vegetarian"
+        "high-protein"
       ],
       "restaurants_count": 1,
       "min_price": 16.99,
@@ -269,7 +251,6 @@
         "breakfast",
         "healthy",
         "sweet",
-        "thai",
         "vegetarian"
       ],
       "restaurants_count": 1,
@@ -282,8 +263,6 @@
       "name": "Korean Beef Bibimbap",
       "tags": [
         "asian",
-        "breakfast",
-        "fried",
         "high-protein",
         "spicy"
       ],
@@ -308,7 +287,6 @@
     }
   ],
   "tags": [
-    "Mediterranean",
     "american",
     "asian",
     "breakfast",

@@ -3,16 +3,15 @@
     "spicy": [
       "chili",
       "chilli",
-      "pepper",
       "jalapeno",
       "jalapeño",
       "harissa",
       "sriracha",
       "spicy",
-      "hot",
       "cayenne",
-      "wasabi",
-      "ghost pepper"
+      "ghost pepper",
+      "hot sauce",
+      "gochujang"
     ],
     "sweet": [
       "sugar",
@@ -20,7 +19,6 @@
       "syrup",
       "chocolate",
       "caramel",
-      "sweet",
       "dessert",
       "cake",
       "candy",
@@ -32,8 +30,9 @@
       "falafel",
       "tempura",
       "crispy",
-      "oil",
-      "breaded"
+      "breaded",
+      "battered",
+      "frying"
     ],
     "healthy": [
       "salad",
@@ -86,7 +85,6 @@
     ],
     "drinks": [
       "drink",
-      "juice",
       "smoothie",
       "beverage",
       "cocktail",
@@ -117,8 +115,6 @@
       "entree"
     ],
     "breakfast": [
-      "egg",
-      "eggs",
       "pancake",
       "waffle",
       "toast",
@@ -176,7 +172,18 @@
       "steak",
       "burger",
       "meat",
-      "poultry"
+      "poultry",
+      "cod",
+      "haddock",
+      "tilapia",
+      "halibut",
+      "crab",
+      "lobster",
+      "squid",
+      "octopus",
+      "anchovy",
+      "duck",
+      "mutton"
     ],
     "dairy": [
       "milk",
@@ -305,7 +312,6 @@
       "risotto",
       "parmesan",
       "mozzarella",
-      "basil",
       "marinara",
       "gnocchi",
       "pizza",
@@ -397,12 +403,15 @@
     "thai": [
       "thai",
       "pad",
-      "tom",
-      "basil",
       "coconut",
       "lemongrass",
       "fish sauce",
-      "bangkok"
+      "bangkok",
+      "tom yum",
+      "tom kha"
     ]
+  },
+  "thresholds": {
+    "highProteinGrams": 25
   }
 }

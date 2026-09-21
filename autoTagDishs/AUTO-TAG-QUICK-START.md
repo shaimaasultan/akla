@@ -149,11 +149,13 @@ jobs:
 - **vegan**: No meat, dairy, or eggs
 - **vegetarian**: No meat
 - **halal**: Halal-certified or no pork/alcohol
-- **high-protein**: Contains chicken, beef, fish, eggs, beans, etc.
+- **high-protein**: 25 g or more of protein per serving (`nutritions.protein_g`; the threshold is `thresholds.highProteinGrams` in `admin/lib/tagRules.json`). Only if a dish has no protein figure does it fall back to ingredient keywords such as chicken, beef, fish, beans.
 - **healthy**: Includes salad, grilled, steamed, baked, etc.
 
 ### Meal Type Tags
-- **breakfast**: Pancakes, waffles, eggs, toast, oatmeal, etc.
+- **breakfast**: Pancakes, waffles, omelettes, toast, oatmeal, etc. (an egg alone doesn't make a dish breakfast)
+
+> **How matching works:** keywords match whole words only (plus simple plurals), so `tom` no longer matches *tomato* and `oil` no longer matches *olive oil*. A cuisine is picked from the dish name, or from at least two distinct ingredient keywords. The tagger only ever *adds* tags (except `vegan` and `high-protein`, which it keeps in sync), so remove a wrong tag from the dish first and fix the rule that produced it.
 - **lunch**: Sandwiches, wraps, bowls, plates
 - **dinner**: Full meals, entrées
 - **snacks**: Appetizers, chips, nuts, popcorn

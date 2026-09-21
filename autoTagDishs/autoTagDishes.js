@@ -34,21 +34,49 @@ const stats = {
   errorLog: []
 };
 
+// Grams of protein at or above which a dish counts as "high-protein". Used only
+// when the dish has a numeric nutritions.protein_g; otherwise keywords are the fallback.
+const HIGH_PROTEIN_GRAMS = (tagRules.thresholds && tagRules.thresholds.highProteinGrams) || 25;
+
+// Whole-word (and simple plural) matching. Plain substring matching produced
+// false positives such as "tom" in "tomato", "tea" in "steak", "oil" in "olive oil".
+const wordRegexCache = new Map();
+function hasWord(text, word) {
+  let re = wordRegexCache.get(word);
+  if (!re) {
+    const escaped = word.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+    re = new RegExp(`(?<![\\p{L}\\p{N}])${escaped}(?:s|es)?(?![\\p{L}\\p{N}])`, "iu");
+    wordRegexCache.set(word, re);
+  }
+  return re.test(text);
+}
+
+// A cuisine is chosen by how many of its keywords match, with the dish name
+// weighted heavily. Ingredients alone need at least two distinct hits, so a
+// single shared ingredient (e.g. tahini in a buddha bowl) isn't enough.
 function detectCuisine(name, ingredients) {
-  const text = (name + " " + ingredients.join(" ")).toLowerCase();
+  const nameText = (name || "").toLowerCase();
+  let best = null;
+  let bestScore = 0;
 
   for (const [cuisine, words] of Object.entries(CUISINE_KEYWORDS)) {
-    if (words.some(w => text.includes(w))) {
-      return cuisine;
+    const nameHits = words.filter(w => hasWord(nameText, w)).length;
+    const ingredientHits = words.filter(w => ingredients.some(i => hasWord(i, w))).length;
+    if (nameHits === 0 && ingredientHits < 2) continue;
+
+    const score = nameHits * 3 + ingredientHits;
+    if (score > bestScore) {
+      best = cuisine;
+      bestScore = score;
     }
   }
 
-  return null;
+  return best;
 }
 
 
 function hasAny(words, ingredients) {
-  return ingredients.some(i => words.some(w => i.includes(w)));
+  return ingredients.some(i => words.some(w => hasWord(i, w)));
 }
 
 function isVegan(ingredients) {
@@ -68,7 +96,7 @@ function isHalal(ingredients, tags, name) {
   const lower = allText.toLowerCase();
 
   // Explicit halal mention wins
-  if (classifierWords.halalDetect.some(w => lower.includes(w))) return true;
+  if (classifierWords.halalDetect.some(w => hasWord(lower, w))) return true;
 
   // If pork or alcohol present → not halal
   if (hasAny(classifierWords.pork, ingredients)) return false;
@@ -81,27 +109,30 @@ function isHalal(ingredients, tags, name) {
 function isSoup(ingredients, name) {
   const text = (name || "") + " " + ingredients.join(" ");
   const lower = text.toLowerCase();
-  return classifierWords.soupDetect.some(w => lower.includes(w));
+  return classifierWords.soupDetect.some(w => hasWord(lower, w));
 }
 
 function isBreakfast(ingredients, name, tags) {
   const text = (name || "") + " " + ingredients.join(" ") + " " + (tags || []).join(" ");
   const lower = text.toLowerCase();
-  if (classifierWords.breakfastDetect.some(w => lower.includes(w))) return true;
-  if (hasAny(classifierWords.egg, ingredients) && lower.includes("morning")) return true;
+  if (classifierWords.breakfastDetect.some(w => hasWord(lower, w))) return true;
+  if (hasAny(classifierWords.egg, ingredients) && hasWord(lower, "morning")) return true;
   return false;
 }
 
+function proteinGrams(dish) {
+  const p = dish.nutritions && dish.nutritions.protein_g;
+  return typeof p === "number" ? p : null;
+}
+
+// Fallback heuristic, used only when the dish has no protein_g figure.
 function isHighProtein(ingredients) {
-  // Heuristic: if it has meat/eggs/beans/lentils, call it high-protein
   return hasAny(classifierWords.highProteinDetect, ingredients);
 }
 
 
 function containsAny(textArray, keywords) {
-  return textArray.some(t =>
-    keywords.some(k => t.toLowerCase().includes(k))
-  );
+  return textArray.some(t => keywords.some(k => hasWord(t, k)));
 }
 
 function autoTagDish(dish) {
@@ -113,8 +144,11 @@ function autoTagDish(dish) {
   const cuisine = detectCuisine(dish.name || "", ingredients);
   if (cuisine) tags.add(cuisine);
 
-  // Basic keyword matching
+  const protein = proteinGrams(dish);
+
+  // Basic keyword matching ("high-protein" is decided from nutrition data below when available)
   for (const [tag, words] of Object.entries(keywordTags)) {
+    if (tag === "high-protein" && protein !== null) continue;
     if (containsAny(ingredients, words)) tags.add(tag);
   }
 
@@ -123,8 +157,16 @@ function autoTagDish(dish) {
   if (isHalal(ingredients, dish.tags, dish.name)) tags.add("halal");
   if (isSoup(ingredients, dish.name)) tags.add("soup");
   if (isBreakfast(ingredients, dish.name, dish.tags)) tags.add("breakfast");
-  if (isHighProtein(ingredients)) tags.add("high-protein");
   if (isVegetarian(ingredients)) tags.add("vegetarian");
+
+  // High-protein follows the numbers when we have them (and is kept in sync
+  // both ways, so editing a dish's protein also corrects a stale tag).
+  if (protein !== null) {
+    if (protein >= HIGH_PROTEIN_GRAMS) tags.add("high-protein");
+    else tags.delete("high-protein");
+  } else if (isHighProtein(ingredients)) {
+    tags.add("high-protein");
+  }
 
   // Remove conflicting tags
   tags.delete("vegan"); // Vegan will be re-added if true
