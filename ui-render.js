@@ -216,6 +216,7 @@ function toggleViewMode(mode) {
   currentPage = 1;
   // The toggle is shared by every list page, so redraw whichever one is showing
   if (currentRoute.view === 'restaurants') renderRestaurantsPage();
+  else if (currentRoute.view === 'recipes') renderRecipesPage();
   else renderDishList();
 }
 
@@ -1461,10 +1462,11 @@ async function renderRestaurantPage(placeId) {
 //   #/dish/<id>         full dish page + where to eat
 // Hash routes keep Back, refresh and shared links working with no server support.
 // ============================================================
-const VALID_VIEWS = ['dishes', 'search', 'restaurants', 'restaurant', 'dish'];
+const VALID_VIEWS = ['dishes', 'search', 'restaurants', 'restaurant', 'dish', 'recipes', 'recipe'];
 const PAGE_TITLES = {
   dishes: 'Dishes – Akla', search: 'Search & Filter – Akla', restaurants: 'Restaurants – Akla',
-  restaurant: 'Restaurant – Akla', dish: 'Dish – Akla'
+  restaurant: 'Restaurant – Akla', dish: 'Dish – Akla',
+  recipes: 'Recipe ideas – Akla', recipe: 'Recipe – Akla'
 };
 let currentRoute = { view: 'dishes', id: null };
 let routerStarted = false;
@@ -1495,16 +1497,22 @@ function goBack(fallbackView) {
 //   Dishes      : [Clear Filters]  ........  [List|Grid] [Sort]
 //   Search      : count ........ [List|Grid] [Sort] [Clear Filters]
 //   Restaurants : count ........ [List|Grid] [Restaurant sort] [Clear Filters]   (its own sort options)
+//   Recipes     : count ........ [List|Grid] [Recipe sort] [Clear Filters]       (its own sort options)
 function placeViewControls(view) {
   const group = document.getElementById('viewSortControls');   // holds the toggle + dish sort
   const toggle = document.getElementById('viewToggle');
   const dishesRow = document.getElementById('dishControls');
   const searchSlot = document.getElementById('searchToolsSlot');
   const restaurantSlot = document.getElementById('restaurantToolsSlot');
+  const recipeSlot = document.getElementById('recipeToolsSlot');
   if (!group || !toggle || !dishesRow || !searchSlot || !restaurantSlot) return;
 
   if (view === 'restaurants') {
     if (toggle.parentElement !== restaurantSlot) restaurantSlot.prepend(toggle);
+    return;
+  }
+  if (view === 'recipes') {
+    if (recipeSlot && toggle.parentElement !== recipeSlot) recipeSlot.prepend(toggle);
     return;
   }
   if (view === 'dishes' || view === 'search') {
@@ -1529,7 +1537,7 @@ async function route() {
   });
 
   // A dish page belongs under "Dishes", a restaurant page under "Restaurants"
-  const navKey = view === 'dish' ? 'dishes' : view === 'restaurant' ? 'restaurants' : view;
+  const navKey = view === 'dish' ? 'dishes' : view === 'restaurant' ? 'restaurants' : view === 'recipe' ? 'recipes' : view;
   document.querySelectorAll('#mainNav .nav-tab').forEach(tab => {
     const active = tab.dataset.route === navKey;
     tab.classList.toggle('active', active);
@@ -1560,6 +1568,10 @@ async function route() {
     await renderRestaurantsPage();
   } else if (view === 'restaurant') {
     await renderRestaurantPage(id);
+  } else if (view === 'recipes') {
+    await renderRecipesPage();          // ui-recipes.js
+  } else if (view === 'recipe') {
+    await renderRecipePage(id);         // ui-recipes.js
   } else if (view === 'dish') {
     currentSelectedDishId = id;
     galleryIndex = 0;
@@ -1567,7 +1579,7 @@ async function route() {
     renderRestaurants(id);
   }
 
-  const isListView = view === 'dishes' || view === 'search' || view === 'restaurants';
+  const isListView = view === 'dishes' || view === 'search' || view === 'restaurants' || view === 'recipes';
   // 'instant': the page has scroll-behavior: smooth, which would animate every page change
   window.scrollTo({ top: isListView ? (savedScroll[routeKey(currentRoute)] || 0) : 0, left: 0, behavior: 'instant' });
 

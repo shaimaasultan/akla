@@ -1,0 +1,684 @@
+{
+  "recipes": [
+    {
+      "recipe_id": "recipe_001",
+      "name": "Chicken Fried Rice",
+      "description": "A quick way to turn leftover rice into a full dinner, with egg, peas and carrot.",
+      "ingredients": [
+        "chicken breast",
+        "cooked rice",
+        "eggs",
+        "soy sauce",
+        "garlic",
+        "green onion",
+        "peas",
+        "carrot",
+        "vegetable oil",
+        "sesame oil"
+      ],
+      "allergens": [
+        "gluten",
+        "eggs",
+        "soy",
+        "sesame"
+      ],
+      "tags": [
+        "asian",
+        "dinner",
+        "high-protein",
+        "quick"
+      ],
+      "prep_minutes": 10,
+      "cook_minutes": 15,
+      "total_minutes": 25,
+      "servings": 3
+    },
+    {
+      "recipe_id": "recipe_002",
+      "name": "Spaghetti Aglio e Olio",
+      "description": "Garlic, olive oil and chili: the simplest pasta there is, ready in the time it takes to boil the water.",
+      "ingredients": [
+        "spaghetti",
+        "garlic",
+        "olive oil",
+        "chili flakes",
+        "parsley",
+        "lemon",
+        "salt"
+      ],
+      "allergens": [
+        "gluten"
+      ],
+      "tags": [
+        "dinner",
+        "healthy",
+        "italian",
+        "quick",
+        "vegan",
+        "vegetarian"
+      ],
+      "prep_minutes": 5,
+      "cook_minutes": 15,
+      "total_minutes": 20,
+      "servings": 2
+    },
+    {
+      "recipe_id": "recipe_003",
+      "name": "Shakshuka",
+      "description": "Eggs poached in a spiced tomato and pepper sauce, ideal with bread for scooping.",
+      "ingredients": [
+        "eggs",
+        "tomatoes",
+        "onion",
+        "red bell pepper",
+        "garlic",
+        "cumin",
+        "paprika",
+        "feta cheese",
+        "parsley",
+        "olive oil",
+        "salt"
+      ],
+      "allergens": [
+        "dairy",
+        "eggs"
+      ],
+      "tags": [
+        "breakfast",
+        "gluten-free",
+        "middle-eastern",
+        "spicy",
+        "vegetarian"
+      ],
+      "prep_minutes": 10,
+      "cook_minutes": 25,
+      "total_minutes": 35,
+      "servings": 3
+    },
+    {
+      "recipe_id": "recipe_004",
+      "name": "Red Lentil Soup",
+      "description": "A thick, warming soup that goes from pantry to bowl in half an hour.",
+      "ingredients": [
+        "red lentils",
+        "onion",
+        "carrot",
+        "garlic",
+        "cumin",
+        "turmeric",
+        "vegetable broth",
+        "lemon",
+        "olive oil",
+        "salt"
+      ],
+      "allergens": [],
+      "tags": [
+        "gluten-free",
+        "healthy",
+        "lunch",
+        "middle-eastern",
+        "soup",
+        "vegan",
+        "vegetarian"
+      ],
+      "prep_minutes": 10,
+      "cook_minutes": 25,
+      "total_minutes": 35,
+      "servings": 4
+    },
+    {
+      "recipe_id": "recipe_005",
+      "name": "Chicken Tikka Masala",
+      "description": "Yogurt-marinated chicken in a rich, mildly spiced tomato and cream sauce.",
+      "ingredients": [
+        "chicken thighs",
+        "yogurt",
+        "garlic",
+        "ginger",
+        "garam masala",
+        "tomato sauce",
+        "cream",
+        "onion",
+        "butter",
+        "cilantro",
+        "basmati rice",
+        "salt"
+      ],
+      "allergens": [
+        "dairy"
+      ],
+      "tags": [
+        "dinner",
+        "gluten-free",
+        "high-protein",
+        "indian",
+        "spicy"
+      ],
+      "prep_minutes": 20,
+      "cook_minutes": 30,
+      "total_minutes": 50,
+      "servings": 4
+    },
+    {
+      "recipe_id": "recipe_006",
+      "name": "Beef Tacos",
+      "description": "Seasoned ground beef in warm corn tortillas with fresh toppings.",
+      "ingredients": [
+        "ground beef",
+        "corn tortillas",
+        "onion",
+        "tomatoes",
+        "lettuce",
+        "cheddar cheese",
+        "cumin",
+        "chili powder",
+        "lime",
+        "cilantro",
+        "salt"
+      ],
+      "allergens": [
+        "dairy"
+      ],
+      "tags": [
+        "dinner",
+        "gluten-free",
+        "high-protein",
+        "mexican",
+        "quick"
+      ],
+      "prep_minutes": 10,
+      "cook_minutes": 15,
+      "total_minutes": 25,
+      "servings": 4
+    },
+    {
+      "recipe_id": "recipe_007",
+      "name": "Tofu and Vegetable Stir-Fry",
+      "description": "Crisp tofu and colourful vegetables in a garlicky ginger sauce.",
+      "ingredients": [
+        "firm tofu",
+        "broccoli",
+        "red bell pepper",
+        "carrot",
+        "garlic",
+        "ginger",
+        "soy sauce",
+        "sesame oil",
+        "vegetable oil",
+        "jasmine rice"
+      ],
+      "allergens": [
+        "gluten",
+        "soy",
+        "sesame"
+      ],
+      "tags": [
+        "asian",
+        "dinner",
+        "healthy",
+        "quick",
+        "vegan",
+        "vegetarian"
+      ],
+      "prep_minutes": 15,
+      "cook_minutes": 15,
+      "total_minutes": 30,
+      "servings": 3
+    },
+    {
+      "recipe_id": "recipe_008",
+      "name": "Greek Salad",
+      "description": "Crunchy cucumber and tomato with olives and feta, dressed simply with olive oil and lemon.",
+      "ingredients": [
+        "cucumber",
+        "tomatoes",
+        "red onion",
+        "feta cheese",
+        "kalamata olives",
+        "oregano",
+        "lemon",
+        "olive oil",
+        "salt"
+      ],
+      "allergens": [
+        "dairy"
+      ],
+      "tags": [
+        "gluten-free",
+        "healthy",
+        "lunch",
+        "mediterranean",
+        "quick",
+        "vegetarian"
+      ],
+      "prep_minutes": 10,
+      "cook_minutes": 0,
+      "total_minutes": 10,
+      "servings": 2
+    },
+    {
+      "recipe_id": "recipe_009",
+      "name": "Fluffy Pancakes",
+      "description": "Light, golden pancakes for a slow weekend breakfast.",
+      "ingredients": [
+        "flour",
+        "milk",
+        "egg",
+        "butter",
+        "sugar",
+        "baking powder",
+        "vanilla extract",
+        "maple syrup",
+        "salt"
+      ],
+      "allergens": [
+        "gluten",
+        "dairy",
+        "eggs"
+      ],
+      "tags": [
+        "breakfast",
+        "quick",
+        "sweet",
+        "vegetarian"
+      ],
+      "prep_minutes": 10,
+      "cook_minutes": 15,
+      "total_minutes": 25,
+      "servings": 4
+    },
+    {
+      "recipe_id": "recipe_010",
+      "name": "Avocado Toast with Egg",
+      "description": "Creamy avocado on crisp toast, topped with a runny fried egg.",
+      "ingredients": [
+        "bread",
+        "avocado",
+        "eggs",
+        "lemon",
+        "chili flakes",
+        "olive oil",
+        "salt"
+      ],
+      "allergens": [
+        "gluten",
+        "eggs"
+      ],
+      "tags": [
+        "breakfast",
+        "healthy",
+        "quick",
+        "vegetarian"
+      ],
+      "prep_minutes": 5,
+      "cook_minutes": 5,
+      "total_minutes": 10,
+      "servings": 1
+    },
+    {
+      "recipe_id": "recipe_011",
+      "name": "Thai Basil Chicken",
+      "description": "Fiery, savoury stir-fried chicken with garlic, chili and plenty of basil.",
+      "ingredients": [
+        "chicken thighs",
+        "thai basil",
+        "garlic",
+        "red chili",
+        "soy sauce",
+        "fish sauce",
+        "sugar",
+        "jasmine rice",
+        "vegetable oil"
+      ],
+      "allergens": [
+        "gluten",
+        "soy",
+        "fish"
+      ],
+      "tags": [
+        "dinner",
+        "high-protein",
+        "quick",
+        "spicy",
+        "thai"
+      ],
+      "prep_minutes": 10,
+      "cook_minutes": 10,
+      "total_minutes": 20,
+      "servings": 3
+    },
+    {
+      "recipe_id": "recipe_012",
+      "name": "Chickpea Coconut Curry",
+      "description": "A creamy weeknight curry made almost entirely from pantry staples.",
+      "ingredients": [
+        "chickpeas",
+        "coconut milk",
+        "tomatoes",
+        "onion",
+        "garlic",
+        "ginger",
+        "curry powder",
+        "spinach",
+        "basmati rice",
+        "vegetable oil",
+        "salt"
+      ],
+      "allergens": [],
+      "tags": [
+        "dinner",
+        "gluten-free",
+        "indian",
+        "spicy",
+        "vegan",
+        "vegetarian"
+      ],
+      "prep_minutes": 10,
+      "cook_minutes": 25,
+      "total_minutes": 35,
+      "servings": 4
+    },
+    {
+      "recipe_id": "recipe_013",
+      "name": "Lemon Garlic Salmon",
+      "description": "Oven-baked salmon with lemon, garlic and broccoli on one tray.",
+      "ingredients": [
+        "salmon",
+        "lemon",
+        "garlic",
+        "broccoli",
+        "olive oil",
+        "parsley",
+        "salt",
+        "black pepper"
+      ],
+      "allergens": [
+        "fish"
+      ],
+      "tags": [
+        "dinner",
+        "gluten-free",
+        "healthy",
+        "high-protein",
+        "quick"
+      ],
+      "prep_minutes": 10,
+      "cook_minutes": 15,
+      "total_minutes": 25,
+      "servings": 2
+    },
+    {
+      "recipe_id": "recipe_014",
+      "name": "Margherita Pizza",
+      "description": "Homemade pizza with tomato, mozzarella and basil, baked hot and fast.",
+      "ingredients": [
+        "pizza dough",
+        "tomato sauce",
+        "mozzarella",
+        "basil",
+        "olive oil",
+        "salt"
+      ],
+      "allergens": [
+        "gluten",
+        "dairy"
+      ],
+      "tags": [
+        "dinner",
+        "italian",
+        "quick",
+        "vegetarian"
+      ],
+      "prep_minutes": 15,
+      "cook_minutes": 12,
+      "total_minutes": 27,
+      "servings": 2
+    },
+    {
+      "recipe_id": "recipe_015",
+      "name": "Beef and Broccoli",
+      "description": "Tender slices of beef and crisp broccoli in a glossy soy-ginger sauce.",
+      "ingredients": [
+        "beef sirloin",
+        "broccoli",
+        "soy sauce",
+        "garlic",
+        "ginger",
+        "cornstarch",
+        "brown sugar",
+        "sesame oil",
+        "vegetable oil",
+        "jasmine rice"
+      ],
+      "allergens": [
+        "gluten",
+        "soy",
+        "sesame"
+      ],
+      "tags": [
+        "asian",
+        "dinner",
+        "high-protein",
+        "quick"
+      ],
+      "prep_minutes": 15,
+      "cook_minutes": 12,
+      "total_minutes": 27,
+      "servings": 3
+    },
+    {
+      "recipe_id": "recipe_016",
+      "name": "Creamy Mushroom Pasta",
+      "description": "Golden mushrooms and garlic in a silky parmesan cream sauce.",
+      "ingredients": [
+        "penne",
+        "mushrooms",
+        "garlic",
+        "cream",
+        "parmesan",
+        "butter",
+        "onion",
+        "parsley",
+        "salt",
+        "black pepper"
+      ],
+      "allergens": [
+        "gluten",
+        "dairy"
+      ],
+      "tags": [
+        "dinner",
+        "italian",
+        "quick",
+        "vegetarian"
+      ],
+      "prep_minutes": 10,
+      "cook_minutes": 20,
+      "total_minutes": 30,
+      "servings": 3
+    },
+    {
+      "recipe_id": "recipe_017",
+      "name": "Classic Hummus",
+      "description": "Smooth, lemony chickpea dip with tahini and garlic.",
+      "ingredients": [
+        "chickpeas",
+        "tahini",
+        "lemon",
+        "garlic",
+        "olive oil",
+        "cumin",
+        "water",
+        "salt"
+      ],
+      "allergens": [
+        "sesame"
+      ],
+      "tags": [
+        "gluten-free",
+        "healthy",
+        "middle-eastern",
+        "quick",
+        "snacks",
+        "vegan",
+        "vegetarian"
+      ],
+      "prep_minutes": 10,
+      "cook_minutes": 0,
+      "total_minutes": 10,
+      "servings": 6
+    },
+    {
+      "recipe_id": "recipe_018",
+      "name": "Chicken Noodle Soup",
+      "description": "A comforting bowl with tender chicken, vegetables and noodles in a savoury broth.",
+      "ingredients": [
+        "chicken breast",
+        "egg noodles",
+        "carrot",
+        "celery",
+        "onion",
+        "garlic",
+        "chicken broth",
+        "thyme",
+        "parsley",
+        "olive oil",
+        "salt",
+        "black pepper"
+      ],
+      "allergens": [
+        "gluten",
+        "eggs"
+      ],
+      "tags": [
+        "dinner",
+        "lunch",
+        "soup"
+      ],
+      "prep_minutes": 15,
+      "cook_minutes": 30,
+      "total_minutes": 45,
+      "servings": 4
+    },
+    {
+      "recipe_id": "recipe_019",
+      "name": "Veggie Omelette",
+      "description": "A fluffy three-egg omelette folded around spinach, mushrooms and cheese.",
+      "ingredients": [
+        "eggs",
+        "spinach",
+        "mushrooms",
+        "cheddar cheese",
+        "onion",
+        "butter",
+        "salt",
+        "black pepper"
+      ],
+      "allergens": [
+        "dairy",
+        "eggs"
+      ],
+      "tags": [
+        "breakfast",
+        "gluten-free",
+        "high-protein",
+        "quick",
+        "vegetarian"
+      ],
+      "prep_minutes": 5,
+      "cook_minutes": 8,
+      "total_minutes": 13,
+      "servings": 1
+    },
+    {
+      "recipe_id": "recipe_020",
+      "name": "Tuna Salad Sandwich",
+      "description": "A creamy, lemony tuna filling with crunchy celery between slices of bread.",
+      "ingredients": [
+        "canned tuna",
+        "mayonnaise",
+        "celery",
+        "red onion",
+        "lemon",
+        "bread",
+        "lettuce",
+        "black pepper"
+      ],
+      "allergens": [
+        "gluten",
+        "eggs",
+        "fish"
+      ],
+      "tags": [
+        "high-protein",
+        "lunch",
+        "quick"
+      ],
+      "prep_minutes": 10,
+      "cook_minutes": 0,
+      "total_minutes": 10,
+      "servings": 2
+    },
+    {
+      "recipe_id": "recipe_021",
+      "name": "Banana Almond Smoothie",
+      "description": "A thick, creamy smoothie with oats and almond butter that keeps you full.",
+      "ingredients": [
+        "banana",
+        "almond butter",
+        "milk",
+        "rolled oats",
+        "honey",
+        "cinnamon"
+      ],
+      "allergens": [
+        "gluten",
+        "dairy",
+        "tree nuts"
+      ],
+      "tags": [
+        "breakfast",
+        "healthy",
+        "quick",
+        "snacks",
+        "sweet",
+        "vegetarian"
+      ],
+      "prep_minutes": 5,
+      "cook_minutes": 0,
+      "total_minutes": 5,
+      "servings": 1
+    }
+  ],
+  "tags": [
+    "asian",
+    "breakfast",
+    "dinner",
+    "gluten-free",
+    "healthy",
+    "high-protein",
+    "indian",
+    "italian",
+    "lunch",
+    "mediterranean",
+    "mexican",
+    "middle-eastern",
+    "quick",
+    "snacks",
+    "soup",
+    "spicy",
+    "sweet",
+    "thai",
+    "vegan",
+    "vegetarian"
+  ],
+  "allergens": [
+    "dairy",
+    "eggs",
+    "fish",
+    "gluten",
+    "sesame",
+    "soy",
+    "tree nuts"
+  ]
+}

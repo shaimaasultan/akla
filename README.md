@@ -25,6 +25,14 @@ admin panel for managing dish data and automatic tagging.
   button in the panel), and the mic only starts after it. Say "drop hummus" (or "drop vegan", "drop the price limit", ...) to
   remove just one filter, and "reset" (or "clear filters") to clear everything; the mic also switches itself off after a quiet minute or when you leave the tab. Voice uses the browser's speech recognition (English;
   Chrome, Edge and Safari — Chrome sends the audio to Google), and typing works everywhere
+- A **recipe button** (skillet icon) in the header suggests meals you can cook with the ingredients you
+  have. Say or type them — "chicken, rice and garlic", "also tomatoes", "drop garlic", "vegan, no nuts,
+  under 30 minutes" — and the Recipe ideas page lists what you can cook now, what is one or two
+  ingredients away (with what's missing), and more. Open a recipe for its ingredients (ticked if you have
+  them) and method. It works like the chef hat: spoken welcome, the mic stays on until "done" or "stop",
+  "reset" to start over. A **Recipes** tab (next to Dishes) lists every recipe, with search by name or ingredient, List/Grid and
+  Sort (best match, name, quickest, servings), narrowed by whatever ingredients you have told it.
+  Recipes live in `data/recipes/`, separate from the menu dishes
 - Every page has its own URL (`#/dishes`, `#/dish/<id>`, `#/restaurant/<id>`, …), so the browser's
   Back button, refresh and shared links all work
 - Responsive layout that works from phones to wide desktops
@@ -50,13 +58,15 @@ admin panel for managing dish data and automatic tagging.
 Akla/
 ├── ui.html                          Public site entry point
 ├── ui-loader.js / ui-controller.js / ui-render.js   Public site logic
-├── ui-voice.js                      Chef-hat voice/text request -> filters (parser + UI)
+├── ui-voice.js                      Chef-hat voice/text request -> filters (parser + shared voice panel)
+├── ui-recipes.js                    Recipe button: ingredients -> suggested recipes (matching + pages)
 ├── ui-theme.js                      Saved theme/accent + contrast tuning (shared with the admin)
 ├── css/ui-modern.css                Design system + all public site styles
 ├── config.js                        Data root path
 ├── data/
 │   ├── dishes/                      One JSON file per dish, plus the generated index/maps
-│   └── restaurants/                 One JSON file per restaurant
+│   ├── restaurants/                 One JSON file per restaurant
+│   └── recipes/                     One JSON file per recipe, plus the generated global-recipes.json index
 ├── images/                          Dish photos
 ├── autoTagDishs/                    CLI auto-tagging script + wrapper scripts (bat/ps1/py)
 ├── admin/                           Admin panel
@@ -124,12 +134,19 @@ Three files are **generated** — don't edit them by hand:
 They're rebuilt automatically by the admin panel after every create, edit, delete, or auto-tag
 action.
 
+**Recipes** (used by the recipe button) are separate from the dishes: one `data/recipes/recipe_XXX.json`
+file each (schema in `data/recipes/Contract.json`) with its `ingredients` (plain names, used for matching),
+`measures` (shown on the recipe page), `allergens`, `tags`, times, servings and `instructions`.
+`data/recipes/global-recipes.json` is generated from them — run `npm run rebuild-recipes` after adding or
+editing a recipe. Salt, pepper, oil and water are treated as pantry items, never as "missing".
+
 ## Scripts
 
 | Command | Description |
 |---|---|
 | `npm run admin` | Start the admin panel (Express server on port 4000) |
 | `npm run auto-tag` | Run the auto-tagger once from the CLI |
+| `npm run rebuild-recipes` | Rebuild `data/recipes/global-recipes.json` after adding or editing a recipe file |
 | `npm run validate` | Syntax-check the auto-tagger script |
 
 ## Security

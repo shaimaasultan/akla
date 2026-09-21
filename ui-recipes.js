@@ -1,0 +1,532 @@
+// ui-recipes.js - "What's in your kitchen?": tell it the ingredients you have (say them or type
+// them) and it suggests the recipes in data/recipes/ that you can cook with them.
+//
+//   1. Pure part: ingredient matching, reading a request ("chicken, rice and garlic, vegan, under
+//      30 minutes") and ranking recipes. No DOM, so it is tested in Node.
+//   2. Browser part: the header button + voice panel (shared with the chef-hat, see
+//      createVoicePanel in ui-voice.js), the Recipe ideas page and the single recipe page.
+
+if (typeof module !== 'undefined' && module.exports) {
+  // In the browser these helpers are globals from ui-voice.js
+  var { voiceNormalise, voiceSingular, voiceLooseKey, voiceSameThing, parseVoiceQuery, parseVoiceRemoval } = require('./ui-voice.js');
+}
+
+// ============================================================
+// 1. Matching and parsing
+// ============================================================
+
+// Things a kitchen is assumed to have: they are never listed as "missing"
+const RECIPE_PANTRY = new Set(['salt', 'pepper', 'black pepper', 'water', 'oil', 'olive oil', 'vegetable oil', 'cooking oil']);
+
+// In "chicken broth" or "coconut milk" the last word changes what the thing is, so having
+// "chicken" or "coconut" does not mean you have it (but "chicken" does cover "chicken breast")
+const RECIPE_PRODUCT_HEADS = new Set(['broth', 'sauce', 'stock', 'milk', 'butter', 'powder', 'flake', 'extract',
+  'syrup', 'cream', 'juice', 'paste', 'vinegar', 'noodle', 'masala']);
+
+// Everyday alternative names (spoken -> the name used in the recipes)
+const RECIPE_SYNONYMS = {
+  coriander: 'cilantro', scallion: 'green onion', scallions: 'green onion', 'spring onion': 'green onion', 'spring onions': 'green onion',
+  garbanzo: 'chickpeas', garbanzos: 'chickpeas', 'garbanzo beans': 'chickpeas', mince: 'ground beef', 'minced beef': 'ground beef',
+  capsicum: 'bell pepper', yoghurt: 'yogurt', 'plain flour': 'flour', 'parmesan cheese': 'parmesan', 'mozzarella cheese': 'mozzarella',
+  courgette: 'zucchini', aubergine: 'eggplant', 'corn flour': 'cornstarch', cornflour: 'cornstarch', 'caster sugar': 'sugar',
+  'chilli': 'red chili', 'chili': 'red chili', 'chilies': 'red chili', 'chillies': 'red chili', 'chili pepper': 'red chili'
+};
+
+// Words in a request that are not ingredients
+const RECIPE_FILLER = new Set(('i ive have got we are is there what can make cook with using use some any a an the of my please ' +
+  'show me give suggest recipe recipes meal meals dish dishes idea ideas something anything ingredient ingredients fridge pantry ' +
+  'left over overs leftover leftovers only just also then need want like id to for from in on at that its it and or plus about ' +
+  'tell find get how whats do does could would should minutes minute mins hour hours done stop finished thanks thank').split(' '));
+const RECIPE_UNITS = new Set(('g gram grams kg kilo kilos cup cups tbsp tsp tablespoon tablespoons teaspoon teaspoons piece pieces ' +
+  'clove cloves slice slices can cans pound pounds lb lbs oz ounce ounces ml l liter litre bunch handful pinch').split(' '));
+
+function recipeWords(name) {
+  return voiceNormalise(name).trim().split(' ').filter(Boolean).map(voiceSingular);
+}
+
+// Does what you have ("chicken") cover this recipe ingredient ("chicken breast")?
+function recipeIngredientMatches(userTerm, recipeIngredient) {
+  const u = recipeWords(userTerm), r = recipeWords(recipeIngredient);
+  if (!u.length || !r.length) return false;
+  if (r.every(w => u.includes(w))) return true;                    // you named everything the recipe needs
+  if (u.every(w => r.includes(w))) {                                // the recipe is more specific than you
+    const head = r[r.length - 1];
+    if (r.length > 1 && RECIPE_PRODUCT_HEADS.has(head) && !u.includes(head)) return false;
+    return true;
+  }
+  // spelled or heard differently ("tomatoe", "coriander"/"cilantro" are handled by the synonym table)
+  return u.length === 1 && r.length === 1 && u[0].length >= 4 && voiceLooseKey(u[0]) === voiceLooseKey(r[0]);
+}
+
+// Everything a request can mention, taken from the recipe index
+function buildRecipeVocab(recipes) {
+  const tags = new Set(), allergens = new Set(), ingredients = new Set();
+  (recipes || []).forEach(r => {
+    (r.tags || []).forEach(t => tags.add(t));
+    (r.allergens || []).forEach(a => allergens.add(a));
+    (r.ingredients || []).forEach(i => ingredients.add(i));
+  });
+  return { tags: [...tags], allergens: [...allergens], ingredients: [...ingredients], restaurants: [], haystack: '' };
+}
+
+const RECIPE_NO_DISH_VOCAB = { tags: [], allergens: [], ingredients: [], restaurants: [], haystack: '' };
+
+// "under 30 minutes", "in 20 mins", "half an hour", "an hour" -> minutes (and the text without it)
+function extractRecipeTime(text) {
+  let s = voiceNormalise(text);
+  let minutes = null;
+  const take = (re, fn) => { s = s.replace(re, (...m) => { minutes = fn(m); return ' '; }); };
+  take(/\b(?:half an hour|half hour)\b/, () => 30);
+  take(/\b(?:an hour|1 hour)\b/, () => 60);
+  take(/\b(\d+(?:\.\d+)?)\s*(?:hours?|hrs?)\b/, m => Math.round(parseFloat(m[1]) * 60));
+  take(/\b(?:(?:under|less than|within|in|max(?:imum)?(?: of)?|at most|up to|no more than|around|about)\s+)?(\d+)\s*(?:minutes?|mins?)\b/, m => parseInt(m[1], 10));
+  return { minutes, rest: s };
+}
+
+// Read a request such as "chicken, rice and garlic, vegan, no nuts, under 30 minutes".
+//   spec.clear / spec.removal (drop X) / spec.additive ("also ...")
+//   spec.ingredients: what you have; spec.unknown: words no recipe uses
+//   spec.tags, spec.allergens (to avoid), spec.exclude (ingredients to avoid), spec.maxMinutes
+function parseRecipeQuery(rawText, vocab) {
+  const spec = { clear: false, additive: false, removal: null, ingredients: [], unknown: [],
+                 tags: [], allergens: [], exclude: [], maxMinutes: null };
+
+  if (parseVoiceQuery(rawText, RECIPE_NO_DISH_VOCAB).clear) { spec.clear = true; return spec; }
+  const rem = parseVoiceRemoval(rawText, vocab);
+  if (rem) { spec.removal = rem; return spec; }
+
+  const { minutes, rest } = extractRecipeTime(rawText);
+  spec.maxMinutes = minutes;
+
+  // tags ("vegan", "quick"), allergens and ingredients to avoid ("no nuts", "without onion"), "also ..."
+  const parsed = parseVoiceQuery(rest, vocab);
+  spec.additive = parsed.additive;
+  spec.tags = parsed.tags;
+  spec.allergens = parsed.allergens;
+  spec.exclude = parsed.exclude;
+
+  // what is left are the ingredients you have
+  // A spoken phrase is an ingredient name when it fits inside a recipe's ingredient ("chicken" and
+  // "chicken breast" fit "chicken breast"; "tomatoes onions eggs" fits nothing, so it is split up)
+  const known = phrase => {
+    const u = recipeWords(phrase);
+    return u.length > 0 && vocab.ingredients.some(r => { const rw = recipeWords(r); return u.every(w => rw.includes(w)); });
+  };
+  const pieces = (parsed.rest || '').split(/\s*(?:,|&|\band\b|\bplus\b|\bwith\b|\bor\b)\s*/);
+  for (const piece of pieces) {
+    const words = piece.split(' ')
+      .map(w => w.replace(/[^a-z0-9]/g, ''))
+      .filter(w => w && !RECIPE_FILLER.has(w) && !/^\d+$/.test(w) && !RECIPE_UNITS.has(w));
+    let i = 0;
+    while (i < words.length) {
+      let taken = 0;
+      for (let n = Math.min(3, words.length - i); n >= 1 && !taken; n--) {
+        const phrase = words.slice(i, i + n).join(' ');
+        const canonical = RECIPE_SYNONYMS[phrase] || phrase;
+        if (known(canonical)) {
+          if (!spec.ingredients.includes(canonical)) spec.ingredients.push(canonical);
+          taken = n;
+        }
+      }
+      if (!taken) {
+        // a word of a longer name, spelled differently? ("tomatoe")
+        const w = words[i];
+        const loose = w.length >= 4 && vocab.ingredients.flatMap(r => recipeWords(r)).find(x => voiceLooseKey(x) === voiceLooseKey(w));
+        if (loose) { if (!spec.ingredients.includes(loose)) spec.ingredients.push(loose); }
+        else if (w.length > 1 && !spec.unknown.includes(w)) spec.unknown.push(w);
+        taken = 1;
+      }
+      i += taken;
+    }
+  }
+  return spec;
+}
+
+// ---- ranking ----
+
+// Which of a recipe's ingredients you have / are missing (the pantry is assumed)
+function matchRecipe(recipe, terms) {
+  const have = [], missing = [], pantry = [], used = new Set();
+  for (const ing of recipe.ingredients || []) {
+    const hits = terms.filter(t => recipeIngredientMatches(t, ing));
+    if (hits.length) { have.push(ing); hits.forEach(t => used.add(t)); continue; }
+    if (RECIPE_PANTRY.has(ing.toLowerCase())) pantry.push(ing);
+    else missing.push(ing);
+  }
+  return { have, missing, pantry, used: [...used] };
+}
+
+// Search text: every word must appear in the recipe's name, description, ingredients or tags
+// (singular or plural: "tomato" finds "tomatoes")
+function recipeMatchesSearch(recipe, text) {
+  const words = String(text || '').toLowerCase().split(/[^a-z0-9]+/).filter(Boolean);
+  if (!words.length) return true;
+  const haystack = [recipe.name, recipe.description, ...(recipe.ingredients || []), ...(recipe.tags || [])].join(' ').toLowerCase();
+  return words.every(w => haystack.includes(w) || haystack.includes(voiceSingular(w)));
+}
+
+function recipePassesFilters(recipe, f) {
+  if (f.search && !recipeMatchesSearch(recipe, f.search)) return false;
+  const tags = (recipe.tags || []).map(t => t.toLowerCase());
+  if ((f.tags || []).some(t => !tags.includes(t.toLowerCase()))) return false;
+  const allergens = (recipe.allergens || []).map(a => a.toLowerCase());
+  if ((f.allergens || []).some(a => allergens.includes(a.toLowerCase()))) return false;
+  if ((f.exclude || []).some(e => (recipe.ingredients || []).some(ing => recipeIngredientMatches(e, ing)))) return false;
+  if (f.maxMinutes != null && (recipe.total_minutes || 0) > f.maxMinutes) return false;
+  return true;
+}
+
+// Sort orders for the Recipes page. 'best' = the most complete match first (with no ingredients
+// given it is simply A-Z).
+const RECIPE_SORTS = {
+  best: (a, b) => a.missing.length - b.missing.length || b.used.length - a.used.length ||
+    (a.recipe.total_minutes || 0) - (b.recipe.total_minutes || 0) || a.recipe.name.localeCompare(b.recipe.name),
+  name: (a, b) => a.recipe.name.localeCompare(b.recipe.name),
+  time: (a, b) => (a.recipe.total_minutes || 0) - (b.recipe.total_minutes || 0) || a.recipe.name.localeCompare(b.recipe.name),
+  servings: (a, b) => (b.recipe.servings || 0) - (a.recipe.servings || 0) || a.recipe.name.localeCompare(b.recipe.name)
+};
+
+// state = { ingredients, tags, allergens, exclude, maxMinutes, search }
+// With ingredients, only recipes that use at least one are listed; without, every recipe that passes
+// the filters is. Returns { rows, ready, almost, more }: rows sorted by `sort`; ready / almost / more
+// group the same rows by how many ingredients are missing (0 / 1-2 / more), best match first.
+function suggestRecipes(recipes, state, sort = 'best') {
+  const terms = state.ingredients || [];
+  let rows = (recipes || []).filter(r => recipePassesFilters(r, state)).map(r => ({ recipe: r, ...matchRecipe(r, terms) }));
+  if (terms.length) rows = rows.filter(row => row.used.length > 0);
+  const byBest = [...rows].sort(RECIPE_SORTS.best);
+  // "best match" means nothing without ingredients: list A-Z instead
+  rows.sort(sort === 'best' && !terms.length ? RECIPE_SORTS.name : (RECIPE_SORTS[sort] || RECIPE_SORTS.best));
+  return {
+    rows,
+    ready: byBest.filter(r => r.missing.length === 0),
+    almost: byBest.filter(r => r.missing.length >= 1 && r.missing.length <= 2),
+    more: byBest.filter(r => r.missing.length >= 3)
+  };
+}
+
+if (typeof module !== 'undefined' && module.exports) {
+  module.exports = { recipeIngredientMatches, buildRecipeVocab, parseRecipeQuery, extractRecipeTime, matchRecipe,
+                     recipePassesFilters, recipeMatchesSearch, suggestRecipes, RECIPE_PANTRY, RECIPE_SORTS };
+}
+
+// ============================================================
+// 2. Browser part
+// ============================================================
+if (typeof document !== 'undefined') (function recipesUi() {
+  const $ = id => document.getElementById(id);
+  const STATE_KEY = 'akla_recipe_state';
+  const emptyState = () => ({ ingredients: [], tags: [], allergens: [], exclude: [], maxMinutes: null, search: '' });
+  const SORT_KEY = 'akla_recipe_sort';
+  let recipeSort = 'best';
+  try { const saved = sessionStorage.getItem(SORT_KEY); if (saved && RECIPE_SORTS[saved]) recipeSort = saved; } catch (e) { /* default */ }
+
+  let state = emptyState();
+  try {
+    const saved = JSON.parse(sessionStorage.getItem(STATE_KEY));
+    if (saved && Array.isArray(saved.ingredients)) state = { ...emptyState(), ...saved };
+  } catch (e) { /* no saved state */ }
+  const save = () => { try { sessionStorage.setItem(STATE_KEY, JSON.stringify(state)); } catch (e) { /* not saved */ } };
+  const hasAny = () => state.ingredients.length > 0 || state.tags.length > 0 || state.allergens.length > 0 ||
+    state.exclude.length > 0 || state.maxMinutes != null || !!state.search;
+
+  let index = null, vocab = null, panel = null;
+  async function ensureIndex() {
+    if (!index) {
+      index = await loadRecipeIndex();
+      vocab = buildRecipeVocab(index.recipes);
+    }
+    return index;
+  }
+
+  const minutesText = n => n >= 60 && n % 60 === 0 ? `${n / 60} h` : `${n} min`;
+
+  // ---- what you have: chips + Clear Filters ----
+  function renderChips() {
+    const bar = $('recipeChips');
+    if (!bar) return;
+    bar.innerHTML = '';
+    const add = (html, onClose) => bar.appendChild(createFilterChip(html, () => { onClose(); save(); renderRecipesPage(); }));
+    state.ingredients.forEach(t => add(`${msi('kitchen')} ${escapeHtml(t)}`, () => { state.ingredients = state.ingredients.filter(x => x !== t); }));
+    state.tags.forEach(t => add(`${msi('label')} ${escapeHtml(t)}`, () => { state.tags = state.tags.filter(x => x !== t); }));
+    state.allergens.forEach(a => add(`${msi('block')} No ${escapeHtml(a)}`, () => { state.allergens = state.allergens.filter(x => x !== a); }));
+    state.exclude.forEach(e => add(`${msi('block')} No ${escapeHtml(e)}`, () => { state.exclude = state.exclude.filter(x => x !== e); }));
+    if (state.maxMinutes != null) add(`${msi('schedule')} Under ${minutesText(state.maxMinutes)}`, () => { state.maxMinutes = null; });
+    if (state.search) add(`${msi('search')} "${escapeHtml(state.search)}"`, () => { state.search = ''; });
+    if (!hasAny()) bar.innerHTML = '<span class="no-filters-text">No filters applied</span>';
+
+    const clear = $('recipeClearBtn');
+    if (clear) { clear.disabled = !hasAny(); clear.classList.toggle('has-filters', hasAny()); }
+  }
+
+  // ---- the Recipe ideas page ----
+  function cardHtml(row, kind) {
+    const r = row.recipe;
+    // no badge when browsing without ingredients: nothing to be "ready" or "missing" yet
+    const badge = kind === 'plain' ? ''
+      : kind === 'ready'
+      ? `<span class="recipe-badge is-ready">${msi('check_circle')} Ready to cook</span>`
+      : `<span class="recipe-badge ${kind === 'almost' ? 'is-almost' : 'is-more'}">Missing ${row.missing.length}</span>`;
+    const have = row.have.slice(0, 5).map(escapeHtml).join(', ') + (row.have.length > 5 ? ` +${row.have.length - 5}` : '');
+    const missing = row.missing.map(m => `<span class="recipe-missing">${escapeHtml(m)}</span>`).join('');
+    const tags = (r.tags || []).slice(0, 4).map(t => `<span class="recipe-tag">${escapeHtml(t)}</span>`).join('');
+    return `
+      <a class="recipe-card" role="listitem" href="#/recipe/${encodeURIComponent(r.recipe_id)}">
+        <div class="recipe-card-top">
+          <h4 class="recipe-card-name">${escapeHtml(r.name)}</h4>
+          ${badge}
+        </div>
+        <p class="recipe-card-desc">${escapeHtml(r.description || '')}</p>
+        <div class="recipe-card-meta">
+          <span>${msi('schedule')} ${r.total_minutes} min</span>
+          <span>${msi('group')} ${r.servings} serving${r.servings !== 1 ? 's' : ''}</span>
+        </div>
+        <div class="recipe-card-tags">${tags}</div>
+        ${state.ingredients.length ? `
+          <div class="recipe-card-have">${msi('check')} You have: ${have || '-'}</div>
+          ${missing ? `<div class="recipe-card-missing">${msi('shopping_basket')} You need: ${missing}</div>` : ''}` : ''}
+      </a>`;
+  }
+
+  function sectionHtml(title, hint, rows, kind, gridClass) {
+    if (!rows.length) return '';
+    return `
+      <section class="recipe-group">
+        <div class="recipe-group-head">
+          <h4 class="recipe-group-title">${title} <span class="recipe-group-count">${rows.length}</span></h4>
+          <span class="recipe-group-hint">${hint}</span>
+        </div>
+        <div class="recipe-grid${gridClass}" role="list">${rows.map(row => cardHtml(row, kind)).join('')}</div>
+      </section>`;
+  }
+
+  // Keep the search box and the sort dropdown in step with the state (without disturbing typing)
+  function syncControls() {
+    const box = $('recipeSearchBox');
+    if (box && document.activeElement !== box && box.value !== state.search) box.value = state.search;
+    const sel = $('recipeSortSelect');
+    if (sel) sel.value = recipeSort;
+  }
+
+  async function renderRecipesPage() {
+    const results = $('recipeResults');
+    if (!results) return;
+    renderChips();
+    syncControls();
+    try { await ensureIndex(); } catch (e) {
+      results.innerHTML = '<div class="empty-state"><div>Couldn\'t load the recipes.</div></div>';
+      return;
+    }
+    if (currentRoute.view !== 'recipes') return;   // navigated away while loading
+
+    const { rows, ready, almost, more } = suggestRecipes(index.recipes, state, recipeSort);
+    const countEl = $('recipeResultsCount');
+    if (countEl) {
+      const n = rows.length, all = index.recipes.length;
+      countEl.textContent = hasAny() ? `${n} of ${all} recipes` : `${all} recipes`;
+    }
+
+    // Browsing with no ingredients yet: every recipe is listed, with a nudge to say what you have
+    const ask = state.ingredients.length ? '' : `
+      <div class="recipe-ask">
+        <span>${msi('kitchen')} Tell me what's in your kitchen and I'll show what you can cook.</span>
+        <button id="recipeAskBtn" class="recipe-ask-btn" type="button">${msi('mic')} Tell me what you have</button>
+      </div>`;
+
+    if (!rows.length) {
+      results.innerHTML = ask + `
+        <div class="empty-state recipe-empty">
+          <div class="empty-state-icon">${msi('search_off')}</div>
+          <div>No recipes match${state.ingredients.length ? ' those ingredients and filters' : ' your search'}.</div>
+          <div class="recipe-empty-hint">Try fewer filters or more ingredients (say "drop vegan"), or clear the search.</div>
+        </div>`;
+    } else {
+      const listClass = viewMode === 'list' ? ' recipe-list' : '';
+      if (state.ingredients.length && recipeSort === 'best') {
+        // grouped by how close you are: cook now / almost / need more
+        results.innerHTML =
+          sectionHtml('Ready to cook', 'You have everything (salt, pepper, oil and water are assumed).', ready, 'ready', listClass) +
+          sectionHtml('Almost there', 'Just 1 or 2 ingredients away.', almost, 'almost', listClass) +
+          sectionHtml('Need more ingredients', 'These use some of what you have.', more, 'more', listClass);
+      } else {
+        const kindOf = row => !state.ingredients.length ? 'plain' : row.missing.length === 0 ? 'ready' : row.missing.length <= 2 ? 'almost' : 'more';
+        results.innerHTML = ask + `<div class="recipe-grid${listClass}" role="list">${rows.map(row => cardHtml(row, kindOf(row))).join('')}</div>`;
+      }
+    }
+    const askBtn = $('recipeAskBtn');
+    if (askBtn) askBtn.onclick = () => $('recipeBtn').click();
+  }
+
+  // ---- one recipe ----
+  async function renderRecipePage(id) {
+    const wrap = $('recipePage');
+    if (!wrap) return;
+    wrap.innerHTML = '<div class="view-panel"><div class="skeleton-detail"><div class="skeleton-line skeleton-line-title" style="width:50%;height:24px;"></div><div class="skeleton-line" style="width:80%;"></div></div></div>';
+    let recipe = null;
+    try { await ensureIndex(); recipe = await loadRecipe(id); } catch (e) { /* shown below */ }
+    if (currentRoute.view !== 'recipe' || currentRoute.id !== id) return;
+    if (!recipe) {
+      wrap.innerHTML = '<div class="view-panel"><div class="empty-state"><div>That recipe couldn\'t be found.</div></div></div>';
+      return;
+    }
+    document.title = `${recipe.name} – Akla`;
+
+    const terms = state.ingredients;
+    const match = matchRecipe(recipe, terms);
+    const stateOf = ing => match.have.includes(ing) ? 'have' : match.pantry.includes(ing) ? 'pantry' : 'missing';
+    const items = (recipe.ingredients || []).map((ing, i) => {
+      const label = escapeHtml((recipe.measures && recipe.measures[i]) || ing);
+      const st = terms.length ? stateOf(ing) : 'plain';
+      const icon = st === 'have' ? 'check_circle' : st === 'missing' ? 'radio_button_unchecked' : st === 'pantry' ? 'kitchen' : 'circle';
+      const note = st === 'pantry' ? '<span class="recipe-ing-note">pantry</span>' : st === 'missing' ? '<span class="recipe-ing-note">need</span>' : '';
+      return `<li class="recipe-ing is-${st}">${msi(icon)} <span>${label}</span> ${note}</li>`;
+    }).join('');
+    const summary = terms.length
+      ? (match.missing.length ? `You have ${match.have.length} of ${match.have.length + match.missing.length}. Missing: ${match.missing.map(escapeHtml).join(', ')}.`
+                             : 'You have everything for this one.')
+      : 'Tell me what you have and I\'ll show what\'s missing.';
+    const allergens = (recipe.allergens || []).map(a => `<span class="recipe-allergen">${msi('warning')} ${escapeHtml(a)}</span>`).join('');
+    const tags = (recipe.tags || []).map(t => `<span class="recipe-tag">${escapeHtml(t)}</span>`).join('');
+    const steps = (recipe.instructions || []).map(s => `<li>${escapeHtml(s)}</li>`).join('');
+
+    wrap.innerHTML = `
+      <div class="view-panel recipe-hero">
+        <h3 class="recipe-title">${msi('menu_book')} ${escapeHtml(recipe.name)}</h3>
+        <p class="recipe-desc">${escapeHtml(recipe.description || '')}</p>
+        <div class="recipe-meta">
+          <span>${msi('schedule')} Prep ${recipe.prep_minutes} min</span>
+          <span>${msi('skillet')} Cook ${recipe.cook_minutes} min</span>
+          <span>${msi('timer')} Total ${(recipe.prep_minutes || 0) + (recipe.cook_minutes || 0)} min</span>
+          <span>${msi('group')} ${recipe.servings} serving${recipe.servings !== 1 ? 's' : ''}</span>
+        </div>
+        <div class="recipe-card-tags">${tags}</div>
+        ${allergens ? `<div class="recipe-allergens"><span class="recipe-allergens-label">Contains:</span> ${allergens}</div>` : ''}
+      </div>
+      <div class="recipe-columns">
+        <div class="view-panel">
+          <h3>${msi('shopping_basket')} Ingredients</h3>
+          <p class="recipe-summary">${summary}</p>
+          <ul class="recipe-ingredients">${items}</ul>
+        </div>
+        <div class="view-panel">
+          <h3>${msi('format_list_numbered')} Method</h3>
+          <ol class="recipe-steps">${steps}</ol>
+        </div>
+      </div>`;
+  }
+
+  // ---- reading what you say ----
+  function refresh() {
+    if (currentRoute.view === 'recipes') renderRecipesPage();
+    else navigate('recipes');
+  }
+
+  // Returns false (nothing understood), true (applied) or 'cleared'
+  async function applyRequest(text, options = {}) {
+    await ensureIndex();
+    const spec = parseRecipeQuery(text, vocab);
+    const listening = () => panel && panel.isActive() ? ` · ${panel.hint}` : '';
+    const say = (message, summary = '') => { panel.setStatus(message + listening()); panel.setSummary(summary); };
+
+    if (spec.clear) {
+      state = emptyState();
+      save();
+      say('Cleared. Tell me what you have.');
+      refresh();
+      return 'cleared';
+    }
+
+    // "drop garlic", "drop vegan", "drop the time limit"
+    if (spec.removal) {
+      const rem = spec.removal, dropped = [], missing = [];
+      const dropFrom = (key, matches, label) => {
+        const before = state[key].length;
+        state[key] = state[key].filter(x => !matches(x));
+        if (state[key].length < before) { dropped.push(label); return true; }
+        return false;
+      };
+      rem.tags.forEach(t => { if (!dropFrom('tags', x => x.toLowerCase() === t.toLowerCase(), t)) missing.push(t); });
+      rem.allergens.forEach(a => { if (!dropFrom('allergens', x => x.toLowerCase() === a.toLowerCase(), `no ${a}`)) missing.push(a); });
+      if (rem.time) {
+        if (state.maxMinutes != null) { state.maxMinutes = null; dropped.push('time limit'); } else missing.push('time limit');
+      }
+      rem.texts.forEach(phrase => {
+        const hit = [
+          dropFrom('ingredients', x => voiceSameThing(phrase, x), phrase),
+          dropFrom('exclude', x => voiceSameThing(phrase, x), `no ${phrase}`),
+          dropFrom('tags', x => voiceSameThing(phrase, x), phrase),
+          dropFrom('allergens', x => voiceSameThing(phrase, x), `no ${phrase}`)
+        ].some(Boolean);
+        if (!hit) missing.push(phrase);
+      });
+      save();
+      refresh();
+      say(dropped.length ? `Dropped: ${[...new Set(dropped)].join(', ')}` : 'Nothing to drop for that.',
+          missing.length ? `Not in your list: ${missing.join(', ')}` : '');
+      if (rem.addText) return applyRequest(rem.addText, { additive: true });
+      return dropped.length > 0;
+    }
+
+    const understood = spec.ingredients.length || spec.tags.length || spec.allergens.length || spec.exclude.length || spec.maxMinutes != null;
+    if (!understood) {
+      say('I didn\'t catch any ingredients. Try "chicken, rice and garlic".',
+          spec.unknown.length ? `No recipe uses: ${spec.unknown.join(', ')}` : '');
+      return false;
+    }
+
+    // The first request of a session (or a typed one) starts fresh; "also ..." and later spoken ones add
+    const adding = options.additive || spec.additive;
+    if (!adding) state = emptyState();
+    const addAll = (key, values) => values.forEach(v => { if (!state[key].some(x => x.toLowerCase() === v.toLowerCase())) state[key].push(v); });
+    addAll('ingredients', spec.ingredients);
+    addAll('tags', spec.tags);
+    addAll('allergens', spec.allergens);
+    addAll('exclude', spec.exclude);
+    if (spec.maxMinutes != null) state.maxMinutes = spec.maxMinutes;
+    save();
+
+    const { ready, almost, more } = suggestRecipes(index.recipes, state);
+    const total = ready.length + almost.length + more.length;
+    const parts = [...spec.ingredients, ...spec.tags, ...spec.allergens.map(a => `no ${a}`), ...spec.exclude.map(e => `no ${e}`)];
+    if (spec.maxMinutes != null) parts.push(`under ${minutesText(spec.maxMinutes)}`);
+    say(`${adding ? 'Added' : 'Got it'}: ${parts.join(', ')}`,
+        [total ? `${total} recipe idea${total !== 1 ? 's' : ''}, ${ready.length} ready to cook` : 'No recipe matches yet',
+         spec.unknown.length ? `No recipe uses: ${spec.unknown.join(', ')}` : ''].filter(Boolean).join(' · '));
+    refresh();
+    return true;
+  }
+
+  // ---- wiring ----
+  window.renderRecipesPage = renderRecipesPage;
+  window.renderRecipePage = renderRecipePage;
+
+  const clearBtn = $('recipeClearBtn');
+  if (clearBtn) {
+    clearBtn.onclick = () => { state = emptyState(); save(); renderRecipesPage(); };
+  }
+
+  // Search text (recipe name / ingredient / tag) filters the list as you type
+  const searchBox = $('recipeSearchBox');
+  if (searchBox) {
+    searchBox.oninput = () => { state.search = searchBox.value.trim(); save(); renderRecipesPage(); };
+  }
+
+  const sortSelect = $('recipeSortSelect');
+  if (sortSelect) {
+    sortSelect.onchange = () => {
+      recipeSort = sortSelect.value;
+      try { sessionStorage.setItem(SORT_KEY, recipeSort); } catch (e) { /* not saved */ }
+      renderRecipesPage();
+    };
+  }
+
+  panel = createVoicePanel({
+    btn: 'recipeBtn', popover: 'recipePopover', mic: 'recipeMicBtn', form: 'recipeForm', input: 'recipeText',
+    status: 'recipeStatus', summary: 'recipeSummary', sound: 'recipeSoundBtn',
+    listeningHint: 'Listening… tell me your ingredients, then "done" or "stop" when you\'re finished.',
+    greetingFirst: 'Hi! Tell me which ingredients you have, and I\'ll suggest meals you can cook with them. You can also add things like vegan, no nuts, or under thirty minutes. When you\'re finished, just say "done" or "stop".',
+    greetingAgain: 'I\'m listening. Which ingredients do you have? Say "done" when you\'re finished.',
+    greetedKey: 'akla_recipe_greeted',
+    onRequest: applyRequest
+  });
+})();

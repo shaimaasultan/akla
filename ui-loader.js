@@ -43,6 +43,15 @@ async function loadDish(dishId) {
   return loadJSON(`${ROOT}/dishes/${dishId}.json`);
 }
 
+// Recipes: the index (everything needed for matching) and one recipe's own file (steps, measures)
+async function loadRecipeIndex() {
+  return loadJSON(`${ROOT}/recipes/global-recipes.json`);
+}
+
+async function loadRecipe(recipeId) {
+  return loadJSON(`${ROOT}/recipes/${recipeId}.json`);
+}
+
 // Load restaurant details
 async function loadRestaurant(placeId) {
   return loadJSON(`${ROOT}/restaurants/${placeId}.json`);

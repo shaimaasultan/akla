@@ -1,0 +1,53 @@
+{
+  "recipe_id": "recipe_003",
+  "name": "Shakshuka",
+  "description": "Eggs poached in a spiced tomato and pepper sauce, ideal with bread for scooping.",
+  "ingredients": [
+    "eggs",
+    "tomatoes",
+    "onion",
+    "red bell pepper",
+    "garlic",
+    "cumin",
+    "paprika",
+    "feta cheese",
+    "parsley",
+    "olive oil",
+    "salt"
+  ],
+  "measures": [
+    "6 eggs",
+    "4 ripe tomatoes, chopped",
+    "1 onion, diced",
+    "1 red bell pepper, diced",
+    "3 cloves garlic, minced",
+    "1 tsp ground cumin",
+    "1 tsp paprika",
+    "60 g feta, crumbled",
+    "A handful of parsley",
+    "2 tbsp olive oil",
+    "Salt, to taste"
+  ],
+  "allergens": [
+    "dairy",
+    "eggs"
+  ],
+  "tags": [
+    "breakfast",
+    "gluten-free",
+    "middle-eastern",
+    "spicy",
+    "vegetarian"
+  ],
+  "prep_minutes": 10,
+  "cook_minutes": 25,
+  "servings": 3,
+  "instructions": [
+    "Warm the olive oil in a wide pan and soften the onion and pepper for 6 minutes.",
+    "Stir in the garlic, cumin and paprika and cook for 1 minute.",
+    "Add the tomatoes and salt, then simmer for 10 minutes until thick and saucy.",
+    "Make six small wells in the sauce and crack an egg into each. Cover and cook for 5 to 7 minutes until the whites are set.",
+    "Top with feta and parsley and serve straight from the pan."
+  ],
+  "collected_at": "2026-09-21T00:00:00Z"
+}

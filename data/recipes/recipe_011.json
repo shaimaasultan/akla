@@ -1,0 +1,50 @@
+{
+  "recipe_id": "recipe_011",
+  "name": "Thai Basil Chicken",
+  "description": "Fiery, savoury stir-fried chicken with garlic, chili and plenty of basil.",
+  "ingredients": [
+    "chicken thighs",
+    "thai basil",
+    "garlic",
+    "red chili",
+    "soy sauce",
+    "fish sauce",
+    "sugar",
+    "jasmine rice",
+    "vegetable oil"
+  ],
+  "measures": [
+    "450 g minced or finely chopped chicken thighs",
+    "1 large handful Thai basil leaves",
+    "5 cloves garlic",
+    "2 red chilies",
+    "1 tbsp soy sauce",
+    "1 tbsp fish sauce",
+    "1 tsp sugar",
+    "1.5 cups jasmine rice",
+    "2 tbsp vegetable oil"
+  ],
+  "allergens": [
+    "gluten",
+    "soy",
+    "fish"
+  ],
+  "tags": [
+    "dinner",
+    "high-protein",
+    "quick",
+    "spicy",
+    "thai"
+  ],
+  "prep_minutes": 10,
+  "cook_minutes": 10,
+  "servings": 3,
+  "instructions": [
+    "Cook the rice according to the packet.",
+    "Pound or chop the garlic and chilies into a rough paste.",
+    "Heat the oil in a wok until smoking, add the paste for 15 seconds, then the chicken. Stir-fry over high heat for 4 to 5 minutes.",
+    "Add the soy sauce, fish sauce and sugar and toss for 1 minute.",
+    "Turn off the heat, stir through the basil until wilted, and serve over rice."
+  ],
+  "collected_at": "2026-09-21T00:00:00Z"
+}

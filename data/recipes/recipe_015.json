@@ -1,0 +1,51 @@
+{
+  "recipe_id": "recipe_015",
+  "name": "Beef and Broccoli",
+  "description": "Tender slices of beef and crisp broccoli in a glossy soy-ginger sauce.",
+  "ingredients": [
+    "beef sirloin",
+    "broccoli",
+    "soy sauce",
+    "garlic",
+    "ginger",
+    "cornstarch",
+    "brown sugar",
+    "sesame oil",
+    "vegetable oil",
+    "jasmine rice"
+  ],
+  "measures": [
+    "400 g beef sirloin, thinly sliced",
+    "1 large head broccoli, in florets",
+    "1/4 cup soy sauce",
+    "3 cloves garlic, minced",
+    "1 tbsp grated ginger",
+    "1 tbsp cornstarch",
+    "1 tbsp brown sugar",
+    "1 tsp sesame oil",
+    "2 tbsp vegetable oil",
+    "1.5 cups jasmine rice"
+  ],
+  "allergens": [
+    "gluten",
+    "soy",
+    "sesame"
+  ],
+  "tags": [
+    "asian",
+    "dinner",
+    "high-protein",
+    "quick"
+  ],
+  "prep_minutes": 15,
+  "cook_minutes": 12,
+  "servings": 3,
+  "instructions": [
+    "Cook the rice according to the packet.",
+    "Toss the beef with the cornstarch. Mix the soy sauce, brown sugar, garlic, ginger and sesame oil in a small bowl.",
+    "Sear the beef in hot oil for 2 minutes and remove it.",
+    "Stir-fry the broccoli with a splash of water for 3 minutes until bright green and just tender.",
+    "Return the beef, pour in the sauce and cook for 1 minute until glossy. Serve over rice."
+  ],
+  "collected_at": "2026-09-21T00:00:00Z"
+}

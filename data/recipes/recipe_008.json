@@ -1,0 +1,47 @@
+{
+  "recipe_id": "recipe_008",
+  "name": "Greek Salad",
+  "description": "Crunchy cucumber and tomato with olives and feta, dressed simply with olive oil and lemon.",
+  "ingredients": [
+    "cucumber",
+    "tomatoes",
+    "red onion",
+    "feta cheese",
+    "kalamata olives",
+    "oregano",
+    "lemon",
+    "olive oil",
+    "salt"
+  ],
+  "measures": [
+    "1 cucumber, chopped",
+    "3 tomatoes, cut in wedges",
+    "1/2 red onion, thinly sliced",
+    "100 g feta, in a block or crumbled",
+    "1/2 cup kalamata olives",
+    "1 tsp dried oregano",
+    "1/2 lemon, juiced",
+    "3 tbsp olive oil",
+    "Salt, to taste"
+  ],
+  "allergens": [
+    "dairy"
+  ],
+  "tags": [
+    "gluten-free",
+    "healthy",
+    "lunch",
+    "mediterranean",
+    "quick",
+    "vegetarian"
+  ],
+  "prep_minutes": 10,
+  "cook_minutes": 0,
+  "servings": 2,
+  "instructions": [
+    "Combine the cucumber, tomatoes, red onion and olives in a bowl.",
+    "Whisk the olive oil, lemon juice, oregano and a pinch of salt and pour it over.",
+    "Toss gently, then top with the feta and a little more oregano."
+  ],
+  "collected_at": "2026-09-21T00:00:00Z"
+}

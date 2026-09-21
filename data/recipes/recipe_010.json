@@ -1,0 +1,43 @@
+{
+  "recipe_id": "recipe_010",
+  "name": "Avocado Toast with Egg",
+  "description": "Creamy avocado on crisp toast, topped with a runny fried egg.",
+  "ingredients": [
+    "bread",
+    "avocado",
+    "eggs",
+    "lemon",
+    "chili flakes",
+    "olive oil",
+    "salt"
+  ],
+  "measures": [
+    "2 slices bread",
+    "1 ripe avocado",
+    "2 eggs",
+    "1/2 lemon, juiced",
+    "A pinch of chili flakes",
+    "1 tsp olive oil",
+    "Salt, to taste"
+  ],
+  "allergens": [
+    "gluten",
+    "eggs"
+  ],
+  "tags": [
+    "breakfast",
+    "healthy",
+    "quick",
+    "vegetarian"
+  ],
+  "prep_minutes": 5,
+  "cook_minutes": 5,
+  "servings": 1,
+  "instructions": [
+    "Toast the bread.",
+    "Mash the avocado with lemon juice and a pinch of salt.",
+    "Fry the eggs in the olive oil until the whites are set and the yolks still runny.",
+    "Spread the avocado on the toast, top with the eggs and finish with chili flakes."
+  ],
+  "collected_at": "2026-09-21T00:00:00Z"
+}

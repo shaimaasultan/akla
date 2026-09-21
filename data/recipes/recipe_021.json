@@ -1,0 +1,43 @@
+{
+  "recipe_id": "recipe_021",
+  "name": "Banana Almond Smoothie",
+  "description": "A thick, creamy smoothie with oats and almond butter that keeps you full.",
+  "ingredients": [
+    "banana",
+    "almond butter",
+    "milk",
+    "rolled oats",
+    "honey",
+    "cinnamon"
+  ],
+  "measures": [
+    "1 ripe banana",
+    "1 tbsp almond butter",
+    "1 cup milk",
+    "2 tbsp rolled oats",
+    "1 tsp honey",
+    "A pinch of cinnamon"
+  ],
+  "allergens": [
+    "gluten",
+    "dairy",
+    "tree nuts"
+  ],
+  "tags": [
+    "breakfast",
+    "healthy",
+    "quick",
+    "snacks",
+    "sweet",
+    "vegetarian"
+  ],
+  "prep_minutes": 5,
+  "cook_minutes": 0,
+  "servings": 1,
+  "instructions": [
+    "Put the banana, almond butter, milk, oats, honey and cinnamon in a blender.",
+    "Blend for 1 minute until completely smooth.",
+    "Pour into a glass and drink right away."
+  ],
+  "collected_at": "2026-09-21T00:00:00Z"
+}

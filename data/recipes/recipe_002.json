@@ -1,0 +1,45 @@
+{
+  "recipe_id": "recipe_002",
+  "name": "Spaghetti Aglio e Olio",
+  "description": "Garlic, olive oil and chili: the simplest pasta there is, ready in the time it takes to boil the water.",
+  "ingredients": [
+    "spaghetti",
+    "garlic",
+    "olive oil",
+    "chili flakes",
+    "parsley",
+    "lemon",
+    "salt"
+  ],
+  "measures": [
+    "200 g spaghetti",
+    "5 cloves garlic, thinly sliced",
+    "1/3 cup olive oil",
+    "1/2 tsp chili flakes",
+    "2 tbsp chopped parsley",
+    "1/2 lemon, juiced",
+    "Salt, to taste"
+  ],
+  "allergens": [
+    "gluten"
+  ],
+  "tags": [
+    "dinner",
+    "healthy",
+    "italian",
+    "quick",
+    "vegan",
+    "vegetarian"
+  ],
+  "prep_minutes": 5,
+  "cook_minutes": 15,
+  "servings": 2,
+  "instructions": [
+    "Boil the spaghetti in well-salted water until al dente. Keep a cup of the pasta water, then drain.",
+    "Meanwhile warm the olive oil over low heat and cook the garlic slowly for 2 to 3 minutes until just pale gold. Do not let it brown.",
+    "Stir in the chili flakes, then add the spaghetti and a splash of pasta water.",
+    "Toss over the heat for a minute until the sauce clings to the pasta.",
+    "Finish with parsley and a squeeze of lemon."
+  ],
+  "collected_at": "2026-09-21T00:00:00Z"
+}

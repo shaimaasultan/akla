@@ -6,6 +6,7 @@
   "scripts": {
     "admin": "node admin/server.js",
     "auto-tag": "node autoTagDishs/autoTagDishes.js",
+    "rebuild-recipes": "node admin/lib/rebuildRecipeIndex.js",
     "validate": "node -c autoTagDishs/autoTagDishes.js && echo 'Syntax OK'"
   },
   "keywords": [

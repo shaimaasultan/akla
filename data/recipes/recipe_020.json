@@ -1,0 +1,44 @@
+{
+  "recipe_id": "recipe_020",
+  "name": "Tuna Salad Sandwich",
+  "description": "A creamy, lemony tuna filling with crunchy celery between slices of bread.",
+  "ingredients": [
+    "canned tuna",
+    "mayonnaise",
+    "celery",
+    "red onion",
+    "lemon",
+    "bread",
+    "lettuce",
+    "black pepper"
+  ],
+  "measures": [
+    "2 cans (150 g each) tuna, drained",
+    "3 tbsp mayonnaise",
+    "1 stalk celery, finely diced",
+    "2 tbsp finely diced red onion",
+    "1/2 lemon, juiced",
+    "4 slices bread",
+    "2 lettuce leaves",
+    "Black pepper, to taste"
+  ],
+  "allergens": [
+    "gluten",
+    "eggs",
+    "fish"
+  ],
+  "tags": [
+    "high-protein",
+    "lunch",
+    "quick"
+  ],
+  "prep_minutes": 10,
+  "cook_minutes": 0,
+  "servings": 2,
+  "instructions": [
+    "Mix the tuna, mayonnaise, celery, red onion and lemon juice in a bowl and season with pepper.",
+    "Toast the bread if you like.",
+    "Pile the tuna onto two slices, top with lettuce and close the sandwiches."
+  ],
+  "collected_at": "2026-09-21T00:00:00Z"
+}

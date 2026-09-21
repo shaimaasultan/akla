@@ -1,0 +1,53 @@
+{
+  "recipe_id": "recipe_007",
+  "name": "Tofu and Vegetable Stir-Fry",
+  "description": "Crisp tofu and colourful vegetables in a garlicky ginger sauce.",
+  "ingredients": [
+    "firm tofu",
+    "broccoli",
+    "red bell pepper",
+    "carrot",
+    "garlic",
+    "ginger",
+    "soy sauce",
+    "sesame oil",
+    "vegetable oil",
+    "jasmine rice"
+  ],
+  "measures": [
+    "400 g firm tofu, pressed and cubed",
+    "1 head broccoli, in florets",
+    "1 red bell pepper, sliced",
+    "1 carrot, sliced thin",
+    "3 cloves garlic, minced",
+    "1 tbsp grated ginger",
+    "3 tbsp soy sauce",
+    "1 tsp sesame oil",
+    "2 tbsp vegetable oil",
+    "1.5 cups jasmine rice"
+  ],
+  "allergens": [
+    "gluten",
+    "soy",
+    "sesame"
+  ],
+  "tags": [
+    "asian",
+    "dinner",
+    "healthy",
+    "quick",
+    "vegan",
+    "vegetarian"
+  ],
+  "prep_minutes": 15,
+  "cook_minutes": 15,
+  "servings": 3,
+  "instructions": [
+    "Cook the rice according to the packet.",
+    "Fry the tofu in 1 tbsp of the vegetable oil until golden on all sides, about 8 minutes. Set aside.",
+    "Heat the remaining oil and stir-fry the broccoli, carrot and pepper for 4 minutes.",
+    "Add the garlic and ginger for 30 seconds, then return the tofu with the soy sauce and sesame oil.",
+    "Toss for 1 minute and serve over the rice."
+  ],
+  "collected_at": "2026-09-21T00:00:00Z"
+}

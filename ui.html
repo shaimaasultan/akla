@@ -8,11 +8,11 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..24,400,0..1,0" rel="stylesheet">
-  <link rel="stylesheet" href="./css/ui-modern.css?v=2026-09-tools26">
+  <link rel="stylesheet" href="./css/ui-modern.css?v=2026-09-tools29">
   <link rel="icon" type="image/svg+xml" href="./images/favicon.svg">
   <!-- Applies the saved theme + accent before the first paint (no light flash for dark-mode
        users) and defines tuneAccent(), which keeps accent colours readable in both themes -->
-  <script src="./ui-theme.js?v=2026-09-tools26"></script>
+  <script src="./ui-theme.js?v=2026-09-tools29"></script>
 </head>
 <body>
 
@@ -26,6 +26,7 @@
   <div id="headerActions">
     <button id="favoritesOnlyBtn" class="header-action-btn" type="button" aria-label="Show favorites only" title="Show favorites only"><span class="msi" aria-hidden="true">favorite</span><span class="hdr-label"> Favorites </span><span class="hdr-count is-zero">0</span></button>
     <button id="voiceBtn" class="header-icon-btn voice-btn" type="button" aria-haspopup="dialog" aria-controls="voicePopover" aria-expanded="false" aria-label="Say what you want" title="Say what you want"><span class="msi" aria-hidden="true">chef_hat</span></button>
+    <button id="recipeBtn" class="header-icon-btn voice-btn recipe-btn" type="button" aria-haspopup="dialog" aria-controls="recipePopover" aria-expanded="false" aria-label="Suggest recipes from my ingredients" title="Suggest recipes from my ingredients"><span class="msi" aria-hidden="true">skillet</span></button>
     <button id="appearanceBtn" class="header-icon-btn" type="button" aria-haspopup="dialog" aria-controls="appearancePopover" aria-label="Appearance settings"><span class="msi" aria-hidden="true">palette</span></button>
     <button id="darkModeBtn" class="header-action-btn" type="button" aria-label="Toggle dark mode" title="Toggle dark mode"><span class="msi" aria-hidden="true">dark_mode</span><span class="hdr-label"> Dark</span></button>
 
@@ -47,6 +48,24 @@
       <div class="voice-hint">The mic stays on until you say "done" or "stop". Each request builds on the last. Say "drop hummus" to remove just one filter, or "reset" to clear everything.</div>
     </div>
 
+    <!-- Recipe panel: say (or type) the ingredients you have; ui-recipes.js suggests what to cook -->
+    <div id="recipePopover" class="appearance-popover voice-popover" role="dialog" aria-label="Suggest recipes from my ingredients" hidden>
+      <div class="voice-head">
+        <div class="appearance-popover-title">What's in your kitchen?</div>
+        <button id="recipeSoundBtn" class="voice-sound" type="button" aria-pressed="false"></button>
+      </div>
+      <div class="voice-row">
+        <button id="recipeMicBtn" class="voice-mic" type="button" aria-pressed="false" aria-label="Start or stop listening"><span class="msi" aria-hidden="true">mic</span></button>
+        <div id="recipeStatus" class="voice-status" role="status" aria-live="polite">Tap the mic and tell me the ingredients you have.</div>
+      </div>
+      <form id="recipeForm" class="voice-form" autocomplete="off">
+        <input id="recipeText" type="text" placeholder="e.g. chicken, rice and garlic" aria-label="Your ingredients">
+        <button id="recipeApplyBtn" type="submit" class="voice-apply">Find</button>
+      </form>
+      <div id="recipeSummary" class="voice-summary"></div>
+      <div class="voice-hint">The mic stays on until you say "done" or "stop". Say "also tomatoes" to add more, "drop garlic" to remove one, or "reset" to start over. You can add "vegan", "no nuts" or "under 30 minutes" too.</div>
+    </div>
+
     <div id="appearancePopover" class="appearance-popover" role="dialog" aria-label="Appearance" hidden>
       <div class="appearance-popover-title">Mode</div>
       <div id="modeSegmented" class="mode-segmented" role="group" aria-label="Light or dark mode">
@@ -62,6 +81,7 @@
 <!-- Main navigation: each tab is its own full-width view (hash routes: #/dishes, #/restaurants, #/search) -->
 <nav id="mainNav" aria-label="Main navigation">
   <a class="nav-tab active" href="#/dishes" data-route="dishes"><span class="msi" aria-hidden="true">restaurant</span> Dishes</a>
+  <a class="nav-tab" href="#/recipes" data-route="recipes"><span class="msi" aria-hidden="true">menu_book</span> Recipes</a>
   <a class="nav-tab" href="#/restaurants" data-route="restaurants"><span class="msi" aria-hidden="true">storefront</span> Restaurants</a>
   <a class="nav-tab" href="#/search" data-route="search"><span class="msi" aria-hidden="true">search</span> Search<span class="nav-extra"> &amp; Filter</span></a>
   <!-- On wide screens the price/calorie sliders are moved in here (see placeFilterSliders() in ui-render.js) -->
@@ -208,6 +228,37 @@
     <div id="restaurantPage"></div>
   </section>
 
+  <!-- RECIPE IDEAS: meals you can cook with the ingredients you told the recipe button (ui-recipes.js) -->
+  <section id="view-recipes" class="view" aria-label="Recipe ideas" hidden>
+    <div class="view-panel">
+      <div class="panel-head">
+        <h3><span class="msi" aria-hidden="true">menu_book</span> Recipe ideas</h3>
+        <div class="panel-head-slot" id="recipeChips"></div>
+      </div>
+      <input id="recipeSearchBox" type="search" placeholder="Search recipes by name or ingredient..." aria-label="Search recipes by name or ingredient" autocomplete="off">
+      <div id="recipeControls">
+        <span id="recipeResultsCount"></span>
+        <!-- the shared List/Grid toggle is moved in here on this view (placeViewControls()) -->
+        <div id="recipeToolsSlot" class="results-tools">
+          <select id="recipeSortSelect" aria-label="Sort recipes">
+            <option value="best">Sort: Best match</option>
+            <option value="name">Sort: Name (A-Z)</option>
+            <option value="time">Sort: Quickest first</option>
+            <option value="servings">Sort: Most servings</option>
+          </select>
+          <button id="recipeClearBtn" class="search-clear-btn" type="button"><span class="msi" aria-hidden="true">close</span> Clear Filters</button>
+        </div>
+      </div>
+      <div id="recipeResults"></div>
+    </div>
+  </section>
+
+  <!-- RECIPE: one recipe (ingredients you have / need, and the method) -->
+  <section id="view-recipe" class="view" aria-label="Recipe" hidden>
+    <button class="back-btn" type="button" data-back="recipes"><span class="msi" aria-hidden="true">arrow_back</span> Back</button>
+    <div id="recipePage"></div>
+  </section>
+
   <!-- DISH: full dish page (details + where to eat) -->
   <section id="view-dish" class="view" aria-label="Dish" hidden>
     <button class="back-btn" type="button" data-back="dishes"><span class="msi" aria-hidden="true">arrow_back</span> Back</button>
@@ -224,11 +275,12 @@
   </section>
 </main>
 
-<script src="config.js?v=2026-09-tools26"></script>
-<script src="ui-loader.js?v=2026-09-tools26"></script>
-<script src="ui-controller.js?v=2026-09-tools26"></script>
-<script src="ui-render.js?v=2026-09-tools26"></script>
-<script src="ui-voice.js?v=2026-09-tools26"></script>
+<script src="config.js?v=2026-09-tools29"></script>
+<script src="ui-loader.js?v=2026-09-tools29"></script>
+<script src="ui-controller.js?v=2026-09-tools29"></script>
+<script src="ui-render.js?v=2026-09-tools29"></script>
+<script src="ui-voice.js?v=2026-09-tools29"></script>
+<script src="ui-recipes.js?v=2026-09-tools29"></script>
 
 <script>
   document.getElementById("refreshBtn").onclick = async () => {

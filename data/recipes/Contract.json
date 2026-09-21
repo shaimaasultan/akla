@@ -1,0 +1,27 @@
+{
+  "recipe_id": "string (recipe_001, recipe_002, ...)",
+  "name": "string",
+  "description": "string | null",
+  "ingredients": [
+    "string (a plain ingredient name used for matching, e.g. 'chicken breast')"
+  ],
+  "measures": [
+    "string (same order as ingredients, shown on the recipe page, e.g. '300 g chicken breast, diced')"
+  ],
+  "allergens": [
+    "string (gluten, dairy, eggs, soy, fish, shellfish, sesame, tree nuts, peanuts)"
+  ],
+  "tags": [
+    "dinner",
+    "vegan",
+    "spicy",
+    "quick"
+  ],
+  "prep_minutes": "number",
+  "cook_minutes": "number",
+  "servings": "number",
+  "instructions": [
+    "string (one step each)"
+  ],
+  "collected_at": "ISO-8601 timestamp"
+}

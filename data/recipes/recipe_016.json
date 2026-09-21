@@ -1,0 +1,50 @@
+{
+  "recipe_id": "recipe_016",
+  "name": "Creamy Mushroom Pasta",
+  "description": "Golden mushrooms and garlic in a silky parmesan cream sauce.",
+  "ingredients": [
+    "penne",
+    "mushrooms",
+    "garlic",
+    "cream",
+    "parmesan",
+    "butter",
+    "onion",
+    "parsley",
+    "salt",
+    "black pepper"
+  ],
+  "measures": [
+    "250 g penne",
+    "300 g mushrooms, sliced",
+    "3 cloves garlic, minced",
+    "3/4 cup cream",
+    "1/2 cup grated parmesan",
+    "2 tbsp butter",
+    "1 small onion, diced",
+    "2 tbsp chopped parsley",
+    "Salt, to taste",
+    "Black pepper, to taste"
+  ],
+  "allergens": [
+    "gluten",
+    "dairy"
+  ],
+  "tags": [
+    "dinner",
+    "italian",
+    "quick",
+    "vegetarian"
+  ],
+  "prep_minutes": 10,
+  "cook_minutes": 20,
+  "servings": 3,
+  "instructions": [
+    "Boil the penne in salted water until al dente and drain, keeping a little of the water.",
+    "Cook the mushrooms in the butter over high heat for 6 minutes until golden, then add the onion and garlic for 2 minutes.",
+    "Pour in the cream and simmer for 3 minutes.",
+    "Add the pasta and parmesan with a splash of pasta water and toss until glossy.",
+    "Season and finish with parsley."
+  ],
+  "collected_at": "2026-09-21T00:00:00Z"
+}

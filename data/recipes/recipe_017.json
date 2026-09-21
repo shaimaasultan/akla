@@ -1,0 +1,47 @@
+{
+  "recipe_id": "recipe_017",
+  "name": "Classic Hummus",
+  "description": "Smooth, lemony chickpea dip with tahini and garlic.",
+  "ingredients": [
+    "chickpeas",
+    "tahini",
+    "lemon",
+    "garlic",
+    "olive oil",
+    "cumin",
+    "water",
+    "salt"
+  ],
+  "measures": [
+    "1 can (400 g) chickpeas, drained",
+    "1/4 cup tahini",
+    "1 lemon, juiced",
+    "1 clove garlic",
+    "2 tbsp olive oil, plus more to serve",
+    "1/2 tsp ground cumin",
+    "2 to 3 tbsp cold water",
+    "Salt, to taste"
+  ],
+  "allergens": [
+    "sesame"
+  ],
+  "tags": [
+    "gluten-free",
+    "healthy",
+    "middle-eastern",
+    "quick",
+    "snacks",
+    "vegan",
+    "vegetarian"
+  ],
+  "prep_minutes": 10,
+  "cook_minutes": 0,
+  "servings": 6,
+  "instructions": [
+    "Blend the tahini and lemon juice for 1 minute until pale and creamy.",
+    "Add the garlic, olive oil, cumin and salt and blend again.",
+    "Add the chickpeas and blend for 2 to 3 minutes, adding cold water until very smooth.",
+    "Serve drizzled with olive oil."
+  ],
+  "collected_at": "2026-09-21T00:00:00Z"
+}

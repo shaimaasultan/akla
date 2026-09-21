@@ -43,6 +43,7 @@ const VOICE_TAG_SYNONYMS = {
   dessert: 'sweet', desserts: 'sweet', sweets: 'sweet',
   morning: 'breakfast', brunch: 'breakfast',
   crispy: 'fried',
+  fast: 'quick', speedy: 'quick', easy: 'quick',
   drink: 'drinks', beverage: 'drinks', beverages: 'drinks',
   arabic: 'middle-eastern', arab: 'middle-eastern', lebanese: 'middle-eastern', turkish: 'middle-eastern',
   sushi: 'japanese', ramen: 'japanese', pho: 'vietnamese'
@@ -276,6 +277,7 @@ function parseVoiceQuery(rawText, vocab) {
   }
 
   // --- whatever is left: a dish / ingredient word for the search box, the rest is reported ---
+  spec.rest = s.replace(/\s+/g, ' ').trim();      // the text nothing above recognised (the recipe finder reads ingredients from it)
   const leftover = s.split(' ')
     .map(w => w.replace(/^\$|[^a-z0-9$]/g, ''))
     .filter(w => w.length > 1 && !VOICE_STOPWORDS.has(w) && !NEGATION.has(w) && !/^\d+$/.test(w));
@@ -347,7 +349,7 @@ function parseVoiceRemoval(rawText, vocab) {
   const m = normalised.match(lead);
   if (!m) return null;
 
-  const rem = { price: false, calories: false, favorites: false, sort: false, restaurant: false, search: false,
+  const rem = { price: false, calories: false, favorites: false, sort: false, restaurant: false, search: false, time: false,
                 tags: [], allergens: [], exclude: [], texts: [], addText: null };
   let r = ' ' + m[1].trim() + ' ';
 
@@ -359,6 +361,7 @@ function parseVoiceRemoval(rawText, vocab) {
   const limit = '(?: (?:limit|filter|cap|slider|setting))?';
   take(new RegExp(`\\b(?:max(?:imum)? )?(?:prices?|budget|costs?|dollars?)${limit}\\b`), () => { rem.price = true; });
   take(new RegExp(`\\b(?:max(?:imum)? )?(?:calories|calorie|kcal|cals?)${limit}\\b`), () => { rem.calories = true; });
+  take(/\b(?:time|minutes|duration)(?: (?:limit|filter|cap))?\b/, () => { rem.time = true; });
   take(/\bfavou?rites?(?: only)?\b/, () => { rem.favorites = true; });
   take(/\b(?:sort(?:ing|ed)?|order(?:ing)?)\b/, () => { rem.sort = true; });
   take(/\bsearch(?: (?:text|box|term|word|words))?\b/, () => { rem.search = true; });
@@ -401,7 +404,7 @@ function parseVoiceRemoval(rawText, vocab) {
     if (allergen && !rem.allergens.includes(allergen)) rem.allergens.push(allergen);
     if (!tag && !allergen) rem.texts.push(phrase);
   });
-  const nothing = !(rem.price || rem.calories || rem.favorites || rem.sort || rem.restaurant || rem.search ||
+  const nothing = !(rem.price || rem.calories || rem.favorites || rem.sort || rem.restaurant || rem.search || rem.time ||
     rem.tags.length || rem.allergens.length || rem.texts.length || rem.addText);
   return nothing ? null : rem;
 }
@@ -420,37 +423,55 @@ function splitVoiceStop(text) {
 }
 
 if (typeof module !== 'undefined' && module.exports) {
-  module.exports = { parseVoiceQuery, parseVoiceRemoval, buildVoiceVocab, voiceNormalise, splitVoiceStop, voiceLooseKey };
+  module.exports = { parseVoiceQuery, parseVoiceRemoval, buildVoiceVocab, voiceNormalise, splitVoiceStop, voiceLooseKey,
+                     voiceSingular, voiceSameThing, voiceEscapeRegExp };
 }
 
 // ============================================================
 // 2. UI (browser only)
 // ============================================================
-if (typeof document !== 'undefined') (function voiceUi() {
+// Is the spoken phrase the same thing as this applied value? (exact, contained, or spelled differently)
+function voiceSameThing(phrase, value) {
+  const p = String(phrase || '').toLowerCase().trim(), v = String(value || '').toLowerCase().trim();
+  if (!p || !v) return false;
+  if (v === p || v === voiceSingular(p) || voiceSingular(v) === p) return true;
+  // whole-word match, singular or plural ("onions" also matches "green onion" and "red onions")
+  if (new RegExp(`\\b${voiceEscapeRegExp(voiceSingular(p))}s?\\b`).test(v)) return true;
+  return p.length >= 4 && voiceLooseKey(p) === voiceLooseKey(v);
+}
+
+const VOICE_SOUND_KEY = 'akla_voice_sound';
+const voicePanels = [];          // every voice panel on the page (only one is open at a time)
+
+// ---- Shared by the chef-hat (dishes) and the recipe button: a panel with a microphone session,
+// a spoken welcome, a sound on/off button, typing, and "done" / "stop" ----
+function createVoicePanel(cfg) {
   const SpeechRecognitionCtor = window.SpeechRecognition || window.webkitSpeechRecognition;
   const $ = id => document.getElementById(id);
 
-  const btn = $('voiceBtn');
-  const popover = $('voicePopover');
-  const micBtn = $('voiceMicBtn');
-  const form = $('voiceForm');
-  const input = $('voiceText');
-  const statusEl = $('voiceStatus');
-  const summaryEl = $('voiceSummary');
-  if (!btn || !popover || !form || !input) return;
+  // cfg: element ids (btn, popover, mic, form, input, status, summary, sound), the listening hint,
+  // the first/repeat greetings, and onRequest(text, { additive }) -> false | true | 'cleared'
+  const btn = $(cfg.btn);
+  const popover = $(cfg.popover);
+  const micBtn = $(cfg.mic);
+  const form = $(cfg.form);
+  const input = $(cfg.input);
+  const statusEl = $(cfg.status);
+  const summaryEl = $(cfg.summary);
+  if (!btn || !popover || !form || !input) return null;
 
-  const LISTENING_HINT = 'Listening… say what you want, then "done" or "stop" when you\'re finished.';
+  const LISTENING_HINT = cfg.listeningHint;
   const IDLE_LIMIT_MS = 90 * 1000;      // the mic switches itself off after this long without speech
 
-  // The mic stays on for a whole session (several requests in a row) until "that's it",
-  // the mic/chef-hat button, closing the panel, or a long silence.
+  // The mic stays on for a whole session (several requests in a row) until "done" / "stop",
+  // the mic button, closing the panel, or a long silence.
   // A spoken welcome plays first (the mic starts only after it, so it can't hear itself)
-  const GREETING_FIRST = 'Welcome to Akla! Tell me what you\'d like to eat, and any preferences, like your diet, budget or allergies. When you\'re finished, just say "done" or "stop".';
-  const GREETING_AGAIN = 'I\'m listening. What would you like? Say "done" when you\'re finished.';
+  const GREETING_FIRST = cfg.greetingFirst;
+  const GREETING_AGAIN = cfg.greetingAgain;
+  const GREETED_KEY = cfg.greetedKey;
   const synth = window.speechSynthesis || null;
-  const SOUND_KEY = 'akla_voice_sound';
-  let soundOn = true;
-  try { soundOn = localStorage.getItem(SOUND_KEY) !== 'off'; } catch (e) { /* storage unavailable: keep the default */ }
+  // the spoken-welcome on/off choice is shared by every voice panel
+  const soundEnabled = () => { try { return localStorage.getItem(VOICE_SOUND_KEY) !== 'off'; } catch (e) { return true; } };
   let sessionId = 0;              // late callbacks from an older session must not start a new run
   let skipGreeting = null;        // set while the greeting is playing: ends it early
 
@@ -472,6 +493,8 @@ if (typeof document !== 'undefined') (function voiceUi() {
   function openPopover() {
     const appearance = $('appearancePopover');
     if (appearance && !appearance.hidden) { appearance.hidden = true; $('appearanceBtn')?.classList.remove('active'); }
+    voicePanels.forEach(p => { if (p !== api) p.close(); });    // only one voice panel open at a time
+    renderSoundBtn();
     popover.hidden = false;
     btn.classList.add('active');
     btn.setAttribute('aria-expanded', 'true');
@@ -529,10 +552,10 @@ if (typeof document !== 'undefined') (function voiceUi() {
     };
 
     let greeted = false;
-    try { greeted = sessionStorage.getItem('akla_voice_greeted') === '1'; } catch (e) { /* ignore */ }
+    try { greeted = sessionStorage.getItem(GREETED_KEY) === '1'; } catch (e) { /* ignore */ }
     const text = greeted ? GREETING_AGAIN : GREETING_FIRST;
 
-    if (!soundOn || !synth || typeof SpeechSynthesisUtterance === 'undefined') { beginListening(); return; }
+    if (!soundEnabled() || !synth || typeof SpeechSynthesisUtterance === 'undefined') { beginListening(); return; }
 
     setListeningUi(false);
     setStatus(text);
@@ -561,7 +584,7 @@ if (typeof document !== 'undefined') (function voiceUi() {
     skipGreeting = () => { if (id === sessionId) { synth.cancel(); finish(); } };
 
     try {
-      sessionStorage.setItem('akla_voice_greeted', '1');
+      sessionStorage.setItem(GREETED_KEY, '1');
       synth.cancel();
       synth.speak(utterance);
     } catch (e) { finish(); }
@@ -626,13 +649,101 @@ if (typeof document !== 'undefined') (function voiceUi() {
     queue = queue.then(async () => {
       if (request) {
         // The first request of a session starts fresh; the following ones build on it
-        const done = await applyText(request, { additive: sessionApplied });
+        const done = await cfg.onRequest(request, { additive: sessionApplied });
         if (done === 'cleared') sessionApplied = false;
         else if (done) sessionApplied = true;
       }
       if (stop) endSession('Okay, the mic is off. Tap it to talk again.');
     }).catch(err => console.error('Voice request failed:', err));
   }
+
+  // ---- wiring ----
+  const soundBtn = $(cfg.sound);
+  function renderSoundBtn() {
+    if (!soundBtn) return;
+    const on = soundEnabled();
+    soundBtn.innerHTML = `<span class="msi" aria-hidden="true">${on ? 'volume_up' : 'volume_off'}</span>`;
+    soundBtn.setAttribute('aria-pressed', String(!on));
+    const label = on ? 'Turn the spoken welcome off' : 'Turn the spoken welcome on';
+    soundBtn.title = label;
+    soundBtn.setAttribute('aria-label', label);
+  }
+  if (soundBtn) {
+    if (!synth) soundBtn.hidden = true;
+    renderSoundBtn();
+    soundBtn.addEventListener('click', () => {
+      const nowOn = !soundEnabled();
+      try { localStorage.setItem(VOICE_SOUND_KEY, nowOn ? 'on' : 'off'); } catch (e) { /* not saved */ }
+      renderSoundBtn();
+      if (!nowOn && skipGreeting) skipGreeting();     // muted mid-greeting: stop talking, start listening
+    });
+  }
+
+  const supported = !!SpeechRecognitionCtor;
+  if (!supported) {
+    micBtn.hidden = true;
+    setStatus('Voice input isn\'t supported in this browser, but you can type your request.');
+  }
+
+  btn.addEventListener('click', e => {
+    e.stopPropagation();
+    if (popover.hidden) {
+      openPopover();
+      if (supported) startSession(); else input.focus();
+    } else {
+      closePopover();
+    }
+  });
+
+  micBtn.addEventListener('click', () => {
+    if (skipGreeting) skipGreeting();                 // greeting playing: skip it and listen now
+    else if (sessionActive) endSession('The mic is off. Tap it to talk again.');
+    else startSession();
+  });
+
+  // Typing works too: it turns the mic off and applies the text as its own request
+  form.addEventListener('submit', e => {
+    e.preventDefault();
+    const text = input.value.trim();
+    if (sessionActive) endSession();
+    if (text) queue = queue.then(() => cfg.onRequest(text, { additive: false })).catch(err => console.error('Voice request failed:', err));
+  });
+
+  document.addEventListener('click', e => {
+    if (popover.hidden || popover.contains(e.target) || btn.contains(e.target)) return;
+    closePopover();
+  });
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape' && !popover.hidden) closePopover();
+  });
+  // Opening the appearance popover closes this one (and turns the mic off)
+  $('appearanceBtn')?.addEventListener('click', () => { if (!popover.hidden) closePopover(); });
+  // Never leave the microphone running when the page is being left
+  window.addEventListener('pagehide', () => endSession());
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden && sessionActive) endSession('The mic turned off because you switched away. Tap it to talk again.');
+  });
+  const api = {
+    close: closePopover,
+    setStatus,
+    setSummary: text => { summaryEl.textContent = text; },
+    isActive: () => sessionActive,
+    hint: LISTENING_HINT
+  };
+  voicePanels.push(api);
+  return api;
+}
+
+// ---- The chef-hat: turns what you say into the dish filters ----
+if (typeof document !== 'undefined') (function chefHatUi() {
+  const $ = id => document.getElementById(id);
+
+  // The panel is created at the bottom (its onRequest is applyText below); these forward to it
+  let panel = null;
+  const setStatus = text => { if (panel) panel.setStatus(text); };
+  const summaryEl = { set textContent(text) { if (panel) panel.setSummary(text); } };
+  const LISTENING_HINT = 'Listening… say what you want, then "done" or "stop" when you\'re finished.';
+  const isListening = () => !!(panel && panel.isActive());
 
   // ---- apply a parsed request through the site's normal filter state and controls ----
   function selectPickerItem(type, value) {
@@ -676,15 +787,7 @@ if (typeof document !== 'undefined') (function voiceUi() {
 
   // ---- "drop hummus": remove just one filter from what is applied ----
   const norm = v => String(v || '').toLowerCase().trim();
-  // Is the spoken phrase the same thing as this applied value? (exact, contained, or spelled differently)
-  const sameThing = (phrase, value) => {
-    const p = norm(phrase), v = norm(value);
-    if (!p || !v) return false;
-    if (v === p || v === voiceSingular(p) || voiceSingular(v) === p) return true;
-    // whole-word match, singular or plural ("onions" also matches "green onion" and "red onions")
-    if (new RegExp(`\\b${voiceEscapeRegExp(voiceSingular(p))}s?\\b`).test(v)) return true;
-    return p.length >= 4 && voiceLooseKey(p) === voiceLooseKey(v);
-  };
+  const sameThing = voiceSameThing;
 
   function deselectPickerItem(type, value) {
     const menu = $(`${type}-menu`);
@@ -775,7 +878,7 @@ if (typeof document !== 'undefined') (function voiceUi() {
     const vocab = buildVoiceVocab(allDishes);
     const spec = parseVoiceQuery(text, vocab);
     if (options.additive) spec.additive = true;
-    const status = () => sessionActive ? ` · ${LISTENING_HINT}` : '';
+    const status = () => isListening() ? ` · ${LISTENING_HINT}` : '';
 
     if (spec.clear) {
       await clearAllFilters();
@@ -847,69 +950,13 @@ if (typeof document !== 'undefined') (function voiceUi() {
     return true;
   }
 
-  // ---- wiring ----
-  const soundBtn = $('voiceSoundBtn');
-  function renderSoundBtn() {
-    if (!soundBtn) return;
-    soundBtn.innerHTML = `<span class="msi" aria-hidden="true">${soundOn ? 'volume_up' : 'volume_off'}</span>`;
-    soundBtn.setAttribute('aria-pressed', String(!soundOn));
-    const label = soundOn ? 'Turn the spoken welcome off' : 'Turn the spoken welcome on';
-    soundBtn.title = label;
-    soundBtn.setAttribute('aria-label', label);
-  }
-  if (soundBtn) {
-    if (!synth) soundBtn.hidden = true;
-    renderSoundBtn();
-    soundBtn.addEventListener('click', () => {
-      soundOn = !soundOn;
-      try { localStorage.setItem(SOUND_KEY, soundOn ? 'on' : 'off'); } catch (e) { /* not saved */ }
-      renderSoundBtn();
-      if (!soundOn && skipGreeting) skipGreeting();     // muted mid-greeting: stop talking, start listening
-    });
-  }
-
-  const supported = !!SpeechRecognitionCtor;
-  if (!supported) {
-    micBtn.hidden = true;
-    setStatus('Voice input isn\'t supported in this browser, but you can type your request.');
-  }
-
-  btn.addEventListener('click', e => {
-    e.stopPropagation();
-    if (popover.hidden) {
-      openPopover();
-      if (supported) startSession(); else input.focus();
-    } else {
-      closePopover();
-    }
-  });
-
-  micBtn.addEventListener('click', () => {
-    if (skipGreeting) skipGreeting();                 // greeting playing: skip it and listen now
-    else if (sessionActive) endSession('The mic is off. Tap it to talk again.');
-    else startSession();
-  });
-
-  // Typing works too: it turns the mic off and applies the text as its own request
-  form.addEventListener('submit', e => {
-    e.preventDefault();
-    const text = input.value.trim();
-    if (sessionActive) endSession();
-    if (text) queue = queue.then(() => applyText(text)).catch(err => console.error('Voice request failed:', err));
-  });
-
-  document.addEventListener('click', e => {
-    if (popover.hidden || popover.contains(e.target) || btn.contains(e.target)) return;
-    closePopover();
-  });
-  document.addEventListener('keydown', e => {
-    if (e.key === 'Escape' && !popover.hidden) closePopover();
-  });
-  // Opening the appearance popover closes this one (and turns the mic off)
-  $('appearanceBtn')?.addEventListener('click', () => { if (!popover.hidden) closePopover(); });
-  // Never leave the microphone running when the page is being left
-  window.addEventListener('pagehide', () => endSession());
-  document.addEventListener('visibilitychange', () => {
-    if (document.hidden && sessionActive) endSession('The mic turned off because you switched away. Tap it to talk again.');
+  panel = createVoicePanel({
+    btn: 'voiceBtn', popover: 'voicePopover', mic: 'voiceMicBtn', form: 'voiceForm', input: 'voiceText',
+    status: 'voiceStatus', summary: 'voiceSummary', sound: 'voiceSoundBtn',
+    listeningHint: LISTENING_HINT,
+    greetingFirst: 'Welcome to Akla! Tell me what you\'d like to eat, and any preferences, like your diet, budget or allergies. When you\'re finished, just say "done" or "stop".',
+    greetingAgain: 'I\'m listening. What would you like? Say "done" when you\'re finished.',
+    greetedKey: 'akla_voice_greeted',
+    onRequest: applyText
   });
 })();

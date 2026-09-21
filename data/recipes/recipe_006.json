@@ -1,0 +1,52 @@
+{
+  "recipe_id": "recipe_006",
+  "name": "Beef Tacos",
+  "description": "Seasoned ground beef in warm corn tortillas with fresh toppings.",
+  "ingredients": [
+    "ground beef",
+    "corn tortillas",
+    "onion",
+    "tomatoes",
+    "lettuce",
+    "cheddar cheese",
+    "cumin",
+    "chili powder",
+    "lime",
+    "cilantro",
+    "salt"
+  ],
+  "measures": [
+    "450 g ground beef",
+    "8 small corn tortillas",
+    "1 small onion, diced",
+    "2 tomatoes, diced",
+    "1 cup shredded lettuce",
+    "1/2 cup shredded cheddar",
+    "1 tsp ground cumin",
+    "1 tsp chili powder",
+    "1 lime, cut into wedges",
+    "Fresh cilantro, to serve",
+    "Salt, to taste"
+  ],
+  "allergens": [
+    "dairy"
+  ],
+  "tags": [
+    "dinner",
+    "gluten-free",
+    "high-protein",
+    "mexican",
+    "quick"
+  ],
+  "prep_minutes": 10,
+  "cook_minutes": 15,
+  "servings": 4,
+  "instructions": [
+    "Brown the ground beef in a dry pan over medium-high heat, breaking it up, for 6 to 8 minutes.",
+    "Stir in half the onion, the cumin, chili powder and salt and cook for 3 minutes.",
+    "Warm the tortillas in a dry pan for 20 seconds on each side.",
+    "Fill each tortilla with beef, then top with tomatoes, lettuce, cheese, the remaining onion and cilantro.",
+    "Serve with lime wedges."
+  ],
+  "collected_at": "2026-09-21T00:00:00Z"
+}

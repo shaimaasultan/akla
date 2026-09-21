@@ -1,0 +1,52 @@
+{
+  "recipe_id": "recipe_001",
+  "name": "Chicken Fried Rice",
+  "description": "A quick way to turn leftover rice into a full dinner, with egg, peas and carrot.",
+  "ingredients": [
+    "chicken breast",
+    "cooked rice",
+    "eggs",
+    "soy sauce",
+    "garlic",
+    "green onion",
+    "peas",
+    "carrot",
+    "vegetable oil",
+    "sesame oil"
+  ],
+  "measures": [
+    "300 g chicken breast, diced",
+    "3 cups cooked rice, cold",
+    "2 eggs",
+    "3 tbsp soy sauce",
+    "3 cloves garlic, minced",
+    "3 green onions, sliced",
+    "1/2 cup frozen peas",
+    "1 carrot, finely diced",
+    "2 tbsp vegetable oil",
+    "1 tsp sesame oil"
+  ],
+  "allergens": [
+    "gluten",
+    "eggs",
+    "soy",
+    "sesame"
+  ],
+  "tags": [
+    "asian",
+    "dinner",
+    "high-protein",
+    "quick"
+  ],
+  "prep_minutes": 10,
+  "cook_minutes": 15,
+  "servings": 3,
+  "instructions": [
+    "Heat the vegetable oil in a large pan or wok over high heat and cook the chicken until golden and cooked through, about 6 minutes. Move it to a plate.",
+    "Add the carrot and peas and stir-fry for 2 minutes, then push everything to one side and scramble the eggs in the empty space.",
+    "Add the garlic and cook for 30 seconds until fragrant.",
+    "Tip in the cold rice, breaking up any clumps, and fry for 3 minutes so it starts to crisp.",
+    "Return the chicken, add the soy sauce and sesame oil and toss well. Finish with the green onions."
+  ],
+  "collected_at": "2026-09-21T00:00:00Z"
+}

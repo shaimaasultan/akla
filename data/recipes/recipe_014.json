@@ -1,0 +1,42 @@
+{
+  "recipe_id": "recipe_014",
+  "name": "Margherita Pizza",
+  "description": "Homemade pizza with tomato, mozzarella and basil, baked hot and fast.",
+  "ingredients": [
+    "pizza dough",
+    "tomato sauce",
+    "mozzarella",
+    "basil",
+    "olive oil",
+    "salt"
+  ],
+  "measures": [
+    "1 ball (300 g) pizza dough",
+    "1/2 cup tomato sauce",
+    "150 g fresh mozzarella, torn",
+    "A handful of fresh basil",
+    "1 tbsp olive oil",
+    "A pinch of salt"
+  ],
+  "allergens": [
+    "gluten",
+    "dairy"
+  ],
+  "tags": [
+    "dinner",
+    "italian",
+    "quick",
+    "vegetarian"
+  ],
+  "prep_minutes": 15,
+  "cook_minutes": 12,
+  "servings": 2,
+  "instructions": [
+    "Heat the oven as high as it goes, at least 240 C (475 F), with a baking tray inside.",
+    "Stretch the dough into a round on a sheet of baking paper.",
+    "Spread the sauce over the dough, leaving a border, then add the mozzarella.",
+    "Slide onto the hot tray and bake for 10 to 12 minutes until the crust is charred in spots.",
+    "Top with basil, olive oil and a pinch of salt."
+  ],
+  "collected_at": "2026-09-21T00:00:00Z"
+}

@@ -1,0 +1,50 @@
+{
+  "recipe_id": "recipe_004",
+  "name": "Red Lentil Soup",
+  "description": "A thick, warming soup that goes from pantry to bowl in half an hour.",
+  "ingredients": [
+    "red lentils",
+    "onion",
+    "carrot",
+    "garlic",
+    "cumin",
+    "turmeric",
+    "vegetable broth",
+    "lemon",
+    "olive oil",
+    "salt"
+  ],
+  "measures": [
+    "1 cup red lentils, rinsed",
+    "1 onion, diced",
+    "2 carrots, diced",
+    "3 cloves garlic, minced",
+    "1 tsp ground cumin",
+    "1/2 tsp turmeric",
+    "4 cups vegetable broth",
+    "1 lemon, cut into wedges",
+    "2 tbsp olive oil",
+    "Salt, to taste"
+  ],
+  "allergens": [],
+  "tags": [
+    "gluten-free",
+    "healthy",
+    "lunch",
+    "middle-eastern",
+    "soup",
+    "vegan",
+    "vegetarian"
+  ],
+  "prep_minutes": 10,
+  "cook_minutes": 25,
+  "servings": 4,
+  "instructions": [
+    "Soften the onion and carrots in the olive oil for 5 minutes.",
+    "Add the garlic, cumin and turmeric and stir for 1 minute.",
+    "Pour in the lentils and broth and bring to a boil. Simmer for 20 minutes until the lentils fall apart.",
+    "Blend part of the soup with a stick blender for a creamy texture, and season with salt.",
+    "Serve with lemon wedges to squeeze over."
+  ],
+  "collected_at": "2026-09-21T00:00:00Z"
+}

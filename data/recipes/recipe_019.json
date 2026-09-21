@@ -1,0 +1,46 @@
+{
+  "recipe_id": "recipe_019",
+  "name": "Veggie Omelette",
+  "description": "A fluffy three-egg omelette folded around spinach, mushrooms and cheese.",
+  "ingredients": [
+    "eggs",
+    "spinach",
+    "mushrooms",
+    "cheddar cheese",
+    "onion",
+    "butter",
+    "salt",
+    "black pepper"
+  ],
+  "measures": [
+    "3 eggs",
+    "A handful of spinach",
+    "3 mushrooms, sliced",
+    "1/4 cup shredded cheddar",
+    "2 tbsp finely diced onion",
+    "1 tbsp butter",
+    "Salt, to taste",
+    "Black pepper, to taste"
+  ],
+  "allergens": [
+    "dairy",
+    "eggs"
+  ],
+  "tags": [
+    "breakfast",
+    "gluten-free",
+    "high-protein",
+    "quick",
+    "vegetarian"
+  ],
+  "prep_minutes": 5,
+  "cook_minutes": 8,
+  "servings": 1,
+  "instructions": [
+    "Melt half the butter in a small non-stick pan and cook the onion and mushrooms for 3 minutes. Add the spinach until wilted, then set aside.",
+    "Beat the eggs with salt and pepper.",
+    "Melt the remaining butter, pour in the eggs and stir gently until they begin to set.",
+    "Add the vegetables and cheese to one half, fold over and cook for 1 more minute."
+  ],
+  "collected_at": "2026-09-21T00:00:00Z"
+}

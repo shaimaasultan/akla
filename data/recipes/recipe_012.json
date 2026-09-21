@@ -1,0 +1,51 @@
+{
+  "recipe_id": "recipe_012",
+  "name": "Chickpea Coconut Curry",
+  "description": "A creamy weeknight curry made almost entirely from pantry staples.",
+  "ingredients": [
+    "chickpeas",
+    "coconut milk",
+    "tomatoes",
+    "onion",
+    "garlic",
+    "ginger",
+    "curry powder",
+    "spinach",
+    "basmati rice",
+    "vegetable oil",
+    "salt"
+  ],
+  "measures": [
+    "2 cans (400 g each) chickpeas, drained",
+    "1 can (400 ml) coconut milk",
+    "2 tomatoes, chopped",
+    "1 onion, diced",
+    "3 cloves garlic, minced",
+    "1 tbsp grated ginger",
+    "2 tbsp curry powder",
+    "2 big handfuls spinach",
+    "1.5 cups basmati rice",
+    "2 tbsp vegetable oil",
+    "Salt, to taste"
+  ],
+  "allergens": [],
+  "tags": [
+    "dinner",
+    "gluten-free",
+    "indian",
+    "spicy",
+    "vegan",
+    "vegetarian"
+  ],
+  "prep_minutes": 10,
+  "cook_minutes": 25,
+  "servings": 4,
+  "instructions": [
+    "Cook the rice according to the packet.",
+    "Soften the onion in the oil for 5 minutes, then add the garlic, ginger and curry powder for 1 minute.",
+    "Add the tomatoes and cook until they break down, about 5 minutes.",
+    "Pour in the coconut milk and chickpeas, season with salt and simmer for 12 minutes.",
+    "Stir in the spinach until wilted and serve over rice."
+  ],
+  "collected_at": "2026-09-21T00:00:00Z"
+}

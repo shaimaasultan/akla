@@ -1,0 +1,54 @@
+{
+  "recipe_id": "recipe_005",
+  "name": "Chicken Tikka Masala",
+  "description": "Yogurt-marinated chicken in a rich, mildly spiced tomato and cream sauce.",
+  "ingredients": [
+    "chicken thighs",
+    "yogurt",
+    "garlic",
+    "ginger",
+    "garam masala",
+    "tomato sauce",
+    "cream",
+    "onion",
+    "butter",
+    "cilantro",
+    "basmati rice",
+    "salt"
+  ],
+  "measures": [
+    "600 g boneless chicken thighs, cubed",
+    "1/2 cup plain yogurt",
+    "4 cloves garlic, minced",
+    "1 tbsp grated ginger",
+    "2 tsp garam masala",
+    "1 can (400 g) tomato sauce",
+    "1/2 cup cream",
+    "1 onion, diced",
+    "2 tbsp butter",
+    "Fresh cilantro, to serve",
+    "1.5 cups basmati rice",
+    "Salt, to taste"
+  ],
+  "allergens": [
+    "dairy"
+  ],
+  "tags": [
+    "dinner",
+    "gluten-free",
+    "high-protein",
+    "indian",
+    "spicy"
+  ],
+  "prep_minutes": 20,
+  "cook_minutes": 30,
+  "servings": 4,
+  "instructions": [
+    "Mix the chicken with the yogurt, half the garlic, half the ginger, 1 tsp garam masala and salt. Marinate for at least 15 minutes.",
+    "Cook the chicken in a hot pan in batches until browned, about 5 minutes. Set aside.",
+    "Melt the butter, soften the onion, then add the remaining garlic, ginger and garam masala for 1 minute.",
+    "Add the tomato sauce and simmer for 10 minutes, then stir in the cream and the chicken and cook for another 8 minutes.",
+    "Serve over basmati rice cooked according to the packet, topped with cilantro."
+  ],
+  "collected_at": "2026-09-21T00:00:00Z"
+}

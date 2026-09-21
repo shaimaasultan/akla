@@ -1,0 +1,49 @@
+{
+  "recipe_id": "recipe_009",
+  "name": "Fluffy Pancakes",
+  "description": "Light, golden pancakes for a slow weekend breakfast.",
+  "ingredients": [
+    "flour",
+    "milk",
+    "egg",
+    "butter",
+    "sugar",
+    "baking powder",
+    "vanilla extract",
+    "maple syrup",
+    "salt"
+  ],
+  "measures": [
+    "1.5 cups all-purpose flour",
+    "1.25 cups milk",
+    "1 egg",
+    "3 tbsp melted butter, plus more for the pan",
+    "2 tbsp sugar",
+    "3 tsp baking powder",
+    "1 tsp vanilla extract",
+    "Maple syrup, to serve",
+    "1/2 tsp salt"
+  ],
+  "allergens": [
+    "gluten",
+    "dairy",
+    "eggs"
+  ],
+  "tags": [
+    "breakfast",
+    "quick",
+    "sweet",
+    "vegetarian"
+  ],
+  "prep_minutes": 10,
+  "cook_minutes": 15,
+  "servings": 4,
+  "instructions": [
+    "Whisk the flour, sugar, baking powder and salt in a large bowl.",
+    "In another bowl whisk the milk, egg, melted butter and vanilla.",
+    "Pour the wet into the dry and stir until just combined. A few lumps are fine.",
+    "Cook 1/4 cupfuls in a buttered pan over medium heat until bubbles form, then flip and cook 1 to 2 minutes more.",
+    "Serve warm with maple syrup."
+  ],
+  "collected_at": "2026-09-21T00:00:00Z"
+}

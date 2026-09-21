@@ -1,0 +1,46 @@
+{
+  "recipe_id": "recipe_013",
+  "name": "Lemon Garlic Salmon",
+  "description": "Oven-baked salmon with lemon, garlic and broccoli on one tray.",
+  "ingredients": [
+    "salmon",
+    "lemon",
+    "garlic",
+    "broccoli",
+    "olive oil",
+    "parsley",
+    "salt",
+    "black pepper"
+  ],
+  "measures": [
+    "2 salmon fillets",
+    "1 lemon, sliced",
+    "3 cloves garlic, minced",
+    "1 head broccoli, in florets",
+    "2 tbsp olive oil",
+    "2 tbsp chopped parsley",
+    "Salt, to taste",
+    "Black pepper, to taste"
+  ],
+  "allergens": [
+    "fish"
+  ],
+  "tags": [
+    "dinner",
+    "gluten-free",
+    "healthy",
+    "high-protein",
+    "quick"
+  ],
+  "prep_minutes": 10,
+  "cook_minutes": 15,
+  "servings": 2,
+  "instructions": [
+    "Heat the oven to 200 C (400 F).",
+    "Toss the broccoli with half the olive oil and salt on a baking tray.",
+    "Place the salmon on the tray, rub with the garlic, the remaining oil, salt and pepper, and lay lemon slices on top.",
+    "Bake for 12 to 15 minutes until the salmon flakes easily.",
+    "Scatter with parsley and serve."
+  ],
+  "collected_at": "2026-09-21T00:00:00Z"
+}

@@ -1,0 +1,53 @@
+{
+  "recipe_id": "recipe_018",
+  "name": "Chicken Noodle Soup",
+  "description": "A comforting bowl with tender chicken, vegetables and noodles in a savoury broth.",
+  "ingredients": [
+    "chicken breast",
+    "egg noodles",
+    "carrot",
+    "celery",
+    "onion",
+    "garlic",
+    "chicken broth",
+    "thyme",
+    "parsley",
+    "olive oil",
+    "salt",
+    "black pepper"
+  ],
+  "measures": [
+    "2 chicken breasts",
+    "150 g egg noodles",
+    "2 carrots, sliced",
+    "2 stalks celery, sliced",
+    "1 onion, diced",
+    "3 cloves garlic, minced",
+    "6 cups chicken broth",
+    "1 tsp dried thyme",
+    "Chopped parsley, to serve",
+    "1 tbsp olive oil",
+    "Salt, to taste",
+    "Black pepper, to taste"
+  ],
+  "allergens": [
+    "gluten",
+    "eggs"
+  ],
+  "tags": [
+    "dinner",
+    "lunch",
+    "soup"
+  ],
+  "prep_minutes": 15,
+  "cook_minutes": 30,
+  "servings": 4,
+  "instructions": [
+    "Soften the onion, carrot and celery in the oil for 5 minutes, then add the garlic and thyme.",
+    "Add the broth and chicken and simmer gently for 20 minutes until the chicken is cooked.",
+    "Lift out the chicken, shred it with two forks and return it to the pot.",
+    "Add the noodles and cook for 6 to 8 minutes until tender.",
+    "Season and serve with parsley."
+  ],
+  "collected_at": "2026-09-21T00:00:00Z"
+}
