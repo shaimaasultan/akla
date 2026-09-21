@@ -171,7 +171,7 @@ function toggleDarkMode() {
 function updateDarkModeButton() {
   const btn = document.getElementById("darkModeBtn");
   const isDark = document.documentElement.getAttribute("data-theme") === "dark";
-  if (btn) btn.innerHTML = isDark ? `${msi('light_mode')} Light` : `${msi('dark_mode')} Dark`;
+  if (btn) btn.innerHTML = isDark ? `${msi('light_mode')}<span class="hdr-label"> Light</span>` : `${msi('dark_mode')}<span class="hdr-label"> Dark</span>`;
   syncModeSegmented();
   tuneAccent(currentAccent);   // surfaces changed, so re-derive the readable accent shades
 }
@@ -202,7 +202,8 @@ function toggleFavorite(dishId, btnEl) {
 function updateFavoritesToggleCount() {
   const btn = document.getElementById("favoritesOnlyBtn");
   if (!btn) return;
-  btn.innerHTML = `${msi('favorite')} Favorites (${favorites.size})`;
+  // The label and "(n)" show on wide screens; phones show just the heart with an n badge
+  btn.innerHTML = `${msi('favorite')}<span class="hdr-label"> Favorites </span><span class="hdr-count${favorites.size ? '' : ' is-zero'}">${favorites.size}</span>`;
 }
 
 function toggleViewMode(mode) {

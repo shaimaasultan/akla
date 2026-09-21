@@ -2652,3 +2652,113 @@ html[data-theme="dark"] :where(.dish-item, .restaurant-card, .restaurant-tile):h
     white-space: nowrap;
   }
 }
+
+/* ============================================================
+   Header counts (themed pill) and the phone header row
+   ============================================================ */
+
+/* Themed: accent-tinted pill, accent icons and numbers (readable accent shades come from tuneAccent()) */
+#counts {
+  background: var(--accent-soft);
+  border-color: var(--accent-line);
+  color: var(--text-secondary);
+  gap: var(--spacing-lg);
+}
+
+#counts .count-item {
+  gap: 0;
+}
+
+#counts .count-icon {
+  color: var(--accent-text);
+  margin-right: var(--spacing-xs);
+}
+
+#counts strong {
+  color: var(--accent-text);
+  font-weight: 800;
+}
+
+/* Favorites reads "Favorites (n)" on wide screens */
+.hdr-count::before { content: "("; }
+.hdr-count::after { content: ")"; }
+
+/* Phones: one header row under the title - counts on the left, icon-only buttons on the right */
+@media (max-width: 768px) {
+  #topBar {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    text-align: left;
+    gap: var(--spacing-md);
+  }
+
+  #topBar h1 {
+    grid-column: 1 / -1;
+    justify-content: center;
+  }
+
+  #counts {
+    justify-self: start;
+    font-size: 0.8rem;
+    padding: var(--spacing-xs) var(--spacing-md);
+    gap: var(--spacing-md);
+  }
+
+  /* words are dropped (the icons match the nav tabs); the pill keeps its tooltip */
+  #counts .count-label {
+    display: none;
+  }
+
+  #headerActions {
+    justify-self: end;
+  }
+
+  .header-action-btn {
+    position: relative;
+    width: 38px;
+    height: 38px;
+    padding: 0;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1rem;
+    flex-shrink: 0;
+  }
+
+  .header-action-btn .hdr-label {
+    display: none;
+  }
+
+  /* favorites count becomes a small badge on the heart (hidden while it is 0) */
+  .hdr-count {
+    position: absolute;
+    top: -5px;
+    right: -5px;
+    min-width: 17px;
+    height: 17px;
+    padding: 0 4px;
+    border-radius: 999px;
+    background: var(--accent-fill);
+    color: #fff;
+    font-size: 0.65rem;
+    font-weight: 700;
+    line-height: 17px;
+    text-align: center;
+  }
+
+  .hdr-count::before,
+  .hdr-count::after {
+    content: none;
+  }
+
+  .hdr-count.is-zero {
+    display: none;
+  }
+}
+
+/* flex items drop the leading space in " dishes", so the gap is explicit */
+#counts .count-label {
+  margin-left: 0.3em;
+}
