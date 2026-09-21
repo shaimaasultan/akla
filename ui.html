@@ -8,11 +8,11 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..24,400,0..1,0" rel="stylesheet">
-  <link rel="stylesheet" href="./css/ui-modern.css?v=2026-09-tools3">
+  <link rel="stylesheet" href="./css/ui-modern.css?v=2026-09-tools8">
   <link rel="icon" type="image/svg+xml" href="./images/favicon.svg">
   <!-- Applies the saved theme + accent before the first paint (no light flash for dark-mode
        users) and defines tuneAccent(), which keeps accent colours readable in both themes -->
-  <script src="./ui-theme.js?v=2026-09-tools3"></script>
+  <script src="./ui-theme.js?v=2026-09-tools8"></script>
 </head>
 <body>
 
@@ -99,7 +99,7 @@
         </div>
       </div>
       <div id="dishControls">
-        <button id="refreshBtn"><span class="msi" aria-hidden="true">refresh</span> Clear All Filters</button>
+        <button id="refreshBtn"><span class="msi" aria-hidden="true">refresh</span> Clear Filters</button>
         <div id="viewSortControls">
           <div id="viewToggle" role="group" aria-label="Switch between list and grid view">
             <button id="viewListBtn" class="view-toggle-btn active" type="button" aria-label="List view"><span class="msi" aria-hidden="true">view_list</span> List</button>
@@ -150,7 +150,7 @@
         <span id="searchResultsCount"></span>
         <!-- placeViewControls() in ui-render.js moves the List/Grid + Sort group in here on this view -->
         <div id="searchToolsSlot" class="results-tools">
-          <button id="searchClearBtn" class="search-clear-btn" type="button"><span class="msi" aria-hidden="true">close</span> Clear all</button>
+          <button id="searchClearBtn" class="search-clear-btn" type="button"><span class="msi" aria-hidden="true">close</span> Clear Filters</button>
         </div>
       </div>
       <div id="searchResults" role="list"></div>
@@ -160,7 +160,12 @@
   <!-- RESTAURANTS: all restaurants as cards -->
   <section id="view-restaurants" class="view" aria-label="Restaurants" hidden>
     <div class="view-panel">
-      <h3><span class="msi" aria-hidden="true">storefront</span> Restaurants</h3>
+      <div class="panel-head">
+        <h3><span class="msi" aria-hidden="true">storefront</span> Restaurants</h3>
+        <!-- route() moves the shared active-filter chips bar in here on this view -->
+        <div class="panel-head-slot" id="filtersSlot-restaurants"></div>
+      </div>
+      <input id="restaurantNameSearchBox" type="search" placeholder="Search restaurants by name..." aria-label="Search restaurants by name" autocomplete="off">
       <div id="restaurantControls">
         <span id="restaurantResultsCount"></span>
         <!-- the shared List/Grid toggle is moved in here on this view (placeViewControls()) -->
@@ -170,6 +175,7 @@
             <option value="rating">Sort: Rating (High-Low)</option>
             <option value="dishes">Sort: Most dishes</option>
           </select>
+          <button id="restaurantClearBtn" class="search-clear-btn" type="button"><span class="msi" aria-hidden="true">close</span> Clear Filters</button>
         </div>
       </div>
       <div id="restaurantsGrid" class="restaurants-grid" role="list"></div>
@@ -198,10 +204,10 @@
   </section>
 </main>
 
-<script src="config.js?v=2026-09-tools3"></script>
-<script src="ui-loader.js?v=2026-09-tools3"></script>
-<script src="ui-controller.js?v=2026-09-tools3"></script>
-<script src="ui-render.js?v=2026-09-tools3"></script>
+<script src="config.js?v=2026-09-tools8"></script>
+<script src="ui-loader.js?v=2026-09-tools8"></script>
+<script src="ui-controller.js?v=2026-09-tools8"></script>
+<script src="ui-render.js?v=2026-09-tools8"></script>
 
 <script>
   document.getElementById("refreshBtn").onclick = async () => {
@@ -345,6 +351,26 @@
       updateActiveFilterChips();
     };
   }
+  // Restaurants page: filters the restaurant tiles by name (not the dishes)
+  const restaurantNameSearchBox = document.getElementById('restaurantNameSearchBox');
+  if (restaurantNameSearchBox) {
+    restaurantNameSearchBox.oninput = () => {
+      allFilters.restaurantNameSearch = (restaurantNameSearchBox.value || '').trim().toLowerCase();
+      renderRestaurantsPage();
+      updateActiveFilterChips();
+    };
+  }
+  // Restaurants page: "Clear Filters" empties the name search
+  const restaurantClearBtn = document.getElementById('restaurantClearBtn');
+  if (restaurantClearBtn) {
+    restaurantClearBtn.onclick = () => {
+      allFilters.restaurantNameSearch = '';
+      if (restaurantNameSearchBox) restaurantNameSearchBox.value = '';
+      renderRestaurantsPage();
+      updateActiveFilterChips();
+      if (restaurantNameSearchBox) restaurantNameSearchBox.focus();
+    };
+  }
   const excludeBox = document.getElementById('excludeIngredientsBox');
   if (excludeBox) {
     excludeBox.oninput = () => {
@@ -413,8 +439,8 @@
     btn.addEventListener('click', () => goBack(btn.dataset.back));
   });
 
-  // Search & Filter view: "Clear all" resets the search boxes AND the filters
-  // (same reset as the Dishes view's "Clear All Filters" button)
+  // Search & Filter view: "Clear Filters" resets the search boxes AND the filters
+  // (same reset as the Dishes view's "Clear Filters" button)
   const searchClearBtn = document.getElementById('searchClearBtn');
   if (searchClearBtn) {
     searchClearBtn.onclick = async () => {

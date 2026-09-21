@@ -53,7 +53,8 @@ let allFilters = {
   maxPrice: 100,
   maxCalories: 2000,
   search: "",
-  restaurantSearch: "",
+  restaurantSearch: "",          // dishes: served at a restaurant whose name contains this
+  restaurantNameSearch: "",      // Restaurants page: restaurant name contains this
   excludeIngredients: "",
   favoritesOnly: false
 };
@@ -437,6 +438,22 @@ function updateActiveFilterChips() {
   container.innerHTML = '';
 
   let hasFilters = false;
+
+  // The Restaurants page has its own single filter; the dish filters don't apply there
+  if (currentRoute.view === 'restaurants') {
+    if (allFilters.restaurantNameSearch) {
+      container.appendChild(createFilterChip(`${msi('storefront')} "${escapeHtml(allFilters.restaurantNameSearch)}"`, () => {
+        allFilters.restaurantNameSearch = '';
+        const box = document.getElementById('restaurantNameSearchBox');
+        if (box) box.value = '';
+        renderRestaurantsPage();
+        updateActiveFilterChips();
+      }));
+    } else {
+      container.innerHTML = '<span class="no-filters-text">No filters applied</span>';
+    }
+    return;
+  }
 
   // Favorites-only chip
   if (allFilters.favoritesOnly) {
@@ -1221,6 +1238,7 @@ async function clearAllFilters() {
   allFilters.restaurantSearch = '';
   allFilters.excludeIngredients = '';
   allFilters.favoritesOnly = false;
+  // (the Restaurants page's own name filter is cleared from its chip / search box)
   currentSelectedDishId = null;
   currentPage = 1;
 
@@ -1292,21 +1310,30 @@ async function renderRestaurantsPage() {
     rating: (a, b) => (b.rating ?? -1) - (a.rating ?? -1) || byName(a, b),   // unrated last
     dishes: (a, b) => (counts[b.place_id] || 0) - (counts[a.place_id] || 0) || byName(a, b)
   };
-  const infos = (await Promise.all(Object.keys(counts).map(getRestaurantInfo)))
+  const allInfos = (await Promise.all(Object.keys(counts).map(getRestaurantInfo)))
     .filter(Boolean)
     .sort(sorters[restaurantSortBy] || byName);
   if (currentRoute.view !== 'restaurants') return; // user already navigated away
 
+  const nameQuery = allFilters.restaurantNameSearch;
+  const infos = nameQuery
+    ? allInfos.filter(r => (r.name || '').toLowerCase().includes(nameQuery))
+    : allInfos;
+
   // Same list/grid preference as the dish lists
   grid.classList.toggle('restaurants-list', viewMode === 'list');
   const countEl = document.getElementById('restaurantResultsCount');
-  if (countEl) countEl.textContent = `${infos.length} restaurant${infos.length !== 1 ? 's' : ''}`;
+  if (countEl) {
+    countEl.textContent = nameQuery
+      ? `${infos.length} of ${allInfos.length} restaurant${allInfos.length !== 1 ? 's' : ''}`
+      : `${infos.length} restaurant${infos.length !== 1 ? 's' : ''}`;
+  }
 
   if (infos.length === 0) {
     grid.innerHTML = `
       <div class="empty-state">
         <div class="empty-state-icon">${msi('storefront')}</div>
-        <div>No restaurants available</div>
+        <div>${nameQuery ? 'No restaurants match your search' : 'No restaurants available'}</div>
       </div>`;
     return;
   }
@@ -1432,9 +1459,9 @@ function goBack(fallbackView) {
 
 // The List/Grid toggle and the dish Sort dropdown are single elements shared by the list
 // pages; this moves them to the page being shown (one instance, so the choice carries over).
-//   Dishes      : [Clear All]  ........  [List|Grid] [Sort]
-//   Search      : count ........ [List|Grid] [Sort] [Clear all]
-//   Restaurants : count ........ [List|Grid] [Restaurant sort]   (its own sort options)
+//   Dishes      : [Clear Filters]  ........  [List|Grid] [Sort]
+//   Search      : count ........ [List|Grid] [Sort] [Clear Filters]
+//   Restaurants : count ........ [List|Grid] [Restaurant sort] [Clear Filters]   (its own sort options)
 function placeViewControls(view) {
   const group = document.getElementById('viewSortControls');   // holds the toggle + dish sort
   const toggle = document.getElementById('viewToggle');
@@ -1477,14 +1504,17 @@ async function route() {
     else tab.removeAttribute('aria-current');
   });
 
-  // Active filter chips and the price/calorie sliders only make sense for dish lists
+  // The chips bar belongs to the list pages (dish filters on Dishes / Search & Filter, the name
+  // filter on Restaurants); the price/calorie sliders only make sense for dish lists
   const isDishList = view === 'dishes' || view === 'search';
+  const hasChips = isDishList || view === 'restaurants';
   const chips = document.getElementById('activeFiltersContainer');
   if (chips) {
-    chips.hidden = !isDishList;
+    chips.hidden = !hasChips;
     // Same bar, moved beside the heading of whichever list view is showing
-    const slot = isDishList ? document.getElementById('filtersSlot-' + view) : null;
+    const slot = hasChips ? document.getElementById('filtersSlot-' + view) : null;
     if (slot && chips.parentElement !== slot) slot.appendChild(chips);
+    if (hasChips) updateActiveFilterChips();
   }
   document.getElementById('mainNav').classList.toggle('show-filters', isDishList);
   placeViewControls(view);

@@ -763,6 +763,7 @@ input[type="range"]::-moz-range-thumb:hover {
 
 #searchBox,
 #restaurantSearchBox,
+#restaurantNameSearchBox,
 #excludeIngredientsBox {
   width: 100%;
   padding: var(--spacing-md) var(--spacing-lg);
@@ -776,6 +777,7 @@ input[type="range"]::-moz-range-thumb:hover {
 
 #searchBox:focus,
 #restaurantSearchBox:focus,
+#restaurantNameSearchBox:focus,
 #excludeIngredientsBox:focus {
   outline: none;
   border-color: var(--accent-line);
@@ -785,6 +787,7 @@ input[type="range"]::-moz-range-thumb:hover {
 
 #searchBox::placeholder,
 #restaurantSearchBox::placeholder,
+#restaurantNameSearchBox::placeholder,
 #excludeIngredientsBox::placeholder {
   color: var(--text-light);
 }
@@ -2118,6 +2121,10 @@ html[data-theme="dark"] .tag-badge:not(.allergen) {
   gap: var(--spacing-md);
 }
 
+#restaurantNameSearchBox {
+  margin-bottom: var(--spacing-md);
+}
+
 #searchResultsBar,
 #restaurantControls {
   display: flex;
@@ -2142,6 +2149,8 @@ html[data-theme="dark"] .tag-badge:not(.allergen) {
   border-radius: var(--border-radius-pill);
   padding: var(--spacing-xs) var(--spacing-md);
   font-size: 0.8rem;
+  white-space: nowrap;
+  flex: 0 0 auto;
 }
 
 .search-clear-btn:hover {
@@ -2408,7 +2417,7 @@ html[data-theme="dark"] .tag-badge:not(.allergen) {
   padding: var(--spacing-xs) var(--spacing-md);
 }
 
-/* Clear All Filters, List/Grid and Sort share one line (wrapping only on narrow screens) */
+/* Clear Filters, List/Grid and Sort share one line (wrapping only on narrow screens) */
 #dishControls {
   display: flex;
   align-items: center;
@@ -2431,7 +2440,7 @@ html[data-theme="dark"] .tag-badge:not(.allergen) {
   }
 }
 
-/* Phones: three controls can't share one row, so use two - Clear All, then List/Grid + Sort side by side */
+/* Phones: three controls can't share one row, so use two - Clear Filters, then List/Grid + Sort side by side */
 @media (max-width: 768px) {
   #viewSortControls {
     flex: 1 1 100%;
@@ -2443,6 +2452,16 @@ html[data-theme="dark"] .tag-badge:not(.allergen) {
   #restaurantSortSelect {
     flex: 1 1 auto;
     min-width: 0;
+  }
+  /* List/Grid + Sort on one row, Clear Filters wraps onto its own row below */
+  #searchToolsSlot,
+  #restaurantToolsSlot {
+    flex-wrap: wrap;
+  }
+
+  #restaurantSortSelect {
+    flex: 1 1 140px;
+    min-width: 140px;
   }
 }
 
