@@ -36,7 +36,8 @@ function rebuildRecipeIndex() {
       prep_minutes: r.prep_minutes ?? null,
       cook_minutes: r.cook_minutes ?? null,
       total_minutes: (r.prep_minutes || 0) + (r.cook_minutes || 0),
-      servings: r.servings ?? null
+      servings: r.servings ?? null,
+      thumbnail: (r.images && r.images[0] && r.images[0].url) || null
     };
   });
 

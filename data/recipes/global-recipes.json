@@ -31,7 +31,8 @@
       "prep_minutes": 10,
       "cook_minutes": 15,
       "total_minutes": 25,
-      "servings": 3
+      "servings": 3,
+      "thumbnail": "./images/recipe_001.jpg"
     },
     {
       "recipe_id": "recipe_002",
@@ -60,7 +61,8 @@
       "prep_minutes": 5,
       "cook_minutes": 15,
       "total_minutes": 20,
-      "servings": 2
+      "servings": 2,
+      "thumbnail": "./images/recipe_002.jpg"
     },
     {
       "recipe_id": "recipe_003",
@@ -93,7 +95,8 @@
       "prep_minutes": 10,
       "cook_minutes": 25,
       "total_minutes": 35,
-      "servings": 3
+      "servings": 3,
+      "thumbnail": "./images/recipe_003.jpg"
     },
     {
       "recipe_id": "recipe_004",
@@ -124,7 +127,8 @@
       "prep_minutes": 10,
       "cook_minutes": 25,
       "total_minutes": 35,
-      "servings": 4
+      "servings": 4,
+      "thumbnail": "./images/recipe_004.jpg"
     },
     {
       "recipe_id": "recipe_005",
@@ -157,7 +161,8 @@
       "prep_minutes": 20,
       "cook_minutes": 30,
       "total_minutes": 50,
-      "servings": 4
+      "servings": 4,
+      "thumbnail": "./images/recipe_005.jpg"
     },
     {
       "recipe_id": "recipe_006",
@@ -189,7 +194,8 @@
       "prep_minutes": 10,
       "cook_minutes": 15,
       "total_minutes": 25,
-      "servings": 4
+      "servings": 4,
+      "thumbnail": "./images/recipe_006.jpg"
     },
     {
       "recipe_id": "recipe_007",
@@ -223,7 +229,8 @@
       "prep_minutes": 15,
       "cook_minutes": 15,
       "total_minutes": 30,
-      "servings": 3
+      "servings": 3,
+      "thumbnail": "./images/recipe_007.jpg"
     },
     {
       "recipe_id": "recipe_008",
@@ -254,7 +261,8 @@
       "prep_minutes": 10,
       "cook_minutes": 0,
       "total_minutes": 10,
-      "servings": 2
+      "servings": 2,
+      "thumbnail": "./images/recipe_008.jpg"
     },
     {
       "recipe_id": "recipe_009",
@@ -285,7 +293,8 @@
       "prep_minutes": 10,
       "cook_minutes": 15,
       "total_minutes": 25,
-      "servings": 4
+      "servings": 4,
+      "thumbnail": "./images/recipe_009.jpg"
     },
     {
       "recipe_id": "recipe_010",
@@ -313,7 +322,8 @@
       "prep_minutes": 5,
       "cook_minutes": 5,
       "total_minutes": 10,
-      "servings": 1
+      "servings": 1,
+      "thumbnail": "./images/recipe_010.jpg"
     },
     {
       "recipe_id": "recipe_011",
@@ -345,7 +355,8 @@
       "prep_minutes": 10,
       "cook_minutes": 10,
       "total_minutes": 20,
-      "servings": 3
+      "servings": 3,
+      "thumbnail": "./images/recipe_011.jpg"
     },
     {
       "recipe_id": "recipe_012",
@@ -376,7 +387,8 @@
       "prep_minutes": 10,
       "cook_minutes": 25,
       "total_minutes": 35,
-      "servings": 4
+      "servings": 4,
+      "thumbnail": "./images/recipe_012.jpg"
     },
     {
       "recipe_id": "recipe_013",
@@ -405,7 +417,8 @@
       "prep_minutes": 10,
       "cook_minutes": 15,
       "total_minutes": 25,
-      "servings": 2
+      "servings": 2,
+      "thumbnail": "./images/recipe_013.jpg"
     },
     {
       "recipe_id": "recipe_014",
@@ -432,7 +445,8 @@
       "prep_minutes": 15,
       "cook_minutes": 12,
       "total_minutes": 27,
-      "servings": 2
+      "servings": 2,
+      "thumbnail": "./images/recipe_014.jpg"
     },
     {
       "recipe_id": "recipe_015",
@@ -464,7 +478,8 @@
       "prep_minutes": 15,
       "cook_minutes": 12,
       "total_minutes": 27,
-      "servings": 3
+      "servings": 3,
+      "thumbnail": "./images/recipe_015.jpg"
     },
     {
       "recipe_id": "recipe_016",
@@ -495,7 +510,8 @@
       "prep_minutes": 10,
       "cook_minutes": 20,
       "total_minutes": 30,
-      "servings": 3
+      "servings": 3,
+      "thumbnail": "./images/recipe_016.jpg"
     },
     {
       "recipe_id": "recipe_017",
@@ -526,7 +542,8 @@
       "prep_minutes": 10,
       "cook_minutes": 0,
       "total_minutes": 10,
-      "servings": 6
+      "servings": 6,
+      "thumbnail": "./images/recipe_017.jpg"
     },
     {
       "recipe_id": "recipe_018",
@@ -558,7 +575,8 @@
       "prep_minutes": 15,
       "cook_minutes": 30,
       "total_minutes": 45,
-      "servings": 4
+      "servings": 4,
+      "thumbnail": "./images/recipe_018.jpg"
     },
     {
       "recipe_id": "recipe_019",
@@ -588,7 +606,8 @@
       "prep_minutes": 5,
       "cook_minutes": 8,
       "total_minutes": 13,
-      "servings": 1
+      "servings": 1,
+      "thumbnail": "./images/recipe_019.jpg"
     },
     {
       "recipe_id": "recipe_020",
@@ -617,7 +636,8 @@
       "prep_minutes": 10,
       "cook_minutes": 0,
       "total_minutes": 10,
-      "servings": 2
+      "servings": 2,
+      "thumbnail": "./images/recipe_020.jpg"
     },
     {
       "recipe_id": "recipe_021",
@@ -647,7 +667,8 @@
       "prep_minutes": 5,
       "cook_minutes": 0,
       "total_minutes": 5,
-      "servings": 1
+      "servings": 1,
+      "thumbnail": "./images/recipe_021.jpg"
     },
     {
       "recipe_id": "recipe_022",
@@ -676,7 +697,8 @@
       "prep_minutes": 5,
       "cook_minutes": 10,
       "total_minutes": 15,
-      "servings": 2
+      "servings": 2,
+      "thumbnail": "./images/recipe_022.jpg"
     },
     {
       "recipe_id": "recipe_023",
@@ -707,7 +729,8 @@
       "prep_minutes": 10,
       "cook_minutes": 15,
       "total_minutes": 25,
-      "servings": 3
+      "servings": 3,
+      "thumbnail": "./images/recipe_023.jpg"
     },
     {
       "recipe_id": "recipe_024",
@@ -737,7 +760,8 @@
       "prep_minutes": 15,
       "cook_minutes": 20,
       "total_minutes": 35,
-      "servings": 2
+      "servings": 2,
+      "thumbnail": "./images/recipe_024.jpg"
     },
     {
       "recipe_id": "recipe_025",
@@ -768,7 +792,8 @@
       "prep_minutes": 15,
       "cook_minutes": 10,
       "total_minutes": 25,
-      "servings": 3
+      "servings": 3,
+      "thumbnail": "./images/recipe_025.jpg"
     },
     {
       "recipe_id": "recipe_026",
@@ -799,7 +824,8 @@
       "prep_minutes": 5,
       "cook_minutes": 10,
       "total_minutes": 15,
-      "servings": 2
+      "servings": 2,
+      "thumbnail": "./images/recipe_026.jpg"
     },
     {
       "recipe_id": "recipe_027",
@@ -830,7 +856,8 @@
       "prep_minutes": 15,
       "cook_minutes": 30,
       "total_minutes": 45,
-      "servings": 3
+      "servings": 3,
+      "thumbnail": "./images/recipe_027.jpg"
     },
     {
       "recipe_id": "recipe_028",
@@ -864,7 +891,8 @@
       "prep_minutes": 15,
       "cook_minutes": 10,
       "total_minutes": 25,
-      "servings": 2
+      "servings": 2,
+      "thumbnail": "./images/recipe_028.jpg"
     },
     {
       "recipe_id": "recipe_029",
@@ -893,7 +921,8 @@
       "prep_minutes": 15,
       "cook_minutes": 20,
       "total_minutes": 35,
-      "servings": 4
+      "servings": 4,
+      "thumbnail": "./images/recipe_029.jpg"
     },
     {
       "recipe_id": "recipe_030",
@@ -927,7 +956,8 @@
       "prep_minutes": 20,
       "cook_minutes": 25,
       "total_minutes": 45,
-      "servings": 3
+      "servings": 3,
+      "thumbnail": "./images/recipe_030.jpg"
     },
     {
       "recipe_id": "recipe_031",
@@ -959,7 +989,8 @@
       "prep_minutes": 15,
       "cook_minutes": 20,
       "total_minutes": 35,
-      "servings": 3
+      "servings": 3,
+      "thumbnail": "./images/recipe_031.jpg"
     },
     {
       "recipe_id": "recipe_032",
@@ -991,7 +1022,8 @@
       "prep_minutes": 15,
       "cook_minutes": 30,
       "total_minutes": 45,
-      "servings": 4
+      "servings": 4,
+      "thumbnail": "./images/recipe_032.jpg"
     },
     {
       "recipe_id": "recipe_033",
@@ -1020,7 +1052,8 @@
       "prep_minutes": 10,
       "cook_minutes": 0,
       "total_minutes": 10,
-      "servings": 2
+      "servings": 2,
+      "thumbnail": "./images/recipe_033.jpg"
     },
     {
       "recipe_id": "recipe_034",
@@ -1050,7 +1083,8 @@
       "prep_minutes": 15,
       "cook_minutes": 40,
       "total_minutes": 55,
-      "servings": 4
+      "servings": 4,
+      "thumbnail": "./images/recipe_034.jpg"
     },
     {
       "recipe_id": "recipe_035",
@@ -1085,7 +1119,8 @@
       "prep_minutes": 15,
       "cook_minutes": 30,
       "total_minutes": 45,
-      "servings": 5
+      "servings": 5,
+      "thumbnail": "./images/recipe_035.jpg"
     },
     {
       "recipe_id": "recipe_036",
@@ -1115,7 +1150,8 @@
       "prep_minutes": 10,
       "cook_minutes": 10,
       "total_minutes": 20,
-      "servings": 4
+      "servings": 4,
+      "thumbnail": "./images/recipe_036.jpg"
     },
     {
       "recipe_id": "recipe_037",
@@ -1143,7 +1179,8 @@
       "prep_minutes": 5,
       "cook_minutes": 20,
       "total_minutes": 25,
-      "servings": 4
+      "servings": 4,
+      "thumbnail": "./images/recipe_037.jpg"
     },
     {
       "recipe_id": "recipe_038",
@@ -1173,7 +1210,8 @@
       "prep_minutes": 15,
       "cook_minutes": 55,
       "total_minutes": 70,
-      "servings": 8
+      "servings": 8,
+      "thumbnail": "./images/recipe_038.jpg"
     },
     {
       "recipe_id": "recipe_039",
@@ -1203,7 +1241,8 @@
       "prep_minutes": 5,
       "cook_minutes": 10,
       "total_minutes": 15,
-      "servings": 2
+      "servings": 2,
+      "thumbnail": "./images/recipe_039.jpg"
     },
     {
       "recipe_id": "recipe_040",
@@ -1233,7 +1272,8 @@
       "prep_minutes": 20,
       "cook_minutes": 35,
       "total_minutes": 55,
-      "servings": 4
+      "servings": 4,
+      "thumbnail": "./images/recipe_040.jpg"
     },
     {
       "recipe_id": "recipe_041",
@@ -1264,7 +1304,8 @@
       "prep_minutes": 15,
       "cook_minutes": 25,
       "total_minutes": 40,
-      "servings": 2
+      "servings": 2,
+      "thumbnail": "./images/recipe_041.jpg"
     },
     {
       "recipe_id": "recipe_042",
@@ -1294,7 +1335,8 @@
       "prep_minutes": 10,
       "cook_minutes": 15,
       "total_minutes": 25,
-      "servings": 3
+      "servings": 3,
+      "thumbnail": "./images/recipe_042.jpg"
     }
   ],
   "tags": [

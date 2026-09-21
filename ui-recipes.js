@@ -297,8 +297,14 @@ if (typeof document !== 'undefined') (function recipesUi() {
     const have = row.have.slice(0, 5).map(escapeHtml).join(', ') + (row.have.length > 5 ? ` +${row.have.length - 5}` : '');
     const missing = row.missing.map(m => `<span class="recipe-missing">${escapeHtml(m)}</span>`).join('');
     const tags = (r.tags || []).slice(0, 4).map(t => `<span class="recipe-tag">${escapeHtml(t)}</span>`).join('');
+    // The card's picture (lazy-loaded; a missing file just leaves the card without it)
+    const thumb = r.thumbnail
+      ? `<img class="recipe-card-img" src="${escapeHtml(r.thumbnail)}" alt="" width="800" height="600" loading="lazy" onerror="this.remove()">`
+      : '';
     return `
       <a class="recipe-card" role="listitem" href="#/recipe/${encodeURIComponent(r.recipe_id)}">
+        ${thumb}
+        <div class="recipe-card-body">
         <div class="recipe-card-top">
           <h4 class="recipe-card-name">${escapeHtml(r.name)}</h4>
           ${badge}
@@ -312,6 +318,7 @@ if (typeof document !== 'undefined') (function recipesUi() {
         ${state.ingredients.length ? `
           <div class="recipe-card-have">${msi('check')} You have: ${have || '-'}</div>
           ${missing ? `<div class="recipe-card-missing">${msi('shopping_basket')} You need: ${missing}</div>` : ''}` : ''}
+        </div>
       </a>`;
   }
 
