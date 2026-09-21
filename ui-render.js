@@ -431,7 +431,33 @@ function updateFilterCounts() {
   if (stylesCountEl) stylesCountEl.textContent = allFilters.selectedStyles.size > 0 ? allFilters.selectedStyles.size : '';
 }
 
+// Any dish filter (chips, sliders, search boxes, favorites) currently narrowing the lists?
+function hasActiveDishFilters() {
+  return allFilters.favoritesOnly ||
+    allFilters.maxPrice < 100 || allFilters.maxCalories < 2000 ||
+    allFilters.selectedTags.size > 0 || allFilters.selectedAllergens.size > 0 ||
+    allFilters.selectedNutrition.size > 0 || allFilters.selectedStyles.size > 0 ||
+    !!(allFilters.search || allFilters.restaurantSearch || allFilters.excludeIngredients);
+}
+
+// The three "Clear Filters" buttons look muted and can't be clicked when there is nothing to
+// clear, and turn accent-coloured (has-filters) when there is.
+function updateClearButtons() {
+  const states = {
+    refreshBtn: hasActiveDishFilters(),
+    searchClearBtn: hasActiveDishFilters(),
+    restaurantClearBtn: !!allFilters.restaurantNameSearch
+  };
+  Object.entries(states).forEach(([id, active]) => {
+    const btn = document.getElementById(id);
+    if (!btn) return;
+    btn.disabled = !active;
+    btn.classList.toggle('has-filters', active);
+  });
+}
+
 function updateActiveFilterChips() {
+  updateClearButtons();
   const container = document.getElementById('activeFilters');
   if (!container) return;
 
@@ -1576,3 +1602,24 @@ function placeFilterSliders() {
 placeFilterSliders();
 WIDE_NAV_QUERY.addEventListener('change', placeFilterSliders);
 window.addEventListener('resize', placeFilterSliders);   // fallback; the function is idempotent
+
+// Phones and tablets: the Prepare button joins the search boxes (beside "Exclude ingredients")
+// instead of sitting on a row of its own. Wide screens keep it in the toolbar row with the sliders.
+// Same element moved, so its id and click handler carry over.
+const COMPACT_QUERY = window.matchMedia('(max-width: 1024px)');
+
+function placePrepareButton() {
+  const btn = document.getElementById('prepareBtn');
+  const boxes = document.getElementById('searchControls');
+  const toolbar = document.getElementById('toolbar');
+  if (!btn || !boxes || !toolbar) return;
+  if (COMPACT_QUERY.matches) {
+    if (btn.parentElement !== boxes) boxes.appendChild(btn);
+  } else if (btn.parentElement !== toolbar) {
+    toolbar.prepend(btn);
+  }
+}
+
+placePrepareButton();
+COMPACT_QUERY.addEventListener('change', placePrepareButton);
+window.addEventListener('resize', placePrepareButton);

@@ -2261,8 +2261,32 @@ html[data-theme="dark"] .tag-badge:not(.allergen) {
 }
 
 @media (max-width: 768px) {
+  /* Grid view on a phone: two compact cards per row (List view below is the single column) */
   .restaurants-grid {
-    grid-template-columns: minmax(0, 1fr);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--spacing-md);
+  }
+
+  .restaurants-grid:not(.restaurants-list) .restaurant-tile {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--spacing-md);
+    padding: var(--spacing-md);
+    border-left-width: 1px;
+    border-top: 4px solid var(--accent);
+  }
+
+  .restaurants-grid:not(.restaurants-list) .restaurant-tile-body {
+    width: 100%;
+  }
+
+  .restaurants-grid:not(.restaurants-list) .restaurant-tile .restaurant-name {
+    font-size: 0.95rem;
+    overflow-wrap: anywhere;
+  }
+
+  .restaurants-grid:not(.restaurants-list) .restaurant-tile-chevron {
+    display: none;
   }
 
   .restaurant-hero {
@@ -2534,4 +2558,86 @@ html[data-theme="dark"] :where(.dish-item, .restaurant-card, .restaurant-tile):h
   .results-tools {
     flex-wrap: nowrap;
   }
+}
+
+/* Phones and tablets: Max Price and Max Calories sit side by side (label / slider / value in each
+   column) instead of stacking, so the two sliders don't take a whole screen of height.
+   The container's children run label, slider, value, label, slider, value - a 3-row grid filled
+   column by column gives exactly that. (Wide screens keep the single row / nav bar layout.) */
+@media (max-width: 1024px) {
+  #toolbar .price-filter-container {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-rows: auto auto auto;
+    grid-auto-flow: column;
+    column-gap: var(--spacing-xl);
+    row-gap: var(--spacing-xs);
+    align-items: center;
+    padding: var(--spacing-md) var(--spacing-lg);
+  }
+
+  #toolbar .price-slider-label {
+    font-size: 0.85rem;
+  }
+
+  #toolbar .price-filter-container input[type="range"] {
+    width: 100%;
+    min-width: 0;
+  }
+
+  #toolbar .price-value {
+    min-width: 0;
+    font-size: 0.85rem;
+  }
+}
+
+/* Phones and tablets: Prepare sits with the search boxes (moved there by placePrepareButton()) */
+@media (max-width: 1024px) {
+  #searchControls .prepare-btn {
+    align-self: stretch;
+    justify-content: center;
+    white-space: nowrap;
+    padding-left: var(--spacing-lg);
+    padding-right: var(--spacing-lg);
+  }
+}
+
+/* Phones: the two search boxes take a full row each, then "Exclude ingredients" + Prepare share one */
+@media (max-width: 600px) {
+  #view-search #searchControls {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+
+  #view-search #searchBox,
+  #view-search #restaurantSearchBox {
+    grid-column: 1 / -1;
+  }
+}
+
+/* "Clear Filters" buttons: muted and inert with nothing to clear, accent-coloured when there is
+   something to clear (toggled by updateClearButtons() in ui-render.js) */
+#refreshBtn:disabled,
+.search-clear-btn:disabled {
+  background: transparent;
+  border-style: dashed;
+  color: var(--text-light);
+  opacity: 0.7;
+  cursor: default;
+  box-shadow: none;
+  transform: none;
+}
+
+#refreshBtn.has-filters,
+.search-clear-btn.has-filters {
+  background: var(--accent-soft);
+  border-color: var(--accent-line);
+  color: var(--accent-text);
+  font-weight: 700;
+}
+
+#refreshBtn.has-filters:hover,
+.search-clear-btn.has-filters:hover {
+  background: var(--accent-fill);
+  border-color: var(--accent-fill);
+  color: #fff;
 }
