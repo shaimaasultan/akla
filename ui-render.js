@@ -100,6 +100,8 @@ function loadPersistedState() {
     const acc = localStorage.getItem("akla_accent");
     if (acc) applyAccent(acc);
   } catch (e) { /* ignore */ }
+
+  tuneAccent(currentAccent);   // covers the default accent (nothing stored) too
 }
 
 // ============================================================
@@ -108,6 +110,7 @@ function loadPersistedState() {
 function applyAccent(color) {
   currentAccent = color;
   document.documentElement.style.setProperty('--accent', color);
+  tuneAccent(color);
 }
 
 function setAccent(color) {
@@ -168,6 +171,7 @@ function updateDarkModeButton() {
   const isDark = document.documentElement.getAttribute("data-theme") === "dark";
   if (btn) btn.innerHTML = isDark ? `${msi('light_mode')} Light` : `${msi('dark_mode')} Dark`;
   syncModeSegmented();
+  tuneAccent(currentAccent);   // surfaces changed, so re-derive the readable accent shades
 }
 
 function toggleFavorite(dishId, btnEl) {
@@ -565,7 +569,7 @@ function updateActiveFilterChips() {
   }
 
   if (!hasFilters) {
-    container.innerHTML = '<span style="color: #999; font-size: 12px;">No filters applied</span>';
+    container.innerHTML = '<span class="no-filters-text">No filters applied</span>';
   }
 }
 
@@ -584,7 +588,8 @@ function initialsAvatar(name) {
   let hash = 0;
   for (let i = 0; i < safe.length; i++) hash = (hash * 31 + safe.charCodeAt(i)) >>> 0;
   const hue = hash % 360;
-  return `<div class="restaurant-avatar" style="background: oklch(0.6 0.12 ${hue});">${initials}</div>`;
+  // L 0.5 keeps the white initials at >= 4.5:1 for every hue (0.6 was 3.6-4.2:1)
+  return `<div class="restaurant-avatar" style="background: oklch(0.5 0.12 ${hue});">${initials}</div>`;
 }
 
 // Render a star-rating string (full/half/empty) for a numeric rating out of 5

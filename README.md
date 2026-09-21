@@ -42,6 +42,7 @@ admin panel for managing dish data and automatic tagging.
 Akla/
 ├── ui.html                          Public site entry point
 ├── ui-loader.js / ui-controller.js / ui-render.js   Public site logic
+├── ui-theme.js                      Saved theme/accent + contrast tuning (shared with the admin)
 ├── css/ui-modern.css                Design system + all public site styles
 ├── config.js                        Data root path
 ├── data/

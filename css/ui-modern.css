@@ -33,13 +33,22 @@
   --warning-color: #c98a1f;
   --danger-color: #C8102E;
 
+  /* Accessible accent variants. --accent is the brand/decoration colour (dots, slider
+     thumbs, swatches). Use --accent-fill behind white text and --accent-text for
+     accent-coloured text. These are CSS fallbacks; tuneAccent() in ui-render.js recomputes
+     them for the chosen accent + theme so contrast stays >= 4.5:1 for every preset. */
+  --accent-fill: color-mix(in oklab, var(--accent) 84%, black);
+  --accent-text: color-mix(in oklab, var(--accent) 76%, black);
+  --accent-text-hover: color-mix(in oklab, var(--accent) 60%, black);
+  --star-color: #a35d00;
+
   /* Neutral Colors (OKLCH, warm-neutral like the Akla design) */
   --bg-primary: #ffffff;
   --bg-secondary: oklch(0.972 0.005 75);
   --bg-tertiary: oklch(0.94 0.007 78);
   --text-primary: oklch(0.26 0.013 58);
   --text-secondary: oklch(0.52 0.013 58);
-  --text-light: oklch(0.66 0.011 58);
+  --text-light: oklch(0.54 0.011 58);
   --border-color: oklch(0.9 0.007 78);
 
   /* Spacing Scale */
@@ -256,7 +265,7 @@ small {
   align-items: center;
   gap: var(--spacing-sm);
   padding: var(--spacing-md) var(--spacing-xl);
-  background-color: var(--accent);
+  background-color: var(--accent-fill);
   color: white;
   border: none;
   border-radius: var(--border-radius-pill);
@@ -275,7 +284,7 @@ small {
 
 .prepare-btn .filter-group-count {
   background-color: white;
-  color: var(--primary-color);
+  color: var(--accent-fill);
 }
 
 .prepare-modal-backdrop {
@@ -360,8 +369,8 @@ small {
 }
 
 .prepare-modal-close:hover {
-  background-color: var(--primary-color);
-  border-color: var(--primary-color);
+  background-color: var(--accent-fill);
+  border-color: var(--accent-fill);
   color: white;
   transform: rotate(90deg);
 }
@@ -377,7 +386,7 @@ small {
 }
 
 .prepare-done-btn {
-  background-color: var(--accent);
+  background-color: var(--accent-fill);
   color: white;
   border: none;
   border-radius: var(--border-radius-pill);
@@ -436,7 +445,7 @@ small {
 }
 
 .filter-group-count {
-  background-color: var(--accent);
+  background-color: var(--accent-fill);
   color: white;
   border-radius: 999px;
   font-size: 0.75rem;
@@ -482,9 +491,9 @@ small {
 }
 
 .chip-picker-item.selected {
-  background-color: var(--accent);
+  background-color: var(--accent-fill);
   color: white;
-  border-color: var(--accent);
+  border-color: var(--accent-fill);
   box-shadow: var(--shadow-sm);
 }
 
@@ -561,7 +570,7 @@ input[type="range"]::-moz-range-thumb:hover {
 
 .price-value {
   font-weight: 600;
-  color: var(--primary-color);
+  color: var(--accent-text);
   min-width: 80px;
   font-size: 0.95rem;
 }
@@ -591,7 +600,7 @@ input[type="range"]::-moz-range-thumb:hover {
   align-items: center;
   gap: var(--spacing-sm);
   padding: var(--spacing-sm) var(--spacing-lg);
-  background: var(--accent);
+  background: var(--accent-fill);
   color: white;
   border-radius: var(--border-radius-pill);
   font-size: 0.8rem;
@@ -682,8 +691,8 @@ input[type="range"]::-moz-range-thumb:hover {
 
 .nav-tab.active,
 .nav-tab.active:hover {
-  background: var(--accent);
-  border-color: var(--accent);
+  background: var(--accent-fill);
+  border-color: var(--accent-fill);
   color: #fff;
 }
 
@@ -931,8 +940,8 @@ button:active {
   align-items: center;
   gap: var(--spacing-sm);
   padding: var(--spacing-sm) var(--spacing-lg);
-  background: color-mix(in oklab, var(--danger-color) 12%, white);
-  border: 1px solid color-mix(in oklab, var(--danger-color) 35%, white);
+  background: color-mix(in oklab, var(--danger-color) 14%, var(--bg-primary));
+  border: 1px solid color-mix(in oklab, var(--danger-color) 38%, var(--bg-primary));
   color: var(--danger-color);
   border-radius: var(--border-radius-pill);
   font-size: 0.8rem;
@@ -1029,7 +1038,7 @@ button:active {
   font-size: 0.9rem;
   text-transform: uppercase;
   letter-spacing: 0.5px;
-  color: var(--primary-color);
+  color: var(--accent-text);
   margin-bottom: var(--spacing-sm);
 }
 
@@ -1076,8 +1085,8 @@ button:active {
 }
 
 .tag-badge.allergen {
-  background: color-mix(in oklab, var(--danger-color) 12%, white);
-  border-color: color-mix(in oklab, var(--danger-color) 35%, white);
+  background: color-mix(in oklab, var(--danger-color) 14%, var(--bg-primary));
+  border-color: color-mix(in oklab, var(--danger-color) 38%, var(--bg-primary));
   color: var(--danger-color);
 }
 
@@ -1102,7 +1111,7 @@ button:active {
 .nutritions-value {
   font-size: 1.25rem;
   font-weight: 700;
-  color: var(--accent);
+  color: var(--accent-text);
 }
 
 .nutritions-label {
@@ -1145,13 +1154,13 @@ button:active {
   display: inline-flex;
   align-items: center;
   gap: var(--spacing-sm);
-  color: var(--accent);
+  color: var(--accent-text);
   font-weight: 600;
   font-size: 0.9rem;
 }
 
 .restaurant-link:hover {
-  color: var(--secondary-color);
+  color: var(--accent-text-hover);
 }
 
 .price-range {
@@ -1167,7 +1176,7 @@ button:active {
    ============================================================ */
 
 a {
-  color: var(--primary-color);
+  color: var(--accent-text);
   text-decoration: none;
   font-weight: 600;
   transition: color var(--transition-fast);
@@ -1175,12 +1184,12 @@ a {
 }
 
 a:hover {
-  color: var(--secondary-color);
+  color: var(--accent-text-hover);
   text-decoration: underline;
 }
 
 a:active {
-  color: var(--primary-dark);
+  color: var(--accent-text-hover);
 }
 
 /* ============================================================
@@ -1443,13 +1452,24 @@ a:active {
    ============================================================ */
 
 html[data-theme="dark"] {
-  --bg-primary: oklch(0.212 0.007 60);
-  --bg-secondary: oklch(0.158 0.006 60);
-  --bg-tertiary: oklch(0.258 0.008 60);
+  color-scheme: dark;   /* native controls (select menus, scrollbars, inputs) render dark too */
+
+  /* Surfaces: page < panel < raised, each step clearly lighter */
+  --bg-primary: oklch(0.218 0.007 60);
+  --bg-secondary: oklch(0.155 0.006 60);
+  --bg-tertiary: oklch(0.275 0.008 60);
   --text-primary: oklch(0.96 0.004 78);
-  --text-secondary: oklch(0.74 0.008 78);
-  --text-light: oklch(0.58 0.008 78);
-  --border-color: oklch(0.325 0.009 60);
+  --text-secondary: oklch(0.76 0.008 78);
+  --text-light: oklch(0.67 0.008 78);
+  --border-color: oklch(0.345 0.009 60);
+
+  /* Semantic colours re-tuned for dark surfaces (the light-mode values read too dim here) */
+  --success-color: oklch(0.79 0.14 155);
+  --danger-color: oklch(0.74 0.16 22);
+  --warning-color: oklch(0.82 0.13 80);
+  --star-color: #f2b441;
+  --accent-text: color-mix(in oklab, var(--accent) 58%, white);
+  --accent-text-hover: color-mix(in oklab, var(--accent) 42%, white);
   --accent-soft: color-mix(in oklab, var(--accent) 20%, oklch(0.22 0.007 60));
   --accent-line: color-mix(in oklab, var(--accent) 42%, oklch(0.22 0.007 60));
   --shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.4);
@@ -1459,6 +1479,25 @@ html[data-theme="dark"] {
 
 html[data-theme="dark"] body {
   background-color: var(--bg-secondary);
+}
+
+/* Light theme: make sure native controls stay light even if the OS prefers dark */
+html:not([data-theme="dark"]) {
+  color-scheme: light;
+}
+
+/* Raised surfaces get a faint top highlight so panels read as layers, not flat boxes */
+html[data-theme="dark"] .view-panel,
+html[data-theme="dark"] #mainNav,
+html[data-theme="dark"] #topBar {
+  box-shadow: var(--shadow-sm), inset 0 1px 0 oklch(1 0 0 / 0.05);
+}
+
+/* The dish images are bright (pastel placeholder cards, sunlit photos); ease them off
+   so they don't glare against the dark surfaces */
+html[data-theme="dark"] .dish-thumb:not(.dish-thumb-fallback),
+html[data-theme="dark"] .small-image-box {
+  filter: brightness(0.86) contrast(1.03);
 }
 
 html[data-theme="dark"] .tag,
@@ -1504,8 +1543,8 @@ html[data-theme="dark"] .tag-badge:not(.allergen) {
 }
 
 .header-action-btn.active {
-  background: var(--accent);
-  border-color: var(--accent);
+  background: var(--accent-fill);
+  border-color: var(--accent-fill);
   color: #fff;
 }
 
@@ -1533,7 +1572,7 @@ html[data-theme="dark"] .tag-badge:not(.allergen) {
 .header-icon-btn.active {
   background: var(--accent-soft);
   border-color: var(--accent-line);
-  color: var(--accent);
+  color: var(--accent-text);
 }
 
 /* ============================================================
@@ -1656,7 +1695,7 @@ html[data-theme="dark"] .tag-badge:not(.allergen) {
 }
 
 .view-toggle-btn.active {
-  background: var(--accent);
+  background: var(--accent-fill);
   color: #fff;
 }
 
@@ -1777,7 +1816,7 @@ html[data-theme="dark"] .tag-badge:not(.allergen) {
   position: absolute;
   top: var(--spacing-sm);
   right: var(--spacing-sm);
-  background: rgba(255, 255, 255, 0.85);
+  background: color-mix(in srgb, var(--bg-primary) 88%, transparent);
 }
 
 .load-more-wrap {
@@ -1790,12 +1829,12 @@ html[data-theme="dark"] .tag-badge:not(.allergen) {
 .load-more-btn {
   background: var(--bg-secondary);
   border: 1.5px solid var(--accent);
-  color: var(--accent);
+  color: var(--accent-text);
   padding: var(--spacing-sm) var(--spacing-xl);
 }
 
 .load-more-btn:hover {
-  background: var(--accent);
+  background: var(--accent-fill);
   color: #fff;
 }
 
@@ -1989,7 +2028,7 @@ html[data-theme="dark"] .tag-badge:not(.allergen) {
 }
 
 .star-rating {
-  color: #f5a623;
+  color: var(--star-color);
   font-size: 0.95rem;
   letter-spacing: 1px;
 }
@@ -2038,7 +2077,7 @@ html[data-theme="dark"] .tag-badge:not(.allergen) {
   gap: 4px;
   font-size: 0.8rem;
   font-weight: 600;
-  color: var(--accent);
+  color: var(--accent-text);
   text-decoration: none;
   max-width: 100%;
 }
@@ -2067,7 +2106,7 @@ html[data-theme="dark"] .tag-badge:not(.allergen) {
 }
 
 .restaurant-name-link:hover {
-  color: var(--accent);
+  color: var(--accent-text);
   text-decoration: underline;
 }
 
@@ -2415,4 +2454,28 @@ html[data-theme="dark"] .tag-badge:not(.allergen) {
   #viewSortControls {
     min-width: 0;
   }
+}
+
+/* "No filters applied" placeholder (was an inline #999, which ignored the theme) */
+.no-filters-text {
+  color: var(--text-light);
+  font-size: 0.8rem;
+}
+
+/* ----- Dark mode: cards sit ABOVE their panel, not sunk into it -----
+   In light mode cards are a soft off-white inset on a white panel. Copying that to dark
+   made them near-black holes on a grey panel, so here they're one step lighter than the
+   panel instead. (Inputs and pill controls stay slightly darker "wells".) :where() keeps
+   the specificity low so hover/selected/active rules still win. */
+html[data-theme="dark"] {
+  --bg-raised: oklch(0.262 0.008 60);
+}
+
+html[data-theme="dark"] :where(.dish-item, .detail-section, .restaurant-card, .restaurant-tile,
+    .restaurant-item, .nutritions-card, .filter-group, .skeleton-item) {
+  background: var(--bg-raised);
+}
+
+html[data-theme="dark"] :where(.dish-item, .restaurant-card, .restaurant-tile):hover {
+  background: var(--bg-tertiary);
 }

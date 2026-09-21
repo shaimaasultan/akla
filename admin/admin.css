@@ -54,7 +54,7 @@ body {
 }
 
 .admin-public-link:hover {
-  color: var(--accent);
+  color: var(--accent-text);
 }
 
 /* Tab bar sits in its own card, same treatment as the public site's #toolbar,
@@ -89,8 +89,8 @@ body {
 }
 
 .admin-tab.active {
-  background: var(--accent);
-  border-color: var(--accent);
+  background: var(--accent-fill);
+  border-color: var(--accent-fill);
   color: #fff;
 }
 
@@ -192,8 +192,8 @@ body {
 }
 
 .admin-btn-primary {
-  background: var(--accent);
-  border-color: var(--accent);
+  background: var(--accent-fill);
+  border-color: var(--accent-fill);
   color: #fff;
 }
 
@@ -302,8 +302,8 @@ body {
 }
 
 .admin-tag-chip.allergen {
-  background: color-mix(in oklab, var(--danger-color) 12%, white);
-  border-color: color-mix(in oklab, var(--danger-color) 35%, white);
+  background: color-mix(in oklab, var(--danger-color) 14%, var(--bg-primary));
+  border-color: color-mix(in oklab, var(--danger-color) 38%, var(--bg-primary));
   color: var(--danger-color);
 }
 
@@ -355,12 +355,12 @@ body {
 }
 
 .admin-diff-tag.added {
-  background: color-mix(in oklab, var(--success-color) 15%, white);
+  background: color-mix(in oklab, var(--success-color) 16%, var(--bg-primary));
   color: var(--success-color);
 }
 
 .admin-diff-tag.removed {
-  background: color-mix(in oklab, var(--danger-color) 12%, white);
+  background: color-mix(in oklab, var(--danger-color) 14%, var(--bg-primary));
   color: var(--danger-color);
   text-decoration: line-through;
 }
@@ -558,5 +558,5 @@ h4 {
 
 .admin-toast.error {
   background: var(--danger-color);
-  color: #fff;
+  color: var(--bg-secondary);
 }
