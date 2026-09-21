@@ -2762,3 +2762,55 @@ html[data-theme="dark"] :where(.dish-item, .restaurant-card, .restaurant-tile):h
 #counts .count-label {
   margin-left: 0.3em;
 }
+
+/* ============================================================
+   Site title in the theme: accent logo badge, accent "AKLA", quieter subtitle
+   ============================================================ */
+#topBar h1 {
+  gap: var(--spacing-sm);
+}
+
+#topBar .brand-mark {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  background: var(--accent-fill);
+  color: #fff;
+  font-size: 1.25rem;
+  box-shadow: var(--shadow-sm);
+  vertical-align: baseline;
+}
+
+#topBar .brand-name {
+  color: var(--accent-text);
+  font-weight: 800;
+  letter-spacing: 0.06em;
+}
+
+#topBar .brand-sub {
+  color: var(--text-secondary);
+  font-weight: 600;
+  font-size: 0.85em;
+}
+
+#topBar .brand-sep {
+  color: var(--accent-line);
+  font-weight: 800;
+}
+
+@media (max-width: 480px) {
+  #topBar .brand-mark {
+    width: 28px;
+    height: 28px;
+    border-radius: 8px;
+    font-size: 1.05rem;
+  }
+
+  #topBar .brand-sub {
+    font-size: 0.8em;
+  }
+}
