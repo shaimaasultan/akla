@@ -20,8 +20,9 @@ admin panel for managing dish data and automatic tagging.
   restaurant
 - A chef-hat button in the header lets you **say (or type) what you want** — e.g. "vegan under 15
   dollars without nuts from Sunset Grill" — and turns it into the normal filters (tags, allergens, price,
-  calories, restaurant, favorites, sorting). It starts a new search each time; begin with "also…" to add to
-  the current filters, or say "reset" (or "clear filters"). Voice uses the browser's speech recognition (English;
+  calories, restaurant, favorites, sorting). The mic stays on so you can keep talking — the first request starts fresh and each
+  next one adds to it — until you say "that's it" (or tap the mic). Say "reset" (or "clear filters") to clear
+  everything; the mic also switches itself off after a quiet minute or when you leave the tab. Voice uses the browser's speech recognition (English;
   Chrome, Edge and Safari — Chrome sends the audio to Google), and typing works everywhere
 - Every page has its own URL (`#/dishes`, `#/dish/<id>`, `#/restaurant/<id>`, …), so the browser's
   Back button, refresh and shared links all work

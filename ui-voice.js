@@ -318,8 +318,21 @@ function buildVoiceVocab(dishes) {
   };
 }
 
+// "That's it", "I'm done", "stop listening" ... ends a continuous listening session.
+// Returns the request that came before the phrase (if any) and whether to stop.
+const VOICE_STOP_AT_END = /\b(?:that'?s (?:it|all)|thats (?:it|all)|that is (?:it|all)|stop listening|i'?m (?:done|finished)|im (?:done|finished)|i am (?:done|finished)|we'?re done|all done)[\s.!,]*$/i;
+const VOICE_STOP_ALONE = /^\s*(?:ok(?:ay)?\s+)?(?:stop|done|finished|thank you|thanks)[\s.!,]*$/i;
+
+function splitVoiceStop(text) {
+  const t = String(text || '').replace(/[‘’]/g, "'").trim();
+  if (VOICE_STOP_ALONE.test(t)) return { text: '', stop: true };
+  const m = t.match(VOICE_STOP_AT_END);
+  if (m) return { text: t.slice(0, m.index).replace(/[\s,.;]+$/, '').trim(), stop: true };
+  return { text: t, stop: false };
+}
+
 if (typeof module !== 'undefined' && module.exports) {
-  module.exports = { parseVoiceQuery, buildVoiceVocab, voiceNormalise };
+  module.exports = { parseVoiceQuery, buildVoiceVocab, voiceNormalise, splitVoiceStop };
 }
 
 // ============================================================
@@ -338,11 +351,25 @@ if (typeof document !== 'undefined') (function voiceUi() {
   const summaryEl = $('voiceSummary');
   if (!btn || !popover || !form || !input) return;
 
+  const LISTENING_HINT = 'Listening… say what you want, and "that\'s it" when you\'re done.';
+  const IDLE_LIMIT_MS = 90 * 1000;      // the mic switches itself off after this long without speech
+
+  // The mic stays on for a whole session (several requests in a row) until "that's it",
+  // the mic/chef-hat button, closing the panel, or a long silence.
   let recognition = null;
-  let listening = false;
-  let heard = '';
+  let sessionActive = false;      // the user wants the mic on
+  let sessionApplied = false;     // something was already applied in this session (later requests add)
+  let queue = Promise.resolve();  // requests are applied one at a time, in the order spoken
+  let idleTimer = null;
+  let restartStamps = [];
 
   function setStatus(text) { statusEl.textContent = text; }
+
+  function setListeningUi(on) {
+    btn.classList.toggle('listening', on);
+    micBtn.classList.toggle('listening', on);
+    micBtn.setAttribute('aria-pressed', String(on));
+  }
 
   function openPopover() {
     const appearance = $('appearancePopover');
@@ -353,66 +380,108 @@ if (typeof document !== 'undefined') (function voiceUi() {
   }
 
   function closePopover() {
-    stopListening();
+    endSession();
     popover.hidden = true;
     btn.classList.remove('active');
     btn.setAttribute('aria-expanded', 'false');
   }
 
-  function stopListening() {
-    if (recognition && listening) { try { recognition.abort(); } catch (e) { /* already stopped */ } }
-    listening = false;
-    btn.classList.remove('listening');
-    if (micBtn) { micBtn.classList.remove('listening'); micBtn.setAttribute('aria-pressed', 'false'); }
+  function bumpIdleTimer() {
+    clearTimeout(idleTimer);
+    idleTimer = setTimeout(() => endSession('The mic turned itself off after a quiet minute. Tap it to talk again.'), IDLE_LIMIT_MS);
   }
 
-  function startListening() {
+  // Turn the microphone off. `message` (optional) is shown in the panel.
+  function endSession(message) {
+    sessionActive = false;
+    clearTimeout(idleTimer);
+    if (recognition) {
+      const r = recognition;
+      recognition = null;
+      r.onend = null; r.onerror = null; r.onresult = null;
+      try { r.abort(); } catch (e) { /* already stopped */ }
+    }
+    setListeningUi(false);
+    if (message) setStatus(message);
+  }
+
+  function startSession() {
     if (!SpeechRecognitionCtor) return;
-    stopListening();
-    heard = '';
-    summaryEl.textContent = '';
+    endSession();
+    sessionActive = true;
+    sessionApplied = false;
+    restartStamps = [];
     input.value = '';
+    summaryEl.textContent = '';
+    startRecognizer();
+    bumpIdleTimer();
+  }
 
-    recognition = new SpeechRecognitionCtor();
-    recognition.lang = 'en-US';           // English only for now
-    recognition.interimResults = true;
-    recognition.continuous = false;
-    recognition.maxAlternatives = 1;
+  // The browser ends a recognition run after some silence, so the run is restarted while the
+  // session is active (a runaway loop of instant failures ends the session instead).
+  function startRecognizer() {
+    if (!sessionActive) return;
+    const r = new SpeechRecognitionCtor();
+    recognition = r;
+    r.lang = 'en-US';                 // English only for now
+    r.continuous = true;
+    r.interimResults = true;
+    r.maxAlternatives = 1;
 
-    recognition.onstart = () => {
-      listening = true;
-      btn.classList.add('listening');
-      micBtn.classList.add('listening');
-      micBtn.setAttribute('aria-pressed', 'true');
-      setStatus('Listening… say what you want');
+    r.onstart = () => { setListeningUi(true); setStatus(LISTENING_HINT); };
+
+    r.onresult = event => {
+      let interim = '';
+      const finals = [];
+      for (let i = event.resultIndex; i < event.results.length; i++) {
+        const res = event.results[i];
+        if (res.isFinal) finals.push(res[0].transcript.trim());
+        else interim += res[0].transcript;
+      }
+      if (interim) input.value = interim.trim();
+      if (interim || finals.length) bumpIdleTimer();
+      finals.filter(Boolean).forEach(handleUtterance);
     };
-    recognition.onresult = event => {
-      let text = '';
-      for (let i = 0; i < event.results.length; i++) text += event.results[i][0].transcript;
-      heard = text.trim();
-      input.value = heard;
-    };
-    recognition.onerror = event => {
-      const messages = {
+
+    r.onerror = event => {
+      const fatal = {
         'not-allowed': 'Microphone access is blocked. Allow it in your browser\'s site settings, or type instead.',
         'service-not-allowed': 'Voice recognition isn\'t allowed on this page. Type your request instead.',
-        'no-speech': 'I didn\'t hear anything. Tap the mic and try again.',
         'audio-capture': 'No microphone was found. Type your request instead.',
         'network': 'The speech service couldn\'t be reached. Type your request instead.'
       };
-      if (event.error !== 'aborted') setStatus(messages[event.error] || 'Voice input failed. Type your request instead.');
-    };
-    recognition.onend = () => {
-      const wasListening = listening;
-      listening = false;
-      btn.classList.remove('listening');
-      micBtn.classList.remove('listening');
-      micBtn.setAttribute('aria-pressed', 'false');
-      if (wasListening && heard) applyText(heard);
-      else if (wasListening && !heard && statusEl.textContent.startsWith('Listening')) setStatus('I didn\'t hear anything. Tap the mic and try again.');
+      if (fatal[event.error]) endSession(fatal[event.error]);
+      // 'no-speech' / 'aborted': harmless, onend restarts the run
     };
 
-    try { recognition.start(); } catch (e) { setStatus('Couldn\'t start the microphone. Type your request instead.'); }
+    r.onend = () => {
+      if (!sessionActive || recognition !== r) return;
+      const now = Date.now();
+      restartStamps = restartStamps.filter(t => now - t < 4000);
+      restartStamps.push(now);
+      if (restartStamps.length > 5) {
+        endSession('The microphone keeps stopping. Type your request instead.');
+        return;
+      }
+      setTimeout(startRecognizer, 250);
+    };
+
+    try { r.start(); } catch (e) { endSession('Couldn\'t start the microphone. Type your request instead.'); }
+  }
+
+  // One finished sentence from the recogniser
+  function handleUtterance(text) {
+    input.value = text;
+    const { text: request, stop } = splitVoiceStop(text);
+    queue = queue.then(async () => {
+      if (request) {
+        // The first request of a session starts fresh; the following ones build on it
+        const done = await applyText(request, { additive: sessionApplied });
+        if (done === 'cleared') sessionApplied = false;
+        else if (done) sessionApplied = true;
+      }
+      if (stop) endSession('Okay, the mic is off. Tap it to talk again.');
+    }).catch(err => console.error('Voice request failed:', err));
   }
 
   // ---- apply a parsed request through the site's normal filter state and controls ----
@@ -450,22 +519,30 @@ if (typeof document !== 'undefined') (function voiceUi() {
     return parts;
   }
 
-  async function applyText(text) {
+  // Filters only mean something on the dish lists, so leave any other page for the Dishes list
+  function showResults() {
+    if (currentRoute.view !== 'dishes' && currentRoute.view !== 'search') navigate('dishes');
+  }
+
+  // Returns false (nothing understood), true (applied) or 'cleared'
+  async function applyText(text, options = {}) {
     const spec = parseVoiceQuery(text, buildVoiceVocab(allDishes));
+    if (options.additive) spec.additive = true;
+    const status = () => sessionActive ? ` · ${LISTENING_HINT}` : '';
 
     if (spec.clear) {
       await clearAllFilters();
-      setStatus('Cleared all filters.');
+      setStatus('Cleared all filters.' + status());
       summaryEl.textContent = '';
       showResults();
-      return;
+      return 'cleared';
     }
 
     const parts = describe(spec);
     if (!parts.length) {
       setStatus('I couldn\'t find a filter in that. Try "vegan under 15 dollars" or "no nuts, high protein".');
       summaryEl.textContent = spec.ignored.length ? `Not understood: ${spec.ignored.join(' ')}` : '';
-      return;
+      return false;
     }
 
     if (!spec.additive) await clearAllFilters();
@@ -499,14 +576,10 @@ if (typeof document !== 'undefined') (function voiceUi() {
     await renderDishList();
     updateActiveFilterChips();
 
-    setStatus(`${spec.additive ? 'Added' : 'Applied'}: ${parts.join(' · ')}`);
+    setStatus(`${spec.additive ? 'Added' : 'Applied'}: ${parts.join(' · ')}` + status());
     summaryEl.textContent = spec.ignored.length ? `Not used: ${spec.ignored.join(' ')}` : '';
     showResults();
-  }
-
-  // Filters only mean something on the dish lists, so leave any other page for the Dishes list
-  function showResults() {
-    if (currentRoute.view !== 'dishes' && currentRoute.view !== 'search') navigate('dishes');
+    return true;
   }
 
   // ---- wiring ----
@@ -520,22 +593,23 @@ if (typeof document !== 'undefined') (function voiceUi() {
     e.stopPropagation();
     if (popover.hidden) {
       openPopover();
-      if (supported) startListening(); else input.focus();
+      if (supported) startSession(); else input.focus();
     } else {
       closePopover();
     }
   });
 
   micBtn.addEventListener('click', () => {
-    if (listening) { stopListening(); if (heard) applyText(heard); }
-    else startListening();
+    if (sessionActive) endSession('The mic is off. Tap it to talk again.');
+    else startSession();
   });
 
+  // Typing works too: it turns the mic off and applies the text as its own request
   form.addEventListener('submit', e => {
     e.preventDefault();
-    stopListening();
     const text = input.value.trim();
-    if (text) applyText(text);
+    if (sessionActive) endSession();
+    if (text) queue = queue.then(() => applyText(text)).catch(err => console.error('Voice request failed:', err));
   });
 
   document.addEventListener('click', e => {
@@ -545,6 +619,11 @@ if (typeof document !== 'undefined') (function voiceUi() {
   document.addEventListener('keydown', e => {
     if (e.key === 'Escape' && !popover.hidden) closePopover();
   });
-  // Opening the appearance popover closes this one
+  // Opening the appearance popover closes this one (and turns the mic off)
   $('appearanceBtn')?.addEventListener('click', () => { if (!popover.hidden) closePopover(); });
+  // Never leave the microphone running when the page is being left
+  window.addEventListener('pagehide', () => endSession());
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden && sessionActive) endSession('The mic turned off because you switched away. Tap it to talk again.');
+  });
 })();
