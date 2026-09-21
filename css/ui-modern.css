@@ -1699,7 +1699,8 @@ html[data-theme="dark"] .tag-badge:not(.allergen) {
   color: #fff;
 }
 
-#sortSelect {
+#sortSelect,
+#restaurantSortSelect {
   flex: 0 1 220px;
   min-width: 160px;
   padding: var(--spacing-sm) var(--spacing-md);
@@ -2117,10 +2118,12 @@ html[data-theme="dark"] .tag-badge:not(.allergen) {
   gap: var(--spacing-md);
 }
 
-#searchResultsBar {
+#searchResultsBar,
+#restaurantControls {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  flex-wrap: wrap;
   gap: var(--spacing-md);
   margin-bottom: var(--spacing-lg);
   min-height: 34px;
@@ -2149,11 +2152,13 @@ html[data-theme="dark"] .tag-badge:not(.allergen) {
 /* Restaurants view: one card per restaurant */
 .restaurants-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  /* min(300px, 100%) so a narrow screen gets one column that fits, not a 300px overflow */
+  grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr));
   gap: var(--spacing-lg);
 }
 
 .restaurant-tile {
+  min-width: 0;
   display: flex;
   align-items: center;
   gap: var(--spacing-lg);
@@ -2248,7 +2253,7 @@ html[data-theme="dark"] .tag-badge:not(.allergen) {
 
 @media (max-width: 768px) {
   .restaurants-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .restaurant-hero {
@@ -2434,7 +2439,8 @@ html[data-theme="dark"] .tag-badge:not(.allergen) {
     flex-wrap: nowrap;
   }
 
-  #sortSelect {
+  #sortSelect,
+  #restaurantSortSelect {
     flex: 1 1 auto;
     min-width: 0;
   }
@@ -2478,4 +2484,35 @@ html[data-theme="dark"] :where(.dish-item, .detail-section, .restaurant-card, .r
 
 html[data-theme="dark"] :where(.dish-item, .restaurant-card, .restaurant-tile):hover {
   background: var(--bg-tertiary);
+}
+
+/* ----- Shared list controls on the Search and Restaurants pages ----- */
+.results-tools {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-md);
+  flex-wrap: wrap;
+  margin-left: auto;
+  min-width: 0;
+}
+
+/* Restaurants can be shown as a single-column list as well as a grid */
+.restaurants-grid.restaurants-list {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+@media (max-width: 768px) {
+  /* On phones the tools take their own full-width line under the count */
+  .results-tools {
+    flex: 1 1 100%;
+    margin-left: 0;
+    flex-wrap: nowrap;
+  }
+}
+
+/* Keep the toggle and sort on one line beside the count (phones use their own full-width row) */
+@media (min-width: 769px) {
+  .results-tools {
+    flex-wrap: nowrap;
+  }
 }

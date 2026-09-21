@@ -59,7 +59,8 @@ let allFilters = {
 };
 
 let viewMode = "grid";       // 'list' | 'grid' (grid suits the full-width pages)
-let sortBy = "name";         // 'name' | 'price' | 'calories' | 'rating'
+let sortBy = "name";         // dishes: 'name' | 'price' | 'calories' | 'rating'
+let restaurantSortBy = "name"; // restaurants: 'name' | 'rating' | 'dishes'
 let favorites = new Set();   // dish_ids
 let currentPage = 1;
 let galleryIndex = 0;        // current image index in details gallery
@@ -211,13 +212,20 @@ function toggleViewMode(mode) {
   if (listBtn) listBtn.classList.toggle("active", mode === "list");
   if (gridBtn) gridBtn.classList.toggle("active", mode === "grid");
   currentPage = 1;
-  renderDishList();
+  // The toggle is shared by every list page, so redraw whichever one is showing
+  if (currentRoute.view === 'restaurants') renderRestaurantsPage();
+  else renderDishList();
 }
 
 function setSortBy(value) {
   sortBy = value;
   currentPage = 1;
   renderDishList();
+}
+
+function setRestaurantSortBy(value) {
+  restaurantSortBy = value;
+  renderRestaurantsPage();
 }
 
 function toggleFavoritesOnly() {
@@ -1278,10 +1286,21 @@ async function renderRestaurantsPage() {
     if (r.place_id) counts[r.place_id] = (counts[r.place_id] || 0) + 1;
   }));
 
+  const byName = (a, b) => (a.name || '').localeCompare(b.name || '');
+  const sorters = {
+    name: byName,
+    rating: (a, b) => (b.rating ?? -1) - (a.rating ?? -1) || byName(a, b),   // unrated last
+    dishes: (a, b) => (counts[b.place_id] || 0) - (counts[a.place_id] || 0) || byName(a, b)
+  };
   const infos = (await Promise.all(Object.keys(counts).map(getRestaurantInfo)))
     .filter(Boolean)
-    .sort((a, b) => (a.name || '').localeCompare(b.name || ''));
+    .sort(sorters[restaurantSortBy] || byName);
   if (currentRoute.view !== 'restaurants') return; // user already navigated away
+
+  // Same list/grid preference as the dish lists
+  grid.classList.toggle('restaurants-list', viewMode === 'list');
+  const countEl = document.getElementById('restaurantResultsCount');
+  if (countEl) countEl.textContent = `${infos.length} restaurant${infos.length !== 1 ? 's' : ''}`;
 
   if (infos.length === 0) {
     grid.innerHTML = `
@@ -1411,6 +1430,30 @@ function goBack(fallbackView) {
   else navigate(fallbackView);
 }
 
+// The List/Grid toggle and the dish Sort dropdown are single elements shared by the list
+// pages; this moves them to the page being shown (one instance, so the choice carries over).
+//   Dishes      : [Clear All]  ........  [List|Grid] [Sort]
+//   Search      : count ........ [List|Grid] [Sort] [Clear all]
+//   Restaurants : count ........ [List|Grid] [Restaurant sort]   (its own sort options)
+function placeViewControls(view) {
+  const group = document.getElementById('viewSortControls');   // holds the toggle + dish sort
+  const toggle = document.getElementById('viewToggle');
+  const dishesRow = document.getElementById('dishControls');
+  const searchSlot = document.getElementById('searchToolsSlot');
+  const restaurantSlot = document.getElementById('restaurantToolsSlot');
+  if (!group || !toggle || !dishesRow || !searchSlot || !restaurantSlot) return;
+
+  if (view === 'restaurants') {
+    if (toggle.parentElement !== restaurantSlot) restaurantSlot.prepend(toggle);
+    return;
+  }
+  if (view === 'dishes' || view === 'search') {
+    if (toggle.parentElement !== group) group.prepend(toggle);
+    if (view === 'dishes' && group.parentElement !== dishesRow) dishesRow.appendChild(group);
+    if (view === 'search' && group.parentElement !== searchSlot) searchSlot.prepend(group);
+  }
+}
+
 async function route() {
   savedScroll[routeKey(currentRoute)] = window.scrollY;
   currentRoute = parseRoute();
@@ -1444,6 +1487,7 @@ async function route() {
     if (slot && chips.parentElement !== slot) slot.appendChild(chips);
   }
   document.getElementById('mainNav').classList.toggle('show-filters', isDishList);
+  placeViewControls(view);
 
   document.title = PAGE_TITLES[view] || 'Akla';
 
