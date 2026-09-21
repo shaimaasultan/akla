@@ -46,5 +46,12 @@
     "Add the soy sauce, fish sauce and sugar and toss for 1 minute.",
     "Turn off the heat, stir through the basil until wilted, and serve over rice."
   ],
+  "images": [
+    {
+      "url": "./images/recipe_011.jpg",
+      "source": "generated",
+      "confidence": 1
+    }
+  ],
   "collected_at": "2026-09-21T00:00:00Z"
 }

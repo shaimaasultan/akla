@@ -45,5 +45,12 @@
     "Cook 1/4 cupfuls in a buttered pan over medium heat until bubbles form, then flip and cook 1 to 2 minutes more.",
     "Serve warm with maple syrup."
   ],
+  "images": [
+    {
+      "url": "./images/recipe_009.jpg",
+      "source": "generated",
+      "confidence": 1
+    }
+  ],
   "collected_at": "2026-09-21T00:00:00Z"
 }

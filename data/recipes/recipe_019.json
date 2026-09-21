@@ -42,5 +42,12 @@
     "Melt the remaining butter, pour in the eggs and stir gently until they begin to set.",
     "Add the vegetables and cheese to one half, fold over and cook for 1 more minute."
   ],
+  "images": [
+    {
+      "url": "./images/recipe_019.jpg",
+      "source": "generated",
+      "confidence": 1
+    }
+  ],
   "collected_at": "2026-09-21T00:00:00Z"
 }

@@ -41,5 +41,12 @@
     "Toss over the heat for a minute until the sauce clings to the pasta.",
     "Finish with parsley and a squeeze of lemon."
   ],
+  "images": [
+    {
+      "url": "./images/recipe_002.jpg",
+      "source": "generated",
+      "confidence": 1
+    }
+  ],
   "collected_at": "2026-09-21T00:00:00Z"
 }

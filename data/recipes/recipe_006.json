@@ -48,5 +48,12 @@
     "Fill each tortilla with beef, then top with tomatoes, lettuce, cheese, the remaining onion and cilantro.",
     "Serve with lime wedges."
   ],
+  "images": [
+    {
+      "url": "./images/recipe_006.jpg",
+      "source": "generated",
+      "confidence": 1
+    }
+  ],
   "collected_at": "2026-09-21T00:00:00Z"
 }

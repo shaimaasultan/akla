@@ -39,5 +39,12 @@
     "Fry the eggs in the olive oil until the whites are set and the yolks still runny.",
     "Spread the avocado on the toast, top with the eggs and finish with chili flakes."
   ],
+  "images": [
+    {
+      "url": "./images/recipe_010.jpg",
+      "source": "generated",
+      "confidence": 1
+    }
+  ],
   "collected_at": "2026-09-21T00:00:00Z"
 }

@@ -3486,3 +3486,32 @@ html[data-theme="dark"] .recipe-card:hover {
     padding-right: var(--spacing-sm);
   }
 }
+
+/* Recipe page: the picture sits beside the title on wide screens and above it on phones */
+.recipe-hero.has-image {
+  display: grid;
+  grid-template-columns: minmax(0, 340px) minmax(0, 1fr);
+  gap: var(--spacing-xl);
+  align-items: center;
+}
+
+.recipe-hero-img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: var(--border-radius-lg);
+  border: 1px solid var(--border-color);
+  background: var(--bg-secondary);
+}
+
+.recipe-hero-body {
+  min-width: 0;
+}
+
+@media (max-width: 768px) {
+  .recipe-hero.has-image {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--spacing-lg);
+  }
+}

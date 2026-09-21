@@ -49,5 +49,12 @@
     "Add the garlic and ginger for 30 seconds, then return the tofu with the soy sauce and sesame oil.",
     "Toss for 1 minute and serve over the rice."
   ],
+  "images": [
+    {
+      "url": "./images/recipe_007.jpg",
+      "source": "generated",
+      "confidence": 1
+    }
+  ],
   "collected_at": "2026-09-21T00:00:00Z"
 }

@@ -39,5 +39,12 @@
     "Blend for 1 minute until completely smooth.",
     "Pour into a glass and drink right away."
   ],
+  "images": [
+    {
+      "url": "./images/recipe_021.jpg",
+      "source": "generated",
+      "confidence": 1
+    }
+  ],
   "collected_at": "2026-09-21T00:00:00Z"
 }

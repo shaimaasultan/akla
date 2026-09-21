@@ -38,5 +38,12 @@
     "Slide onto the hot tray and bake for 10 to 12 minutes until the crust is charred in spots.",
     "Top with basil, olive oil and a pinch of salt."
   ],
+  "images": [
+    {
+      "url": "./images/recipe_014.jpg",
+      "source": "generated",
+      "confidence": 1
+    }
+  ],
   "collected_at": "2026-09-21T00:00:00Z"
 }

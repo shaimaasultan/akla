@@ -49,5 +49,12 @@
     "Add the noodles and cook for 6 to 8 minutes until tender.",
     "Season and serve with parsley."
   ],
+  "images": [
+    {
+      "url": "./images/recipe_018.jpg",
+      "source": "generated",
+      "confidence": 1
+    }
+  ],
   "collected_at": "2026-09-21T00:00:00Z"
 }

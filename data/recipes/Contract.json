@@ -23,5 +23,12 @@
   "instructions": [
     "string (one step each)"
   ],
+  "images": [
+    {
+      "url": "string (e.g. ./images/recipe_001.jpg)",
+      "source": "generated | photo",
+      "confidence": "number (0-1)"
+    }
+  ],
   "collected_at": "ISO-8601 timestamp"
 }

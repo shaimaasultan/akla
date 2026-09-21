@@ -42,5 +42,12 @@
     "Bake for 12 to 15 minutes until the salmon flakes easily.",
     "Scatter with parsley and serve."
   ],
+  "images": [
+    {
+      "url": "./images/recipe_013.jpg",
+      "source": "generated",
+      "confidence": 1
+    }
+  ],
   "collected_at": "2026-09-21T00:00:00Z"
 }

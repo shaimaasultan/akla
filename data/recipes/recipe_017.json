@@ -43,5 +43,12 @@
     "Add the chickpeas and blend for 2 to 3 minutes, adding cold water until very smooth.",
     "Serve drizzled with olive oil."
   ],
+  "images": [
+    {
+      "url": "./images/recipe_017.jpg",
+      "source": "generated",
+      "confidence": 1
+    }
+  ],
   "collected_at": "2026-09-21T00:00:00Z"
 }

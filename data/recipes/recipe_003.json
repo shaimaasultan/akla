@@ -49,5 +49,12 @@
     "Make six small wells in the sauce and crack an egg into each. Cover and cook for 5 to 7 minutes until the whites are set.",
     "Top with feta and parsley and serve straight from the pan."
   ],
+  "images": [
+    {
+      "url": "./images/recipe_003.jpg",
+      "source": "generated",
+      "confidence": 1
+    }
+  ],
   "collected_at": "2026-09-21T00:00:00Z"
 }

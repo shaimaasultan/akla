@@ -419,18 +419,28 @@ if (typeof document !== 'undefined') (function recipesUi() {
     const tags = (recipe.tags || []).map(t => `<span class="recipe-tag">${escapeHtml(t)}</span>`).join('');
     const steps = (recipe.instructions || []).map(s => `<li>${escapeHtml(s)}</li>`).join('');
 
+    // The recipe's picture (beside the title on wide screens, above it on phones); if the file is
+    // missing the page simply carries on without it
+    const image = recipe.images && recipe.images[0] && recipe.images[0].url;
+    const imageHtml = image
+      ? `<img class="recipe-hero-img" src="${escapeHtml(image)}" alt="${escapeHtml(recipe.name)}" onerror="this.closest('.recipe-hero').classList.remove('has-image'); this.remove();">`
+      : '';
+
     wrap.innerHTML = `
-      <div class="view-panel recipe-hero">
-        <h3 class="recipe-title">${msi('menu_book')} ${escapeHtml(recipe.name)}</h3>
-        <p class="recipe-desc">${escapeHtml(recipe.description || '')}</p>
-        <div class="recipe-meta">
-          <span>${msi('schedule')} Prep ${recipe.prep_minutes} min</span>
-          <span>${msi('skillet')} Cook ${recipe.cook_minutes} min</span>
-          <span>${msi('timer')} Total ${(recipe.prep_minutes || 0) + (recipe.cook_minutes || 0)} min</span>
-          <span>${msi('group')} ${recipe.servings} serving${recipe.servings !== 1 ? 's' : ''}</span>
+      <div class="view-panel recipe-hero${image ? ' has-image' : ''}">
+        ${imageHtml}
+        <div class="recipe-hero-body">
+          <h3 class="recipe-title">${msi('menu_book')} ${escapeHtml(recipe.name)}</h3>
+          <p class="recipe-desc">${escapeHtml(recipe.description || '')}</p>
+          <div class="recipe-meta">
+            <span>${msi('schedule')} Prep ${recipe.prep_minutes} min</span>
+            <span>${msi('skillet')} Cook ${recipe.cook_minutes} min</span>
+            <span>${msi('timer')} Total ${(recipe.prep_minutes || 0) + (recipe.cook_minutes || 0)} min</span>
+            <span>${msi('group')} ${recipe.servings} serving${recipe.servings !== 1 ? 's' : ''}</span>
+          </div>
+          <div class="recipe-card-tags">${tags}</div>
+          ${allergens ? `<div class="recipe-allergens"><span class="recipe-allergens-label">Contains:</span> ${allergens}</div>` : ''}
         </div>
-        <div class="recipe-card-tags">${tags}</div>
-        ${allergens ? `<div class="recipe-allergens"><span class="recipe-allergens-label">Contains:</span> ${allergens}</div>` : ''}
       </div>
       <div class="recipe-columns">
         <div class="view-panel">

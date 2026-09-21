@@ -47,5 +47,12 @@
     "Pour in the coconut milk and chickpeas, season with salt and simmer for 12 minutes.",
     "Stir in the spinach until wilted and serve over rice."
   ],
+  "images": [
+    {
+      "url": "./images/recipe_012.jpg",
+      "source": "generated",
+      "confidence": 1
+    }
+  ],
   "collected_at": "2026-09-21T00:00:00Z"
 }

@@ -43,5 +43,12 @@
     "Whisk the olive oil, lemon juice, oregano and a pinch of salt and pour it over.",
     "Toss gently, then top with the feta and a little more oregano."
   ],
+  "images": [
+    {
+      "url": "./images/recipe_008.jpg",
+      "source": "generated",
+      "confidence": 1
+    }
+  ],
   "collected_at": "2026-09-21T00:00:00Z"
 }

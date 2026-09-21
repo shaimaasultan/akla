@@ -136,7 +136,9 @@ action.
 
 **Recipes** (used by the recipe button) are separate from the dishes: one `data/recipes/recipe_XXX.json`
 file each (schema in `data/recipes/Contract.json`) with its `ingredients` (plain names, used for matching),
-`measures` (shown on the recipe page), `allergens`, `tags`, times, servings and `instructions`.
+`measures` (shown on the recipe page), `allergens`, `tags`, times, servings, `instructions` and an
+`images` entry — a generated card at `images/recipe_XXX.jpg` in the same style as the dish cards (drop a real
+photo in with the same file name to replace it).
 `data/recipes/global-recipes.json` is generated from them — run `npm run rebuild-recipes` after adding or
 editing a recipe. Salt, pepper, oil and water are treated as pantry items, never as "missing".
 

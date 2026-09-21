@@ -50,5 +50,12 @@
     "Add the tomato sauce and simmer for 10 minutes, then stir in the cream and the chicken and cook for another 8 minutes.",
     "Serve over basmati rice cooked according to the packet, topped with cilantro."
   ],
+  "images": [
+    {
+      "url": "./images/recipe_005.jpg",
+      "source": "generated",
+      "confidence": 1
+    }
+  ],
   "collected_at": "2026-09-21T00:00:00Z"
 }

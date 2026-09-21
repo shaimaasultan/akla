@@ -47,5 +47,12 @@
     "Stir-fry the broccoli with a splash of water for 3 minutes until bright green and just tender.",
     "Return the beef, pour in the sauce and cook for 1 minute until glossy. Serve over rice."
   ],
+  "images": [
+    {
+      "url": "./images/recipe_015.jpg",
+      "source": "generated",
+      "confidence": 1
+    }
+  ],
   "collected_at": "2026-09-21T00:00:00Z"
 }

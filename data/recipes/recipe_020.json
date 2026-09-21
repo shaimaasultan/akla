@@ -40,5 +40,12 @@
     "Toast the bread if you like.",
     "Pile the tuna onto two slices, top with lettuce and close the sandwiches."
   ],
+  "images": [
+    {
+      "url": "./images/recipe_020.jpg",
+      "source": "generated",
+      "confidence": 1
+    }
+  ],
   "collected_at": "2026-09-21T00:00:00Z"
 }

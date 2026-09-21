@@ -48,5 +48,12 @@
     "Tip in the cold rice, breaking up any clumps, and fry for 3 minutes so it starts to crisp.",
     "Return the chicken, add the soy sauce and sesame oil and toss well. Finish with the green onions."
   ],
+  "images": [
+    {
+      "url": "./images/recipe_001.jpg",
+      "source": "generated",
+      "confidence": 1
+    }
+  ],
   "collected_at": "2026-09-21T00:00:00Z"
 }
