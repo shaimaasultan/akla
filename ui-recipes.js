@@ -239,6 +239,15 @@ if (typeof document !== 'undefined') (function recipesUi() {
     return index;
   }
 
+  // The header pill: recipes shown / total (like the dishes count, it follows the recipe filters)
+  function updateHeaderCounts() {
+    if (!index) return;
+    const shown = suggestRecipes(index.recipes, state, 'best').rows.length;
+    const a = $('recipeCount'), b = $('totalRecipes');
+    if (a) a.textContent = shown;
+    if (b) b.textContent = index.recipes.length;
+  }
+
   const minutesText = n => n >= 60 && n % 60 === 0 ? `${n / 60} h` : `${n} min`;
 
   // ---- what you have: chips + Clear Filters ----
@@ -320,6 +329,7 @@ if (typeof document !== 'undefined') (function recipesUi() {
     if (currentRoute.view !== 'recipes') return;   // navigated away while loading
 
     const { rows, ready, almost, more } = suggestRecipes(index.recipes, state, recipeSort);
+    updateHeaderCounts();
     const countEl = $('recipeResultsCount');
     if (countEl) {
       const n = rows.length, all = index.recipes.length;
@@ -499,6 +509,7 @@ if (typeof document !== 'undefined') (function recipesUi() {
   }
 
   // ---- wiring ----
+  ensureIndex().then(updateHeaderCounts).catch(() => { /* the header just keeps its placeholder */ });
   window.renderRecipesPage = renderRecipesPage;
   window.renderRecipePage = renderRecipePage;
 

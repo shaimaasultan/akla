@@ -3347,7 +3347,7 @@ html[data-theme="dark"] .recipe-card:hover {
 }
 
 /* Very narrow phones: the counts and the five header buttons no longer fit side by side, so stack them */
-@media (max-width: 350px) {
+@media (max-width: 359px) {
   #topBar {
     grid-template-columns: minmax(0, 1fr);
   }
@@ -3447,5 +3447,42 @@ html[data-theme="dark"] .recipe-card:hover {
     padding: var(--spacing-xs) var(--spacing-xs);
     border-radius: var(--border-radius-md);
     font-size: 0.72rem;
+  }
+}
+
+/* Recipes count in the header pill: "shown/total" on wide screens, just the number on phones */
+@media (max-width: 768px) {
+  #counts .count-total {
+    display: none;
+  }
+}
+
+/* Phones: three counts and five buttons share one header row, so both are kept compact */
+@media (max-width: 768px) {
+  #counts {
+    font-size: 0.75rem;
+    gap: var(--spacing-sm);
+    padding: var(--spacing-xs) var(--spacing-md);
+  }
+
+  #counts .count-icon {
+    margin-right: 2px;
+  }
+}
+
+@media (max-width: 400px) {
+  #headerActions {
+    gap: 4px;
+  }
+
+  .header-icon-btn,
+  .header-action-btn {
+    width: 30px;
+    height: 30px;
+  }
+
+  #counts {
+    padding-left: var(--spacing-sm);
+    padding-right: var(--spacing-sm);
   }
 }
