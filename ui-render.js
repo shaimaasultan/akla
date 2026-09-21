@@ -691,15 +691,6 @@ function buildDishCard(dish, opts = {}) {
   return item;
 }
 
-// True when the user has typed a search or set any filter (which one doesn't matter)
-function hasSearchOrFilter() {
-  return !!(allFilters.search || allFilters.restaurantSearch || allFilters.excludeIngredients ||
-    allFilters.selectedTags.size || allFilters.selectedStyles.size ||
-    allFilters.selectedNutrition.size || allFilters.selectedAllergens.size ||
-    allFilters.favoritesOnly ||
-    allFilters.maxPrice < 100 || allFilters.maxCalories < 2000);
-}
-
 // Which list the current view renders into: the Search view has its own results area
 function activeListContainerId() {
   return currentRoute.view === 'search' ? 'searchResults' : 'dishesList';
@@ -727,21 +718,9 @@ async function renderDishList() {
   allFilters.excludeIngredients = (excludeBox?.value || '').toLowerCase();
   allFilters.maxCalories = parseInt(calorieSlider?.value || allFilters.maxCalories, 10);
 
-  // Search & Filter view: show a prompt until there's a search or a filter, rather
-  // than listing every dish (the Dishes view is the place to browse everything)
+  // Search & Filter view: starts with every dish listed, and narrows as the user
+  // types or sets filters (no empty "type to search" state).
   const searchCountEl = document.getElementById('searchResultsCount');
-  if (inSearch && !hasSearchOrFilter()) {
-    container.classList.remove('dishes-grid');
-    container.innerHTML = `
-      <div class="empty-state">
-        <div class="empty-state-icon">${msi('search')}</div>
-        <div>Search above, or set Prepare / price / calorie filters, to find dishes</div>
-      </div>
-    `;
-    if (searchCountEl) searchCountEl.textContent = '';
-    updateStatusCounts(allDishes.length, allDishes.length); // nothing is filtered yet
-    return;
-  }
 
   // Apply all filters
   let filtered = allDishes.filter(dish => {
@@ -852,7 +831,10 @@ async function renderDishList() {
   container.innerHTML = '';
   container.classList.toggle('dishes-grid', viewMode === 'grid');
   if (searchCountEl) {
-    searchCountEl.textContent = inSearch ? `${filtered.length} dish${filtered.length !== 1 ? 'es' : ''} found` : '';
+    searchCountEl.textContent = !inSearch ? ''
+      : filtered.length === allDishes.length
+        ? `${filtered.length} dish${filtered.length !== 1 ? 'es' : ''}`
+        : `${filtered.length} of ${allDishes.length} dishes`;
   }
 
   if (filtered.length === 0) {
@@ -881,9 +863,11 @@ async function renderDishList() {
   if (visibleCount < filtered.length) {
     const loadMoreWrap = document.createElement('div');
     loadMoreWrap.className = 'load-more-wrap';
-    loadMoreWrap.innerHTML = `<button id="loadMoreBtn" class="load-more-btn" type="button">Load More (${filtered.length - visibleCount} remaining)</button>`;
+    // No id here: the Dishes list and the Search results can both show one, and a
+    // shared id made getElementById wire the handler to the wrong (hidden) button.
+    loadMoreWrap.innerHTML = `<button class="load-more-btn" type="button">Load More (${filtered.length - visibleCount} remaining)</button>`;
     container.appendChild(loadMoreWrap);
-    document.getElementById('loadMoreBtn').addEventListener('click', () => {
+    loadMoreWrap.querySelector('.load-more-btn').addEventListener('click', () => {
       currentPage += 1;
       renderDishList();
     });
