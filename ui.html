@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..24,400,0..1,0" rel="stylesheet">
-  <link rel="stylesheet" href="./css/ui-modern.css?v=2026-09-nav10">
+  <link rel="stylesheet" href="./css/ui-modern.css?v=2026-09-nav16">
   <link rel="icon" type="image/svg+xml" href="./images/favicon.svg">
 </head>
 <body>
@@ -79,19 +79,22 @@
   </div>
 </div>
 
-<!-- Active Filters Display -->
-<section id="activeFiltersContainer" role="region" aria-label="Active filters">
-  <div id="activeFiltersSummary" aria-hidden="true">No filters</div>
-  <div id="activeFilters" role="status" aria-live="polite"></div>
-</section>
-
 <!-- Main content: exactly one view is visible at a time (see route() in ui-render.js) -->
 <main id="main" role="main">
 
   <!-- DISHES: filters + dish cards -->
   <section id="view-dishes" class="view" aria-label="Dishes">
     <div class="view-panel">
-      <h3><span class="msi" aria-hidden="true">restaurant</span> Dishes</h3>
+      <div class="panel-head">
+        <h3><span class="msi" aria-hidden="true">restaurant</span> Dishes</h3>
+        <!-- Active-filter chips sit beside the heading; route() moves this bar between the
+             Dishes and Search & Filter headings (see the #filtersSlot-* elements) -->
+        <div class="panel-head-slot" id="filtersSlot-dishes">
+          <section id="activeFiltersContainer" role="region" aria-label="Active filters">
+            <div id="activeFilters" role="status" aria-live="polite"></div>
+          </section>
+        </div>
+      </div>
       <div id="dishControls">
         <button id="refreshBtn"><span class="msi" aria-hidden="true">refresh</span> Clear All Filters</button>
         <div id="viewSortControls">
@@ -114,7 +117,10 @@
   <!-- SEARCH & FILTER: everything for narrowing the menu, plus live results -->
   <section id="view-search" class="view" aria-label="Search and filter" hidden>
     <div class="view-panel">
-      <h3><span class="msi" aria-hidden="true">search</span> Search &amp; Filter</h3>
+      <div class="panel-head">
+        <h3><span class="msi" aria-hidden="true">search</span> Search &amp; Filter</h3>
+        <div class="panel-head-slot" id="filtersSlot-search"></div>
+      </div>
       <div id="searchControls">
         <input id="searchBox" type="text" placeholder="Search dishes..." aria-label="Search dishes by name">
         <input id="restaurantSearchBox" type="text" placeholder="Search by restaurant name..." aria-label="Search dishes by restaurant name">
@@ -175,10 +181,10 @@
   </section>
 </main>
 
-<script src="config.js?v=2026-09-nav10"></script>
-<script src="ui-loader.js?v=2026-09-nav10"></script>
-<script src="ui-controller.js?v=2026-09-nav10"></script>
-<script src="ui-render.js?v=2026-09-nav10"></script>
+<script src="config.js?v=2026-09-nav16"></script>
+<script src="ui-loader.js?v=2026-09-nav16"></script>
+<script src="ui-controller.js?v=2026-09-nav16"></script>
+<script src="ui-render.js?v=2026-09-nav16"></script>
 
 <script>
   document.getElementById("refreshBtn").onclick = async () => {
@@ -396,14 +402,6 @@
       await document.getElementById('refreshBtn').onclick();
       document.getElementById('searchBox').focus();
     };
-  }
-
-  // Sticky toolbar: collapse active-filter chips into a summary on mobile scroll
-  const activeFiltersContainer = document.getElementById('activeFiltersContainer');
-  if (activeFiltersContainer) {
-    activeFiltersContainer.addEventListener('click', () => {
-      activeFiltersContainer.classList.toggle('expanded');
-    });
   }
 
   (async () => {

@@ -567,13 +567,6 @@ function updateActiveFilterChips() {
   if (!hasFilters) {
     container.innerHTML = '<span style="color: #999; font-size: 12px;">No filters applied</span>';
   }
-
-  // Mobile: collapse chips into a summary badge once there are several
-  const summaryEl = document.getElementById('activeFiltersSummary');
-  if (summaryEl) {
-    const count = container.querySelectorAll('.filter-chip').length;
-    summaryEl.textContent = count > 0 ? `${count} filter${count !== 1 ? 's' : ''} active` : 'No filters';
-  }
 }
 
 function createFilterChip(text, onClose) {
@@ -1455,7 +1448,12 @@ async function route() {
   // Active filter chips and the price/calorie sliders only make sense for dish lists
   const isDishList = view === 'dishes' || view === 'search';
   const chips = document.getElementById('activeFiltersContainer');
-  if (chips) chips.hidden = !isDishList;
+  if (chips) {
+    chips.hidden = !isDishList;
+    // Same bar, moved beside the heading of whichever list view is showing
+    const slot = isDishList ? document.getElementById('filtersSlot-' + view) : null;
+    if (slot && chips.parentElement !== slot) slot.appendChild(chips);
+  }
   document.getElementById('mainNav').classList.toggle('show-filters', isDishList);
 
   document.title = PAGE_TITLES[view] || 'Akla';

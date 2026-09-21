@@ -802,11 +802,10 @@ button:active {
 
 /* Primary Button */
 #refreshBtn {
-  width: 100%;
+  flex: 0 0 auto;
   background: var(--bg-secondary);
   color: var(--text-secondary);
   border: 1.5px solid var(--border-color);
-  margin-bottom: var(--spacing-lg);
   box-shadow: none;
 }
 
@@ -1478,12 +1477,6 @@ html[data-theme="dark"] .tag-badge:not(.allergen) {
   background: var(--bg-secondary);
 }
 
-/* Hidden by default (desktop); the mobile media query below makes this
-   visible as a tappable summary badge that replaces the full chip list. */
-#activeFiltersSummary {
-  display: none;
-}
-
 /* ============================================================
    21. HEADER ACTION BUTTONS (favorites / dark mode toggle)
    ============================================================ */
@@ -1641,7 +1634,7 @@ html[data-theme="dark"] .tag-badge:not(.allergen) {
   display: flex;
   gap: var(--spacing-md);
   align-items: center;
-  margin-bottom: var(--spacing-lg);
+  margin-left: auto;
   flex-wrap: wrap;
 }
 
@@ -1668,7 +1661,7 @@ html[data-theme="dark"] .tag-badge:not(.allergen) {
 }
 
 #sortSelect {
-  flex: 1;
+  flex: 0 1 220px;
   min-width: 160px;
   padding: var(--spacing-sm) var(--spacing-md);
   border: 1.5px solid var(--border-color);
@@ -2014,30 +2007,10 @@ html[data-theme="dark"] .tag-badge:not(.allergen) {
 }
 
 /* ============================================================
-   27. MOBILE: collapsed active-filter summary
-   (the old bottom tab bar is gone: #mainNav is the navigation on every screen size)
+   27. (removed) The old mobile "collapsed active-filter summary" and bottom tab bar:
+   the filter chips now always show beside/under the panel heading, and #mainNav is the
+   navigation on every screen size.
    ============================================================ */
-
-@media (max-width: 768px) {
-  /* Collapse the active-filter chip list into a tappable summary badge */
-  #activeFiltersSummary {
-    display: block;
-    cursor: pointer;
-    font-size: 0.8rem;
-    color: var(--text-secondary);
-    padding: var(--spacing-sm) var(--spacing-md);
-    background: var(--bg-tertiary);
-    border-radius: var(--border-radius-md);
-  }
-
-  #activeFiltersContainer.expanded #activeFiltersSummary {
-    display: none;
-  }
-
-  #activeFiltersContainer:not(.expanded) #activeFilters {
-    display: none;
-  }
-}
 /* ============================================================
    28. NAVIGATION VIEWS: search, restaurants, dish-card link
    ============================================================ */
@@ -2278,7 +2251,6 @@ html[data-theme="dark"] .tag-badge:not(.allergen) {
 /* Centred content column with side gutters; the header stays full-bleed.
    (On phones the body's own padding provides the gutter.) */
 #mainNav,
-#activeFiltersContainer,
 #main {
   width: min(100% - 2 * var(--spacing-xxl), 1400px);
   margin-left: auto;
@@ -2287,7 +2259,6 @@ html[data-theme="dark"] .tag-badge:not(.allergen) {
 
 @media (max-width: 768px) {
   #mainNav,
-  #activeFiltersContainer,
   #main {
     width: 100%;
   }
@@ -2346,4 +2317,102 @@ html[data-theme="dark"] .tag-badge:not(.allergen) {
   min-width: 72px;
   font-size: 0.85rem;
   white-space: nowrap;
+}
+
+/* ----- Panel heading row: title on the left, the active-filter chips right beside it ----- */
+.view-panel > .panel-head {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--spacing-md) var(--spacing-xl);
+  margin-bottom: var(--spacing-lg);
+  padding-bottom: var(--spacing-lg);
+  border-bottom: 1px solid var(--border-color);
+}
+
+.panel-head > h3 {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-md);
+  color: var(--text-primary);
+  font-size: 1.05rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.panel-head-slot {
+  flex: 1 1 320px;
+  min-width: 0;
+}
+
+/* The chips bar loses its old full-width "card" look and reads as part of the heading */
+.panel-head-slot #activeFiltersContainer {
+  margin: 0;
+  padding: 0;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+}
+
+.panel-head-slot #activeFilters {
+  gap: var(--spacing-sm);
+  min-height: 0;
+}
+
+.panel-head-slot .filter-chip {
+  padding: var(--spacing-xs) var(--spacing-md);
+}
+
+/* Clear All Filters, List/Grid and Sort share one line (wrapping only on narrow screens) */
+#dishControls {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--spacing-md);
+  margin-bottom: var(--spacing-lg);
+}
+
+@media (max-width: 768px) {
+  /* On phones the chips get their own line under the heading (always visible, no tap needed) */
+  .panel-head-slot {
+    flex: 1 1 100%;
+  }
+}
+
+/* Keep List/Grid and Sort side by side on anything wider than a phone */
+@media (min-width: 769px) {
+  #viewSortControls {
+    flex-wrap: nowrap;
+  }
+}
+
+/* Phones: three controls can't share one row, so use two - Clear All, then List/Grid + Sort side by side */
+@media (max-width: 768px) {
+  #viewSortControls {
+    flex: 1 1 100%;
+    margin-left: 0;
+    flex-wrap: nowrap;
+  }
+
+  #sortSelect {
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+}
+
+/* Never squeeze the List/Grid toggle: icon and label stay on one line */
+#viewToggle {
+  flex: 0 0 auto;
+}
+
+.view-toggle-btn {
+  white-space: nowrap;
+}
+
+/* Let the view/sort group (and the select inside it) shrink to the panel width on phones */
+@media (max-width: 768px) {
+  #viewSortControls {
+    min-width: 0;
+  }
 }
