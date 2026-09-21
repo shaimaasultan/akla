@@ -7,7 +7,11 @@
     "lettuce",
     "tomato",
     "cucumber",
-    "vinaigrette"
+    "vinaigrette",
+    "mixed greens",
+    "balsamic vinegar",
+    "lemon",
+    "salt"
   ],
   "allergens": [],
   "tags": [
@@ -55,7 +59,7 @@
   ],
   "images": [
     {
-      "url": "./images/dish_009.png",
+      "url": "./images/dish_009.jpg",
       "source": "local",
       "confidence": 1
     }

@@ -7,9 +7,19 @@
     "rice noodles",
     "ginger",
     "star anise",
-    "onion"
+    "onion",
+    "beef broth",
+    "cinnamon",
+    "fish sauce",
+    "bean sprouts",
+    "thai basil",
+    "lime",
+    "cilantro",
+    "green onion"
   ],
-  "allergens": [],
+  "allergens": [
+    "fish"
+  ],
   "tags": [
     "high-protein",
     "soup",

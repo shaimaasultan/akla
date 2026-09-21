@@ -7,10 +7,18 @@
     "tahini",
     "lettuce",
     "tomato",
-    "pickles"
+    "pickles",
+    "pita bread",
+    "parsley",
+    "cumin",
+    "coriander",
+    "onion",
+    "garlic",
+    "frying oil"
   ],
   "allergens": [
-    "sesame"
+    "sesame",
+    "gluten"
   ],
   "tags": [
     "high-protein",
@@ -46,7 +54,7 @@
   ],
   "images": [
     {
-      "url": "./images/dish_006.png",
+      "url": "./images/dish_006.jpg",
       "source": "local",
       "confidence": 1
     }

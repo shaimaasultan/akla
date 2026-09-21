@@ -7,9 +7,19 @@
     "rice noodles",
     "ginger",
     "onion",
-    "cilantro"
+    "cilantro",
+    "chicken broth",
+    "star anise",
+    "cinnamon",
+    "fish sauce",
+    "bean sprouts",
+    "thai basil",
+    "lime",
+    "green onion"
   ],
-  "allergens": [],
+  "allergens": [
+    "fish"
+  ],
   "tags": [
     "soup",
     "vietnamese",
@@ -47,7 +57,7 @@
     {
       "url": "./images/dish_003.jpg",
       "source": "local",
-      "confidence": 1.0
+      "confidence": 1
     }
   ],
   "collected_at": "2026-05-09T15:30:45Z"

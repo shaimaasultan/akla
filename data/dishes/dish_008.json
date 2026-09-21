@@ -7,7 +7,11 @@
     "eggs",
     "milk",
     "sugar",
-    "butter"
+    "butter",
+    "maple syrup",
+    "baking powder",
+    "salt",
+    "vanilla extract"
   ],
   "allergens": [
     "gluten",
@@ -49,7 +53,7 @@
   ],
   "images": [
     {
-      "url": "./images/dish_008.png",
+      "url": "./images/dish_008.jpg",
       "source": "local",
       "confidence": 1
     }

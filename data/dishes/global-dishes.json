@@ -71,7 +71,7 @@
       "restaurants_count": 1,
       "min_price": 7.99,
       "max_price": 7.99,
-      "thumbnail": "./images/dish_005.png"
+      "thumbnail": "./images/dish_005.jpg"
     },
     {
       "dish_id": "dish_006",
@@ -85,7 +85,7 @@
       "restaurants_count": 1,
       "min_price": 6.99,
       "max_price": 6.99,
-      "thumbnail": "./images/dish_006.png"
+      "thumbnail": "./images/dish_006.jpg"
     },
     {
       "dish_id": "dish_007",
@@ -100,7 +100,7 @@
       "restaurants_count": 1,
       "min_price": 11.49,
       "max_price": 11.49,
-      "thumbnail": "./images/dish_007.png"
+      "thumbnail": "./images/dish_007.jpg"
     },
     {
       "dish_id": "dish_008",
@@ -115,7 +115,7 @@
       "restaurants_count": 1,
       "min_price": 10.99,
       "max_price": 10.99,
-      "thumbnail": "./images/dish_008.png"
+      "thumbnail": "./images/dish_008.jpg"
     },
     {
       "dish_id": "dish_009",
@@ -128,7 +128,7 @@
       "restaurants_count": 2,
       "min_price": 12.49,
       "max_price": 13.49,
-      "thumbnail": "./images/dish_009.png"
+      "thumbnail": "./images/dish_009.jpg"
     },
     {
       "dish_id": "dish_010",
@@ -143,7 +143,7 @@
       "restaurants_count": 1,
       "min_price": 5.99,
       "max_price": 5.99,
-      "thumbnail": "./images/dish_010.png"
+      "thumbnail": "./images/dish_010.jpg"
     },
     {
       "dish_id": "dish_011",
@@ -157,7 +157,7 @@
       "restaurants_count": 1,
       "min_price": 16.99,
       "max_price": 16.99,
-      "thumbnail": "./images/dish_011.png"
+      "thumbnail": "./images/dish_011.jpg"
     },
     {
       "dish_id": "dish_012",
@@ -171,7 +171,7 @@
       "restaurants_count": 1,
       "min_price": 14.99,
       "max_price": 14.99,
-      "thumbnail": "./images/dish_012.png"
+      "thumbnail": "./images/dish_012.jpg"
     },
     {
       "dish_id": "dish_013",
@@ -186,7 +186,7 @@
       "restaurants_count": 1,
       "min_price": 13.49,
       "max_price": 13.49,
-      "thumbnail": "./images/dish_013.png"
+      "thumbnail": "./images/dish_013.jpg"
     },
     {
       "dish_id": "dish_014",
@@ -203,7 +203,7 @@
       "restaurants_count": 1,
       "min_price": 15.99,
       "max_price": 15.99,
-      "thumbnail": "./images/dish_014.png"
+      "thumbnail": "./images/dish_014.jpg"
     },
     {
       "dish_id": "dish_015",
@@ -217,7 +217,7 @@
       "restaurants_count": 1,
       "min_price": 12.49,
       "max_price": 12.49,
-      "thumbnail": "./images/dish_015.png"
+      "thumbnail": "./images/dish_015.jpg"
     },
     {
       "dish_id": "dish_016",
@@ -232,7 +232,7 @@
       "restaurants_count": 1,
       "min_price": 11.99,
       "max_price": 11.99,
-      "thumbnail": "./images/dish_016.png"
+      "thumbnail": "./images/dish_016.jpg"
     },
     {
       "dish_id": "dish_017",
@@ -246,7 +246,7 @@
       "restaurants_count": 1,
       "min_price": 15.49,
       "max_price": 15.49,
-      "thumbnail": "./images/dish_017.png"
+      "thumbnail": "./images/dish_017.jpg"
     },
     {
       "dish_id": "dish_018",
@@ -260,7 +260,7 @@
       "restaurants_count": 1,
       "min_price": 16.99,
       "max_price": 16.99,
-      "thumbnail": "./images/dish_018.png"
+      "thumbnail": "./images/dish_018.jpg"
     },
     {
       "dish_id": "dish_019",
@@ -275,7 +275,7 @@
       "restaurants_count": 1,
       "min_price": 12.99,
       "max_price": 12.99,
-      "thumbnail": "./images/dish_019.png"
+      "thumbnail": "./images/dish_019.jpg"
     },
     {
       "dish_id": "dish_020",
@@ -290,7 +290,7 @@
       "restaurants_count": 1,
       "min_price": 14.99,
       "max_price": 14.99,
-      "thumbnail": "./images/dish_020.png"
+      "thumbnail": "./images/dish_020.jpg"
     },
     {
       "dish_id": "dish_021",
@@ -304,7 +304,7 @@
       "restaurants_count": 1,
       "min_price": 13.99,
       "max_price": 13.99,
-      "thumbnail": "./images/dish_021.png"
+      "thumbnail": "./images/dish_021.jpg"
     }
   ],
   "tags": [

@@ -6,11 +6,15 @@
     "eggs",
     "cheese",
     "peppers",
-    "onions"
+    "onions",
+    "toast",
+    "butter",
+    "salt"
   ],
   "allergens": [
     "eggs",
-    "dairy"
+    "dairy",
+    "gluten"
   ],
   "tags": [
     "american",
@@ -47,7 +51,7 @@
   ],
   "images": [
     {
-      "url": "./images/dish_007.png",
+      "url": "./images/dish_007.jpg",
       "source": "local",
       "confidence": 1
     }

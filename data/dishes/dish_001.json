@@ -7,10 +7,15 @@
     "rice",
     "garlic",
     "lemon",
-    "olive oil"
+    "olive oil",
+    "garlic sauce",
+    "pickles",
+    "pita bread",
+    "shawarma spices"
   ],
   "allergens": [
-    "garlic"
+    "garlic",
+    "gluten"
   ],
   "tags": [
     "dinner",

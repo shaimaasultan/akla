@@ -6,10 +6,14 @@
     "beef",
     "tahini",
     "tomato",
-    "pickles"
+    "pickles",
+    "pita bread",
+    "onion",
+    "shawarma spices"
   ],
   "allergens": [
-    "sesame"
+    "sesame",
+    "gluten"
   ],
   "tags": [
     "dinner",

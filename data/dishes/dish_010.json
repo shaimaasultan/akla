@@ -7,7 +7,14 @@
     "carrots",
     "onion",
     "celery",
-    "spices"
+    "spices",
+    "garlic",
+    "tomato",
+    "vegetable broth",
+    "cumin",
+    "turmeric",
+    "lemon",
+    "salt"
   ],
   "allergens": [],
   "tags": [
@@ -45,7 +52,7 @@
   ],
   "images": [
     {
-      "url": "./images/dish_010.png",
+      "url": "./images/dish_010.jpg",
       "source": "local",
       "confidence": 1
     }

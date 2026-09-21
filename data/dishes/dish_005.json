@@ -7,10 +7,15 @@
     "tahini",
     "olive oil",
     "lemon",
-    "garlic"
+    "garlic",
+    "pita bread",
+    "paprika",
+    "parsley",
+    "salt"
   ],
   "allergens": [
-    "sesame"
+    "sesame",
+    "gluten"
   ],
   "tags": [
     "fried",
@@ -47,7 +52,7 @@
   ],
   "images": [
     {
-      "url": "./images/dish_005.png",
+      "url": "./images/dish_005.jpg",
       "source": "local",
       "confidence": 1
     }
