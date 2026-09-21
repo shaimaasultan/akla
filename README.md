@@ -103,7 +103,6 @@ action.
 |---|---|
 | `npm run admin` | Start the admin panel (Express server on port 4000) |
 | `npm run auto-tag` | Run the auto-tagger once from the CLI |
-| `npm run auto-tag:watch` | Re-run the auto-tagger whenever `data/dishes/` changes |
 | `npm run validate` | Syntax-check the auto-tagger script |
 
 ## Security

@@ -6,7 +6,6 @@
   "scripts": {
     "admin": "node admin/server.js",
     "auto-tag": "node autoTagDishs/autoTagDishes.js",
-    "auto-tag:watch": "nodemon autoTagDishs/autoTagDishes.js --watch data/dishes",
     "validate": "node -c autoTagDishs/autoTagDishes.js && echo 'Syntax OK'",
     "lint": "eslint *.js || true"
   },
@@ -19,9 +18,6 @@
   ],
   "author": "AKLA Team",
   "license": "MIT",
-  "devDependencies": {
-    "nodemon": "^2.0.20"
-  },
   "engines": {
     "node": ">=14.0.0"
   },
