@@ -1,0 +1,5 @@
+# Normalize line endings: LF in the repo and in checkouts, except Windows batch
+# files, which must stay CRLF to run reliably in cmd.exe.
+* text=auto eol=lf
+*.bat text eol=crlf
+*.cmd text eol=crlf

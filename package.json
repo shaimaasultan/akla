@@ -6,8 +6,7 @@
   "scripts": {
     "admin": "node admin/server.js",
     "auto-tag": "node autoTagDishs/autoTagDishes.js",
-    "validate": "node -c autoTagDishs/autoTagDishes.js && echo 'Syntax OK'",
-    "lint": "eslint *.js || true"
+    "validate": "node -c autoTagDishs/autoTagDishes.js && echo 'Syntax OK'"
   },
   "keywords": [
     "menu",
