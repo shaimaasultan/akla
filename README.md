@@ -52,6 +52,15 @@ Akla/
 
 **Prerequisite:** Node.js >= 14 (only needed for the admin panel and the CLI auto-tagger).
 
+### Quick start (Windows)
+
+Double-click **`start.bat`**. It installs dependencies on first run, starts the server, and opens
+both the public site (`/ui.html`) and the admin panel (`/admin.html`) in your browser. Close the
+window or press Ctrl+C to stop. Set `PORT` to change the port (default 4000) or `NO_BROWSER=1` to
+skip opening the browser.
+
+The steps below do the same thing manually.
+
 ### 1. View the public site
 
 The site fetches its data as JSON, so opening `ui.html` directly via `file://` won't work in most
