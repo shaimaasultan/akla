@@ -354,7 +354,9 @@ if (typeof document !== 'undefined') (function recipesUi() {
       }
     }
     const askBtn = $('recipeAskBtn');
-    if (askBtn) askBtn.onclick = () => $('recipeBtn').click();
+    // stopPropagation: otherwise this same click reaches the page's "click outside closes the panel"
+    // handler right after the panel opens, and closes it again
+    if (askBtn) askBtn.onclick = e => { e.stopPropagation(); $('recipeBtn').click(); };
   }
 
   // ---- one recipe ----
