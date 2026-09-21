@@ -357,8 +357,8 @@ function parseVoiceRemoval(rawText, vocab) {
 
   const take = (re, fn) => { let hit = false; r = r.replace(re, () => { hit = true; if (fn) fn(); return ' '; }); return hit; };
   const limit = '(?: (?:limit|filter|cap|slider|setting))?';
-  take(new RegExp(`\\b(?:max(?:imum)? )?(?:price|budget|cost|dollars?)${limit}\\b`), () => { rem.price = true; });
-  take(new RegExp(`\\b(?:calories|calorie|kcal|cals)${limit}\\b`), () => { rem.calories = true; });
+  take(new RegExp(`\\b(?:max(?:imum)? )?(?:prices?|budget|costs?|dollars?)${limit}\\b`), () => { rem.price = true; });
+  take(new RegExp(`\\b(?:max(?:imum)? )?(?:calories|calorie|kcal|cals?)${limit}\\b`), () => { rem.calories = true; });
   take(/\bfavou?rites?(?: only)?\b/, () => { rem.favorites = true; });
   take(/\b(?:sort(?:ing|ed)?|order(?:ing)?)\b/, () => { rem.sort = true; });
   take(/\bsearch(?: (?:text|box|term|word|words))?\b/, () => { rem.search = true; });
