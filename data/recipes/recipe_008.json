@@ -38,6 +38,18 @@
   "prep_minutes": 10,
   "cook_minutes": 0,
   "servings": 2,
+  "calories": {
+    "value": 423,
+    "confidence": 0.7
+  },
+  "nutrition": {
+    "protein_g": 11,
+    "carbs_g": 21,
+    "fat_g": 35,
+    "fiber_g": 5,
+    "sugar_g": 11,
+    "sodium_mg": 1207
+  },
   "instructions": [
     "Combine the cucumber, tomatoes, red onion and olives in a bowl.",
     "Whisk the olive oil, lemon juice, oregano and a pinch of salt and pour it over.",

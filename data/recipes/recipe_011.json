@@ -39,6 +39,18 @@
   "prep_minutes": 10,
   "cook_minutes": 10,
   "servings": 3,
+  "calories": {
+    "value": 617,
+    "confidence": 0.7
+  },
+  "nutrition": {
+    "protein_g": 37,
+    "carbs_g": 79,
+    "fat_g": 16,
+    "fiber_g": 1,
+    "sugar_g": 2,
+    "sodium_mg": 906
+  },
   "instructions": [
     "Cook the rice according to the packet.",
     "Pound or chop the garlic and chilies into a rough paste.",

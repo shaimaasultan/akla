@@ -39,6 +39,18 @@
   "prep_minutes": 10,
   "cook_minutes": 25,
   "servings": 4,
+  "calories": {
+    "value": 275,
+    "confidence": 0.7
+  },
+  "nutrition": {
+    "protein_g": 13,
+    "carbs_g": 41,
+    "fat_g": 8,
+    "fiber_g": 7,
+    "sugar_g": 5,
+    "sodium_mg": 796
+  },
   "instructions": [
     "Soften the onion and carrots in the olive oil for 5 minutes.",
     "Add the garlic, cumin and turmeric and stir for 1 minute.",

@@ -36,6 +36,18 @@
   "prep_minutes": 15,
   "cook_minutes": 55,
   "servings": 8,
+  "calories": {
+    "value": 289,
+    "confidence": 0.7
+  },
+  "nutrition": {
+    "protein_g": 4,
+    "carbs_g": 47,
+    "fat_g": 10,
+    "fiber_g": 2,
+    "sugar_g": 24,
+    "sodium_mg": 146
+  },
   "instructions": [
     "Heat the oven to 175 C (350 F) and line a loaf tin.",
     "Mash the bananas in a large bowl, then stir in the melted butter, sugar, eggs and vanilla.",

@@ -37,6 +37,18 @@
   "prep_minutes": 10,
   "cook_minutes": 15,
   "servings": 3,
+  "calories": {
+    "value": 720,
+    "confidence": 0.7
+  },
+  "nutrition": {
+    "protein_g": 50,
+    "carbs_g": 53,
+    "fat_g": 34,
+    "fiber_g": 5,
+    "sugar_g": 6,
+    "sodium_mg": 986
+  },
   "instructions": [
     "Soften the pepper and onion in the oil for 5 minutes, then stir in the cumin and the chicken.",
     "Sprinkle cheese over half of each tortilla, add the chicken mixture and fold over.",

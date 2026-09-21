@@ -39,6 +39,18 @@
   "prep_minutes": 15,
   "cook_minutes": 30,
   "servings": 3,
+  "calories": {
+    "value": 449,
+    "confidence": 0.7
+  },
+  "nutrition": {
+    "protein_g": 36,
+    "carbs_g": 65,
+    "fat_g": 4,
+    "fiber_g": 4,
+    "sugar_g": 6,
+    "sodium_mg": 1983
+  },
   "instructions": [
     "Char the onion and ginger in a dry pan for 5 minutes until blackened in places.",
     "Simmer the broth with the onion, ginger, cinnamon and fish sauce for 15 minutes.",

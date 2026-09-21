@@ -20,6 +20,18 @@
   "prep_minutes": "number",
   "cook_minutes": "number",
   "servings": "number",
+  "calories": {
+    "value": "number (per serving)",
+    "confidence": "number (0-1): 0.7 = estimated from the ingredients, 0.9+ = set by hand and kept by the estimator"
+  },
+  "nutrition": {
+    "protein_g": "number (per serving)",
+    "carbs_g": "number",
+    "fat_g": "number",
+    "fiber_g": "number",
+    "sugar_g": "number",
+    "sodium_mg": "number"
+  },
   "instructions": [
     "string (one step each)"
   ],

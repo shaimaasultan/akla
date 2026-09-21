@@ -31,7 +31,9 @@ admin panel for managing dish data and automatic tagging.
   ingredients away (with what's missing), and more. Open a recipe for its ingredients (ticked if you have
   them) and method. It works like the chef hat: spoken welcome, the mic stays on until "done" or "stop",
   "reset" to start over. A **Recipes** tab (next to Dishes) lists every recipe, with search by name or ingredient, List/Grid and
-  Sort (best match, name, quickest, servings), narrowed by whatever ingredients you have told it.
+  Sort (best match, name, quickest, servings, fewest calories, most protein), narrowed by whatever ingredients you have told
+  it. Every recipe shows its calories and a nutrition panel (protein, carbs, fat, fiber, sugar, sodium per serving,
+  estimated from the ingredients), and you can filter with "under 500 calories"
   Recipes live in `data/recipes/`, separate from the menu dishes
 - Every page has its own URL (`#/dishes`, `#/dish/<id>`, `#/restaurant/<id>`, …), so the browser's
   Back button, refresh and shared links all work
@@ -138,7 +140,9 @@ action.
 file each (schema in `data/recipes/Contract.json`) with its `ingredients` (plain names, used for matching),
 `measures` (shown on the recipe page), `allergens`, `tags`, times, servings, `instructions` and an
 `images` entry — a generated card at `images/recipe_XXX.jpg` in the same style as the dish cards (drop a real
-photo in with the same file name to replace it).
+photo in with the same file name to replace it). `calories` and `nutrition` are per serving and are estimated from the
+measures with the per-100 g values in `admin/lib/ingredientNutrition.json` (`npm run estimate-nutrition`); set a recipe's
+`calories.confidence` to 0.9 or more after entering real numbers by hand and the script will leave it alone.
 `data/recipes/global-recipes.json` is generated from them — run `npm run rebuild-recipes` after adding or
 editing a recipe. Salt, pepper, oil and water are treated as pantry items, never as "missing".
 
@@ -149,6 +153,7 @@ editing a recipe. Salt, pepper, oil and water are treated as pantry items, never
 | `npm run admin` | Start the admin panel (Express server on port 4000) |
 | `npm run auto-tag` | Run the auto-tagger once from the CLI |
 | `npm run rebuild-recipes` | Rebuild `data/recipes/global-recipes.json` after adding or editing a recipe file |
+| `npm run estimate-nutrition` | Re-estimate every recipe's calories and nutrition per serving from its ingredients (then rebuilds the index) |
 | `npm run validate` | Syntax-check the auto-tagger script |
 
 ## Security

@@ -31,6 +31,18 @@
   "prep_minutes": 15,
   "cook_minutes": 12,
   "servings": 2,
+  "calories": {
+    "value": 691,
+    "confidence": 0.7
+  },
+  "nutrition": {
+    "protein_g": 28,
+    "carbs_g": 81,
+    "fat_g": 28,
+    "fiber_g": 5,
+    "sugar_g": 6,
+    "sodium_mg": 1663
+  },
   "instructions": [
     "Heat the oven as high as it goes, at least 240 C (475 F), with a baking tray inside.",
     "Stretch the dough into a round on a sheet of baking paper.",

@@ -38,6 +38,18 @@
   "prep_minutes": 20,
   "cook_minutes": 35,
   "servings": 4,
+  "calories": {
+    "value": 212,
+    "confidence": 0.7
+  },
+  "nutrition": {
+    "protein_g": 4,
+    "carbs_g": 20,
+    "fat_g": 14,
+    "fiber_g": 7,
+    "sugar_g": 12,
+    "sodium_mg": 117
+  },
   "instructions": [
     "Fry the eggplant in half the olive oil until golden, about 8 minutes, and set aside.",
     "Soften the onion and pepper in the remaining oil for 6 minutes, then add the garlic and thyme.",

@@ -33,6 +33,18 @@
   "prep_minutes": 5,
   "cook_minutes": 20,
   "servings": 4,
+  "calories": {
+    "value": 646,
+    "confidence": 0.7
+  },
+  "nutrition": {
+    "protein_g": 28,
+    "carbs_g": 66,
+    "fat_g": 30,
+    "fiber_g": 3,
+    "sugar_g": 8,
+    "sodium_mg": 506
+  },
   "instructions": [
     "Cook the macaroni in salted water until just tender and drain.",
     "Melt the butter in the pot, whisk in the flour and cook for 1 minute.",

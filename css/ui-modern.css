@@ -3569,3 +3569,47 @@ html[data-theme="dark"] .recipe-card:hover {
   min-width: 0;
   overflow-wrap: anywhere;
 }
+
+/* Recipe page: calories + nutrition per serving */
+.recipe-nutrition {
+  margin-bottom: var(--spacing-xl);
+}
+
+.recipe-nutrition-note {
+  margin-left: var(--spacing-sm);
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: var(--text-light);
+}
+
+.recipe-nutrition-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--spacing-md);
+}
+
+.recipe-nutrition-list {
+  list-style: none;
+  margin: var(--spacing-md) 0 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacing-xs) var(--spacing-xl);
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+}
+
+.recipe-nutrition-list li {
+  display: inline-flex;
+  gap: var(--spacing-sm);
+}
+
+.recipe-nutrition-list strong {
+  color: var(--text-primary);
+}
+
+@media (max-width: 480px) {
+  .recipe-nutrition-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

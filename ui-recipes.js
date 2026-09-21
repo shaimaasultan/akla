@@ -100,10 +100,11 @@ function extractRecipeServings(text) {
 // Read a request such as "chicken, rice and garlic, vegan, no nuts, under 30 minutes, serves 4".
 //   spec.clear / spec.removal (drop X) / spec.additive ("also ...")
 //   spec.ingredients: what you have; spec.unknown: words no recipe uses
-//   spec.tags, spec.allergens (to avoid), spec.exclude (ingredients to avoid), spec.maxMinutes, spec.servings
+//   spec.tags, spec.allergens (to avoid), spec.exclude (ingredients to avoid), spec.maxMinutes, spec.servings,
+//   spec.maxCalories (per serving)
 function parseRecipeQuery(rawText, vocab) {
   const spec = { clear: false, additive: false, removal: null, ingredients: [], unknown: [],
-                 tags: [], allergens: [], exclude: [], maxMinutes: null, servings: null };
+                 tags: [], allergens: [], exclude: [], maxMinutes: null, servings: null, maxCalories: null };
 
   if (parseVoiceQuery(rawText, RECIPE_NO_DISH_VOCAB).clear) { spec.clear = true; return spec; }
   const rem = parseVoiceRemoval(rawText, vocab);
@@ -120,6 +121,7 @@ function parseRecipeQuery(rawText, vocab) {
   spec.tags = parsed.tags;
   spec.allergens = parsed.allergens;
   spec.exclude = parsed.exclude;
+  spec.maxCalories = parsed.maxCalories;                 // "under 500 calories", "low calorie" (per serving)
 
   // what is left are the ingredients you have
   // A spoken phrase is an ingredient name when it fits inside a recipe's ingredient ("chicken" and
@@ -190,6 +192,7 @@ function recipePassesFilters(recipe, f) {
   if ((f.exclude || []).some(e => (recipe.ingredients || []).some(ing => recipeIngredientMatches(e, ing)))) return false;
   if (f.maxMinutes != null && (recipe.total_minutes || 0) > f.maxMinutes) return false;
   if (f.servings != null && (recipe.servings || 0) < f.servings) return false;      // serves at least that many
+  if (f.maxCalories != null && recipe.calories != null && recipe.calories > f.maxCalories) return false;   // per serving
   return true;
 }
 
@@ -200,10 +203,12 @@ const RECIPE_SORTS = {
     (a.recipe.total_minutes || 0) - (b.recipe.total_minutes || 0) || a.recipe.name.localeCompare(b.recipe.name),
   name: (a, b) => a.recipe.name.localeCompare(b.recipe.name),
   time: (a, b) => (a.recipe.total_minutes || 0) - (b.recipe.total_minutes || 0) || a.recipe.name.localeCompare(b.recipe.name),
-  servings: (a, b) => (b.recipe.servings || 0) - (a.recipe.servings || 0) || a.recipe.name.localeCompare(b.recipe.name)
+  servings: (a, b) => (b.recipe.servings || 0) - (a.recipe.servings || 0) || a.recipe.name.localeCompare(b.recipe.name),
+  calories: (a, b) => (a.recipe.calories ?? Infinity) - (b.recipe.calories ?? Infinity) || a.recipe.name.localeCompare(b.recipe.name),
+  protein: (a, b) => ((b.recipe.nutrition && b.recipe.nutrition.protein_g) || 0) - ((a.recipe.nutrition && a.recipe.nutrition.protein_g) || 0) || a.recipe.name.localeCompare(b.recipe.name)
 };
 
-// state = { ingredients, tags, allergens, exclude, maxMinutes, servings, search }
+// state = { ingredients, tags, allergens, exclude, maxMinutes, servings, maxCalories, search }
 // With ingredients, only recipes that use at least one are listed; without, every recipe that passes
 // the filters is. Returns { rows, ready, almost, more }: rows sorted by `sort`; ready / almost / more
 // group the same rows by how many ingredients are missing (0 / 1-2 / more), best match first.
@@ -233,7 +238,7 @@ if (typeof module !== 'undefined' && module.exports) {
 if (typeof document !== 'undefined') (function recipesUi() {
   const $ = id => document.getElementById(id);
   const STATE_KEY = 'akla_recipe_state';
-  const emptyState = () => ({ ingredients: [], tags: [], allergens: [], exclude: [], maxMinutes: null, servings: null, search: '' });
+  const emptyState = () => ({ ingredients: [], tags: [], allergens: [], exclude: [], maxMinutes: null, servings: null, maxCalories: null, search: '' });
   const SORT_KEY = 'akla_recipe_sort';
   let recipeSort = 'best';
   try { const saved = sessionStorage.getItem(SORT_KEY); if (saved && RECIPE_SORTS[saved]) recipeSort = saved; } catch (e) { /* default */ }
@@ -245,7 +250,7 @@ if (typeof document !== 'undefined') (function recipesUi() {
   } catch (e) { /* no saved state */ }
   const save = () => { try { sessionStorage.setItem(STATE_KEY, JSON.stringify(state)); } catch (e) { /* not saved */ } };
   const hasAny = () => state.ingredients.length > 0 || state.tags.length > 0 || state.allergens.length > 0 ||
-    state.exclude.length > 0 || state.maxMinutes != null || state.servings != null || !!state.search;
+    state.exclude.length > 0 || state.maxMinutes != null || state.servings != null || state.maxCalories != null || !!state.search;
 
   let index = null, vocab = null, panel = null;
   async function ensureIndex() {
@@ -278,6 +283,7 @@ if (typeof document !== 'undefined') (function recipesUi() {
     state.allergens.forEach(a => add(`${msi('block')} No ${escapeHtml(a)}`, () => { state.allergens = state.allergens.filter(x => x !== a); }));
     state.exclude.forEach(e => add(`${msi('block')} No ${escapeHtml(e)}`, () => { state.exclude = state.exclude.filter(x => x !== e); }));
     if (state.maxMinutes != null) add(`${msi('schedule')} Under ${minutesText(state.maxMinutes)}`, () => { state.maxMinutes = null; });
+    if (state.maxCalories != null) add(`${msi('local_fire_department')} Under ${state.maxCalories} kcal`, () => { state.maxCalories = null; });
     if (state.servings != null) add(`${msi('group')} ${state.servings}+ servings`, () => { state.servings = null; });
     if (state.search) add(`${msi('search')} "${escapeHtml(state.search)}"`, () => { state.search = ''; });
     if (!hasAny()) bar.innerHTML = '<span class="no-filters-text">No filters applied</span>';
@@ -313,6 +319,7 @@ if (typeof document !== 'undefined') (function recipesUi() {
         <div class="recipe-card-meta">
           <span>${msi('schedule')} ${r.total_minutes} min</span>
           <span>${msi('group')} ${r.servings} serving${r.servings !== 1 ? 's' : ''}</span>
+          ${r.calories != null ? `<span title="Calories per serving">${msi('local_fire_department')} ${r.calories} kcal</span>` : ''}
         </div>
         <div class="recipe-card-tags">${tags}</div>
         ${state.ingredients.length ? `
@@ -448,6 +455,27 @@ if (typeof document !== 'undefined') (function recipesUi() {
     const tags = (recipe.tags || []).map(t => `<span class="recipe-tag">${escapeHtml(t)}</span>`).join('');
     const steps = (recipe.instructions || []).map(s => `<li>${escapeHtml(s)}</li>`).join('');
 
+    // Calories and nutrition per serving (estimated from the ingredients unless set by hand)
+    const nu = recipe.nutrition;
+    const kcal = recipe.calories && recipe.calories.value;
+    const estimated = !(recipe.calories && recipe.calories.confidence >= 0.9);
+    const cardOf = (value, label) => `<div class="nutritions-card"><span class="nutritions-value">${value}</span><span class="nutritions-label">${label}</span></div>`;
+    const nutritionHtml = (kcal != null && nu) ? `
+      <div class="view-panel recipe-nutrition">
+        <h3>${msi('nutrition')} Nutrition <span class="recipe-nutrition-note">per serving${estimated ? ' · estimated' : ''}</span></h3>
+        <div class="recipe-nutrition-grid">
+          ${cardOf(kcal, 'kcal')}
+          ${cardOf(nu.protein_g + ' g', 'protein')}
+          ${cardOf(nu.carbs_g + ' g', 'carbs')}
+          ${cardOf(nu.fat_g + ' g', 'fat')}
+        </div>
+        <ul class="recipe-nutrition-list">
+          <li><span>Fiber</span><strong>${nu.fiber_g} g</strong></li>
+          <li><span>Sugar</span><strong>${nu.sugar_g} g</strong></li>
+          <li><span>Sodium</span><strong>${nu.sodium_mg} mg</strong></li>
+        </ul>
+      </div>` : '';
+
     // The recipe's picture (beside the title on wide screens, above it on phones); if the file is
     // missing the page simply carries on without it
     const image = recipe.images && recipe.images[0] && recipe.images[0].url;
@@ -471,6 +499,7 @@ if (typeof document !== 'undefined') (function recipesUi() {
           ${allergens ? `<div class="recipe-allergens"><span class="recipe-allergens-label">Contains:</span> ${allergens}</div>` : ''}
         </div>
       </div>
+      ${nutritionHtml}
       <div class="recipe-columns">
         <div class="view-panel">
           <h3>${msi('shopping_basket')} Ingredients</h3>
@@ -522,6 +551,9 @@ if (typeof document !== 'undefined') (function recipesUi() {
       if (rem.servings) {
         if (state.servings != null) { state.servings = null; dropped.push('servings'); } else missing.push('servings');
       }
+      if (rem.calories) {
+        if (state.maxCalories != null) { state.maxCalories = null; dropped.push('calorie limit'); } else missing.push('calorie limit');
+      }
       rem.texts.forEach(phrase => {
         const hit = [
           dropFrom('ingredients', x => voiceSameThing(phrase, x), phrase),
@@ -539,7 +571,7 @@ if (typeof document !== 'undefined') (function recipesUi() {
       return dropped.length > 0;
     }
 
-    const understood = spec.ingredients.length || spec.tags.length || spec.allergens.length || spec.exclude.length || spec.maxMinutes != null || spec.servings != null;
+    const understood = spec.ingredients.length || spec.tags.length || spec.allergens.length || spec.exclude.length || spec.maxMinutes != null || spec.servings != null || spec.maxCalories != null;
     if (!understood) {
       say('I didn\'t catch any ingredients. Try "chicken, rice and garlic".',
           spec.unknown.length ? `No recipe uses: ${spec.unknown.join(', ')}` : '');
@@ -556,6 +588,7 @@ if (typeof document !== 'undefined') (function recipesUi() {
     addAll('exclude', spec.exclude);
     if (spec.maxMinutes != null) state.maxMinutes = spec.maxMinutes;
     if (spec.servings != null) state.servings = spec.servings;
+    if (spec.maxCalories != null) state.maxCalories = spec.maxCalories;
     save();
 
     const { ready, almost, more } = suggestRecipes(index.recipes, state);
@@ -563,6 +596,7 @@ if (typeof document !== 'undefined') (function recipesUi() {
     const parts = [...spec.ingredients, ...spec.tags, ...spec.allergens.map(a => `no ${a}`), ...spec.exclude.map(e => `no ${e}`)];
     if (spec.maxMinutes != null) parts.push(`under ${minutesText(spec.maxMinutes)}`);
     if (spec.servings != null) parts.push(`serves ${spec.servings}+`);
+    if (spec.maxCalories != null) parts.push(`under ${spec.maxCalories} kcal`);
     say(`${adding ? 'Added' : 'Got it'}: ${parts.join(', ')}`,
         [total ? `${total} recipe idea${total !== 1 ? 's' : ''}, ${ready.length} ready to cook` : 'No recipe matches yet',
          spec.unknown.length ? `No recipe uses: ${spec.unknown.join(', ')}` : ''].filter(Boolean).join(' · '));

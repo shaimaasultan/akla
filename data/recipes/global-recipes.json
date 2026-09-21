@@ -32,6 +32,15 @@
       "cook_minutes": 15,
       "total_minutes": 25,
       "servings": 3,
+      "calories": 510,
+      "nutrition": {
+        "protein_g": 34,
+        "carbs_g": 52,
+        "fat_g": 17,
+        "fiber_g": 3,
+        "sugar_g": 3,
+        "sodium_mg": 1014
+      },
       "thumbnail": "./images/recipe_001.jpg"
     },
     {
@@ -62,6 +71,15 @@
       "cook_minutes": 15,
       "total_minutes": 20,
       "servings": 2,
+      "calories": 707,
+      "nutrition": {
+        "protein_g": 14,
+        "carbs_g": 79,
+        "fat_g": 38,
+        "fiber_g": 4,
+        "sugar_g": 3,
+        "sodium_mg": 204
+      },
       "thumbnail": "./images/recipe_002.jpg"
     },
     {
@@ -96,6 +114,15 @@
       "cook_minutes": 25,
       "total_minutes": 35,
       "servings": 3,
+      "calories": 347,
+      "nutrition": {
+        "protein_g": 18,
+        "carbs_g": 17,
+        "fat_g": 24,
+        "fiber_g": 4,
+        "sugar_g": 10,
+        "sodium_mg": 471
+      },
       "thumbnail": "./images/recipe_003.jpg"
     },
     {
@@ -128,6 +155,15 @@
       "cook_minutes": 25,
       "total_minutes": 35,
       "servings": 4,
+      "calories": 275,
+      "nutrition": {
+        "protein_g": 13,
+        "carbs_g": 41,
+        "fat_g": 8,
+        "fiber_g": 7,
+        "sugar_g": 5,
+        "sodium_mg": 796
+      },
       "thumbnail": "./images/recipe_004.jpg"
     },
     {
@@ -162,6 +198,15 @@
       "cook_minutes": 30,
       "total_minutes": 50,
       "servings": 4,
+      "calories": 640,
+      "nutrition": {
+        "protein_g": 39,
+        "carbs_g": 66,
+        "fat_g": 25,
+        "fiber_g": 3,
+        "sugar_g": 7,
+        "sodium_mg": 661
+      },
       "thumbnail": "./images/recipe_005.jpg"
     },
     {
@@ -195,6 +240,15 @@
       "cook_minutes": 15,
       "total_minutes": 25,
       "servings": 4,
+      "calories": 427,
+      "nutrition": {
+        "protein_g": 28,
+        "carbs_g": 27,
+        "fat_g": 23,
+        "fiber_g": 5,
+        "sugar_g": 3,
+        "sodium_mg": 308
+      },
       "thumbnail": "./images/recipe_006.jpg"
     },
     {
@@ -230,6 +284,15 @@
       "cook_minutes": 15,
       "total_minutes": 30,
       "servings": 3,
+      "calories": 685,
+      "nutrition": {
+        "protein_g": 34,
+        "carbs_g": 91,
+        "fat_g": 24,
+        "fiber_g": 8,
+        "sugar_g": 5,
+        "sodium_mg": 946
+      },
       "thumbnail": "./images/recipe_007.jpg"
     },
     {
@@ -262,6 +325,15 @@
       "cook_minutes": 0,
       "total_minutes": 10,
       "servings": 2,
+      "calories": 423,
+      "nutrition": {
+        "protein_g": 11,
+        "carbs_g": 21,
+        "fat_g": 35,
+        "fiber_g": 5,
+        "sugar_g": 11,
+        "sodium_mg": 1207
+      },
       "thumbnail": "./images/recipe_008.jpg"
     },
     {
@@ -294,6 +366,15 @@
       "cook_minutes": 15,
       "total_minutes": 25,
       "servings": 4,
+      "calories": 366,
+      "nutrition": {
+        "protein_g": 9,
+        "carbs_g": 53,
+        "fat_g": 13,
+        "fiber_g": 1,
+        "sugar_g": 16,
+        "sodium_mg": 663
+      },
       "thumbnail": "./images/recipe_009.jpg"
     },
     {
@@ -323,6 +404,15 @@
       "cook_minutes": 5,
       "total_minutes": 10,
       "servings": 1,
+      "calories": 600,
+      "nutrition": {
+        "protein_g": 22,
+        "carbs_g": 48,
+        "fat_g": 39,
+        "fiber_g": 13,
+        "sugar_g": 5,
+        "sodium_mg": 854
+      },
       "thumbnail": "./images/recipe_010.jpg"
     },
     {
@@ -356,6 +446,15 @@
       "cook_minutes": 10,
       "total_minutes": 20,
       "servings": 3,
+      "calories": 617,
+      "nutrition": {
+        "protein_g": 37,
+        "carbs_g": 79,
+        "fat_g": 16,
+        "fiber_g": 1,
+        "sugar_g": 2,
+        "sodium_mg": 906
+      },
       "thumbnail": "./images/recipe_011.jpg"
     },
     {
@@ -388,6 +487,15 @@
       "cook_minutes": 25,
       "total_minutes": 35,
       "servings": 4,
+      "calories": 820,
+      "nutrition": {
+        "protein_g": 24,
+        "carbs_g": 110,
+        "fat_g": 34,
+        "fiber_g": 16,
+        "sugar_g": 13,
+        "sodium_mg": 575
+      },
       "thumbnail": "./images/recipe_012.jpg"
     },
     {
@@ -418,6 +526,15 @@
       "cook_minutes": 15,
       "total_minutes": 25,
       "servings": 2,
+      "calories": 491,
+      "nutrition": {
+        "protein_g": 34,
+        "carbs_g": 13,
+        "fat_g": 34,
+        "fiber_g": 4,
+        "sugar_g": 3,
+        "sodium_mg": 327
+      },
       "thumbnail": "./images/recipe_013.jpg"
     },
     {
@@ -446,6 +563,15 @@
       "cook_minutes": 12,
       "total_minutes": 27,
       "servings": 2,
+      "calories": 691,
+      "nutrition": {
+        "protein_g": 28,
+        "carbs_g": 81,
+        "fat_g": 28,
+        "fiber_g": 5,
+        "sugar_g": 6,
+        "sodium_mg": 1663
+      },
       "thumbnail": "./images/recipe_014.jpg"
     },
     {
@@ -479,6 +605,15 @@
       "cook_minutes": 12,
       "total_minutes": 27,
       "servings": 3,
+      "calories": 732,
+      "nutrition": {
+        "protein_g": 41,
+        "carbs_g": 90,
+        "fat_g": 24,
+        "fiber_g": 4,
+        "sugar_g": 6,
+        "sodium_mg": 1213
+      },
       "thumbnail": "./images/recipe_015.jpg"
     },
     {
@@ -511,6 +646,15 @@
       "cook_minutes": 20,
       "total_minutes": 30,
       "servings": 3,
+      "calories": 690,
+      "nutrition": {
+        "protein_g": 22,
+        "carbs_g": 72,
+        "fat_g": 36,
+        "fiber_g": 4,
+        "sugar_g": 7,
+        "sodium_mg": 414
+      },
       "thumbnail": "./images/recipe_016.jpg"
     },
     {
@@ -543,6 +687,15 @@
       "cook_minutes": 0,
       "total_minutes": 10,
       "servings": 6,
+      "calories": 196,
+      "nutrition": {
+        "protein_g": 7,
+        "carbs_g": 18,
+        "fat_g": 12,
+        "fiber_g": 5,
+        "sugar_g": 3,
+        "sodium_mg": 223
+      },
       "thumbnail": "./images/recipe_017.jpg"
     },
     {
@@ -576,6 +729,15 @@
       "cook_minutes": 30,
       "total_minutes": 45,
       "servings": 4,
+      "calories": 331,
+      "nutrition": {
+        "protein_g": 28,
+        "carbs_g": 35,
+        "fat_g": 8,
+        "fiber_g": 3,
+        "sugar_g": 5,
+        "sodium_mg": 1265
+      },
       "thumbnail": "./images/recipe_018.jpg"
     },
     {
@@ -607,6 +769,15 @@
       "cook_minutes": 8,
       "total_minutes": 13,
       "servings": 1,
+      "calories": 462,
+      "nutrition": {
+        "protein_g": 29,
+        "carbs_g": 7,
+        "fat_g": 35,
+        "fiber_g": 2,
+        "sugar_g": 3,
+        "sodium_mg": 805
+      },
       "thumbnail": "./images/recipe_019.jpg"
     },
     {
@@ -637,6 +808,15 @@
       "cook_minutes": 0,
       "total_minutes": 10,
       "servings": 2,
+      "calories": 499,
+      "nutrition": {
+        "protein_g": 45,
+        "carbs_g": 34,
+        "fat_g": 19,
+        "fiber_g": 3,
+        "sugar_g": 4,
+        "sodium_mg": 837
+      },
       "thumbnail": "./images/recipe_020.jpg"
     },
     {
@@ -668,6 +848,15 @@
       "cook_minutes": 0,
       "total_minutes": 5,
       "servings": 1,
+      "calories": 417,
+      "nutrition": {
+        "protein_g": 14,
+        "carbs_g": 56,
+        "fat_g": 18,
+        "fiber_g": 6,
+        "sugar_g": 33,
+        "sodium_mg": 108
+      },
       "thumbnail": "./images/recipe_021.jpg"
     },
     {
@@ -698,6 +887,15 @@
       "cook_minutes": 10,
       "total_minutes": 15,
       "servings": 2,
+      "calories": 164,
+      "nutrition": {
+        "protein_g": 16,
+        "carbs_g": 10,
+        "fat_g": 8,
+        "fiber_g": 3,
+        "sugar_g": 2,
+        "sodium_mg": 965
+      },
       "thumbnail": "./images/recipe_022.jpg"
     },
     {
@@ -730,6 +928,15 @@
       "cook_minutes": 15,
       "total_minutes": 25,
       "servings": 3,
+      "calories": 640,
+      "nutrition": {
+        "protein_g": 41,
+        "carbs_g": 88,
+        "fat_g": 13,
+        "fiber_g": 2,
+        "sugar_g": 12,
+        "sodium_mg": 1256
+      },
       "thumbnail": "./images/recipe_023.jpg"
     },
     {
@@ -761,6 +968,15 @@
       "cook_minutes": 20,
       "total_minutes": 35,
       "servings": 2,
+      "calories": 524,
+      "nutrition": {
+        "protein_g": 10,
+        "carbs_g": 95,
+        "fat_g": 12,
+        "fiber_g": 7,
+        "sugar_g": 5,
+        "sodium_mg": 913
+      },
       "thumbnail": "./images/recipe_024.jpg"
     },
     {
@@ -793,6 +1009,15 @@
       "cook_minutes": 10,
       "total_minutes": 25,
       "servings": 3,
+      "calories": 729,
+      "nutrition": {
+        "protein_g": 42,
+        "carbs_g": 86,
+        "fat_g": 24,
+        "fiber_g": 2,
+        "sugar_g": 9,
+        "sodium_mg": 1191
+      },
       "thumbnail": "./images/recipe_025.jpg"
     },
     {
@@ -825,6 +1050,15 @@
       "cook_minutes": 10,
       "total_minutes": 15,
       "servings": 2,
+      "calories": 480,
+      "nutrition": {
+        "protein_g": 14,
+        "carbs_g": 70,
+        "fat_g": 15,
+        "fiber_g": 3,
+        "sugar_g": 2,
+        "sodium_mg": 889
+      },
       "thumbnail": "./images/recipe_026.jpg"
     },
     {
@@ -857,6 +1091,15 @@
       "cook_minutes": 30,
       "total_minutes": 45,
       "servings": 3,
+      "calories": 449,
+      "nutrition": {
+        "protein_g": 36,
+        "carbs_g": 65,
+        "fat_g": 4,
+        "fiber_g": 4,
+        "sugar_g": 6,
+        "sodium_mg": 1983
+      },
       "thumbnail": "./images/recipe_027.jpg"
     },
     {
@@ -892,6 +1135,15 @@
       "cook_minutes": 10,
       "total_minutes": 25,
       "servings": 2,
+      "calories": 859,
+      "nutrition": {
+        "protein_g": 45,
+        "carbs_g": 107,
+        "fat_g": 29,
+        "fiber_g": 6,
+        "sugar_g": 18,
+        "sodium_mg": 2227
+      },
       "thumbnail": "./images/recipe_028.jpg"
     },
     {
@@ -922,6 +1174,15 @@
       "cook_minutes": 20,
       "total_minutes": 35,
       "servings": 4,
+      "calories": 660,
+      "nutrition": {
+        "protein_g": 37,
+        "carbs_g": 64,
+        "fat_g": 29,
+        "fiber_g": 2,
+        "sugar_g": 5,
+        "sodium_mg": 672
+      },
       "thumbnail": "./images/recipe_029.jpg"
     },
     {
@@ -957,6 +1218,15 @@
       "cook_minutes": 25,
       "total_minutes": 45,
       "servings": 3,
+      "calories": 593,
+      "nutrition": {
+        "protein_g": 24,
+        "carbs_g": 74,
+        "fat_g": 25,
+        "fiber_g": 20,
+        "sugar_g": 16,
+        "sodium_mg": 819
+      },
       "thumbnail": "./images/recipe_030.jpg"
     },
     {
@@ -990,6 +1260,15 @@
       "cook_minutes": 20,
       "total_minutes": 35,
       "servings": 3,
+      "calories": 676,
+      "nutrition": {
+        "protein_g": 44,
+        "carbs_g": 84,
+        "fat_g": 18,
+        "fiber_g": 3,
+        "sugar_g": 6,
+        "sodium_mg": 312
+      },
       "thumbnail": "./images/recipe_031.jpg"
     },
     {
@@ -1023,6 +1302,15 @@
       "cook_minutes": 30,
       "total_minutes": 45,
       "servings": 4,
+      "calories": 454,
+      "nutrition": {
+        "protein_g": 18,
+        "carbs_g": 70,
+        "fat_g": 13,
+        "fiber_g": 18,
+        "sugar_g": 18,
+        "sodium_mg": 856
+      },
       "thumbnail": "./images/recipe_032.jpg"
     },
     {
@@ -1053,6 +1341,15 @@
       "cook_minutes": 0,
       "total_minutes": 10,
       "servings": 2,
+      "calories": 443,
+      "nutrition": {
+        "protein_g": 20,
+        "carbs_g": 12,
+        "fat_g": 36,
+        "fiber_g": 2,
+        "sugar_g": 7,
+        "sodium_mg": 833
+      },
       "thumbnail": "./images/recipe_033.jpg"
     },
     {
@@ -1084,6 +1381,15 @@
       "cook_minutes": 40,
       "total_minutes": 55,
       "servings": 4,
+      "calories": 753,
+      "nutrition": {
+        "protein_g": 41,
+        "carbs_g": 77,
+        "fat_g": 31,
+        "fiber_g": 5,
+        "sugar_g": 8,
+        "sodium_mg": 807
+      },
       "thumbnail": "./images/recipe_034.jpg"
     },
     {
@@ -1120,6 +1426,15 @@
       "cook_minutes": 30,
       "total_minutes": 45,
       "servings": 5,
+      "calories": 254,
+      "nutrition": {
+        "protein_g": 10,
+        "carbs_g": 40,
+        "fat_g": 7,
+        "fiber_g": 8,
+        "sugar_g": 8,
+        "sodium_mg": 1115
+      },
       "thumbnail": "./images/recipe_035.jpg"
     },
     {
@@ -1151,6 +1466,15 @@
       "cook_minutes": 10,
       "total_minutes": 20,
       "servings": 4,
+      "calories": 580,
+      "nutrition": {
+        "protein_g": 38,
+        "carbs_g": 33,
+        "fat_g": 32,
+        "fiber_g": 2,
+        "sugar_g": 5,
+        "sodium_mg": 802
+      },
       "thumbnail": "./images/recipe_036.jpg"
     },
     {
@@ -1180,6 +1504,15 @@
       "cook_minutes": 20,
       "total_minutes": 25,
       "servings": 4,
+      "calories": 646,
+      "nutrition": {
+        "protein_g": 28,
+        "carbs_g": 66,
+        "fat_g": 30,
+        "fiber_g": 3,
+        "sugar_g": 8,
+        "sodium_mg": 506
+      },
       "thumbnail": "./images/recipe_037.jpg"
     },
     {
@@ -1211,6 +1544,15 @@
       "cook_minutes": 55,
       "total_minutes": 70,
       "servings": 8,
+      "calories": 289,
+      "nutrition": {
+        "protein_g": 4,
+        "carbs_g": 47,
+        "fat_g": 10,
+        "fiber_g": 2,
+        "sugar_g": 24,
+        "sodium_mg": 146
+      },
       "thumbnail": "./images/recipe_038.jpg"
     },
     {
@@ -1242,6 +1584,15 @@
       "cook_minutes": 10,
       "total_minutes": 15,
       "servings": 2,
+      "calories": 472,
+      "nutrition": {
+        "protein_g": 17,
+        "carbs_g": 65,
+        "fat_g": 16,
+        "fiber_g": 3,
+        "sugar_g": 20,
+        "sodium_mg": 571
+      },
       "thumbnail": "./images/recipe_039.jpg"
     },
     {
@@ -1273,6 +1624,15 @@
       "cook_minutes": 35,
       "total_minutes": 55,
       "servings": 4,
+      "calories": 212,
+      "nutrition": {
+        "protein_g": 4,
+        "carbs_g": 20,
+        "fat_g": 14,
+        "fiber_g": 7,
+        "sugar_g": 12,
+        "sodium_mg": 117
+      },
       "thumbnail": "./images/recipe_040.jpg"
     },
     {
@@ -1305,6 +1665,15 @@
       "cook_minutes": 25,
       "total_minutes": 40,
       "servings": 2,
+      "calories": 943,
+      "nutrition": {
+        "protein_g": 30,
+        "carbs_g": 118,
+        "fat_g": 42,
+        "fiber_g": 28,
+        "sugar_g": 14,
+        "sodium_mg": 746
+      },
       "thumbnail": "./images/recipe_041.jpg"
     },
     {
@@ -1336,6 +1705,15 @@
       "cook_minutes": 15,
       "total_minutes": 25,
       "servings": 3,
+      "calories": 720,
+      "nutrition": {
+        "protein_g": 50,
+        "carbs_g": 53,
+        "fat_g": 34,
+        "fiber_g": 5,
+        "sugar_g": 6,
+        "sodium_mg": 986
+      },
       "thumbnail": "./images/recipe_042.jpg"
     }
   ],

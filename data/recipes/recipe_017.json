@@ -37,6 +37,18 @@
   "prep_minutes": 10,
   "cook_minutes": 0,
   "servings": 6,
+  "calories": {
+    "value": 196,
+    "confidence": 0.7
+  },
+  "nutrition": {
+    "protein_g": 7,
+    "carbs_g": 18,
+    "fat_g": 12,
+    "fiber_g": 5,
+    "sugar_g": 3,
+    "sodium_mg": 223
+  },
   "instructions": [
     "Blend the tahini and lemon juice for 1 minute until pale and creamy.",
     "Add the garlic, olive oil, cumin and salt and blend again.",

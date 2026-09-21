@@ -35,6 +35,18 @@
   "prep_minutes": 5,
   "cook_minutes": 10,
   "servings": 2,
+  "calories": {
+    "value": 472,
+    "confidence": 0.7
+  },
+  "nutrition": {
+    "protein_g": 17,
+    "carbs_g": 65,
+    "fat_g": 16,
+    "fiber_g": 3,
+    "sugar_g": 20,
+    "sodium_mg": 571
+  },
   "instructions": [
     "Whisk the eggs, milk, cinnamon and vanilla in a shallow dish.",
     "Soak each slice of bread for 20 seconds on each side.",

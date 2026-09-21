@@ -44,6 +44,18 @@
   "prep_minutes": 20,
   "cook_minutes": 25,
   "servings": 3,
+  "calories": {
+    "value": 593,
+    "confidence": 0.7
+  },
+  "nutrition": {
+    "protein_g": 24,
+    "carbs_g": 74,
+    "fat_g": 25,
+    "fiber_g": 20,
+    "sugar_g": 16,
+    "sodium_mg": 819
+  },
   "instructions": [
     "Heat the oven to 200 C (400 F).",
     "Pulse the chickpeas, onion, garlic, parsley, cumin, baking powder and salt in a food processor until it holds together but is still a little rough.",

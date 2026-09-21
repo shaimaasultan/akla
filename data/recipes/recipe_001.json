@@ -41,6 +41,18 @@
   "prep_minutes": 10,
   "cook_minutes": 15,
   "servings": 3,
+  "calories": {
+    "value": 510,
+    "confidence": 0.7
+  },
+  "nutrition": {
+    "protein_g": 34,
+    "carbs_g": 52,
+    "fat_g": 17,
+    "fiber_g": 3,
+    "sugar_g": 3,
+    "sodium_mg": 1014
+  },
   "instructions": [
     "Heat the vegetable oil in a large pan or wok over high heat and cook the chicken until golden and cooked through, about 6 minutes. Move it to a plate.",
     "Add the carrot and peas and stir-fry for 2 minutes, then push everything to one side and scramble the eggs in the empty space.",

@@ -35,6 +35,18 @@
   "prep_minutes": 10,
   "cook_minutes": 15,
   "servings": 2,
+  "calories": {
+    "value": 491,
+    "confidence": 0.7
+  },
+  "nutrition": {
+    "protein_g": 34,
+    "carbs_g": 13,
+    "fat_g": 34,
+    "fiber_g": 4,
+    "sugar_g": 3,
+    "sodium_mg": 327
+  },
   "instructions": [
     "Heat the oven to 200 C (400 F).",
     "Toss the broccoli with half the olive oil and salt on a baking tray.",

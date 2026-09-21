@@ -39,6 +39,18 @@
   "prep_minutes": 10,
   "cook_minutes": 20,
   "servings": 3,
+  "calories": {
+    "value": 690,
+    "confidence": 0.7
+  },
+  "nutrition": {
+    "protein_g": 22,
+    "carbs_g": 72,
+    "fat_g": 36,
+    "fiber_g": 4,
+    "sugar_g": 7,
+    "sodium_mg": 414
+  },
   "instructions": [
     "Boil the penne in salted water until al dente and drain, keeping a little of the water.",
     "Cook the mushrooms in the butter over high heat for 6 minutes until golden, then add the onion and garlic for 2 minutes.",

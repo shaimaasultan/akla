@@ -36,6 +36,18 @@
   "prep_minutes": 15,
   "cook_minutes": 20,
   "servings": 4,
+  "calories": {
+    "value": 660,
+    "confidence": 0.7
+  },
+  "nutrition": {
+    "protein_g": 37,
+    "carbs_g": 64,
+    "fat_g": 29,
+    "fiber_g": 2,
+    "sugar_g": 5,
+    "sodium_mg": 672
+  },
   "instructions": [
     "Cook the rice according to the packet.",
     "Fry the curry paste in the oil for 1 minute until fragrant.",
