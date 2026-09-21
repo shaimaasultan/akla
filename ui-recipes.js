@@ -315,12 +315,12 @@ if (typeof document !== 'undefined') (function recipesUi() {
       </a>`;
   }
 
-  function sectionHtml(title, hint, rows, kind, gridClass) {
+  function sectionHtml(title, hint, rows, kind, gridClass, total = rows.length) {
     if (!rows.length) return '';
     return `
       <section class="recipe-group">
         <div class="recipe-group-head">
-          <h4 class="recipe-group-title">${title} <span class="recipe-group-count">${rows.length}</span></h4>
+          <h4 class="recipe-group-title">${title} <span class="recipe-group-count">${total}</span></h4>
           <span class="recipe-group-hint">${hint}</span>
         </div>
         <div class="recipe-grid${gridClass}" role="list">${rows.map(row => cardHtml(row, kind)).join('')}</div>
@@ -334,6 +334,11 @@ if (typeof document !== 'undefined') (function recipesUi() {
     const sel = $('recipeSortSelect');
     if (sel) sel.value = recipeSort;
   }
+
+  // Paging, like the dishes list: PAGE_SIZE recipes at a time and "Load More (N remaining)".
+  // Any change to the filters, sort or List/Grid starts again from the first page.
+  let recipePage = 1;
+  let pagingKey = '';
 
   async function renderRecipesPage() {
     const results = $('recipeResults');
@@ -354,6 +359,10 @@ if (typeof document !== 'undefined') (function recipesUi() {
       countEl.textContent = hasAny() ? `${n} of ${all} recipes` : `${all} recipes`;
     }
 
+    const key = JSON.stringify([state, recipeSort, viewMode]);
+    if (key !== pagingKey) { pagingKey = key; recipePage = 1; }
+    const limit = recipePage * PAGE_SIZE;
+
     // Browsing with no ingredients yet: every recipe is listed, with a nudge to say what you have
     const ask = state.ingredients.length ? '' : `
       <div class="recipe-ask">
@@ -370,16 +379,29 @@ if (typeof document !== 'undefined') (function recipesUi() {
         </div>`;
     } else {
       const listClass = viewMode === 'list' ? ' recipe-list' : '';
+      let body;
       if (state.ingredients.length && recipeSort === 'best') {
-        // grouped by how close you are: cook now / almost / need more
-        results.innerHTML =
-          sectionHtml('Ready to cook', 'You have everything (salt, pepper, oil and water are assumed).', ready, 'ready', listClass) +
-          sectionHtml('Almost there', 'Just 1 or 2 ingredients away.', almost, 'almost', listClass) +
-          sectionHtml('Need more ingredients', 'These use some of what you have.', more, 'more', listClass);
+        // grouped by how close you are (cook now / almost / need more); the page limit runs across the groups
+        let budget = limit;
+        const part = (title, hint, group, kind) => {
+          const shown = group.slice(0, Math.max(0, budget));
+          budget -= shown.length;
+          return sectionHtml(title, hint, shown, kind, listClass, group.length);
+        };
+        body = part('Ready to cook', 'You have everything (salt, pepper, oil and water are assumed).', ready, 'ready') +
+               part('Almost there', 'Just 1 or 2 ingredients away.', almost, 'almost') +
+               part('Need more ingredients', 'These use some of what you have.', more, 'more');
       } else {
         const kindOf = row => !state.ingredients.length ? 'plain' : row.missing.length === 0 ? 'ready' : row.missing.length <= 2 ? 'almost' : 'more';
-        results.innerHTML = ask + `<div class="recipe-grid${listClass}" role="list">${rows.map(row => cardHtml(row, kindOf(row))).join('')}</div>`;
+        body = `<div class="recipe-grid${listClass}" role="list">${rows.slice(0, limit).map(row => cardHtml(row, kindOf(row))).join('')}</div>`;
       }
+      const remaining = rows.length - Math.min(rows.length, limit);
+      const loadMore = remaining > 0
+        ? `<div class="load-more-wrap"><button id="recipeLoadMoreBtn" class="load-more-btn" type="button">Load More (${remaining} remaining)</button></div>`
+        : '';
+      results.innerHTML = ask + body + loadMore;
+      const moreBtn = $('recipeLoadMoreBtn');
+      if (moreBtn) moreBtn.onclick = () => { recipePage += 1; renderRecipesPage(); };
     }
     const askBtn = $('recipeAskBtn');
     // stopPropagation: otherwise this same click reaches the page's "click outside closes the panel"

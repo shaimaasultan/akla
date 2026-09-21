@@ -1,0 +1,54 @@
+{
+  "recipe_id": "recipe_038",
+  "name": "Banana Bread",
+  "description": "Moist, sweet banana bread that is perfect for using up very ripe bananas.",
+  "ingredients": [
+    "bananas",
+    "flour",
+    "sugar",
+    "butter",
+    "eggs",
+    "baking powder",
+    "vanilla extract",
+    "salt"
+  ],
+  "measures": [
+    "3 very ripe bananas",
+    "1.5 cups all-purpose flour",
+    "3/4 cup sugar",
+    "1/3 cup melted butter",
+    "2 eggs",
+    "1 tsp baking powder",
+    "1 tsp vanilla extract",
+    "1/4 tsp salt"
+  ],
+  "allergens": [
+    "gluten",
+    "dairy",
+    "eggs"
+  ],
+  "tags": [
+    "breakfast",
+    "snacks",
+    "sweet",
+    "vegetarian"
+  ],
+  "prep_minutes": 15,
+  "cook_minutes": 55,
+  "servings": 8,
+  "instructions": [
+    "Heat the oven to 175 C (350 F) and line a loaf tin.",
+    "Mash the bananas in a large bowl, then stir in the melted butter, sugar, eggs and vanilla.",
+    "Fold in the flour, baking powder and salt until just combined.",
+    "Pour into the tin and bake for 50 to 55 minutes until a skewer comes out clean.",
+    "Cool in the tin for 10 minutes before slicing."
+  ],
+  "images": [
+    {
+      "url": "./images/recipe_038.jpg",
+      "source": "generated",
+      "confidence": 1
+    }
+  ],
+  "collected_at": "2026-09-21T00:00:00Z"
+}

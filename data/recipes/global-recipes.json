@@ -648,17 +648,668 @@
       "cook_minutes": 0,
       "total_minutes": 5,
       "servings": 1
+    },
+    {
+      "recipe_id": "recipe_022",
+      "name": "Miso Soup with Tofu",
+      "description": "A light, savoury Japanese soup that is ready in ten minutes.",
+      "ingredients": [
+        "miso paste",
+        "firm tofu",
+        "wakame",
+        "green onion",
+        "water"
+      ],
+      "allergens": [
+        "soy"
+      ],
+      "tags": [
+        "gluten-free",
+        "healthy",
+        "japanese",
+        "lunch",
+        "quick",
+        "soup",
+        "vegan",
+        "vegetarian"
+      ],
+      "prep_minutes": 5,
+      "cook_minutes": 10,
+      "total_minutes": 15,
+      "servings": 2
+    },
+    {
+      "recipe_id": "recipe_023",
+      "name": "Chicken Teriyaki",
+      "description": "Glossy, sticky-sweet chicken thighs with a homemade teriyaki glaze.",
+      "ingredients": [
+        "chicken thighs",
+        "soy sauce",
+        "honey",
+        "garlic",
+        "ginger",
+        "sesame seeds",
+        "green onion",
+        "jasmine rice",
+        "vegetable oil"
+      ],
+      "allergens": [
+        "gluten",
+        "soy",
+        "sesame"
+      ],
+      "tags": [
+        "dinner",
+        "high-protein",
+        "japanese",
+        "quick"
+      ],
+      "prep_minutes": 10,
+      "cook_minutes": 15,
+      "total_minutes": 25,
+      "servings": 3
+    },
+    {
+      "recipe_id": "recipe_024",
+      "name": "Vegetable Sushi Bowl",
+      "description": "All the flavours of sushi in an easy bowl, with no rolling required.",
+      "ingredients": [
+        "sushi rice",
+        "cucumber",
+        "avocado",
+        "carrot",
+        "nori",
+        "rice vinegar",
+        "sugar",
+        "soy sauce"
+      ],
+      "allergens": [
+        "gluten",
+        "soy"
+      ],
+      "tags": [
+        "healthy",
+        "japanese",
+        "lunch",
+        "vegan",
+        "vegetarian"
+      ],
+      "prep_minutes": 15,
+      "cook_minutes": 20,
+      "total_minutes": 35,
+      "servings": 2
+    },
+    {
+      "recipe_id": "recipe_025",
+      "name": "Beef Bulgogi",
+      "description": "Thin slices of beef marinated in a sweet soy and garlic sauce, then seared until caramelised.",
+      "ingredients": [
+        "beef sirloin",
+        "soy sauce",
+        "brown sugar",
+        "garlic",
+        "sesame oil",
+        "green onion",
+        "sesame seeds",
+        "jasmine rice",
+        "vegetable oil"
+      ],
+      "allergens": [
+        "gluten",
+        "soy",
+        "sesame"
+      ],
+      "tags": [
+        "dinner",
+        "high-protein",
+        "korean",
+        "quick"
+      ],
+      "prep_minutes": 15,
+      "cook_minutes": 10,
+      "total_minutes": 25,
+      "servings": 3
+    },
+    {
+      "recipe_id": "recipe_026",
+      "name": "Kimchi Fried Rice",
+      "description": "Tangy, spicy fried rice topped with a fried egg.",
+      "ingredients": [
+        "kimchi",
+        "cooked rice",
+        "eggs",
+        "green onion",
+        "sesame oil",
+        "soy sauce",
+        "vegetable oil"
+      ],
+      "allergens": [
+        "gluten",
+        "eggs",
+        "soy",
+        "fish",
+        "sesame"
+      ],
+      "tags": [
+        "dinner",
+        "korean",
+        "quick",
+        "spicy"
+      ],
+      "prep_minutes": 5,
+      "cook_minutes": 10,
+      "total_minutes": 15,
+      "servings": 2
+    },
+    {
+      "recipe_id": "recipe_027",
+      "name": "Quick Chicken Pho",
+      "description": "A fragrant Vietnamese noodle soup with ginger, cinnamon and fresh herbs.",
+      "ingredients": [
+        "chicken breast",
+        "rice noodles",
+        "chicken broth",
+        "ginger",
+        "onion",
+        "cinnamon",
+        "fish sauce",
+        "bean sprouts",
+        "thai basil",
+        "lime"
+      ],
+      "allergens": [
+        "fish"
+      ],
+      "tags": [
+        "dinner",
+        "gluten-free",
+        "high-protein",
+        "soup",
+        "vietnamese"
+      ],
+      "prep_minutes": 15,
+      "cook_minutes": 30,
+      "total_minutes": 45,
+      "servings": 3
+    },
+    {
+      "recipe_id": "recipe_028",
+      "name": "Shrimp Pad Thai",
+      "description": "Stir-fried rice noodles with shrimp, egg, peanuts and lime.",
+      "ingredients": [
+        "rice noodles",
+        "shrimp",
+        "eggs",
+        "peanuts",
+        "bean sprouts",
+        "fish sauce",
+        "brown sugar",
+        "lime",
+        "garlic",
+        "green onion",
+        "vegetable oil"
+      ],
+      "allergens": [
+        "eggs",
+        "fish",
+        "shellfish",
+        "peanuts"
+      ],
+      "tags": [
+        "dinner",
+        "gluten-free",
+        "quick",
+        "thai"
+      ],
+      "prep_minutes": 15,
+      "cook_minutes": 10,
+      "total_minutes": 25,
+      "servings": 2
+    },
+    {
+      "recipe_id": "recipe_029",
+      "name": "Thai Green Curry",
+      "description": "Chicken and vegetables simmered in a creamy, fragrant green curry sauce.",
+      "ingredients": [
+        "chicken breast",
+        "green curry paste",
+        "coconut milk",
+        "red bell pepper",
+        "zucchini",
+        "thai basil",
+        "fish sauce",
+        "jasmine rice",
+        "vegetable oil"
+      ],
+      "allergens": [
+        "fish"
+      ],
+      "tags": [
+        "dinner",
+        "gluten-free",
+        "spicy",
+        "thai"
+      ],
+      "prep_minutes": 15,
+      "cook_minutes": 20,
+      "total_minutes": 35,
+      "servings": 4
+    },
+    {
+      "recipe_id": "recipe_030",
+      "name": "Baked Falafel Bowl",
+      "description": "Crisp baked chickpea patties with cucumber, tomato and a lemony tahini sauce.",
+      "ingredients": [
+        "chickpeas",
+        "onion",
+        "garlic",
+        "parsley",
+        "cumin",
+        "baking powder",
+        "cucumber",
+        "tomatoes",
+        "tahini",
+        "lemon",
+        "olive oil",
+        "salt"
+      ],
+      "allergens": [
+        "sesame"
+      ],
+      "tags": [
+        "gluten-free",
+        "healthy",
+        "lunch",
+        "middle-eastern",
+        "vegan",
+        "vegetarian"
+      ],
+      "prep_minutes": 20,
+      "cook_minutes": 25,
+      "total_minutes": 45,
+      "servings": 3
+    },
+    {
+      "recipe_id": "recipe_031",
+      "name": "Chicken Shawarma Bowl",
+      "description": "Yogurt-marinated spiced chicken over rice with a fresh cucumber and tomato salad.",
+      "ingredients": [
+        "chicken thighs",
+        "yogurt",
+        "garlic",
+        "paprika",
+        "cumin",
+        "turmeric",
+        "basmati rice",
+        "cucumber",
+        "tomatoes",
+        "lemon",
+        "olive oil",
+        "salt"
+      ],
+      "allergens": [
+        "dairy"
+      ],
+      "tags": [
+        "dinner",
+        "gluten-free",
+        "high-protein",
+        "middle-eastern"
+      ],
+      "prep_minutes": 15,
+      "cook_minutes": 20,
+      "total_minutes": 35,
+      "servings": 3
+    },
+    {
+      "recipe_id": "recipe_032",
+      "name": "Moroccan Chickpea Stew",
+      "description": "A warmly spiced stew of chickpeas, sweet potato and tomato.",
+      "ingredients": [
+        "chickpeas",
+        "sweet potato",
+        "tomatoes",
+        "onion",
+        "carrot",
+        "cumin",
+        "cinnamon",
+        "turmeric",
+        "vegetable broth",
+        "spinach",
+        "lemon",
+        "olive oil"
+      ],
+      "allergens": [],
+      "tags": [
+        "dinner",
+        "gluten-free",
+        "healthy",
+        "middle-eastern",
+        "vegan",
+        "vegetarian"
+      ],
+      "prep_minutes": 15,
+      "cook_minutes": 30,
+      "total_minutes": 45,
+      "servings": 4
+    },
+    {
+      "recipe_id": "recipe_033",
+      "name": "Caprese Salad",
+      "description": "Ripe tomato, fresh mozzarella and basil with olive oil and balsamic.",
+      "ingredients": [
+        "tomatoes",
+        "mozzarella",
+        "basil",
+        "olive oil",
+        "balsamic vinegar",
+        "salt",
+        "black pepper"
+      ],
+      "allergens": [
+        "dairy"
+      ],
+      "tags": [
+        "gluten-free",
+        "healthy",
+        "italian",
+        "lunch",
+        "quick",
+        "vegetarian"
+      ],
+      "prep_minutes": 10,
+      "cook_minutes": 0,
+      "total_minutes": 10,
+      "servings": 2
+    },
+    {
+      "recipe_id": "recipe_034",
+      "name": "Spaghetti Bolognese",
+      "description": "A slow-simmered beef and tomato sauce over spaghetti.",
+      "ingredients": [
+        "ground beef",
+        "spaghetti",
+        "tomato sauce",
+        "onion",
+        "garlic",
+        "carrot",
+        "celery",
+        "parmesan",
+        "basil",
+        "olive oil",
+        "salt"
+      ],
+      "allergens": [
+        "gluten",
+        "dairy"
+      ],
+      "tags": [
+        "dinner",
+        "italian"
+      ],
+      "prep_minutes": 15,
+      "cook_minutes": 40,
+      "total_minutes": 55,
+      "servings": 4
+    },
+    {
+      "recipe_id": "recipe_035",
+      "name": "Minestrone Soup",
+      "description": "A hearty Italian vegetable and bean soup with small pasta.",
+      "ingredients": [
+        "white beans",
+        "carrot",
+        "celery",
+        "onion",
+        "garlic",
+        "tomatoes",
+        "zucchini",
+        "pasta",
+        "vegetable broth",
+        "basil",
+        "olive oil",
+        "salt"
+      ],
+      "allergens": [
+        "gluten"
+      ],
+      "tags": [
+        "dinner",
+        "healthy",
+        "italian",
+        "lunch",
+        "soup",
+        "vegan",
+        "vegetarian"
+      ],
+      "prep_minutes": 15,
+      "cook_minutes": 30,
+      "total_minutes": 45,
+      "servings": 5
+    },
+    {
+      "recipe_id": "recipe_036",
+      "name": "Classic Cheeseburger",
+      "description": "A juicy beef patty with melted cheddar, crisp lettuce, tomato and pickles.",
+      "ingredients": [
+        "ground beef",
+        "burger buns",
+        "cheddar cheese",
+        "lettuce",
+        "tomatoes",
+        "red onion",
+        "pickles",
+        "salt",
+        "black pepper"
+      ],
+      "allergens": [
+        "gluten",
+        "dairy"
+      ],
+      "tags": [
+        "american",
+        "dinner",
+        "high-protein",
+        "quick"
+      ],
+      "prep_minutes": 10,
+      "cook_minutes": 10,
+      "total_minutes": 20,
+      "servings": 4
+    },
+    {
+      "recipe_id": "recipe_037",
+      "name": "Stovetop Mac and Cheese",
+      "description": "Creamy cheddar sauce clinging to macaroni, made in one pot.",
+      "ingredients": [
+        "macaroni",
+        "cheddar cheese",
+        "milk",
+        "butter",
+        "flour",
+        "salt",
+        "black pepper"
+      ],
+      "allergens": [
+        "gluten",
+        "dairy"
+      ],
+      "tags": [
+        "american",
+        "dinner",
+        "quick",
+        "vegetarian"
+      ],
+      "prep_minutes": 5,
+      "cook_minutes": 20,
+      "total_minutes": 25,
+      "servings": 4
+    },
+    {
+      "recipe_id": "recipe_038",
+      "name": "Banana Bread",
+      "description": "Moist, sweet banana bread that is perfect for using up very ripe bananas.",
+      "ingredients": [
+        "bananas",
+        "flour",
+        "sugar",
+        "butter",
+        "eggs",
+        "baking powder",
+        "vanilla extract",
+        "salt"
+      ],
+      "allergens": [
+        "gluten",
+        "dairy",
+        "eggs"
+      ],
+      "tags": [
+        "breakfast",
+        "snacks",
+        "sweet",
+        "vegetarian"
+      ],
+      "prep_minutes": 15,
+      "cook_minutes": 55,
+      "total_minutes": 70,
+      "servings": 8
+    },
+    {
+      "recipe_id": "recipe_039",
+      "name": "Cinnamon French Toast",
+      "description": "Golden slices of bread soaked in cinnamon custard and pan-fried in butter.",
+      "ingredients": [
+        "bread",
+        "eggs",
+        "milk",
+        "cinnamon",
+        "vanilla extract",
+        "butter",
+        "maple syrup"
+      ],
+      "allergens": [
+        "gluten",
+        "dairy",
+        "eggs"
+      ],
+      "tags": [
+        "breakfast",
+        "french",
+        "quick",
+        "sweet",
+        "vegetarian"
+      ],
+      "prep_minutes": 5,
+      "cook_minutes": 10,
+      "total_minutes": 15,
+      "servings": 2
+    },
+    {
+      "recipe_id": "recipe_040",
+      "name": "Ratatouille",
+      "description": "A rustic French stew of summer vegetables slowly cooked in olive oil and herbs.",
+      "ingredients": [
+        "eggplant",
+        "zucchini",
+        "red bell pepper",
+        "tomatoes",
+        "onion",
+        "garlic",
+        "thyme",
+        "basil",
+        "olive oil",
+        "salt"
+      ],
+      "allergens": [],
+      "tags": [
+        "dinner",
+        "french",
+        "gluten-free",
+        "healthy",
+        "vegan",
+        "vegetarian"
+      ],
+      "prep_minutes": 20,
+      "cook_minutes": 35,
+      "total_minutes": 55,
+      "servings": 4
+    },
+    {
+      "recipe_id": "recipe_041",
+      "name": "Quinoa Buddha Bowl",
+      "description": "Fluffy quinoa with roasted sweet potato, chickpeas, spinach and a lemony tahini dressing.",
+      "ingredients": [
+        "quinoa",
+        "sweet potato",
+        "chickpeas",
+        "spinach",
+        "avocado",
+        "tahini",
+        "lemon",
+        "olive oil",
+        "salt"
+      ],
+      "allergens": [
+        "sesame"
+      ],
+      "tags": [
+        "gluten-free",
+        "healthy",
+        "lunch",
+        "mediterranean",
+        "vegan",
+        "vegetarian"
+      ],
+      "prep_minutes": 15,
+      "cook_minutes": 25,
+      "total_minutes": 40,
+      "servings": 2
+    },
+    {
+      "recipe_id": "recipe_042",
+      "name": "Chicken Quesadillas",
+      "description": "Crisp flour tortillas filled with spiced chicken, peppers and melted cheese.",
+      "ingredients": [
+        "flour tortillas",
+        "chicken breast",
+        "cheddar cheese",
+        "red bell pepper",
+        "onion",
+        "cumin",
+        "cilantro",
+        "lime",
+        "vegetable oil"
+      ],
+      "allergens": [
+        "gluten",
+        "dairy"
+      ],
+      "tags": [
+        "dinner",
+        "high-protein",
+        "mexican",
+        "quick"
+      ],
+      "prep_minutes": 10,
+      "cook_minutes": 15,
+      "total_minutes": 25,
+      "servings": 3
     }
   ],
   "tags": [
+    "american",
     "asian",
     "breakfast",
     "dinner",
+    "french",
     "gluten-free",
     "healthy",
     "high-protein",
     "indian",
     "italian",
+    "japanese",
+    "korean",
     "lunch",
     "mediterranean",
     "mexican",
@@ -670,14 +1321,17 @@
     "sweet",
     "thai",
     "vegan",
-    "vegetarian"
+    "vegetarian",
+    "vietnamese"
   ],
   "allergens": [
     "dairy",
     "eggs",
     "fish",
     "gluten",
+    "peanuts",
     "sesame",
+    "shellfish",
     "soy",
     "tree nuts"
   ]

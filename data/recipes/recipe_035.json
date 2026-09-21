@@ -1,0 +1,62 @@
+{
+  "recipe_id": "recipe_035",
+  "name": "Minestrone Soup",
+  "description": "A hearty Italian vegetable and bean soup with small pasta.",
+  "ingredients": [
+    "white beans",
+    "carrot",
+    "celery",
+    "onion",
+    "garlic",
+    "tomatoes",
+    "zucchini",
+    "pasta",
+    "vegetable broth",
+    "basil",
+    "olive oil",
+    "salt"
+  ],
+  "measures": [
+    "1 can (400 g) white beans, drained",
+    "2 carrots, diced",
+    "2 stalks celery, diced",
+    "1 onion, diced",
+    "3 cloves garlic, minced",
+    "3 tomatoes, chopped",
+    "1 zucchini, diced",
+    "3/4 cup small pasta",
+    "6 cups vegetable broth",
+    "A handful of fresh basil",
+    "2 tbsp olive oil",
+    "Salt, to taste"
+  ],
+  "allergens": [
+    "gluten"
+  ],
+  "tags": [
+    "dinner",
+    "healthy",
+    "italian",
+    "lunch",
+    "soup",
+    "vegan",
+    "vegetarian"
+  ],
+  "prep_minutes": 15,
+  "cook_minutes": 30,
+  "servings": 5,
+  "instructions": [
+    "Soften the onion, carrot and celery in the olive oil for 6 minutes, then add the garlic.",
+    "Add the tomatoes and broth and simmer for 15 minutes.",
+    "Add the beans, zucchini and pasta and cook for 8 to 10 minutes until the pasta is tender.",
+    "Season and serve with torn basil."
+  ],
+  "images": [
+    {
+      "url": "./images/recipe_035.jpg",
+      "source": "generated",
+      "confidence": 1
+    }
+  ],
+  "collected_at": "2026-09-21T00:00:00Z"
+}

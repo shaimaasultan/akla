@@ -1,0 +1,54 @@
+{
+  "recipe_id": "recipe_036",
+  "name": "Classic Cheeseburger",
+  "description": "A juicy beef patty with melted cheddar, crisp lettuce, tomato and pickles.",
+  "ingredients": [
+    "ground beef",
+    "burger buns",
+    "cheddar cheese",
+    "lettuce",
+    "tomatoes",
+    "red onion",
+    "pickles",
+    "salt",
+    "black pepper"
+  ],
+  "measures": [
+    "600 g ground beef",
+    "4 burger buns",
+    "4 slices cheddar cheese",
+    "4 lettuce leaves",
+    "1 tomato, sliced",
+    "1/2 red onion, sliced",
+    "8 pickle slices",
+    "Salt, to taste",
+    "Black pepper, to taste"
+  ],
+  "allergens": [
+    "gluten",
+    "dairy"
+  ],
+  "tags": [
+    "american",
+    "dinner",
+    "high-protein",
+    "quick"
+  ],
+  "prep_minutes": 10,
+  "cook_minutes": 10,
+  "servings": 4,
+  "instructions": [
+    "Shape the beef into four patties slightly wider than the buns and season with salt and pepper.",
+    "Cook the patties in a hot pan for 4 minutes on one side, flip, add the cheese and cook 3 more minutes.",
+    "Toast the buns cut-side down in the pan for 1 minute.",
+    "Build the burgers with lettuce, tomato, onion, pickles and the patty."
+  ],
+  "images": [
+    {
+      "url": "./images/recipe_036.jpg",
+      "source": "generated",
+      "confidence": 1
+    }
+  ],
+  "collected_at": "2026-09-21T00:00:00Z"
+}

@@ -1,0 +1,53 @@
+{
+  "recipe_id": "recipe_026",
+  "name": "Kimchi Fried Rice",
+  "description": "Tangy, spicy fried rice topped with a fried egg.",
+  "ingredients": [
+    "kimchi",
+    "cooked rice",
+    "eggs",
+    "green onion",
+    "sesame oil",
+    "soy sauce",
+    "vegetable oil"
+  ],
+  "measures": [
+    "1 cup chopped kimchi",
+    "3 cups cooked rice, cold",
+    "2 eggs",
+    "2 green onions, sliced",
+    "1 tsp sesame oil",
+    "1 tbsp soy sauce",
+    "1 tbsp vegetable oil"
+  ],
+  "allergens": [
+    "gluten",
+    "eggs",
+    "soy",
+    "fish",
+    "sesame"
+  ],
+  "tags": [
+    "dinner",
+    "korean",
+    "quick",
+    "spicy"
+  ],
+  "prep_minutes": 5,
+  "cook_minutes": 10,
+  "servings": 2,
+  "instructions": [
+    "Fry the kimchi in the vegetable oil for 3 minutes until it starts to caramelise.",
+    "Add the rice and soy sauce and stir-fry for 4 minutes, pressing the rice against the pan so it crisps.",
+    "Fry the eggs in a separate pan until the whites are set.",
+    "Serve the rice topped with the eggs, sesame oil and green onion."
+  ],
+  "images": [
+    {
+      "url": "./images/recipe_026.jpg",
+      "source": "generated",
+      "confidence": 1
+    }
+  ],
+  "collected_at": "2026-09-21T00:00:00Z"
+}

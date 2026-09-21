@@ -1,0 +1,59 @@
+{
+  "recipe_id": "recipe_032",
+  "name": "Moroccan Chickpea Stew",
+  "description": "A warmly spiced stew of chickpeas, sweet potato and tomato.",
+  "ingredients": [
+    "chickpeas",
+    "sweet potato",
+    "tomatoes",
+    "onion",
+    "carrot",
+    "cumin",
+    "cinnamon",
+    "turmeric",
+    "vegetable broth",
+    "spinach",
+    "lemon",
+    "olive oil"
+  ],
+  "measures": [
+    "2 cans (400 g each) chickpeas, drained",
+    "1 large sweet potato, cubed",
+    "4 tomatoes, chopped",
+    "1 onion, diced",
+    "2 carrots, sliced",
+    "1 tsp ground cumin",
+    "1/2 tsp cinnamon",
+    "1/2 tsp turmeric",
+    "2 cups vegetable broth",
+    "2 big handfuls spinach",
+    "1/2 lemon, juiced",
+    "2 tbsp olive oil"
+  ],
+  "allergens": [],
+  "tags": [
+    "dinner",
+    "gluten-free",
+    "healthy",
+    "middle-eastern",
+    "vegan",
+    "vegetarian"
+  ],
+  "prep_minutes": 15,
+  "cook_minutes": 30,
+  "servings": 4,
+  "instructions": [
+    "Soften the onion and carrots in the olive oil for 5 minutes.",
+    "Stir in the cumin, cinnamon and turmeric for 1 minute.",
+    "Add the sweet potato, tomatoes, chickpeas and broth and simmer for 20 minutes until the sweet potato is tender.",
+    "Stir in the spinach until wilted and finish with the lemon juice."
+  ],
+  "images": [
+    {
+      "url": "./images/recipe_032.jpg",
+      "source": "generated",
+      "confidence": 1
+    }
+  ],
+  "collected_at": "2026-09-21T00:00:00Z"
+}

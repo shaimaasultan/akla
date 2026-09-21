@@ -1,0 +1,54 @@
+{
+  "recipe_id": "recipe_042",
+  "name": "Chicken Quesadillas",
+  "description": "Crisp flour tortillas filled with spiced chicken, peppers and melted cheese.",
+  "ingredients": [
+    "flour tortillas",
+    "chicken breast",
+    "cheddar cheese",
+    "red bell pepper",
+    "onion",
+    "cumin",
+    "cilantro",
+    "lime",
+    "vegetable oil"
+  ],
+  "measures": [
+    "6 flour tortillas",
+    "2 chicken breasts, cooked and shredded",
+    "1.5 cups shredded cheddar",
+    "1 red bell pepper, diced",
+    "1/2 onion, diced",
+    "1 tsp ground cumin",
+    "Fresh cilantro, to serve",
+    "1 lime, in wedges",
+    "1 tbsp vegetable oil"
+  ],
+  "allergens": [
+    "gluten",
+    "dairy"
+  ],
+  "tags": [
+    "dinner",
+    "high-protein",
+    "mexican",
+    "quick"
+  ],
+  "prep_minutes": 10,
+  "cook_minutes": 15,
+  "servings": 3,
+  "instructions": [
+    "Soften the pepper and onion in the oil for 5 minutes, then stir in the cumin and the chicken.",
+    "Sprinkle cheese over half of each tortilla, add the chicken mixture and fold over.",
+    "Cook each quesadilla in a dry pan for 2 to 3 minutes on each side until crisp and the cheese has melted.",
+    "Cut into wedges and serve with cilantro and lime."
+  ],
+  "images": [
+    {
+      "url": "./images/recipe_042.jpg",
+      "source": "generated",
+      "confidence": 1
+    }
+  ],
+  "collected_at": "2026-09-21T00:00:00Z"
+}

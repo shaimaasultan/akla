@@ -1,0 +1,55 @@
+{
+  "recipe_id": "recipe_041",
+  "name": "Quinoa Buddha Bowl",
+  "description": "Fluffy quinoa with roasted sweet potato, chickpeas, spinach and a lemony tahini dressing.",
+  "ingredients": [
+    "quinoa",
+    "sweet potato",
+    "chickpeas",
+    "spinach",
+    "avocado",
+    "tahini",
+    "lemon",
+    "olive oil",
+    "salt"
+  ],
+  "measures": [
+    "3/4 cup quinoa",
+    "1 sweet potato, cubed",
+    "1 can (400 g) chickpeas, drained",
+    "2 big handfuls spinach",
+    "1 avocado, sliced",
+    "2 tbsp tahini",
+    "1 lemon, juiced",
+    "2 tbsp olive oil",
+    "Salt, to taste"
+  ],
+  "allergens": [
+    "sesame"
+  ],
+  "tags": [
+    "gluten-free",
+    "healthy",
+    "lunch",
+    "mediterranean",
+    "vegan",
+    "vegetarian"
+  ],
+  "prep_minutes": 15,
+  "cook_minutes": 25,
+  "servings": 2,
+  "instructions": [
+    "Heat the oven to 200 C (400 F). Roast the sweet potato and chickpeas with half the olive oil and salt for 25 minutes.",
+    "Rinse the quinoa and simmer it in 1.5 cups of water for 15 minutes, then fluff with a fork.",
+    "Whisk the tahini, lemon juice, remaining oil and a splash of water into a dressing.",
+    "Build the bowls with quinoa, spinach, sweet potato, chickpeas and avocado and drizzle with the dressing."
+  ],
+  "images": [
+    {
+      "url": "./images/recipe_041.jpg",
+      "source": "generated",
+      "confidence": 1
+    }
+  ],
+  "collected_at": "2026-09-21T00:00:00Z"
+}

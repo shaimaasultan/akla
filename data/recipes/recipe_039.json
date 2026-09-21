@@ -1,0 +1,52 @@
+{
+  "recipe_id": "recipe_039",
+  "name": "Cinnamon French Toast",
+  "description": "Golden slices of bread soaked in cinnamon custard and pan-fried in butter.",
+  "ingredients": [
+    "bread",
+    "eggs",
+    "milk",
+    "cinnamon",
+    "vanilla extract",
+    "butter",
+    "maple syrup"
+  ],
+  "measures": [
+    "4 thick slices bread",
+    "2 eggs",
+    "1/2 cup milk",
+    "1 tsp cinnamon",
+    "1/2 tsp vanilla extract",
+    "1 tbsp butter",
+    "Maple syrup, to serve"
+  ],
+  "allergens": [
+    "gluten",
+    "dairy",
+    "eggs"
+  ],
+  "tags": [
+    "breakfast",
+    "french",
+    "quick",
+    "sweet",
+    "vegetarian"
+  ],
+  "prep_minutes": 5,
+  "cook_minutes": 10,
+  "servings": 2,
+  "instructions": [
+    "Whisk the eggs, milk, cinnamon and vanilla in a shallow dish.",
+    "Soak each slice of bread for 20 seconds on each side.",
+    "Melt the butter in a pan over medium heat and fry the bread for 2 to 3 minutes on each side until golden.",
+    "Serve warm with maple syrup."
+  ],
+  "images": [
+    {
+      "url": "./images/recipe_039.jpg",
+      "source": "generated",
+      "confidence": 1
+    }
+  ],
+  "collected_at": "2026-09-21T00:00:00Z"
+}

@@ -1,0 +1,56 @@
+{
+  "recipe_id": "recipe_040",
+  "name": "Ratatouille",
+  "description": "A rustic French stew of summer vegetables slowly cooked in olive oil and herbs.",
+  "ingredients": [
+    "eggplant",
+    "zucchini",
+    "red bell pepper",
+    "tomatoes",
+    "onion",
+    "garlic",
+    "thyme",
+    "basil",
+    "olive oil",
+    "salt"
+  ],
+  "measures": [
+    "1 eggplant, cubed",
+    "2 zucchini, cubed",
+    "1 red bell pepper, diced",
+    "4 tomatoes, chopped",
+    "1 onion, diced",
+    "3 cloves garlic, minced",
+    "1 tsp dried thyme",
+    "A handful of fresh basil",
+    "4 tbsp olive oil",
+    "Salt, to taste"
+  ],
+  "allergens": [],
+  "tags": [
+    "dinner",
+    "french",
+    "gluten-free",
+    "healthy",
+    "vegan",
+    "vegetarian"
+  ],
+  "prep_minutes": 20,
+  "cook_minutes": 35,
+  "servings": 4,
+  "instructions": [
+    "Fry the eggplant in half the olive oil until golden, about 8 minutes, and set aside.",
+    "Soften the onion and pepper in the remaining oil for 6 minutes, then add the garlic and thyme.",
+    "Add the zucchini and tomatoes and simmer for 15 minutes.",
+    "Return the eggplant, season with salt and simmer 5 more minutes.",
+    "Finish with torn basil."
+  ],
+  "images": [
+    {
+      "url": "./images/recipe_040.jpg",
+      "source": "generated",
+      "confidence": 1
+    }
+  ],
+  "collected_at": "2026-09-21T00:00:00Z"
+}

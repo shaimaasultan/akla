@@ -1,0 +1,54 @@
+{
+  "recipe_id": "recipe_029",
+  "name": "Thai Green Curry",
+  "description": "Chicken and vegetables simmered in a creamy, fragrant green curry sauce.",
+  "ingredients": [
+    "chicken breast",
+    "green curry paste",
+    "coconut milk",
+    "red bell pepper",
+    "zucchini",
+    "thai basil",
+    "fish sauce",
+    "jasmine rice",
+    "vegetable oil"
+  ],
+  "measures": [
+    "500 g chicken breast, sliced",
+    "3 tbsp green curry paste",
+    "1 can (400 ml) coconut milk",
+    "1 red bell pepper, sliced",
+    "1 zucchini, sliced",
+    "A handful of Thai basil",
+    "1 tbsp fish sauce",
+    "1.5 cups jasmine rice",
+    "1 tbsp vegetable oil"
+  ],
+  "allergens": [
+    "fish"
+  ],
+  "tags": [
+    "dinner",
+    "gluten-free",
+    "spicy",
+    "thai"
+  ],
+  "prep_minutes": 15,
+  "cook_minutes": 20,
+  "servings": 4,
+  "instructions": [
+    "Cook the rice according to the packet.",
+    "Fry the curry paste in the oil for 1 minute until fragrant.",
+    "Add the chicken and stir for 3 minutes, then pour in the coconut milk and simmer for 8 minutes.",
+    "Add the pepper, zucchini and fish sauce and cook 5 minutes more.",
+    "Stir in the basil and serve over rice."
+  ],
+  "images": [
+    {
+      "url": "./images/recipe_029.jpg",
+      "source": "generated",
+      "confidence": 1
+    }
+  ],
+  "collected_at": "2026-09-21T00:00:00Z"
+}

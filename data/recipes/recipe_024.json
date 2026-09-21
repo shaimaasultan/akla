@@ -1,0 +1,54 @@
+{
+  "recipe_id": "recipe_024",
+  "name": "Vegetable Sushi Bowl",
+  "description": "All the flavours of sushi in an easy bowl, with no rolling required.",
+  "ingredients": [
+    "sushi rice",
+    "cucumber",
+    "avocado",
+    "carrot",
+    "nori",
+    "rice vinegar",
+    "sugar",
+    "soy sauce"
+  ],
+  "measures": [
+    "1 cup sushi rice",
+    "1/2 cucumber, sliced",
+    "1 avocado, sliced",
+    "1 carrot, shredded",
+    "1 sheet nori, cut in strips",
+    "2 tbsp rice vinegar",
+    "1 tsp sugar",
+    "2 tbsp soy sauce"
+  ],
+  "allergens": [
+    "gluten",
+    "soy"
+  ],
+  "tags": [
+    "healthy",
+    "japanese",
+    "lunch",
+    "vegan",
+    "vegetarian"
+  ],
+  "prep_minutes": 15,
+  "cook_minutes": 20,
+  "servings": 2,
+  "instructions": [
+    "Rinse the rice and cook it according to the packet.",
+    "Stir the rice vinegar, sugar and a pinch of salt into the warm rice and let it cool a little.",
+    "Divide the rice between two bowls.",
+    "Arrange the cucumber, avocado and carrot on top and scatter with nori.",
+    "Serve with soy sauce on the side."
+  ],
+  "images": [
+    {
+      "url": "./images/recipe_024.jpg",
+      "source": "generated",
+      "confidence": 1
+    }
+  ],
+  "collected_at": "2026-09-21T00:00:00Z"
+}

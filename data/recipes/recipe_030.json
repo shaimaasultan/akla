@@ -1,0 +1,62 @@
+{
+  "recipe_id": "recipe_030",
+  "name": "Baked Falafel Bowl",
+  "description": "Crisp baked chickpea patties with cucumber, tomato and a lemony tahini sauce.",
+  "ingredients": [
+    "chickpeas",
+    "onion",
+    "garlic",
+    "parsley",
+    "cumin",
+    "baking powder",
+    "cucumber",
+    "tomatoes",
+    "tahini",
+    "lemon",
+    "olive oil",
+    "salt"
+  ],
+  "measures": [
+    "2 cans (400 g each) chickpeas, drained",
+    "1/2 onion, chopped",
+    "3 cloves garlic",
+    "1/2 cup parsley",
+    "1 tsp ground cumin",
+    "1/2 tsp baking powder",
+    "1 cucumber, diced",
+    "2 tomatoes, diced",
+    "3 tbsp tahini",
+    "1 lemon, juiced",
+    "2 tbsp olive oil",
+    "Salt, to taste"
+  ],
+  "allergens": [
+    "sesame"
+  ],
+  "tags": [
+    "gluten-free",
+    "healthy",
+    "lunch",
+    "middle-eastern",
+    "vegan",
+    "vegetarian"
+  ],
+  "prep_minutes": 20,
+  "cook_minutes": 25,
+  "servings": 3,
+  "instructions": [
+    "Heat the oven to 200 C (400 F).",
+    "Pulse the chickpeas, onion, garlic, parsley, cumin, baking powder and salt in a food processor until it holds together but is still a little rough.",
+    "Shape into 12 patties, brush with olive oil and bake for 25 minutes, turning once.",
+    "Whisk the tahini with the lemon juice and a splash of water for the sauce.",
+    "Serve the falafel over cucumber and tomato, drizzled with the sauce."
+  ],
+  "images": [
+    {
+      "url": "./images/recipe_030.jpg",
+      "source": "generated",
+      "confidence": 1
+    }
+  ],
+  "collected_at": "2026-09-21T00:00:00Z"
+}

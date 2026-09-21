@@ -1,0 +1,61 @@
+{
+  "recipe_id": "recipe_028",
+  "name": "Shrimp Pad Thai",
+  "description": "Stir-fried rice noodles with shrimp, egg, peanuts and lime.",
+  "ingredients": [
+    "rice noodles",
+    "shrimp",
+    "eggs",
+    "peanuts",
+    "bean sprouts",
+    "fish sauce",
+    "brown sugar",
+    "lime",
+    "garlic",
+    "green onion",
+    "vegetable oil"
+  ],
+  "measures": [
+    "200 g flat rice noodles",
+    "250 g shrimp, peeled",
+    "2 eggs",
+    "1/4 cup crushed peanuts",
+    "1 cup bean sprouts",
+    "2 tbsp fish sauce",
+    "2 tbsp brown sugar",
+    "1 lime, in wedges",
+    "3 cloves garlic, minced",
+    "3 green onions, sliced",
+    "2 tbsp vegetable oil"
+  ],
+  "allergens": [
+    "eggs",
+    "fish",
+    "shellfish",
+    "peanuts"
+  ],
+  "tags": [
+    "dinner",
+    "gluten-free",
+    "quick",
+    "thai"
+  ],
+  "prep_minutes": 15,
+  "cook_minutes": 10,
+  "servings": 2,
+  "instructions": [
+    "Soak the noodles in warm water for 20 minutes, then drain.",
+    "Whisk the fish sauce and brown sugar together.",
+    "Stir-fry the garlic and shrimp in the oil for 2 minutes, then push to the side and scramble the eggs.",
+    "Add the noodles and sauce and toss for 2 to 3 minutes until the noodles are tender.",
+    "Toss through the bean sprouts and green onion and serve with peanuts and lime."
+  ],
+  "images": [
+    {
+      "url": "./images/recipe_028.jpg",
+      "source": "generated",
+      "confidence": 1
+    }
+  ],
+  "collected_at": "2026-09-21T00:00:00Z"
+}

@@ -1,0 +1,50 @@
+{
+  "recipe_id": "recipe_037",
+  "name": "Stovetop Mac and Cheese",
+  "description": "Creamy cheddar sauce clinging to macaroni, made in one pot.",
+  "ingredients": [
+    "macaroni",
+    "cheddar cheese",
+    "milk",
+    "butter",
+    "flour",
+    "salt",
+    "black pepper"
+  ],
+  "measures": [
+    "300 g macaroni",
+    "2 cups grated cheddar",
+    "2 cups milk",
+    "2 tbsp butter",
+    "2 tbsp flour",
+    "Salt, to taste",
+    "Black pepper, to taste"
+  ],
+  "allergens": [
+    "gluten",
+    "dairy"
+  ],
+  "tags": [
+    "american",
+    "dinner",
+    "quick",
+    "vegetarian"
+  ],
+  "prep_minutes": 5,
+  "cook_minutes": 20,
+  "servings": 4,
+  "instructions": [
+    "Cook the macaroni in salted water until just tender and drain.",
+    "Melt the butter in the pot, whisk in the flour and cook for 1 minute.",
+    "Slowly whisk in the milk and simmer for 4 minutes until thickened.",
+    "Off the heat, stir in the cheese until melted, then fold in the macaroni and season."
+  ],
+  "images": [
+    {
+      "url": "./images/recipe_037.jpg",
+      "source": "generated",
+      "confidence": 1
+    }
+  ],
+  "collected_at": "2026-09-21T00:00:00Z"
+}

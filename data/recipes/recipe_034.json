@@ -1,0 +1,57 @@
+{
+  "recipe_id": "recipe_034",
+  "name": "Spaghetti Bolognese",
+  "description": "A slow-simmered beef and tomato sauce over spaghetti.",
+  "ingredients": [
+    "ground beef",
+    "spaghetti",
+    "tomato sauce",
+    "onion",
+    "garlic",
+    "carrot",
+    "celery",
+    "parmesan",
+    "basil",
+    "olive oil",
+    "salt"
+  ],
+  "measures": [
+    "500 g ground beef",
+    "350 g spaghetti",
+    "1 can (400 g) tomato sauce",
+    "1 onion, finely diced",
+    "3 cloves garlic, minced",
+    "1 carrot, finely diced",
+    "1 stalk celery, finely diced",
+    "1/2 cup grated parmesan",
+    "A few fresh basil leaves",
+    "2 tbsp olive oil",
+    "Salt, to taste"
+  ],
+  "allergens": [
+    "gluten",
+    "dairy"
+  ],
+  "tags": [
+    "dinner",
+    "italian"
+  ],
+  "prep_minutes": 15,
+  "cook_minutes": 40,
+  "servings": 4,
+  "instructions": [
+    "Soften the onion, carrot and celery in the olive oil for 8 minutes, then add the garlic.",
+    "Add the beef, breaking it up, and brown it for 8 minutes.",
+    "Pour in the tomato sauce, season with salt and simmer gently for 25 minutes.",
+    "Cook the spaghetti in salted water until al dente and drain.",
+    "Serve the sauce over the spaghetti with parmesan and basil."
+  ],
+  "images": [
+    {
+      "url": "./images/recipe_034.jpg",
+      "source": "generated",
+      "confidence": 1
+    }
+  ],
+  "collected_at": "2026-09-21T00:00:00Z"
+}

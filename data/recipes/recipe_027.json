@@ -1,0 +1,57 @@
+{
+  "recipe_id": "recipe_027",
+  "name": "Quick Chicken Pho",
+  "description": "A fragrant Vietnamese noodle soup with ginger, cinnamon and fresh herbs.",
+  "ingredients": [
+    "chicken breast",
+    "rice noodles",
+    "chicken broth",
+    "ginger",
+    "onion",
+    "cinnamon",
+    "fish sauce",
+    "bean sprouts",
+    "thai basil",
+    "lime"
+  ],
+  "measures": [
+    "2 chicken breasts",
+    "200 g rice noodles",
+    "6 cups chicken broth",
+    "5 cm piece ginger, sliced",
+    "1 onion, halved",
+    "1 cinnamon stick",
+    "1 tbsp fish sauce",
+    "1 cup bean sprouts",
+    "A handful of Thai basil",
+    "1 lime, in wedges"
+  ],
+  "allergens": [
+    "fish"
+  ],
+  "tags": [
+    "dinner",
+    "gluten-free",
+    "high-protein",
+    "soup",
+    "vietnamese"
+  ],
+  "prep_minutes": 15,
+  "cook_minutes": 30,
+  "servings": 3,
+  "instructions": [
+    "Char the onion and ginger in a dry pan for 5 minutes until blackened in places.",
+    "Simmer the broth with the onion, ginger, cinnamon and fish sauce for 15 minutes.",
+    "Add the chicken and poach for 12 minutes, then lift it out and shred it.",
+    "Cook the rice noodles according to the packet and divide between bowls.",
+    "Strain the hot broth over the noodles, add the chicken and top with bean sprouts, basil and lime."
+  ],
+  "images": [
+    {
+      "url": "./images/recipe_027.jpg",
+      "source": "generated",
+      "confidence": 1
+    }
+  ],
+  "collected_at": "2026-09-21T00:00:00Z"
+}

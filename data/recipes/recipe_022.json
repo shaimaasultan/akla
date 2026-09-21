@@ -1,0 +1,49 @@
+{
+  "recipe_id": "recipe_022",
+  "name": "Miso Soup with Tofu",
+  "description": "A light, savoury Japanese soup that is ready in ten minutes.",
+  "ingredients": [
+    "miso paste",
+    "firm tofu",
+    "wakame",
+    "green onion",
+    "water"
+  ],
+  "measures": [
+    "3 tbsp miso paste",
+    "150 g firm tofu, cubed",
+    "1 tbsp dried wakame",
+    "2 green onions, sliced",
+    "3 cups water"
+  ],
+  "allergens": [
+    "soy"
+  ],
+  "tags": [
+    "gluten-free",
+    "healthy",
+    "japanese",
+    "lunch",
+    "quick",
+    "soup",
+    "vegan",
+    "vegetarian"
+  ],
+  "prep_minutes": 5,
+  "cook_minutes": 10,
+  "servings": 2,
+  "instructions": [
+    "Soak the wakame in a little cold water for 5 minutes, then drain.",
+    "Bring the water to a gentle simmer and add the tofu and wakame for 2 minutes.",
+    "Turn the heat to low. Stir the miso paste with a ladle of the hot water until smooth, then stir it back into the pot. Do not boil it.",
+    "Serve at once, topped with green onion."
+  ],
+  "images": [
+    {
+      "url": "./images/recipe_022.jpg",
+      "source": "generated",
+      "confidence": 1
+    }
+  ],
+  "collected_at": "2026-09-21T00:00:00Z"
+}

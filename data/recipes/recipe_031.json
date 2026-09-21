@@ -1,0 +1,60 @@
+{
+  "recipe_id": "recipe_031",
+  "name": "Chicken Shawarma Bowl",
+  "description": "Yogurt-marinated spiced chicken over rice with a fresh cucumber and tomato salad.",
+  "ingredients": [
+    "chicken thighs",
+    "yogurt",
+    "garlic",
+    "paprika",
+    "cumin",
+    "turmeric",
+    "basmati rice",
+    "cucumber",
+    "tomatoes",
+    "lemon",
+    "olive oil",
+    "salt"
+  ],
+  "measures": [
+    "500 g boneless chicken thighs",
+    "1/2 cup plain yogurt",
+    "3 cloves garlic, minced",
+    "1 tsp paprika",
+    "1 tsp ground cumin",
+    "1/2 tsp turmeric",
+    "1.5 cups basmati rice",
+    "1 cucumber, diced",
+    "2 tomatoes, diced",
+    "1 lemon, juiced",
+    "2 tbsp olive oil",
+    "Salt, to taste"
+  ],
+  "allergens": [
+    "dairy"
+  ],
+  "tags": [
+    "dinner",
+    "gluten-free",
+    "high-protein",
+    "middle-eastern"
+  ],
+  "prep_minutes": 15,
+  "cook_minutes": 20,
+  "servings": 3,
+  "instructions": [
+    "Mix the chicken with the yogurt, garlic, paprika, cumin, turmeric, half the lemon juice and salt. Marinate for at least 15 minutes.",
+    "Cook the rice according to the packet.",
+    "Sear the chicken in the olive oil for 6 minutes on each side until cooked through, then slice.",
+    "Toss the cucumber and tomato with the remaining lemon juice.",
+    "Serve the chicken over rice with the salad."
+  ],
+  "images": [
+    {
+      "url": "./images/recipe_031.jpg",
+      "source": "generated",
+      "confidence": 1
+    }
+  ],
+  "collected_at": "2026-09-21T00:00:00Z"
+}

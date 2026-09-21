@@ -1,0 +1,56 @@
+{
+  "recipe_id": "recipe_023",
+  "name": "Chicken Teriyaki",
+  "description": "Glossy, sticky-sweet chicken thighs with a homemade teriyaki glaze.",
+  "ingredients": [
+    "chicken thighs",
+    "soy sauce",
+    "honey",
+    "garlic",
+    "ginger",
+    "sesame seeds",
+    "green onion",
+    "jasmine rice",
+    "vegetable oil"
+  ],
+  "measures": [
+    "500 g boneless chicken thighs",
+    "1/4 cup soy sauce",
+    "2 tbsp honey",
+    "2 cloves garlic, minced",
+    "1 tsp grated ginger",
+    "1 tsp sesame seeds",
+    "2 green onions, sliced",
+    "1.5 cups jasmine rice",
+    "1 tbsp vegetable oil"
+  ],
+  "allergens": [
+    "gluten",
+    "soy",
+    "sesame"
+  ],
+  "tags": [
+    "dinner",
+    "high-protein",
+    "japanese",
+    "quick"
+  ],
+  "prep_minutes": 10,
+  "cook_minutes": 15,
+  "servings": 3,
+  "instructions": [
+    "Cook the rice according to the packet.",
+    "Stir the soy sauce, honey, garlic and ginger together to make the glaze.",
+    "Sear the chicken in the oil for 5 minutes on each side until golden.",
+    "Pour in the glaze and let it bubble for 3 to 4 minutes, turning the chicken, until thick and sticky.",
+    "Slice and serve over rice with sesame seeds and green onion."
+  ],
+  "images": [
+    {
+      "url": "./images/recipe_023.jpg",
+      "source": "generated",
+      "confidence": 1
+    }
+  ],
+  "collected_at": "2026-09-21T00:00:00Z"
+}
