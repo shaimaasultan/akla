@@ -698,6 +698,15 @@ function buildDishCard(dish, opts = {}) {
   return item;
 }
 
+// True when the user has typed a search or set any filter (which one doesn't matter)
+function hasSearchOrFilter() {
+  return !!(allFilters.search || allFilters.restaurantSearch || allFilters.excludeIngredients ||
+    allFilters.selectedTags.size || allFilters.selectedStyles.size ||
+    allFilters.selectedNutrition.size || allFilters.selectedAllergens.size ||
+    allFilters.favoritesOnly ||
+    allFilters.maxPrice < 100 || allFilters.maxCalories < 2000);
+}
+
 // Which list the current view renders into: the Search view has its own results area
 function activeListContainerId() {
   return currentRoute.view === 'search' ? 'searchResults' : 'dishesList';
@@ -725,17 +734,19 @@ async function renderDishList() {
   allFilters.excludeIngredients = (excludeBox?.value || '').toLowerCase();
   allFilters.maxCalories = parseInt(calorieSlider?.value || allFilters.maxCalories, 10);
 
-  // Search view: show a prompt until something is typed, rather than listing every dish
+  // Search & Filter view: show a prompt until there's a search or a filter, rather
+  // than listing every dish (the Dishes view is the place to browse everything)
   const searchCountEl = document.getElementById('searchResultsCount');
-  if (inSearch && !allFilters.search && !allFilters.restaurantSearch && !allFilters.excludeIngredients) {
+  if (inSearch && !hasSearchOrFilter()) {
     container.classList.remove('dishes-grid');
     container.innerHTML = `
       <div class="empty-state">
         <div class="empty-state-icon">${msi('search')}</div>
-        <div>Type above to search dishes, ingredients or restaurants</div>
+        <div>Search above, or set Prepare / price / calorie filters, to find dishes</div>
       </div>
     `;
     if (searchCountEl) searchCountEl.textContent = '';
+    updateStatusCounts(allDishes.length, allDishes.length); // nothing is filtered yet
     return;
   }
 
@@ -855,7 +866,7 @@ async function renderDishList() {
     container.innerHTML = `
       <div class="empty-state">
         <div class="empty-state-icon">${msi('sentiment_dissatisfied')}</div>
-        <div>${inSearch ? 'No dishes match your search' : 'No dishes match your filters'}</div>
+        <div>${inSearch ? 'No dishes match your search and filters' : 'No dishes match your filters'}</div>
       </div>
     `;
     updateStatusCounts(0, allDishes.length, 0);
@@ -1391,7 +1402,7 @@ async function renderRestaurantPage(placeId) {
 // ============================================================
 const VALID_VIEWS = ['dishes', 'search', 'restaurants', 'restaurant', 'dish'];
 const PAGE_TITLES = {
-  dishes: 'Dishes – Akla', search: 'Search – Akla', restaurants: 'Restaurants – Akla',
+  dishes: 'Dishes – Akla', search: 'Search & Filter – Akla', restaurants: 'Restaurants – Akla',
   restaurant: 'Restaurant – Akla', dish: 'Dish – Akla'
 };
 let currentRoute = { view: 'dishes', id: null };
@@ -1441,9 +1452,11 @@ async function route() {
     else tab.removeAttribute('aria-current');
   });
 
-  // Active filter chips only make sense next to a dish list
+  // Active filter chips and the price/calorie sliders only make sense for dish lists
+  const isDishList = view === 'dishes' || view === 'search';
   const chips = document.getElementById('activeFiltersContainer');
-  if (chips) chips.hidden = !(view === 'dishes' || view === 'search');
+  if (chips) chips.hidden = !isDishList;
+  document.getElementById('mainNav').classList.toggle('show-filters', isDishList);
 
   document.title = PAGE_TITLES[view] || 'Akla';
 
@@ -1480,3 +1493,25 @@ function startRouter() {
   });
   route();
 }
+
+// ============================================================
+// Price / calorie sliders: on wide screens they sit in the nav bar next to the
+// tabs (shown on the Dishes and Search & Filter views); on narrower screens they
+// stay inside the Search & Filter panel next to Prepare, so the pinned nav
+// doesn't eat a phone's screen. It is the same element moved (not copied), so
+// the ids, slider values and handlers all carry over.
+// ============================================================
+const WIDE_NAV_QUERY = window.matchMedia('(min-width: 1180px)');
+
+function placeFilterSliders() {
+  const sliders = document.querySelector('.price-filter-container');
+  const navSlot = document.getElementById('navFilters');
+  const panelSlot = document.getElementById('toolbar');
+  if (!sliders || !navSlot || !panelSlot) return;
+  const target = WIDE_NAV_QUERY.matches ? navSlot : panelSlot;
+  if (sliders.parentElement !== target) target.appendChild(sliders);
+}
+
+placeFilterSliders();
+WIDE_NAV_QUERY.addEventListener('change', placeFilterSliders);
+window.addEventListener('resize', placeFilterSliders);   // fallback; the function is idempotent

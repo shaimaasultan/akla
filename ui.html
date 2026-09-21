@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..24,400,0..1,0" rel="stylesheet">
-  <link rel="stylesheet" href="./css/ui-modern.css?v=2026-09-nav5">
+  <link rel="stylesheet" href="./css/ui-modern.css?v=2026-09-nav10">
   <link rel="icon" type="image/svg+xml" href="./images/favicon.svg">
 </head>
 <body>
@@ -40,7 +40,9 @@
 <nav id="mainNav" aria-label="Main navigation">
   <a class="nav-tab active" href="#/dishes" data-route="dishes"><span class="msi" aria-hidden="true">restaurant</span> Dishes</a>
   <a class="nav-tab" href="#/restaurants" data-route="restaurants"><span class="msi" aria-hidden="true">storefront</span> Restaurants</a>
-  <a class="nav-tab" href="#/search" data-route="search"><span class="msi" aria-hidden="true">search</span> Search</a>
+  <a class="nav-tab" href="#/search" data-route="search"><span class="msi" aria-hidden="true">search</span> Search<span class="nav-extra"> &amp; Filter</span></a>
+  <!-- On wide screens the price/calorie sliders are moved in here (see placeFilterSliders() in ui-render.js) -->
+  <div id="navFilters"></div>
 </nav>
 
 <!-- Prepare Your Dish: floating chip-picker modal -->
@@ -88,22 +90,6 @@
 
   <!-- DISHES: filters + dish cards -->
   <section id="view-dishes" class="view" aria-label="Dishes">
-    <nav id="toolbar" role="navigation" aria-label="Filters">
-      <button id="prepareBtn" class="prepare-btn" type="button" aria-haspopup="dialog" aria-controls="prepareModal">
-        <span class="msi" aria-hidden="true">tune</span> Prepare <span id="prepareCount" class="filter-group-count"></span>
-      </button>
-
-      <div class="price-filter-container" role="group" aria-label="Price and calorie filters">
-        <label class="price-slider-label" for="priceSlider"><span class="msi" aria-hidden="true">payments</span> Max Price:</label>
-        <input id="priceSlider" type="range" min="0" max="100" value="100" aria-label="Maximum price filter">
-        <div id="priceValue" class="price-value">$100</div>
-
-        <label class="price-slider-label" for="calorieSlider"><span class="msi" aria-hidden="true">local_fire_department</span> Max Calories:</label>
-        <input id="calorieSlider" type="range" min="0" max="2000" value="2000" aria-label="Maximum calories filter">
-        <div id="calorieValue" class="price-value">2000 kcal</div>
-      </div>
-    </nav>
-
     <div class="view-panel">
       <h3><span class="msi" aria-hidden="true">restaurant</span> Dishes</h3>
       <div id="dishControls">
@@ -125,18 +111,35 @@
     </div>
   </section>
 
-  <!-- SEARCH: the three search boxes + live results -->
-  <section id="view-search" class="view" aria-label="Search" hidden>
+  <!-- SEARCH & FILTER: everything for narrowing the menu, plus live results -->
+  <section id="view-search" class="view" aria-label="Search and filter" hidden>
     <div class="view-panel">
-      <h3><span class="msi" aria-hidden="true">search</span> Search</h3>
+      <h3><span class="msi" aria-hidden="true">search</span> Search &amp; Filter</h3>
       <div id="searchControls">
         <input id="searchBox" type="text" placeholder="Search dishes..." aria-label="Search dishes by name">
         <input id="restaurantSearchBox" type="text" placeholder="Search by restaurant name..." aria-label="Search dishes by restaurant name">
         <input id="excludeIngredientsBox" type="text" placeholder="Exclude ingredients (comma-separated)" aria-label="Exclude ingredients">
       </div>
+
+      <nav id="toolbar" role="navigation" aria-label="Filters">
+        <button id="prepareBtn" class="prepare-btn" type="button" aria-haspopup="dialog" aria-controls="prepareModal">
+          <span class="msi" aria-hidden="true">tune</span> Prepare <span id="prepareCount" class="filter-group-count"></span>
+        </button>
+
+        <div class="price-filter-container" role="group" aria-label="Price and calorie filters">
+          <label class="price-slider-label" for="priceSlider"><span class="msi" aria-hidden="true">payments</span> Max Price:</label>
+          <input id="priceSlider" type="range" min="0" max="100" value="100" aria-label="Maximum price filter">
+          <div id="priceValue" class="price-value">$100</div>
+
+          <label class="price-slider-label" for="calorieSlider"><span class="msi" aria-hidden="true">local_fire_department</span> Max Calories:</label>
+          <input id="calorieSlider" type="range" min="0" max="2000" value="2000" aria-label="Maximum calories filter">
+          <div id="calorieValue" class="price-value">2000 kcal</div>
+        </div>
+      </nav>
+
       <div id="searchResultsBar">
         <span id="searchResultsCount"></span>
-        <button id="searchClearBtn" class="search-clear-btn" type="button"><span class="msi" aria-hidden="true">close</span> Clear search</button>
+        <button id="searchClearBtn" class="search-clear-btn" type="button"><span class="msi" aria-hidden="true">close</span> Clear all</button>
       </div>
       <div id="searchResults" role="list"></div>
     </div>
@@ -172,10 +175,10 @@
   </section>
 </main>
 
-<script src="config.js?v=2026-09-nav5"></script>
-<script src="ui-loader.js?v=2026-09-nav5"></script>
-<script src="ui-controller.js?v=2026-09-nav5"></script>
-<script src="ui-render.js?v=2026-09-nav5"></script>
+<script src="config.js?v=2026-09-nav10"></script>
+<script src="ui-loader.js?v=2026-09-nav10"></script>
+<script src="ui-controller.js?v=2026-09-nav10"></script>
+<script src="ui-render.js?v=2026-09-nav10"></script>
 
 <script>
   document.getElementById("refreshBtn").onclick = async () => {
@@ -385,20 +388,12 @@
     btn.addEventListener('click', () => goBack(btn.dataset.back));
   });
 
-  // Search view: clear just the three search boxes
+  // Search & Filter view: "Clear all" resets the search boxes AND the filters
+  // (same reset as the Dishes view's "Clear All Filters" button)
   const searchClearBtn = document.getElementById('searchClearBtn');
   if (searchClearBtn) {
-    searchClearBtn.onclick = () => {
-      ['searchBox', 'restaurantSearchBox', 'excludeIngredientsBox'].forEach(id => {
-        const el = document.getElementById(id);
-        if (el) el.value = '';
-      });
-      allFilters.search = '';
-      allFilters.restaurantSearch = '';
-      allFilters.excludeIngredients = '';
-      currentPage = 1;
-      updateActiveFilterChips();
-      renderDishList();
+    searchClearBtn.onclick = async () => {
+      await document.getElementById('refreshBtn').onclick();
       document.getElementById('searchBox').focus();
     };
   }

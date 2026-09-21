@@ -12,7 +12,9 @@ admin panel for managing dish data and automatic tagging.
 - List/grid view, sorting, favorites (saved locally), dark mode, and an accent-color picker
 - Per-dish restaurant details: price, rating, phone, website, map link
 - A navigation bar with separate full-width pages instead of three permanently open columns:
-  **Dishes** (cards + filters), **Restaurants** (a card per restaurant), and **Search**. Opening a
+  **Dishes** (browse the cards), **Restaurants** (a card per restaurant), and **Search & Filter**
+  (the search boxes and Prepare, with live results). The Max Price and Max Calories sliders sit in
+  the nav bar next to the tabs on wide screens, and inside Search & Filter on smaller ones. Opening a
   dish shows its own page with where to eat, and each dish card has a small link straight to its
   restaurant
 - Every page has its own URL (`#/dishes`, `#/dish/<id>`, `#/restaurant/<id>`, …), so the browser's

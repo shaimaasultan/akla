@@ -2258,9 +2258,21 @@ html[data-theme="dark"] .tag-badge:not(.allergen) {
   }
 }
 
-/* The view's flex gap already spaces things out; drop the toolbar's old bottom margin */
-#view-dishes #toolbar {
-  margin-bottom: 0;
+/* The filter bar (Prepare + sliders) now lives inside the Search & Filter panel,
+   directly under the search boxes, so it sheds its own "card" look there. */
+#view-search #toolbar {
+  background: transparent;
+  box-shadow: none;
+  border-radius: 0;
+  padding: 0;
+  margin: var(--spacing-lg) 0;
+}
+
+/* On phones "Search & Filter" would crowd the three nav tabs; just say "Search" */
+@media (max-width: 480px) {
+  .nav-extra {
+    display: none;
+  }
 }
 
 /* Centred content column with side gutters; the header stays full-bleed.
@@ -2299,4 +2311,39 @@ html[data-theme="dark"] .tag-badge:not(.allergen) {
 .detail-section.detail-header-row {
   flex-direction: row;
   align-items: center;
+}
+
+/* ----- Price / calorie sliders inside the nav bar (wide screens only; moved in
+   by placeFilterSliders() in ui-render.js). Shown only for dish lists. ----- */
+#navFilters {
+  display: none;
+  flex: 1 1 auto;
+  min-width: 0;
+  justify-content: flex-end;
+}
+
+#mainNav.show-filters #navFilters:not(:empty) {
+  display: flex;
+}
+
+#navFilters .price-filter-container {
+  flex-wrap: nowrap;
+  gap: var(--spacing-md);
+  padding: var(--spacing-xs) var(--spacing-lg);
+  min-width: 0;
+}
+
+#navFilters .price-slider-label {
+  font-size: 0.85rem;
+}
+
+#navFilters input[type="range"] {
+  flex: 0 1 130px;
+  min-width: 80px;
+}
+
+#navFilters .price-value {
+  min-width: 72px;
+  font-size: 0.85rem;
+  white-space: nowrap;
 }
