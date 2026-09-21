@@ -2,7 +2,8 @@
 // Completely redesigned for new top-bar filter layout
 // + Layout enhancements: thumbnails, grid/list toggle, sorting, pagination,
 //   skeleton loading, image gallery, nutrition bars, star ratings, avatars,
-//   dark mode, favorites, mobile tab bar.
+//   dark mode, favorites, and hash-routed navigation (Dishes / Restaurants / Search
+//   / dish page / restaurant page - see route() at the end of this file).
 
 // Material Symbols icon names (see .msi in css/ui-modern.css). Using a single
 // icon font instead of color emoji so buttons/badges actually respond to the
@@ -34,7 +35,13 @@ function msi(name, extraClass) {
   return `<span class="msi${extraClass ? ' ' + extraClass : ''}" aria-hidden="true">${name}</span>`;
 }
 
-const PAGE_SIZE = 9;
+const PAGE_SIZE = 12;
+
+function escapeHtml(str) {
+  return String(str ?? '').replace(/[&<>"']/g, c => ({
+    '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+  }[c]));
+}
 
 let currentSelectedDishId = null;
 let allDishes = [];
@@ -51,7 +58,7 @@ let allFilters = {
   favoritesOnly: false
 };
 
-let viewMode = "list";       // 'list' | 'grid'
+let viewMode = "grid";       // 'list' | 'grid' (grid suits the full-width pages)
 let sortBy = "name";         // 'name' | 'price' | 'calories' | 'rating'
 let favorites = new Set();   // dish_ids
 let currentPage = 1;
@@ -622,11 +629,86 @@ function sortDishes(dishes) {
   return arr;
 }
 
-// Render Dish List (Left Panel)
+// Builds one dish card (used by the Dishes list, the Search results and a
+// restaurant's menu). opts.price overrides the shown price (e.g. this
+// restaurant's price); opts.hideRestaurantLink drops the "at <restaurant>" link.
+function buildDishCard(dish, opts = {}) {
+  const item = document.createElement('div');
+  item.className = 'dish-item';
+  item.setAttribute('role', 'listitem');
+  item.tabIndex = 0;
+
+  const tags = (dish.tags || [])
+    .slice(0, 2)
+    .map(t => msi(TAG_ICONS[t.toLowerCase()] || TAG_ICON_FALLBACK))
+    .join('');
+
+  const thumbUrl = (dish.images && dish.images.length > 0) ? dish.images[0].url : null;
+  // Fallback icon is drawn via CSS ::before (see .dish-thumb-fallback) so the
+  // inline onerror handler doesn't need to embed HTML inside an attribute string.
+  const thumbHtml = thumbUrl
+    ? `<img class="dish-thumb" src="${escapeHtml(thumbUrl)}" alt="${escapeHtml(dish.name)}" loading="lazy" decoding="async" onerror="this.replaceWith(Object.assign(document.createElement('div'),{className:'dish-thumb dish-thumb-fallback'}))">`
+    : `<div class="dish-thumb dish-thumb-fallback"></div>`;
+
+  const isFav = favorites.has(dish.dish_id);
+  const price = opts.price != null ? opts.price : dish.min_price;
+
+  // Small link straight to the (cheapest) restaurant serving this dish
+  const serving = (dish.restaurants || []).filter(r => r.place_id);
+  let restaurantHtml = '';
+  if (serving.length > 0 && !opts.hideRestaurantLink) {
+    const cheapest = serving.slice().sort((a, b) => (a.price ?? Infinity) - (b.price ?? Infinity))[0];
+    const more = serving.length - 1;
+    restaurantHtml = `
+        <div class="dish-restaurant">
+          <a class="dish-restaurant-link" href="#/restaurant/${encodeURIComponent(cheapest.place_id)}" title="Go to ${escapeHtml(cheapest.restaurant_name)}">${msi('storefront')} ${escapeHtml(cheapest.restaurant_name)}</a>${more > 0 ? ` <span class="dish-restaurant-more">+${more} more</span>` : ''}
+        </div>`;
+  }
+
+  // The link already conveys the restaurant count, so the meta line is just calories then
+  const metaText = restaurantHtml
+    ? (dish.calories != null ? `${dish.calories} kcal` : '')
+    : `${dish.restaurants_count} restaurant${dish.restaurants_count !== 1 ? 's' : ''}${dish.calories != null ? ` · ${dish.calories} kcal` : ''}`;
+
+  item.innerHTML = `
+    ${thumbHtml}
+    <div class="dish-item-body">
+      <div class="dish-name">${tags} ${escapeHtml(dish.name)}</div>
+      <div class="dish-price">$${price ? Number(price).toFixed(2) : 'N/A'} CAD</div>${restaurantHtml}
+      ${metaText ? `<div class="dish-tags">${metaText}</div>` : ''}
+    </div>
+    <button class="favorite-btn ${isFav ? 'active' : ''}" type="button" aria-label="Toggle favorite" title="Save to favorites">${msi('favorite')}</button>
+  `;
+
+  const open = () => navigate('dish/' + encodeURIComponent(dish.dish_id));
+  item.addEventListener('click', (e) => {
+    if (e.target.closest('.favorite-btn, .dish-restaurant-link')) return;
+    open();
+  });
+  item.addEventListener('keydown', (e) => {
+    if (e.target === item && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); open(); }
+  });
+
+  const favBtn = item.querySelector('.favorite-btn');
+  favBtn.addEventListener('click', (e) => {
+    e.stopPropagation();
+    toggleFavorite(dish.dish_id, favBtn);
+  });
+
+  return item;
+}
+
+// Which list the current view renders into: the Search view has its own results area
+function activeListContainerId() {
+  return currentRoute.view === 'search' ? 'searchResults' : 'dishesList';
+}
+
+// Render Dish List (Dishes view, or the results area of the Search view)
 async function renderDishList() {
-  const container = document.getElementById('dishesList');
+  const inSearch = currentRoute.view === 'search';
+  const container = document.getElementById(activeListContainerId());
   if (!container) {
-    console.error('dishesList container not found');
+    console.error('dish list container not found');
     return;
   }
 
@@ -642,6 +724,20 @@ async function renderDishList() {
   allFilters.restaurantSearch = (restaurantSearchBox?.value || '').toLowerCase();
   allFilters.excludeIngredients = (excludeBox?.value || '').toLowerCase();
   allFilters.maxCalories = parseInt(calorieSlider?.value || allFilters.maxCalories, 10);
+
+  // Search view: show a prompt until something is typed, rather than listing every dish
+  const searchCountEl = document.getElementById('searchResultsCount');
+  if (inSearch && !allFilters.search && !allFilters.restaurantSearch && !allFilters.excludeIngredients) {
+    container.classList.remove('dishes-grid');
+    container.innerHTML = `
+      <div class="empty-state">
+        <div class="empty-state-icon">${msi('search')}</div>
+        <div>Type above to search dishes, ingredients or restaurants</div>
+      </div>
+    `;
+    if (searchCountEl) searchCountEl.textContent = '';
+    return;
+  }
 
   // Apply all filters
   let filtered = allDishes.filter(dish => {
@@ -751,12 +847,15 @@ async function renderDishList() {
   // Render dishes
   container.innerHTML = '';
   container.classList.toggle('dishes-grid', viewMode === 'grid');
+  if (searchCountEl) {
+    searchCountEl.textContent = inSearch ? `${filtered.length} dish${filtered.length !== 1 ? 'es' : ''} found` : '';
+  }
 
   if (filtered.length === 0) {
     container.innerHTML = `
       <div class="empty-state">
         <div class="empty-state-icon">${msi('sentiment_dissatisfied')}</div>
-        <div>No dishes match your filters</div>
+        <div>${inSearch ? 'No dishes match your search' : 'No dishes match your filters'}</div>
       </div>
     `;
     updateStatusCounts(0, allDishes.length, 0);
@@ -769,48 +868,9 @@ async function renderDishList() {
   const visible = filtered.slice(0, visibleCount);
 
   visible.forEach(dish => {
-    const item = document.createElement('div');
-    item.className = 'dish-item';
-    if (dish.dish_id === currentSelectedDishId) {
-      item.classList.add('selected');
-    }
-
-    const tags = (dish.tags || [])
-      .slice(0, 2)
-      .map(t => msi(TAG_ICONS[t.toLowerCase()] || TAG_ICON_FALLBACK))
-      .join('');
-
-    const thumbUrl = (dish.images && dish.images.length > 0) ? dish.images[0].url : null;
-    // Fallback icon is drawn via CSS ::before (see .dish-thumb-fallback) so the
-    // inline onerror handler doesn't need to embed HTML inside an attribute string.
-    const thumbHtml = thumbUrl
-      ? `<img class="dish-thumb" src="${thumbUrl}" alt="${dish.name}" loading="lazy" decoding="async" onerror="this.replaceWith(Object.assign(document.createElement('div'),{className:'dish-thumb dish-thumb-fallback'}))">`
-      : `<div class="dish-thumb dish-thumb-fallback"></div>`;
-
-    const isFav = favorites.has(dish.dish_id);
-
-    item.innerHTML = `
-      ${thumbHtml}
-      <div class="dish-item-body">
-        <div class="dish-name">${tags} ${dish.name}</div>
-        <div class="dish-price">$${dish.min_price ? dish.min_price.toFixed(2) : 'N/A'} CAD</div>
-        <div class="dish-tags">${dish.restaurants_count} restaurant${dish.restaurants_count !== 1 ? 's' : ''}${dish.calories != null ? ` · ${dish.calories} kcal` : ''}</div>
-      </div>
-      <button class="favorite-btn ${isFav ? 'active' : ''}" type="button" aria-label="Toggle favorite" title="Save to favorites">${msi('favorite')}</button>
-    `;
-
-    item.addEventListener('click', (e) => {
-      if (e.target.classList.contains('favorite-btn')) return;
-      selectDish(dish.dish_id, item);
-    });
-
-    const favBtn = item.querySelector('.favorite-btn');
-    favBtn.addEventListener('click', (e) => {
-      e.stopPropagation();
-      toggleFavorite(dish.dish_id, favBtn);
-    });
-
-    container.appendChild(item);
+    const card = buildDishCard(dish);
+    if (dish.dish_id === currentSelectedDishId) card.classList.add('selected');
+    container.appendChild(card);
   });
 
   // "Load more" control for pagination / infinite scroll
@@ -829,22 +889,9 @@ async function renderDishList() {
   updateStatusCounts(filtered.length, allDishes.length);
 }
 
-function selectDish(dishId, element) {
-  currentSelectedDishId = dishId;
-  galleryIndex = 0;
-
-  // Update highlighted dish
-  document.querySelectorAll('.dish-item').forEach(item => {
-    item.classList.remove('selected');
-  });
-  if (element) element.classList.add('selected');
-
-  // Render details and restaurants
-  renderDishDetails(dishId);
-  renderRestaurants(dishId);
-
-  // On mobile, jump to the details tab automatically
-  setActiveMobileTab('middle');
+// Opening a dish is now navigation: the router (route()) renders the dish page.
+function selectDish(dishId) {
+  navigate('dish/' + encodeURIComponent(dishId));
 }
 
 // Build an image gallery / carousel for a dish's image list
@@ -936,6 +983,8 @@ async function renderDishDetails(dishId) {
 
   try {
     const dish = await loadDish(dishId);
+    if (currentSelectedDishId !== dishId) return; // user already navigated away
+    document.title = `${dish.name} – Akla`;
 
     let html = '';
 
@@ -1040,6 +1089,7 @@ async function renderRestaurants(dishId) {
 
   try {
     const dish = await loadDish(dishId);
+    if (currentSelectedDishId !== dishId) return; // user already navigated away
     const restaurants = dish.restaurants || [];
 
     if (restaurants.length === 0) {
@@ -1052,6 +1102,7 @@ async function renderRestaurants(dishId) {
     for (const r of restaurants) {
       try {
         const restaurant = await loadRestaurant(r.place_id);
+        if (currentSelectedDishId !== dishId) return; // user already navigated away
 
         const card = document.createElement('div');
         card.className = 'restaurant-card';
@@ -1062,7 +1113,7 @@ async function renderRestaurants(dishId) {
           <div class="restaurant-card-header">
             ${initialsAvatar(restaurant.name || r.restaurant_name)}
             <div>
-              <div class="restaurant-name">${restaurant.name || r.restaurant_name}</div>
+              <div class="restaurant-name"><a class="restaurant-name-link" href="#/restaurant/${encodeURIComponent(r.place_id)}" title="View this restaurant">${escapeHtml(restaurant.name || r.restaurant_name)}</a></div>
               ${renderStars(rating)}
             </div>
           </div>
@@ -1195,15 +1246,237 @@ async function clearAllFilters() {
 }
 
 // ============================================================
-// Mobile bottom tab bar
+// Restaurants: the Restaurants view and a single restaurant's page
 // ============================================================
-function setActiveMobileTab(sectionId) {
-  if (window.innerWidth > 768) return; // only meaningful on mobile
-  ['left', 'middle', 'right'].forEach(id => {
-    const el = document.getElementById(id);
-    if (el) el.classList.toggle('mobile-active-panel', id === sectionId);
+const restaurantInfoCache = {};
+
+// Prefer the restaurant's own JSON; fall back to the copy embedded in a dish record
+async function getRestaurantInfo(placeId) {
+  if (restaurantInfoCache[placeId]) return restaurantInfoCache[placeId];
+  let info = null;
+  try { info = await loadRestaurant(placeId); } catch (e) { /* fall back below */ }
+  if (!info) {
+    for (const d of allDishes) {
+      const r = (d.restaurants || []).find(x => x.place_id === placeId);
+      if (r) {
+        info = {
+          place_id: placeId, name: r.restaurant_name, rating: r.restaurant_rating,
+          address: r.restaurant_address, phone: r.restaurant_phone, website: r.restaurant_website
+        };
+        break;
+      }
+    }
+  }
+  if (info) restaurantInfoCache[placeId] = info;
+  return info;
+}
+
+function dishesForRestaurant(placeId) {
+  return allDishes.filter(d => (d.restaurants || []).some(r => r.place_id === placeId));
+}
+
+async function renderRestaurantsPage() {
+  const grid = document.getElementById('restaurantsGrid');
+  if (!grid) return;
+
+  // Only restaurants that actually serve a loaded dish, with how many
+  const counts = {};
+  allDishes.forEach(d => (d.restaurants || []).forEach(r => {
+    if (r.place_id) counts[r.place_id] = (counts[r.place_id] || 0) + 1;
+  }));
+
+  const infos = (await Promise.all(Object.keys(counts).map(getRestaurantInfo)))
+    .filter(Boolean)
+    .sort((a, b) => (a.name || '').localeCompare(b.name || ''));
+  if (currentRoute.view !== 'restaurants') return; // user already navigated away
+
+  if (infos.length === 0) {
+    grid.innerHTML = `
+      <div class="empty-state">
+        <div class="empty-state-icon">${msi('storefront')}</div>
+        <div>No restaurants available</div>
+      </div>`;
+    return;
+  }
+
+  grid.innerHTML = infos.map(r => {
+    const n = counts[r.place_id];
+    return `
+      <a class="restaurant-tile" role="listitem" href="#/restaurant/${encodeURIComponent(r.place_id)}">
+        ${initialsAvatar(r.name)}
+        <div class="restaurant-tile-body">
+          <div class="restaurant-name">${escapeHtml(r.name)}</div>
+          ${renderStars(r.rating)}
+          ${r.address ? `<div class="restaurant-tile-meta">${msi('location_on')} ${escapeHtml(r.address)}</div>` : ''}
+          <div class="restaurant-tile-meta">${msi('restaurant')} ${n} dish${n !== 1 ? 'es' : ''}</div>
+        </div>
+        ${msi('chevron_right', 'restaurant-tile-chevron')}
+      </a>`;
+  }).join('');
+}
+
+async function renderRestaurantPage(placeId) {
+  const wrap = document.getElementById('restaurantPage');
+  if (!wrap) return;
+
+  wrap.innerHTML = `
+    <div class="view-panel">
+      <div class="skeleton-detail">
+        <div class="skeleton-line skeleton-line-title" style="width:50%;height:24px;"></div>
+        <div class="skeleton-line" style="width:80%;"></div>
+        <div class="skeleton-line" style="width:60%;"></div>
+      </div>
+    </div>`;
+
+  const info = await getRestaurantInfo(placeId);
+  if (currentRoute.view !== 'restaurant' || currentRoute.id !== placeId) return; // navigated away
+
+  if (!info) {
+    wrap.innerHTML = `
+      <div class="view-panel">
+        <div class="empty-state">
+          <div class="empty-state-icon">${msi('sentiment_dissatisfied')}</div>
+          <div>Restaurant not found</div>
+        </div>
+      </div>`;
+    return;
+  }
+
+  document.title = `${info.name} – Akla`;
+
+  const dishes = dishesForRestaurant(placeId).sort((a, b) => a.name.localeCompare(b.name));
+  const hours = (info.opening_hours && Array.isArray(info.opening_hours.weekday_text)) ? info.opening_hours.weekday_text : [];
+
+  const links = [];
+  if (info.website) links.push(`<a href="${escapeHtml(info.website)}" target="_blank" rel="noopener" class="restaurant-link">${msi('language')} Website</a>`);
+  if (info.menu_url) links.push(`<a href="${escapeHtml(info.menu_url)}" target="_blank" rel="noopener" class="restaurant-link">${msi('menu_book')} Full menu</a>`);
+  if (info.phone) links.push(`<a href="tel:${escapeHtml(info.phone)}" class="restaurant-link">${msi('call')} ${escapeHtml(info.phone)}</a>`);
+  if (info.address) links.push(`<a href="https://maps.google.com/?q=${encodeURIComponent(info.address)}" target="_blank" rel="noopener" class="restaurant-link">${msi('location_on')} ${escapeHtml(info.address)}</a>`);
+
+  wrap.innerHTML = `
+    <div class="view-panel restaurant-hero">
+      ${initialsAvatar(info.name)}
+      <div class="restaurant-hero-body">
+        <h2 class="restaurant-hero-name">${escapeHtml(info.name)}</h2>
+        ${renderStars(info.rating)}
+        <div class="restaurant-hero-links">${links.join('')}</div>
+      </div>
+    </div>
+    ${hours.length ? `
+    <div class="view-panel">
+      <h3>${msi('schedule')} Opening hours</h3>
+      <ul class="hours-list">${hours.map(h => `<li>${escapeHtml(h)}</li>`).join('')}</ul>
+    </div>` : ''}
+    <div class="view-panel">
+      <h3>${msi('restaurant')} Menu · ${dishes.length} dish${dishes.length !== 1 ? 'es' : ''}</h3>
+      <div id="restaurantDishes" role="list"></div>
+    </div>`;
+
+  const list = wrap.querySelector('#restaurantDishes');
+  list.classList.toggle('dishes-grid', viewMode === 'grid');
+  dishes.forEach(d => {
+    const rec = (d.restaurants || []).find(r => r.place_id === placeId);
+    list.appendChild(buildDishCard(d, { price: rec ? rec.price : null, hideRestaurantLink: true }));
   });
-  document.querySelectorAll('.mobile-tab-btn').forEach(btn => {
-    btn.classList.toggle('active', btn.dataset.target === sectionId);
+}
+
+// ============================================================
+// Navigation: one full-width view at a time, driven by the URL hash
+//   #/dishes            dish cards + filters        (default)
+//   #/search            search boxes + live results
+//   #/restaurants       every restaurant as a card
+//   #/restaurant/<id>   one restaurant and its dishes
+//   #/dish/<id>         full dish page + where to eat
+// Hash routes keep Back, refresh and shared links working with no server support.
+// ============================================================
+const VALID_VIEWS = ['dishes', 'search', 'restaurants', 'restaurant', 'dish'];
+const PAGE_TITLES = {
+  dishes: 'Dishes – Akla', search: 'Search – Akla', restaurants: 'Restaurants – Akla',
+  restaurant: 'Restaurant – Akla', dish: 'Dish – Akla'
+};
+let currentRoute = { view: 'dishes', id: null };
+let routerStarted = false;
+let navigatedInApp = false;   // once true, history.back() stays inside the app
+const savedScroll = {};       // scroll position per route, restored when returning to a list view
+
+function parseRoute() {
+  const parts = (location.hash || '').replace(/^#\/?/, '').split('/').filter(Boolean);
+  const view = VALID_VIEWS.includes(parts[0]) ? parts[0] : 'dishes';
+  let id = null;
+  if (parts[1]) {
+    try { id = decodeURIComponent(parts[1]); } catch (e) { id = parts[1]; }
+  }
+  return { view, id };
+}
+
+function routeKey(r) { return `${r.view}/${r.id || ''}`; }
+
+function navigate(path) { location.hash = '#/' + path; }
+
+function goBack(fallbackView) {
+  if (navigatedInApp) history.back();
+  else navigate(fallbackView);
+}
+
+async function route() {
+  savedScroll[routeKey(currentRoute)] = window.scrollY;
+  currentRoute = parseRoute();
+  const { view, id } = currentRoute;
+
+  if ((view === 'dish' || view === 'restaurant') && !id) {
+    navigate(view === 'dish' ? 'dishes' : 'restaurants');
+    return;
+  }
+
+  document.querySelectorAll('#main > .view').forEach(section => {
+    section.hidden = section.id !== `view-${view}`;
   });
+
+  // A dish page belongs under "Dishes", a restaurant page under "Restaurants"
+  const navKey = view === 'dish' ? 'dishes' : view === 'restaurant' ? 'restaurants' : view;
+  document.querySelectorAll('#mainNav .nav-tab').forEach(tab => {
+    const active = tab.dataset.route === navKey;
+    tab.classList.toggle('active', active);
+    if (active) tab.setAttribute('aria-current', 'page');
+    else tab.removeAttribute('aria-current');
+  });
+
+  // Active filter chips only make sense next to a dish list
+  const chips = document.getElementById('activeFiltersContainer');
+  if (chips) chips.hidden = !(view === 'dishes' || view === 'search');
+
+  document.title = PAGE_TITLES[view] || 'Akla';
+
+  if (view === 'dishes' || view === 'search') {
+    await renderDishList();
+  } else if (view === 'restaurants') {
+    await renderRestaurantsPage();
+  } else if (view === 'restaurant') {
+    await renderRestaurantPage(id);
+  } else if (view === 'dish') {
+    currentSelectedDishId = id;
+    galleryIndex = 0;
+    renderDishDetails(id);
+    renderRestaurants(id);
+  }
+
+  const isListView = view === 'dishes' || view === 'search' || view === 'restaurants';
+  // 'instant': the page has scroll-behavior: smooth, which would animate every page change
+  window.scrollTo({ top: isListView ? (savedScroll[routeKey(currentRoute)] || 0) : 0, left: 0, behavior: 'instant' });
+
+  if (view === 'search') {
+    const box = document.getElementById('searchBox');
+    if (box && !box.value) box.focus({ preventScroll: true });
+  }
+}
+
+function startRouter() {
+  if (routerStarted) return;
+  routerStarted = true;
+  if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+  window.addEventListener('hashchange', () => {
+    navigatedInApp = true;
+    route();
+  });
+  route();
 }

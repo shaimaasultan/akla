@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..24,400,0..1,0" rel="stylesheet">
-  <link rel="stylesheet" href="./css/ui-modern.css?v=current-2026">
+  <link rel="stylesheet" href="./css/ui-modern.css?v=2026-09-nav5">
   <link rel="icon" type="image/svg+xml" href="./images/favicon.svg">
 </head>
 <body>
@@ -36,21 +36,11 @@
   </div>
 </header>
 
-<!-- Filter Toolbar -->
-<nav id="toolbar" role="navigation" aria-label="Filters">
-  <button id="prepareBtn" class="prepare-btn" type="button" aria-haspopup="dialog" aria-controls="prepareModal">
-    <span class="msi" aria-hidden="true">tune</span> Prepare <span id="prepareCount" class="filter-group-count"></span>
-  </button>
-
-  <div class="price-filter-container" role="group" aria-label="Price and calorie filters">
-    <label class="price-slider-label" for="priceSlider"><span class="msi" aria-hidden="true">payments</span> Max Price:</label>
-    <input id="priceSlider" type="range" min="0" max="100" value="100" aria-label="Maximum price filter">
-    <div id="priceValue" class="price-value">$100</div>
-
-    <label class="price-slider-label" for="calorieSlider"><span class="msi" aria-hidden="true">local_fire_department</span> Max Calories:</label>
-    <input id="calorieSlider" type="range" min="0" max="2000" value="2000" aria-label="Maximum calories filter">
-    <div id="calorieValue" class="price-value">2000 kcal</div>
-  </div>
+<!-- Main navigation: each tab is its own full-width view (hash routes: #/dishes, #/restaurants, #/search) -->
+<nav id="mainNav" aria-label="Main navigation">
+  <a class="nav-tab active" href="#/dishes" data-route="dishes"><span class="msi" aria-hidden="true">restaurant</span> Dishes</a>
+  <a class="nav-tab" href="#/restaurants" data-route="restaurants"><span class="msi" aria-hidden="true">storefront</span> Restaurants</a>
+  <a class="nav-tab" href="#/search" data-route="search"><span class="msi" aria-hidden="true">search</span> Search</a>
 </nav>
 
 <!-- Prepare Your Dish: floating chip-picker modal -->
@@ -93,55 +83,99 @@
   <div id="activeFilters" role="status" aria-live="polite"></div>
 </section>
 
-<!-- Main Content Layout -->
+<!-- Main content: exactly one view is visible at a time (see route() in ui-render.js) -->
 <main id="main" role="main">
-  <section id="left" aria-label="Dishes list">
-    <h3><span class="msi" aria-hidden="true">restaurant</span> Dishes</h3>
-    <div id="searchControls">
-      <input id="searchBox" type="text" placeholder="Search dishes..." aria-label="Search dishes by name">
-      <input id="restaurantSearchBox" type="text" placeholder="Search by restaurant name..." aria-label="Search dishes by restaurant name">
-      <input id="excludeIngredientsBox" type="text" placeholder="Exclude ingredients (comma-separated)" aria-label="Exclude ingredients">
-    </div>
-    <div id="dishControls">
-      <button id="refreshBtn"><span class="msi" aria-hidden="true">refresh</span> Clear All Filters</button>
-      <div id="viewSortControls">
-        <div id="viewToggle" role="group" aria-label="Switch between list and grid view">
-          <button id="viewListBtn" class="view-toggle-btn active" type="button" aria-label="List view"><span class="msi" aria-hidden="true">view_list</span> List</button>
-          <button id="viewGridBtn" class="view-toggle-btn" type="button" aria-label="Grid view"><span class="msi" aria-hidden="true">grid_view</span> Grid</button>
+
+  <!-- DISHES: filters + dish cards -->
+  <section id="view-dishes" class="view" aria-label="Dishes">
+    <nav id="toolbar" role="navigation" aria-label="Filters">
+      <button id="prepareBtn" class="prepare-btn" type="button" aria-haspopup="dialog" aria-controls="prepareModal">
+        <span class="msi" aria-hidden="true">tune</span> Prepare <span id="prepareCount" class="filter-group-count"></span>
+      </button>
+
+      <div class="price-filter-container" role="group" aria-label="Price and calorie filters">
+        <label class="price-slider-label" for="priceSlider"><span class="msi" aria-hidden="true">payments</span> Max Price:</label>
+        <input id="priceSlider" type="range" min="0" max="100" value="100" aria-label="Maximum price filter">
+        <div id="priceValue" class="price-value">$100</div>
+
+        <label class="price-slider-label" for="calorieSlider"><span class="msi" aria-hidden="true">local_fire_department</span> Max Calories:</label>
+        <input id="calorieSlider" type="range" min="0" max="2000" value="2000" aria-label="Maximum calories filter">
+        <div id="calorieValue" class="price-value">2000 kcal</div>
+      </div>
+    </nav>
+
+    <div class="view-panel">
+      <h3><span class="msi" aria-hidden="true">restaurant</span> Dishes</h3>
+      <div id="dishControls">
+        <button id="refreshBtn"><span class="msi" aria-hidden="true">refresh</span> Clear All Filters</button>
+        <div id="viewSortControls">
+          <div id="viewToggle" role="group" aria-label="Switch between list and grid view">
+            <button id="viewListBtn" class="view-toggle-btn active" type="button" aria-label="List view"><span class="msi" aria-hidden="true">view_list</span> List</button>
+            <button id="viewGridBtn" class="view-toggle-btn" type="button" aria-label="Grid view"><span class="msi" aria-hidden="true">grid_view</span> Grid</button>
+          </div>
+          <select id="sortSelect" aria-label="Sort dishes">
+            <option value="name">Sort: Name (A-Z)</option>
+            <option value="price">Sort: Price (Low-High)</option>
+            <option value="calories">Sort: Calories (Low-High)</option>
+            <option value="rating">Sort: Rating (High-Low)</option>
+          </select>
         </div>
-        <select id="sortSelect" aria-label="Sort dishes">
-          <option value="name">Sort: Name (A-Z)</option>
-          <option value="price">Sort: Price (Low-High)</option>
-          <option value="calories">Sort: Calories (Low-High)</option>
-          <option value="rating">Sort: Rating (High-Low)</option>
-        </select>
+      </div>
+      <div id="dishesList" role="list"></div>
+    </div>
+  </section>
+
+  <!-- SEARCH: the three search boxes + live results -->
+  <section id="view-search" class="view" aria-label="Search" hidden>
+    <div class="view-panel">
+      <h3><span class="msi" aria-hidden="true">search</span> Search</h3>
+      <div id="searchControls">
+        <input id="searchBox" type="text" placeholder="Search dishes..." aria-label="Search dishes by name">
+        <input id="restaurantSearchBox" type="text" placeholder="Search by restaurant name..." aria-label="Search dishes by restaurant name">
+        <input id="excludeIngredientsBox" type="text" placeholder="Exclude ingredients (comma-separated)" aria-label="Exclude ingredients">
+      </div>
+      <div id="searchResultsBar">
+        <span id="searchResultsCount"></span>
+        <button id="searchClearBtn" class="search-clear-btn" type="button"><span class="msi" aria-hidden="true">close</span> Clear search</button>
+      </div>
+      <div id="searchResults" role="list"></div>
+    </div>
+  </section>
+
+  <!-- RESTAURANTS: all restaurants as cards -->
+  <section id="view-restaurants" class="view" aria-label="Restaurants" hidden>
+    <div class="view-panel">
+      <h3><span class="msi" aria-hidden="true">storefront</span> Restaurants</h3>
+      <div id="restaurantsGrid" class="restaurants-grid" role="list"></div>
+    </div>
+  </section>
+
+  <!-- RESTAURANT: one restaurant and the dishes it serves -->
+  <section id="view-restaurant" class="view" aria-label="Restaurant" hidden>
+    <button class="back-btn" type="button" data-back="restaurants"><span class="msi" aria-hidden="true">arrow_back</span> Back</button>
+    <div id="restaurantPage"></div>
+  </section>
+
+  <!-- DISH: full dish page (details + where to eat) -->
+  <section id="view-dish" class="view" aria-label="Dish" hidden>
+    <button class="back-btn" type="button" data-back="dishes"><span class="msi" aria-hidden="true">arrow_back</span> Back</button>
+    <div class="dish-page">
+      <div class="view-panel">
+        <h3><span class="msi" aria-hidden="true">description</span> Dish Details</h3>
+        <div id="detailsContent"></div>
+      </div>
+      <div class="view-panel">
+        <h3><span class="msi" aria-hidden="true">storefront</span> Where to eat</h3>
+        <div id="restaurantsList" role="list"></div>
       </div>
     </div>
-    <div id="dishesList" role="list"></div>
-  </section>
-
-  <section id="middle" aria-label="Dish details">
-    <h3><span class="msi" aria-hidden="true">description</span> Dish Details</h3>
-    <div id="detailsContent"></div>
-  </section>
-
-  <section id="right" aria-label="Restaurants">
-    <h3><span class="msi" aria-hidden="true">storefront</span> Restaurants</h3>
-    <div id="restaurantsList" role="list"></div>
   </section>
 </main>
 
-<!-- Mobile Bottom Tab Bar (switches which panel is visible on small screens) -->
-<nav id="mobileTabBar" role="navigation" aria-label="Mobile section tabs">
-  <button class="mobile-tab-btn active" type="button" data-target="left"><span class="msi" aria-hidden="true">restaurant</span><span>Dishes</span></button>
-  <button class="mobile-tab-btn" type="button" data-target="middle"><span class="msi" aria-hidden="true">description</span><span>Details</span></button>
-  <button class="mobile-tab-btn" type="button" data-target="right"><span class="msi" aria-hidden="true">storefront</span><span>Restaurants</span></button>
-</nav>
-
-<script src="config.js?v=current-2026"></script>
-<script src="ui-loader.js?v=current-2026"></script>
-<script src="ui-controller.js?v=current-2026"></script>
-<script src="ui-render.js?v=current-2026"></script>
+<script src="config.js?v=2026-09-nav5"></script>
+<script src="ui-loader.js?v=2026-09-nav5"></script>
+<script src="ui-controller.js?v=2026-09-nav5"></script>
+<script src="ui-render.js?v=2026-09-nav5"></script>
 
 <script>
   document.getElementById("refreshBtn").onclick = async () => {
@@ -346,10 +380,28 @@
   const sortSelect = document.getElementById('sortSelect');
   if (sortSelect) sortSelect.onchange = () => setSortBy(sortSelect.value);
 
-  // Mobile bottom tab bar
-  document.querySelectorAll('.mobile-tab-btn').forEach(btn => {
-    btn.addEventListener('click', () => setActiveMobileTab(btn.dataset.target));
+  // Back buttons on the dish / restaurant pages
+  document.querySelectorAll('.back-btn').forEach(btn => {
+    btn.addEventListener('click', () => goBack(btn.dataset.back));
   });
+
+  // Search view: clear just the three search boxes
+  const searchClearBtn = document.getElementById('searchClearBtn');
+  if (searchClearBtn) {
+    searchClearBtn.onclick = () => {
+      ['searchBox', 'restaurantSearchBox', 'excludeIngredientsBox'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.value = '';
+      });
+      allFilters.search = '';
+      allFilters.restaurantSearch = '';
+      allFilters.excludeIngredients = '';
+      currentPage = 1;
+      updateActiveFilterChips();
+      renderDishList();
+      document.getElementById('searchBox').focus();
+    };
+  }
 
   // Sticky toolbar: collapse active-filter chips into a summary on mobile scroll
   const activeFiltersContainer = document.getElementById('activeFiltersContainer');
@@ -364,7 +416,7 @@
       // Load data and initialize filters
       await initializeApp();
       await initializeFilterMenus();
-      setActiveMobileTab('left');
+      startRouter();   // shows the view for the current #/hash (defaults to #/dishes)
 
       //setState(UIState.SHOWING_RESULTS);
     } catch (e) {

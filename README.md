@@ -11,7 +11,13 @@ admin panel for managing dish data and automatic tagging.
 - Search and filter dishes by tags, allergens, nutrition, style, price, and calories
 - List/grid view, sorting, favorites (saved locally), dark mode, and an accent-color picker
 - Per-dish restaurant details: price, rating, phone, website, map link
-- Responsive layout with a mobile bottom tab bar
+- A navigation bar with separate full-width pages instead of three permanently open columns:
+  **Dishes** (cards + filters), **Restaurants** (a card per restaurant), and **Search**. Opening a
+  dish shows its own page with where to eat, and each dish card has a small link straight to its
+  restaurant
+- Every page has its own URL (`#/dishes`, `#/dish/<id>`, `#/restaurant/<id>`, …), so the browser's
+  Back button, refresh and shared links all work
+- Responsive layout that works from phones to wide desktops
 
 ### Admin panel (`admin/`)
 - Dishes table with search/filter, create, edit, and delete

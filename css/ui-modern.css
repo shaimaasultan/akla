@@ -314,9 +314,10 @@ small {
   background: var(--bg-primary);
   border-radius: var(--border-radius-lg);
   box-shadow: var(--shadow-lg), 0 0 0 1px var(--border-color);
-  width: fit-content;
-  max-width: min(1100px, 95vw);
-  max-height: min(680px, 88vh);
+  /* Same layout at every screen size: one comfortable column (this used to
+     shrink-to-fit up to 1100px, laying the groups out as cramped side columns). */
+  width: min(720px, 95vw);
+  max-height: min(820px, 92vh);
   display: flex;
   flex-direction: column;
   overflow: hidden;
@@ -402,11 +403,10 @@ small {
    cannot do inside a fit-content parent (it always collapses to 1 column). */
 #filterBuilder {
   display: flex;
-  flex-wrap: wrap;
+  flex-direction: column;   /* groups stack full-width, one after another */
   gap: var(--spacing-lg);
-  align-content: start;
   padding: var(--spacing-xl);
-  overflow-y: auto;
+  overflow-y: auto;         /* the only scrollbar: the whole list scrolls together */
   min-height: 0;
 }
 
@@ -414,8 +414,8 @@ small {
   display: flex;
   flex-direction: column;
   gap: var(--spacing-sm);
-  flex: 0 0 260px;
-  width: 260px;
+  flex: 0 0 auto;
+  width: 100%;
   background: var(--bg-secondary);
   border: 1px solid var(--border-color);
   border-radius: var(--border-radius-lg);
@@ -455,9 +455,7 @@ small {
   flex-wrap: wrap;
   align-content: flex-start;
   gap: var(--spacing-sm);
-  max-height: 240px;
-  overflow-y: auto;
-  padding: var(--spacing-xs) 2px;
+  padding: var(--spacing-xs) 2px;   /* no inner scroll: chips just wrap */
 }
 
 .chip-picker-item {
@@ -627,14 +625,88 @@ input[type="range"]::-moz-range-thumb:hover {
    9. MAIN CONTENT LAYOUT
    ============================================================ */
 
+/* Anything with [hidden] must actually disappear, even if a rule below sets display */
+[hidden] {
+  display: none !important;
+}
+
+/* One full-width view at a time (see route() in ui-render.js) */
 #main {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: var(--spacing-xl);
+  display: block;
   margin-bottom: var(--spacing-xxl);
 }
 
-#left, #middle, #right {
+.view {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-xl);
+}
+
+/* ----- Main navigation bar (Dishes / Restaurants / Search) ----- */
+#mainNav {
+  position: sticky;
+  top: 0;
+  z-index: 55;
+  display: flex;
+  gap: var(--spacing-sm);
+  background: var(--bg-primary);
+  border: 1px solid var(--border-color);
+  border-radius: var(--border-radius-md);
+  box-shadow: var(--shadow-sm);
+  padding: var(--spacing-md) var(--spacing-lg);
+  margin-bottom: var(--spacing-xl);
+}
+
+.nav-tab {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--spacing-xs);
+  padding: var(--spacing-sm) var(--spacing-xl);
+  background: var(--bg-secondary);
+  color: var(--text-secondary);
+  border: 1.5px solid var(--border-color);
+  border-radius: var(--border-radius-pill);
+  font-size: 0.9rem;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: all var(--transition-fast);
+}
+
+.nav-tab:hover {
+  border-color: var(--accent-line);
+  color: var(--text-primary);
+  text-decoration: none;
+}
+
+.nav-tab.active,
+.nav-tab.active:hover {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+}
+
+.back-btn {
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-xs);
+  background: var(--bg-primary);
+  color: var(--text-secondary);
+  border: 1.5px solid var(--border-color);
+  border-radius: var(--border-radius-pill);
+  padding: var(--spacing-sm) var(--spacing-lg);
+  font-size: 0.85rem;
+}
+
+.back-btn:hover {
+  border-color: var(--accent-line);
+  color: var(--text-primary);
+}
+
+/* Section "card" used by every view (was #left / #middle / #right) */
+.view-panel {
   display: flex;
   flex-direction: column;
   background-color: var(--bg-primary);
@@ -645,11 +717,19 @@ input[type="range"]::-moz-range-thumb:hover {
   transition: box-shadow var(--transition-normal);
 }
 
-#left:hover, #middle:hover, #right:hover {
+.view-panel:hover {
   box-shadow: var(--shadow-md);
 }
 
-#left h3, #middle h3, #right h3 {
+/* Dish page: details on the left, "where to eat" beside it on wide screens */
+.dish-page {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+  gap: var(--spacing-xl);
+  align-items: start;
+}
+
+.view-panel > h3 {
   color: var(--text-primary);
   font-size: 1.05rem;
   font-weight: 700;
@@ -1131,26 +1211,6 @@ a:active {
    16. RESPONSIVE DESIGN
    ============================================================ */
 
-/* Tablet & Large Tablets (1200px - 1024px) */
-@media (max-width: 1200px) {
-  #main {
-    grid-template-columns: 1fr 2fr;
-    gap: var(--spacing-lg);
-  }
-
-  #left {
-    grid-row: 1 / 3;
-  }
-
-  #middle {
-    grid-column: 2;
-  }
-
-  #right {
-    grid-column: 2;
-  }
-}
-
 /* Tablets & Medium Screens (1024px - 768px) */
 @media (max-width: 1024px) {
   #topBar {
@@ -1166,18 +1226,18 @@ a:active {
     gap: var(--spacing-sm);
   }
 
-  #main {
+  /* Dish page stacks: details first, then where to eat */
+  .dish-page {
     grid-template-columns: 1fr;
-    gap: var(--spacing-lg);
   }
 
   #toolbar {
     padding: var(--spacing-md);
   }
 
+  /* The sliders keep flowing in a row (they wrap when there's no room); stacking
+     them here pushed the dish cards ~300px further down a full-width page. */
   .price-filter-container {
-    flex-direction: column;
-    align-items: stretch;
     border-radius: var(--border-radius-lg);
   }
 
@@ -1212,19 +1272,10 @@ a:active {
     flex-direction: column;
   }
 
-  .filter-group {
-    flex: 1 1 100%;
-    width: auto;
-  }
-
   .prepare-modal {
     width: 94vw;
     max-width: 94vw;
     max-height: 90vh;
-  }
-
-  .chip-picker {
-    max-height: 160px;
   }
 
   .price-filter-container {
@@ -1232,12 +1283,24 @@ a:active {
     border-radius: var(--border-radius-lg);
   }
 
-  #main {
+  .view {
     gap: var(--spacing-lg);
   }
 
-  #left, #middle, #right {
+  .view-panel {
     padding: var(--spacing-lg);
+  }
+
+  /* Nav tabs share the row equally on phones */
+  #mainNav {
+    padding: var(--spacing-sm);
+    gap: var(--spacing-xs);
+  }
+
+  .nav-tab {
+    flex: 1;
+    padding: var(--spacing-sm) var(--spacing-xs);
+    font-size: 0.8rem;
   }
 
   .dish-item {
@@ -1408,22 +1471,10 @@ html[data-theme="dark"] .tag-badge:not(.allergen) {
    20. STICKY HEADER & TOOLBAR
    ============================================================ */
 
-#topBar {
-  position: sticky;
-  top: 0;
-  z-index: 50;
-}
-
-#toolbar {
-  position: sticky;
-  top: 0;
-  z-index: 40;
-}
-
+/* Only the main nav bar (#mainNav) stays pinned while scrolling. The header
+   scrolls away, and the filter bars flow with the page: pinned at top:0 they
+   just slid underneath the header and were never visible. */
 #activeFiltersContainer {
-  position: sticky;
-  top: 0;
-  z-index: 30;
   background: var(--bg-secondary);
 }
 
@@ -1431,11 +1482,6 @@ html[data-theme="dark"] .tag-badge:not(.allergen) {
    visible as a tappable summary badge that replaces the full chip list. */
 #activeFiltersSummary {
   display: none;
-}
-
-/* When stacked (toolbar appears right below topBar) keep both pinned in order */
-@media (min-width: 769px) {
-  #toolbar { top: 0; }
 }
 
 /* ============================================================
@@ -1718,8 +1764,8 @@ html[data-theme="dark"] .tag-badge:not(.allergen) {
 /* Grid view: dish list becomes a responsive card grid */
 .dishes-grid {
   display: grid !important;
-  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
-  gap: var(--spacing-md);
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  gap: var(--spacing-lg);
 }
 
 .dishes-grid .dish-item {
@@ -1731,7 +1777,7 @@ html[data-theme="dark"] .tag-badge:not(.allergen) {
 
 .dishes-grid .dish-thumb {
   width: 100%;
-  height: 100px;
+  height: 150px;
 }
 
 .dishes-grid .favorite-btn {
@@ -1968,68 +2014,11 @@ html[data-theme="dark"] .tag-badge:not(.allergen) {
 }
 
 /* ============================================================
-   27. MOBILE BOTTOM TAB BAR
+   27. MOBILE: collapsed active-filter summary
+   (the old bottom tab bar is gone: #mainNav is the navigation on every screen size)
    ============================================================ */
 
-#mobileTabBar {
-  display: none;
-}
-
 @media (max-width: 768px) {
-  #mobileTabBar {
-    display: flex;
-    position: fixed;
-    bottom: 0;
-    left: 0;
-    right: 0;
-    z-index: 60;
-    background: var(--bg-primary);
-    box-shadow: 0 -4px 12px rgba(0, 0, 0, 0.1);
-    padding: var(--spacing-sm) 0;
-  }
-
-  .mobile-tab-btn {
-    flex: 1;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 2px;
-    background: transparent;
-    border-radius: 0;
-    color: var(--text-light);
-    font-size: 1.1rem;
-    padding: var(--spacing-xs);
-  }
-
-  .mobile-tab-btn span {
-    font-size: 0.65rem;
-    font-weight: 600;
-  }
-
-  .mobile-tab-btn.active {
-    color: var(--accent);
-  }
-
-  /* Leave room at the bottom so content isn't hidden behind the tab bar */
-  body {
-    padding-bottom: 70px;
-  }
-
-  /* Only the active panel is shown; others are hidden until selected */
-  #main {
-    display: block;
-  }
-
-  #left, #middle, #right {
-    display: none;
-  }
-
-  #left.mobile-active-panel,
-  #middle.mobile-active-panel,
-  #right.mobile-active-panel {
-    display: flex;
-  }
-
   /* Collapse the active-filter chip list into a tappable summary badge */
   #activeFiltersSummary {
     display: block;
@@ -2048,4 +2037,266 @@ html[data-theme="dark"] .tag-badge:not(.allergen) {
   #activeFiltersContainer:not(.expanded) #activeFilters {
     display: none;
   }
+}
+/* ============================================================
+   28. NAVIGATION VIEWS: search, restaurants, dish-card link
+   ============================================================ */
+
+/* Dish cards open the dish page, so they behave like links */
+.dish-item {
+  cursor: pointer;
+}
+
+.dish-item:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* Small "go straight to the restaurant" link on each dish card */
+.dish-restaurant {
+  margin-top: var(--spacing-xs);
+  font-size: 0.8rem;
+  line-height: 1.3;
+}
+
+.dish-restaurant-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--accent);
+  text-decoration: none;
+  max-width: 100%;
+}
+
+.dish-restaurant-link:hover {
+  text-decoration: underline;
+}
+
+.dish-restaurant-more {
+  color: var(--text-light);
+  font-size: 0.75rem;
+  white-space: nowrap;
+}
+
+.dishes-grid .dish-restaurant {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.restaurant-name-link {
+  color: inherit;
+  text-decoration: none;
+}
+
+.restaurant-name-link:hover {
+  color: var(--accent);
+  text-decoration: underline;
+}
+
+/* Search view: the three boxes sit side by side on wide screens */
+#view-search #searchControls {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: var(--spacing-md);
+}
+
+#searchResultsBar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spacing-md);
+  margin-bottom: var(--spacing-lg);
+  min-height: 34px;
+  color: var(--text-secondary);
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.search-clear-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-xs);
+  background: var(--bg-secondary);
+  color: var(--text-secondary);
+  border: 1.5px solid var(--border-color);
+  border-radius: var(--border-radius-pill);
+  padding: var(--spacing-xs) var(--spacing-md);
+  font-size: 0.8rem;
+}
+
+.search-clear-btn:hover {
+  border-color: var(--accent-line);
+  color: var(--text-primary);
+}
+
+/* Restaurants view: one card per restaurant */
+.restaurants-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: var(--spacing-lg);
+}
+
+.restaurant-tile {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-lg);
+  padding: var(--spacing-lg);
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-color);
+  border-left: 4px solid var(--accent);
+  border-radius: var(--border-radius-lg);
+  color: var(--text-primary);
+  text-decoration: none;
+  transition: all var(--transition-fast);
+}
+
+.restaurant-tile:hover {
+  background: var(--bg-primary);
+  box-shadow: var(--shadow-md);
+  transform: translateY(-2px);
+  text-decoration: none;
+  color: var(--text-primary);
+}
+
+.restaurant-tile-body {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.restaurant-tile .restaurant-name {
+  font-weight: 700;
+  font-size: 1.05rem;
+}
+
+.restaurant-tile-meta {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.restaurant-tile-chevron {
+  color: var(--text-light);
+  flex-shrink: 0;
+}
+
+/* A single restaurant's page */
+#restaurantPage {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-xl);
+}
+
+.restaurant-hero {
+  flex-direction: row;
+  align-items: center;
+  gap: var(--spacing-xl);
+}
+
+.restaurant-hero .restaurant-avatar {
+  width: 80px;
+  height: 80px;
+  font-size: 1.8rem;
+  flex-shrink: 0;
+}
+
+.restaurant-hero-name {
+  font-size: 1.6rem;
+  margin-bottom: var(--spacing-xs);
+}
+
+.restaurant-hero-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacing-sm) var(--spacing-xl);
+  margin-top: var(--spacing-md);
+}
+
+.hours-list {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: var(--spacing-xs) var(--spacing-xl);
+  color: var(--text-secondary);
+  font-size: 0.9rem;
+}
+
+@media (max-width: 768px) {
+  .restaurants-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .restaurant-hero {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .restaurant-hero-links {
+    justify-content: center;
+  }
+
+  .dishes-grid {
+    grid-template-columns: repeat(auto-fill, minmax(135px, 1fr));
+    gap: var(--spacing-md);
+  }
+
+  .dishes-grid .dish-thumb {
+    height: 100px;
+  }
+}
+
+/* The view's flex gap already spaces things out; drop the toolbar's old bottom margin */
+#view-dishes #toolbar {
+  margin-bottom: 0;
+}
+
+/* Centred content column with side gutters; the header stays full-bleed.
+   (On phones the body's own padding provides the gutter.) */
+#mainNav,
+#activeFiltersContainer,
+#main {
+  width: min(100% - 2 * var(--spacing-xxl), 1400px);
+  margin-left: auto;
+  margin-right: auto;
+}
+
+@media (max-width: 768px) {
+  #mainNav,
+  #activeFiltersContainer,
+  #main {
+    width: 100%;
+  }
+}
+
+/* Wide screens: Prepare button and the sliders share one row */
+@media (min-width: 1025px) {
+  #toolbar {
+    flex-direction: row;
+    align-items: center;
+  }
+
+  #toolbar .price-filter-container {
+    flex: 1;
+    flex-wrap: nowrap;
+  }
+}
+
+/* The dish title row is also a .detail-section (flex column), which stacked the
+   title above the Save button; keep it a single row: title left, Save right. */
+.detail-section.detail-header-row {
+  flex-direction: row;
+  align-items: center;
 }
