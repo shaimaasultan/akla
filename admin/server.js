@@ -29,11 +29,47 @@ app.use(express.json({ limit: "5mb" }));
 // and ../ui.html all resolve — Express serves admin/ as its own web root, so
 // without this fallback those "../" paths 404 and every shared CSS variable
 // (colors, spacing, shadows) silently fails to apply.
-app.use(express.static(__dirname));
-app.use(express.static(REPO_ROOT));
+// dotfiles: "ignore" keeps .git/ (and any other dotfile) out of what gets served —
+// without it the whole repo history is fetchable through the static server.
+app.use(express.static(__dirname, { dotfiles: "ignore" }));
+app.use(express.static(REPO_ROOT, { dotfiles: "ignore" }));
 app.get("/", (req, res) => res.redirect("/admin.html"));
 
-const upload = multer({ storage: multer.memoryStorage(), limits: { fileSize: 8 * 1024 * 1024 } });
+// The admin API has no login (see README > Security) — it's meant for one person on their own
+// machine. Without this, any webpage open in the same browser while this server is running could
+// submit a hidden form straight to these endpoints (no JS needed) and silently edit or delete
+// dish data. A same-origin check is not real authentication, but it stops that drive-by case.
+function sameOriginOnly(req, res, next) {
+  const origin = req.get("origin") || req.get("referer");
+  if (origin) {
+    try {
+      const host = new URL(origin).host;
+      if (host !== req.get("host")) return res.status(403).json({ error: "Cross-origin request blocked" });
+    } catch (e) {
+      return res.status(403).json({ error: "Cross-origin request blocked" });
+    }
+  }
+  next();
+}
+app.use((req, res, next) => {
+  if (["POST", "PUT", "DELETE", "PATCH"].includes(req.method)) return sameOriginOnly(req, res, next);
+  next();
+});
+
+const ALLOWED_IMAGE_MIMES = new Set(Object.keys({ "image/png": 1, "image/jpeg": 1, "image/webp": 1, "image/gif": 1 }));
+const upload = multer({
+  storage: multer.memoryStorage(),
+  limits: { fileSize: 8 * 1024 * 1024 },
+  fileFilter: (req, file, cb) => {
+    // Only ever write a file with an extension we chose ourselves (see EXT_BY_MIME) — never one
+    // taken from the uploaded file's own name, which the browser/attacker controls. Rejecting with
+    // an error (rather than silently dropping the file) so the admin UI can tell the user why.
+    if (!ALLOWED_IMAGE_MIMES.has(file.mimetype)) {
+      return cb(Object.assign(new Error("Unsupported image type — use PNG, JPEG, WEBP or GIF"), { status: 400 }));
+    }
+    cb(null, true);
+  }
+});
 
 // ------------------------------------------------------------------
 // Helpers
@@ -84,7 +120,9 @@ const EXT_BY_MIME = {
 };
 
 function saveUploadedImage(dishId, file) {
-  const ext = EXT_BY_MIME[file.mimetype] || path.extname(file.originalname) || ".png";
+  // fileFilter above already rejects anything not in EXT_BY_MIME, so this is always a known type —
+  // never fall back to the client-supplied original filename's extension.
+  const ext = EXT_BY_MIME[file.mimetype];
   const filename = `${dishId}${ext}`;
   fs.writeFileSync(path.join(IMAGES_DIR, filename), file.buffer);
   return {

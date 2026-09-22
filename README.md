@@ -181,6 +181,9 @@ expose port 4000 to a network or the internet as-is.
 Whatever is typed in a search box, the voice/recipe boxes or read from the data files is HTML-escaped before it is shown,
 links from the data files are limited to http(s), ids taken from the URL or the admin API can only contain letters,
 digits, `_` and `-` (so they cannot point outside the data folders), and votes only accept +1 / -1 for a known kind of id.
+The admin server also: rejects any POST/PUT/DELETE whose Origin doesn't match its own (so another
+open tab can't quietly edit your dishes), never serves dotfiles like `.git/`, and only accepts
+PNG/JPEG/WEBP/GIF uploads (the file's own extension is never trusted for the saved filename).
 
 ## License
 
