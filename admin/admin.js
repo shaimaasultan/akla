@@ -21,9 +21,17 @@ function numOrNull(value) {
 
 // Dish JSON stores image URLs relative to the repo root (e.g. "./images/x.jpg"),
 // but admin.html is served from /admin/ — the server also exposes /images so
-// this just needs to rewrite the leading "./" into an absolute path.
+// this just needs to rewrite the leading "./" into an absolute path. Only http(s) or a relative
+// path is allowed through (same rule as the public site's safeUrl in ui-render.js), and the result
+// still needs escapeHtml wherever it's put into an HTML string rather than a .src property.
 function resolveImageUrl(url) {
-  return url ? url.replace(/^\.\//, '/') : url;
+  const raw = (url || '').replace(/^\.\//, '/');
+  if (!raw) return '';
+  try {
+    const u = new URL(raw, location.href);
+    if (u.protocol !== 'http:' && u.protocol !== 'https:') return '';
+  } catch (e) { return ''; }
+  return raw;
 }
 
 async function api(path, options = {}) {
@@ -207,7 +215,7 @@ function renderDishesTable() {
       ? d.allergens.map(a => `<span class="admin-tag-chip allergen">${escapeHtml(a)}</span>`).join('')
       : '—';
     const thumbHtml = d.thumbnail
-      ? `<img class="admin-thumb" src="${resolveImageUrl(d.thumbnail)}" alt="" onerror="this.replaceWith(Object.assign(document.createElement('div'),{className:'admin-thumb-fallback'}))">`
+      ? `<img class="admin-thumb" src="${escapeHtml(resolveImageUrl(d.thumbnail))}" alt="" onerror="this.replaceWith(Object.assign(document.createElement('div'),{className:'admin-thumb-fallback'}))">`
       : `<div class="admin-thumb-fallback">${msi('restaurant')}</div>`;
 
     tr.innerHTML = `

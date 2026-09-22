@@ -309,11 +309,48 @@ app.get("/api/tag-rules", (req, res) => {
   res.json(JSON.parse(fs.readFileSync(TAG_RULES_PATH, "utf8")));
 });
 
+// The auto-tagger (autoTagDishes.js) reads specific classifierWords keys (meat, dairy, egg, pork,
+// alcohol, halalDetect, soupDetect, breakfastDetect, highProteinDetect) straight off the object and
+// calls .some()/.every() on them with no guard — a missing key or a non-array value throws and takes
+// the whole auto-tag run down with it. Keeping this in step with what that file actually reads is
+// more important here than being generic, so a bad save from the Tag Rules editor can't do that.
+const REQUIRED_CLASSIFIER_WORDS = ["meat", "dairy", "egg", "pork", "alcohol", "halalDetect", "soupDetect", "breakfastDetect", "highProteinDetect"];
+const MAX_GROUPS = 300;      // tags / cuisines
+const MAX_WORDS_PER_GROUP = 300;
+const MAX_WORD_LENGTH = 100;
+
+// A { groupName: [word, word, ...] } object, within sane size limits, every value a non-empty string.
+function isWordGroupsObject(value, { requiredKeys = [] } = {}) {
+  if (!value || typeof value !== "object" || Array.isArray(value)) return false;
+  const keys = Object.keys(value);
+  if (keys.length > MAX_GROUPS) return false;
+  for (const key of requiredKeys) if (!Array.isArray(value[key])) return false;
+  return keys.every(key => {
+    const words = value[key];
+    return Array.isArray(words) && words.length <= MAX_WORDS_PER_GROUP &&
+      words.every(w => typeof w === "string" && w.length > 0 && w.length <= MAX_WORD_LENGTH);
+  });
+}
+
+function validateTagRules(body) {
+  if (!isWordGroupsObject(body.keywordTags)) return "keywordTags must be an object of tag -> array of short keyword strings";
+  if (!isWordGroupsObject(body.classifierWords, { requiredKeys: REQUIRED_CLASSIFIER_WORDS })) {
+    return `classifierWords must be an object of keyword lists including: ${REQUIRED_CLASSIFIER_WORDS.join(", ")}`;
+  }
+  if (!isWordGroupsObject(body.cuisineKeywords)) return "cuisineKeywords must be an object of cuisine -> array of short keyword strings";
+  if (body.thresholds != null) {
+    if (typeof body.thresholds !== "object" || Array.isArray(body.thresholds)) return "thresholds must be an object";
+    if (body.thresholds.highProteinGrams != null && typeof body.thresholds.highProteinGrams !== "number") {
+      return "thresholds.highProteinGrams must be a number";
+    }
+  }
+  return null;
+}
+
 app.put("/api/tag-rules", (req, res) => {
   const body = req.body || {};
-  if (!body.keywordTags || !body.classifierWords || !body.cuisineKeywords) {
-    return res.status(400).json({ error: "Expected keywordTags, classifierWords and cuisineKeywords objects" });
-  }
+  const error = validateTagRules(body);
+  if (error) return res.status(400).json({ error });
   fs.writeFileSync(TAG_RULES_PATH, JSON.stringify(body, null, 2));
   res.json(body);
 });
@@ -372,7 +409,12 @@ app.post("/api/votes/:id", (req, res) => {
 
 app.use((err, req, res, next) => {
   console.error(err);
-  res.status(err.status || 500).json({ error: err.message || "Internal error" });
+  const status = err.status || 500;
+  // A 4xx here is one of our own checks (bad id, bad upload, bad tag rules, ...) explaining itself
+  // to the user; a 500 is unexpected, and its message (a stack trace's first line, a file path from
+  // a filesystem error, ...) is for this console, not the response — this is only run on your own
+  // machine, but there's no reason to hand a caller more than "something went wrong" for those.
+  res.status(status).json({ error: status < 500 ? (err.message || "Bad request") : "Internal error" });
 });
 
 app.listen(PORT, "127.0.0.1", () => {
