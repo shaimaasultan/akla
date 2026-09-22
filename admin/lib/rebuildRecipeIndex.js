@@ -6,6 +6,20 @@ const REPO_ROOT = path.resolve(__dirname, "..", "..");
 const RECIPE_DIR = path.join(REPO_ROOT, "data", "recipes");
 const GLOBAL_RECIPES_PATH = path.join(RECIPE_DIR, "global-recipes.json");
 
+// Ids arrive in URLs (/api/recipes/:id), so they must not be able to point outside data/recipes
+function checkRecipeId(id) {
+  if (typeof id !== "string" || !/^[A-Za-z0-9_-]{1,120}$/.test(id)) {
+    const err = new Error("Invalid id");
+    err.status = 400;
+    throw err;
+  }
+  return id;
+}
+
+function recipeFilePath(recipeId) {
+  return path.join(RECIPE_DIR, `${checkRecipeId(recipeId)}.json`);
+}
+
 const NON_RECIPE_FILES = new Set(["Contract.json", "global-recipes.json"]);
 
 function readRecipeFiles() {
@@ -54,7 +68,7 @@ function rebuildRecipeIndex() {
   return { recipes: summaries.length, tags: index.tags.length };
 }
 
-module.exports = { rebuildRecipeIndex };
+module.exports = { rebuildRecipeIndex, readRecipeFiles, recipeFilePath, RECIPE_DIR };
 
 // `node admin/lib/rebuildRecipeIndex.js` (or `npm run rebuild-recipes`) rebuilds it from the command line
 if (require.main === module) {

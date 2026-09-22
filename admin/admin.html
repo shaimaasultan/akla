@@ -27,6 +27,12 @@
   <button class="admin-tab active" type="button" data-tab="dishes" role="tab" aria-selected="true">
     <span class="msi" aria-hidden="true">restaurant</span> Dishes
   </button>
+  <button class="admin-tab" type="button" data-tab="recipes" role="tab" aria-selected="false">
+    <span class="msi" aria-hidden="true">menu_book</span> Recipes &amp; Drinks
+  </button>
+  <button class="admin-tab" type="button" data-tab="restaurants" role="tab" aria-selected="false">
+    <span class="msi" aria-hidden="true">storefront</span> Restaurants
+  </button>
   <button class="admin-tab" type="button" data-tab="autotag" role="tab" aria-selected="false">
     <span class="msi" aria-hidden="true">sell</span> Auto-Tag Runner
   </button>
@@ -38,6 +44,12 @@
   </button>
   <button class="admin-tab" type="button" data-tab="dishform" role="tab" aria-selected="false">
     <span class="msi" aria-hidden="true">add_circle</span> <span id="dishFormTabLabel">New Dish</span>
+  </button>
+  <button class="admin-tab" type="button" data-tab="recipeform" role="tab" aria-selected="false">
+    <span class="msi" aria-hidden="true">add_circle</span> <span id="recipeFormTabLabel">New Recipe</span>
+  </button>
+  <button class="admin-tab" type="button" data-tab="restaurantform" role="tab" aria-selected="false">
+    <span class="msi" aria-hidden="true">add_circle</span> <span id="restaurantFormTabLabel">New Restaurant</span>
   </button>
 </nav>
 
@@ -83,6 +95,77 @@
         </thead>
         <tbody id="dishesTableBody">
           <tr><td colspan="9" class="admin-table-empty">Loading dishes…</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ============================= RECIPES & DRINKS ============================= -->
+  <section id="tab-recipes" class="admin-panel" role="tabpanel" hidden>
+    <h3 class="admin-panel-header"><span class="msi" aria-hidden="true">menu_book</span> Recipes &amp; Drinks</h3>
+    <div class="admin-toolbar">
+      <input id="recipeSearchBox" type="text" placeholder="Search recipes...">
+      <select id="recipeKindFilter" aria-label="Filter by kind">
+        <option value="all">All</option>
+        <option value="food">Recipes only</option>
+        <option value="drinks">Drinks only</option>
+      </select>
+      <label class="admin-check-filter">
+        <input type="checkbox" id="filterNoRecipeVideo"> No video
+      </label>
+      <span class="admin-toolbar-spacer"></span>
+      <button id="newRecipeBtn" class="admin-btn admin-btn-primary" type="button">
+        <span class="msi" aria-hidden="true">add</span> New Recipe
+      </button>
+    </div>
+
+    <div class="admin-table-wrap">
+      <table class="admin-table">
+        <thead>
+          <tr>
+            <th></th>
+            <th>Name</th>
+            <th>Kind</th>
+            <th>Tags</th>
+            <th>Calories</th>
+            <th>Servings</th>
+            <th>Time</th>
+            <th>Video</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody id="recipesTableBody">
+          <tr><td colspan="9" class="admin-table-empty">Loading recipes…</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ============================= RESTAURANTS ============================= -->
+  <section id="tab-restaurants" class="admin-panel" role="tabpanel" hidden>
+    <h3 class="admin-panel-header"><span class="msi" aria-hidden="true">storefront</span> Restaurants</h3>
+    <div class="admin-toolbar">
+      <input id="restaurantSearchBox" type="text" placeholder="Search restaurants...">
+      <span class="admin-toolbar-spacer"></span>
+      <button id="newRestaurantBtn" class="admin-btn admin-btn-primary" type="button">
+        <span class="msi" aria-hidden="true">add</span> New Restaurant
+      </button>
+    </div>
+
+    <div class="admin-table-wrap">
+      <table class="admin-table">
+        <thead>
+          <tr>
+            <th>Name</th>
+            <th>Address</th>
+            <th>Phone</th>
+            <th>Rating</th>
+            <th>Website</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody id="restaurantsTableBody">
+          <tr><td colspan="6" class="admin-table-empty">Loading restaurants…</td></tr>
         </tbody>
       </table>
     </div>
@@ -218,6 +301,158 @@
         <button id="dishFormCancelBtn" class="admin-btn" type="button">Cancel</button>
         <button id="dishFormSubmitBtn" class="admin-btn admin-btn-primary" type="submit">
           <span class="msi" aria-hidden="true">check</span> <span id="dishFormSubmitLabel">Create Dish</span>
+        </button>
+      </div>
+    </form>
+  </section>
+
+  <!-- ============================= NEW / EDIT RECIPE ============================= -->
+  <section id="tab-recipeform" class="admin-panel" role="tabpanel" hidden>
+    <h3 class="admin-panel-header"><span class="msi" aria-hidden="true">add_circle</span> <span id="recipeFormPanelTitle">New Recipe</span></h3>
+    <form id="recipeForm">
+      <input type="hidden" id="rFormMode" value="create">
+      <input type="hidden" id="rFormId" value="">
+
+      <div class="admin-form-grid">
+        <label class="admin-field">
+          <span>Name</span>
+          <input id="rName" type="text" required>
+        </label>
+        <label class="admin-field admin-field-wide">
+          <span>Description</span>
+          <textarea id="rDescription" rows="2"></textarea>
+        </label>
+      </div>
+
+      <label class="admin-check-filter">
+        <input type="checkbox" id="rIsDrink"> This is a drink (shown in the Drinks tab instead of Recipes)
+      </label>
+
+      <h4>Ingredients &amp; measures</h4>
+      <p class="admin-hint">The ingredient is the plain name used for matching (e.g. "chicken breast"); the
+        measure is what's shown on the page (e.g. "300 g chicken breast, diced").</p>
+      <div id="rIngredientRows" class="admin-kv-rows"></div>
+      <button id="addIngredientRowBtn" class="admin-btn admin-btn-small" type="button">
+        <span class="msi" aria-hidden="true">add</span> Add ingredient
+      </button>
+
+      <div class="admin-field-row">
+        <div class="admin-chip-field">
+          <span>Allergens</span>
+          <div id="rAllergens" class="admin-chip-input" data-placeholder="Add allergen, press Enter"></div>
+        </div>
+        <div class="admin-chip-field">
+          <span>Tags</span>
+          <div id="rTags" class="admin-chip-input" data-placeholder="Add tag, press Enter"></div>
+        </div>
+      </div>
+
+      <h4>Time &amp; servings</h4>
+      <div class="admin-form-grid admin-form-grid-narrow">
+        <label class="admin-field"><span>Prep (min)</span><input id="rPrepMinutes" type="number" min="0"></label>
+        <label class="admin-field"><span>Cook (min)</span><input id="rCookMinutes" type="number" min="0"></label>
+        <label class="admin-field"><span>Servings</span><input id="rServings" type="number" min="1"></label>
+      </div>
+
+      <h4>Calories</h4>
+      <p class="admin-hint">Left at a confidence below 0.9, calories and nutrition are estimated from the
+        ingredients and measures above when you save. Set confidence to 0.9 or more to enter (and keep) real
+        numbers by hand.</p>
+      <div class="admin-form-grid admin-form-grid-narrow">
+        <label class="admin-field">
+          <span>Value</span>
+          <input id="rCaloriesValue" type="number" min="0">
+        </label>
+        <label class="admin-field">
+          <span>Confidence (0-1)</span>
+          <input id="rCaloriesConfidence" type="number" min="0" max="1" step="0.05" value="0.7">
+        </label>
+      </div>
+
+      <h4>Nutrition (per serving)</h4>
+      <div class="admin-form-grid admin-form-grid-narrow">
+        <label class="admin-field"><span>Protein (g)</span><input id="rProtein" type="number" min="0"></label>
+        <label class="admin-field"><span>Carbs (g)</span><input id="rCarbs" type="number" min="0"></label>
+        <label class="admin-field"><span>Fat (g)</span><input id="rFat" type="number" min="0"></label>
+        <label class="admin-field"><span>Fiber (g)</span><input id="rFiber" type="number" min="0"></label>
+        <label class="admin-field"><span>Sugar (g)</span><input id="rSugar" type="number" min="0"></label>
+        <label class="admin-field"><span>Sodium (mg)</span><input id="rSodium" type="number" min="0"></label>
+      </div>
+
+      <h4>Method</h4>
+      <label class="admin-field admin-field-wide">
+        <span>Instructions (one step per line)</span>
+        <textarea id="rInstructions" rows="6"></textarea>
+      </label>
+
+      <h4>Video</h4>
+      <label class="admin-field admin-field-wide">
+        <span>Video URL (a YouTube link embeds; any other http(s) link shows as a plain link)</span>
+        <input id="rVideoUrl" type="url" placeholder="https://www.youtube.com/watch?v=...">
+      </label>
+
+      <h4>Photo</h4>
+      <div class="admin-field-row">
+        <img id="rImagePreview" class="admin-image-preview" hidden alt="Current recipe photo">
+        <input id="rImage" type="file" accept="image/*">
+      </div>
+
+      <div class="admin-form-actions">
+        <button id="recipeFormCancelBtn" class="admin-btn" type="button">Cancel</button>
+        <button id="recipeFormSubmitBtn" class="admin-btn admin-btn-primary" type="submit">
+          <span class="msi" aria-hidden="true">check</span> <span id="recipeFormSubmitLabel">Create Recipe</span>
+        </button>
+      </div>
+    </form>
+  </section>
+
+  <!-- ============================= NEW / EDIT RESTAURANT ============================= -->
+  <section id="tab-restaurantform" class="admin-panel" role="tabpanel" hidden>
+    <h3 class="admin-panel-header"><span class="msi" aria-hidden="true">add_circle</span> <span id="restaurantFormPanelTitle">New Restaurant</span></h3>
+    <form id="restaurantForm">
+      <input type="hidden" id="resFormMode" value="create">
+      <input type="hidden" id="resFormId" value="">
+
+      <div class="admin-form-grid">
+        <label class="admin-field">
+          <span>Name</span>
+          <input id="resName" type="text" required>
+        </label>
+        <label class="admin-field">
+          <span>Rating (0-5)</span>
+          <input id="resRating" type="number" min="0" max="5" step="0.1">
+        </label>
+        <label class="admin-field admin-field-wide">
+          <span>Address</span>
+          <input id="resAddress" type="text">
+        </label>
+        <label class="admin-field">
+          <span>Phone</span>
+          <input id="resPhone" type="text">
+        </label>
+        <label class="admin-field">
+          <span>Website</span>
+          <input id="resWebsite" type="url" placeholder="https://...">
+        </label>
+        <label class="admin-field">
+          <span>Menu URL</span>
+          <input id="resMenuUrl" type="url" placeholder="https://...">
+        </label>
+        <label class="admin-field">
+          <span>Google Maps URL</span>
+          <input id="resMapsUrl" type="url" placeholder="https://...">
+        </label>
+      </div>
+
+      <label class="admin-field admin-field-wide">
+        <span>Opening hours (one line per day, e.g. "Monday: 11:00 AM – 10:00 PM")</span>
+        <textarea id="resHours" rows="7"></textarea>
+      </label>
+
+      <div class="admin-form-actions">
+        <button id="restaurantFormCancelBtn" class="admin-btn" type="button">Cancel</button>
+        <button id="restaurantFormSubmitBtn" class="admin-btn admin-btn-primary" type="submit">
+          <span class="msi" aria-hidden="true">check</span> <span id="restaurantFormSubmitLabel">Create Restaurant</span>
         </button>
       </div>
     </form>

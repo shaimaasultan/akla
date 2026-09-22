@@ -560,3 +560,27 @@ h4 {
   background: var(--danger-color);
   color: var(--bg-secondary);
 }
+
+/* ---------- Ingredient/measure rows (Recipes form) — same look as .admin-restaurant-row, but
+   both sides are plain text inputs instead of a select + a number ---------- */
+.admin-kv-rows {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-sm);
+  margin-bottom: var(--spacing-md);
+}
+
+.admin-kv-row {
+  display: flex;
+  gap: var(--spacing-sm);
+  align-items: center;
+}
+
+.admin-kv-row input {
+  flex: 1;
+  min-width: 0;
+  padding: var(--spacing-sm) var(--spacing-md);
+  border: 1.5px solid var(--border-color);
+  border-radius: var(--border-radius-md);
+  font-family: var(--font-primary);
+}

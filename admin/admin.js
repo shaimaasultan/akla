@@ -121,6 +121,7 @@ function initChipInput(containerEl, initialItems) {
 
 let dishesCache = [];
 let restaurantsCache = [];
+let recipesCache = [];
 let selectedDishIds = new Set();
 let tagRulesCache = null;
 let tagRuleChipInputs = {};
@@ -128,6 +129,8 @@ let lastPreviewBody = null;
 
 // dish-form chip inputs (re-created each time the form opens)
 let ingredientsChip, allergensChip, tagsChip;
+// recipe-form chip inputs (re-created each time the form opens)
+let recipeAllergensChip, recipeTagsChip;
 
 // ------------------------------------------------------------------
 // Tab switching
@@ -136,10 +139,14 @@ let ingredientsChip, allergensChip, tagsChip;
 const tabButtons = document.querySelectorAll('.admin-tab');
 const panels = {
   dishes: document.getElementById('tab-dishes'),
+  recipes: document.getElementById('tab-recipes'),
+  restaurants: document.getElementById('tab-restaurants'),
   autotag: document.getElementById('tab-autotag'),
   tagrules: document.getElementById('tab-tagrules'),
   history: document.getElementById('tab-history'),
-  dishform: document.getElementById('tab-dishform')
+  dishform: document.getElementById('tab-dishform'),
+  recipeform: document.getElementById('tab-recipeform'),
+  restaurantform: document.getElementById('tab-restaurantform')
 };
 
 function switchTab(name) {
@@ -152,6 +159,8 @@ function switchTab(name) {
 
   if (name === 'history') loadHistory();
   if (name === 'tagrules' && !tagRulesCache) loadTagRules();
+  if (name === 'recipes' && !recipesCache.length) loadRecipes();
+  if (name === 'restaurants') renderRestaurantsTable();
 }
 
 tabButtons.forEach(t => t.addEventListener('click', () => switchTab(t.dataset.tab)));
@@ -303,6 +312,415 @@ dishesTableBody.addEventListener('click', async (e) => {
 
 document.getElementById('autotagSelectedBtn').addEventListener('click', () => switchTab('autotag'));
 document.getElementById('newDishBtn').addEventListener('click', () => openDishForm('create', null));
+
+// ------------------------------------------------------------------
+// Recipes & Drinks table (a drink is a recipe tagged "drinks")
+// ------------------------------------------------------------------
+
+const recipeSearchBox = document.getElementById('recipeSearchBox');
+const recipeKindFilter = document.getElementById('recipeKindFilter');
+const filterNoRecipeVideo = document.getElementById('filterNoRecipeVideo');
+const recipesTableBody = document.getElementById('recipesTableBody');
+
+async function loadRecipes() {
+  recipesCache = await api('/api/recipes');
+  renderRecipesTable();
+}
+
+function getFilteredRecipes() {
+  const q = recipeSearchBox.value.trim().toLowerCase();
+  const kind = recipeKindFilter.value;
+  return recipesCache.filter(r => {
+    if (q && !r.name.toLowerCase().includes(q)) return false;
+    if (kind === 'food' && r.is_drink) return false;
+    if (kind === 'drinks' && !r.is_drink) return false;
+    if (filterNoRecipeVideo.checked && r.has_video) return false;
+    return true;
+  });
+}
+
+function renderRecipesTable() {
+  const rows = getFilteredRecipes();
+  recipesTableBody.innerHTML = '';
+
+  if (rows.length === 0) {
+    recipesTableBody.innerHTML = '<tr><td colspan="9" class="admin-table-empty">No recipes match.</td></tr>';
+    return;
+  }
+
+  rows.forEach(r => {
+    const tr = document.createElement('tr');
+    const tagsHtml = r.tags.length
+      ? r.tags.map(t => `<span class="admin-tag-chip">${escapeHtml(t)}</span>`).join('')
+      : '<span class="admin-diff-none">none</span>';
+    const thumbHtml = r.thumbnail
+      ? `<img class="admin-thumb" src="${escapeHtml(resolveImageUrl(r.thumbnail))}" alt="" onerror="this.replaceWith(Object.assign(document.createElement('div'),{className:'admin-thumb-fallback'}))">`
+      : `<div class="admin-thumb-fallback">${msi(r.is_drink ? 'local_cafe' : 'menu_book')}</div>`;
+
+    tr.innerHTML = `
+      <td>${thumbHtml}</td>
+      <td class="admin-name-cell">${escapeHtml(r.name)}</td>
+      <td>${msi(r.is_drink ? 'local_cafe' : 'menu_book')} ${r.is_drink ? 'Drink' : 'Recipe'}</td>
+      <td><div class="admin-tag-chips">${tagsHtml}</div></td>
+      <td>${r.calories != null ? r.calories + ' kcal' : '—'}</td>
+      <td>${r.servings ?? '—'}</td>
+      <td>${r.total_minutes} min</td>
+      <td>${r.has_video ? msi('check_circle') : '—'}</td>
+      <td>
+        <div class="admin-row-actions">
+          <button class="admin-btn admin-btn-icon" data-action="edit" data-id="${r.recipe_id}" title="Edit" type="button">${msi('edit')}</button>
+          <button class="admin-btn admin-btn-icon admin-btn-danger" data-action="delete" data-id="${r.recipe_id}" title="Delete" type="button">${msi('delete')}</button>
+        </div>
+      </td>
+    `;
+    recipesTableBody.appendChild(tr);
+  });
+}
+
+recipeSearchBox.addEventListener('input', renderRecipesTable);
+recipeKindFilter.addEventListener('change', renderRecipesTable);
+filterNoRecipeVideo.addEventListener('change', renderRecipesTable);
+
+recipesTableBody.addEventListener('click', async (e) => {
+  const btn = e.target.closest('button[data-action]');
+  if (!btn) return;
+  const id = btn.dataset.id;
+  const action = btn.dataset.action;
+
+  try {
+    if (action === 'edit') {
+      const recipe = await api(`/api/recipes/${id}`);
+      openRecipeForm('edit', recipe);
+    } else if (action === 'delete') {
+      const recipe = recipesCache.find(r => r.recipe_id === id);
+      if (!confirm(`Delete "${recipe ? recipe.name : id}"? This cannot be undone.`)) return;
+      await api(`/api/recipes/${id}`, { method: 'DELETE' });
+      showToast('Recipe deleted');
+      await loadRecipes();
+    }
+  } catch (err) {
+    showToast(err.message, true);
+  }
+});
+
+document.getElementById('newRecipeBtn').addEventListener('click', () => openRecipeForm('create', null));
+
+// ------------------------------------------------------------------
+// New / Edit Recipe form
+// ------------------------------------------------------------------
+
+const recipeForm = document.getElementById('recipeForm');
+const rFormMode = document.getElementById('rFormMode');
+const rFormId = document.getElementById('rFormId');
+const recipeFormTabLabel = document.getElementById('recipeFormTabLabel');
+const recipeFormPanelTitle = document.getElementById('recipeFormPanelTitle');
+const recipeFormSubmitLabel = document.getElementById('recipeFormSubmitLabel');
+const rName = document.getElementById('rName');
+const rDescription = document.getElementById('rDescription');
+const rIsDrink = document.getElementById('rIsDrink');
+const rIngredientRowsEl = document.getElementById('rIngredientRows');
+const rAllergensEl = document.getElementById('rAllergens');
+const rTagsEl = document.getElementById('rTags');
+const rPrepMinutes = document.getElementById('rPrepMinutes');
+const rCookMinutes = document.getElementById('rCookMinutes');
+const rServings = document.getElementById('rServings');
+const rCaloriesValue = document.getElementById('rCaloriesValue');
+const rCaloriesConfidence = document.getElementById('rCaloriesConfidence');
+const rProtein = document.getElementById('rProtein');
+const rCarbs = document.getElementById('rCarbs');
+const rFat = document.getElementById('rFat');
+const rFiber = document.getElementById('rFiber');
+const rSugar = document.getElementById('rSugar');
+const rSodium = document.getElementById('rSodium');
+const rInstructions = document.getElementById('rInstructions');
+const rVideoUrl = document.getElementById('rVideoUrl');
+const rImage = document.getElementById('rImage');
+const rImagePreview = document.getElementById('rImagePreview');
+
+function addIngredientRow(ingredient, measure) {
+  const row = document.createElement('div');
+  row.className = 'admin-kv-row';
+
+  const ingredientInput = document.createElement('input');
+  ingredientInput.type = 'text';
+  ingredientInput.placeholder = 'Ingredient (e.g. chicken breast)';
+  ingredientInput.value = ingredient || '';
+
+  const measureInput = document.createElement('input');
+  measureInput.type = 'text';
+  measureInput.placeholder = 'Measure (e.g. 300 g chicken breast, diced)';
+  measureInput.value = measure || '';
+
+  const removeBtn = document.createElement('button');
+  removeBtn.type = 'button';
+  removeBtn.className = 'admin-btn admin-btn-icon';
+  removeBtn.innerHTML = msi('close');
+  removeBtn.addEventListener('click', () => row.remove());
+
+  row.appendChild(ingredientInput);
+  row.appendChild(measureInput);
+  row.appendChild(removeBtn);
+  rIngredientRowsEl.appendChild(row);
+}
+
+// Rows with no ingredient are skipped; a measure left blank falls back to its ingredient name.
+function getIngredientsAndMeasuresFromForm() {
+  const ingredients = [], measures = [];
+  Array.from(rIngredientRowsEl.children).forEach(row => {
+    const [ingredientInput, measureInput] = row.querySelectorAll('input');
+    const ingredient = ingredientInput.value.trim();
+    if (!ingredient) return;
+    ingredients.push(ingredient);
+    measures.push(measureInput.value.trim() || ingredient);
+  });
+  return { ingredients, measures };
+}
+
+function openRecipeForm(mode, recipe) {
+  rFormMode.value = mode;
+  rFormId.value = recipe ? recipe.recipe_id : '';
+  recipeFormTabLabel.textContent = mode === 'create' ? 'New Recipe' : `Edit: ${recipe.name}`;
+  recipeFormPanelTitle.textContent = recipeFormTabLabel.textContent;
+  recipeFormSubmitLabel.textContent = mode === 'create' ? 'Create Recipe' : 'Save Changes';
+
+  rName.value = (recipe && recipe.name) || '';
+  rDescription.value = (recipe && recipe.description) || '';
+
+  // The "drinks" tag drives the Recipes/Drinks split on the public site; the checkbox is just a
+  // friendlier way to set it than typing the tag by hand, so it's kept out of the tags chip itself.
+  const tags = (recipe && recipe.tags) || [];
+  rIsDrink.checked = tags.includes('drinks');
+  recipeTagsChip = initChipInput(rTagsEl, tags.filter(t => t !== 'drinks'));
+  recipeAllergensChip = initChipInput(rAllergensEl, (recipe && recipe.allergens) || []);
+
+  rIngredientRowsEl.innerHTML = '';
+  const ingredients = (recipe && recipe.ingredients) || [];
+  const measures = (recipe && recipe.measures) || [];
+  if (ingredients.length) ingredients.forEach((ing, i) => addIngredientRow(ing, measures[i]));
+  else addIngredientRow('', '');
+
+  rPrepMinutes.value = (recipe && recipe.prep_minutes) ?? '';
+  rCookMinutes.value = (recipe && recipe.cook_minutes) ?? '';
+  rServings.value = (recipe && recipe.servings) ?? '';
+
+  const cal = recipe && recipe.calories;
+  rCaloriesValue.value = cal && cal.value != null ? cal.value : '';
+  rCaloriesConfidence.value = cal && cal.confidence != null ? cal.confidence : 0.7;
+
+  const n = (recipe && recipe.nutrition) || {};
+  rProtein.value = n.protein_g ?? '';
+  rCarbs.value = n.carbs_g ?? '';
+  rFat.value = n.fat_g ?? '';
+  rFiber.value = n.fiber_g ?? '';
+  rSugar.value = n.sugar_g ?? '';
+  rSodium.value = n.sodium_mg ?? '';
+
+  rInstructions.value = ((recipe && recipe.instructions) || []).join('\n');
+  rVideoUrl.value = (recipe && recipe.video_url) || '';
+
+  rImage.value = '';
+  const currentImage = recipe && recipe.images && recipe.images[0] && recipe.images[0].url;
+  if (currentImage) {
+    rImagePreview.src = resolveImageUrl(currentImage);
+    rImagePreview.hidden = false;
+  } else {
+    rImagePreview.hidden = true;
+  }
+
+  switchTab('recipeform');
+}
+
+document.getElementById('addIngredientRowBtn').addEventListener('click', () => addIngredientRow());
+document.getElementById('recipeFormCancelBtn').addEventListener('click', () => switchTab('recipes'));
+
+recipeForm.addEventListener('submit', async (e) => {
+  e.preventDefault();
+
+  const { ingredients, measures } = getIngredientsAndMeasuresFromForm();
+  const tags = recipeTagsChip.getValues().filter(t => t !== 'drinks');
+  if (rIsDrink.checked) tags.push('drinks');
+
+  const fd = new FormData();
+  fd.append('name', rName.value);
+  fd.append('description', rDescription.value);
+  fd.append('ingredients', JSON.stringify(ingredients));
+  fd.append('measures', JSON.stringify(measures));
+  fd.append('allergens', JSON.stringify(recipeAllergensChip.getValues()));
+  fd.append('tags', JSON.stringify(tags));
+  fd.append('instructions', JSON.stringify(rInstructions.value.split('\n').map(s => s.trim()).filter(Boolean)));
+  fd.append('prep_minutes', rPrepMinutes.value);
+  fd.append('cook_minutes', rCookMinutes.value);
+  fd.append('servings', rServings.value);
+  fd.append('nutrition', JSON.stringify({
+    protein_g: numOrNull(rProtein.value),
+    carbs_g: numOrNull(rCarbs.value),
+    fat_g: numOrNull(rFat.value),
+    fiber_g: numOrNull(rFiber.value),
+    sugar_g: numOrNull(rSugar.value),
+    sodium_mg: numOrNull(rSodium.value)
+  }));
+  fd.append('calories_value', rCaloriesValue.value);
+  fd.append('calories_confidence', rCaloriesConfidence.value);
+  fd.append('video_url', rVideoUrl.value.trim());
+  if (rImage.files[0]) fd.append('image', rImage.files[0]);
+
+  const mode = rFormMode.value;
+  const id = rFormId.value;
+  const url = mode === 'create' ? '/api/recipes' : `/api/recipes/${id}`;
+  const method = mode === 'create' ? 'POST' : 'PUT';
+
+  try {
+    await api(url, { method, body: fd });
+    showToast(mode === 'create' ? 'Recipe created' : 'Recipe saved');
+    await loadRecipes();
+    switchTab('recipes');
+  } catch (err) {
+    showToast(err.message, true);
+  }
+});
+
+// ------------------------------------------------------------------
+// Restaurants table
+// ------------------------------------------------------------------
+
+const restaurantSearchBox = document.getElementById('restaurantSearchBox');
+const restaurantsTableBody = document.getElementById('restaurantsTableBody');
+
+async function loadRestaurants() {
+  restaurantsCache = await api('/api/restaurants');
+  renderRestaurantsTable();
+}
+
+function getFilteredRestaurants() {
+  const q = restaurantSearchBox.value.trim().toLowerCase();
+  return restaurantsCache.filter(r => !q || r.name.toLowerCase().includes(q));
+}
+
+function renderRestaurantsTable() {
+  const rows = getFilteredRestaurants();
+  restaurantsTableBody.innerHTML = '';
+
+  if (rows.length === 0) {
+    restaurantsTableBody.innerHTML = '<tr><td colspan="6" class="admin-table-empty">No restaurants match.</td></tr>';
+    return;
+  }
+
+  rows.forEach(r => {
+    const tr = document.createElement('tr');
+    const websiteHtml = r.website
+      ? `<a href="${escapeHtml(resolveImageUrl(r.website))}" target="_blank" rel="noopener">${msi('open_in_new')}</a>`
+      : '—';
+    tr.innerHTML = `
+      <td class="admin-name-cell">${escapeHtml(r.name)}</td>
+      <td>${escapeHtml(r.address || '—')}</td>
+      <td>${escapeHtml(r.phone || '—')}</td>
+      <td>${r.rating != null ? r.rating : '—'}</td>
+      <td>${websiteHtml}</td>
+      <td>
+        <div class="admin-row-actions">
+          <button class="admin-btn admin-btn-icon" data-action="edit" data-id="${r.place_id}" title="Edit" type="button">${msi('edit')}</button>
+          <button class="admin-btn admin-btn-icon admin-btn-danger" data-action="delete" data-id="${r.place_id}" title="Delete" type="button">${msi('delete')}</button>
+        </div>
+      </td>
+    `;
+    restaurantsTableBody.appendChild(tr);
+  });
+}
+
+restaurantSearchBox.addEventListener('input', renderRestaurantsTable);
+
+restaurantsTableBody.addEventListener('click', async (e) => {
+  const btn = e.target.closest('button[data-action]');
+  if (!btn) return;
+  const id = btn.dataset.id;
+  const action = btn.dataset.action;
+
+  try {
+    if (action === 'edit') {
+      const restaurant = await api(`/api/restaurants/${id}`);
+      openRestaurantForm('edit', restaurant);
+    } else if (action === 'delete') {
+      const restaurant = restaurantsCache.find(r => r.place_id === id);
+      if (!confirm(`Delete "${restaurant ? restaurant.name : id}"? Any dish still listing it as served here will keep showing it until edited. This cannot be undone.`)) return;
+      await api(`/api/restaurants/${id}`, { method: 'DELETE' });
+      showToast('Restaurant deleted');
+      await loadRestaurants();
+    }
+  } catch (err) {
+    showToast(err.message, true);
+  }
+});
+
+document.getElementById('newRestaurantBtn').addEventListener('click', () => openRestaurantForm('create', null));
+
+// ------------------------------------------------------------------
+// New / Edit Restaurant form
+// ------------------------------------------------------------------
+
+const restaurantForm = document.getElementById('restaurantForm');
+const resFormMode = document.getElementById('resFormMode');
+const resFormId = document.getElementById('resFormId');
+const restaurantFormTabLabel = document.getElementById('restaurantFormTabLabel');
+const restaurantFormPanelTitle = document.getElementById('restaurantFormPanelTitle');
+const restaurantFormSubmitLabel = document.getElementById('restaurantFormSubmitLabel');
+const resName = document.getElementById('resName');
+const resRating = document.getElementById('resRating');
+const resAddress = document.getElementById('resAddress');
+const resPhone = document.getElementById('resPhone');
+const resWebsite = document.getElementById('resWebsite');
+const resMenuUrl = document.getElementById('resMenuUrl');
+const resMapsUrl = document.getElementById('resMapsUrl');
+const resHours = document.getElementById('resHours');
+
+function openRestaurantForm(mode, restaurant) {
+  resFormMode.value = mode;
+  resFormId.value = restaurant ? restaurant.place_id : '';
+  restaurantFormTabLabel.textContent = mode === 'create' ? 'New Restaurant' : `Edit: ${restaurant.name}`;
+  restaurantFormPanelTitle.textContent = restaurantFormTabLabel.textContent;
+  restaurantFormSubmitLabel.textContent = mode === 'create' ? 'Create Restaurant' : 'Save Changes';
+
+  resName.value = (restaurant && restaurant.name) || '';
+  resRating.value = (restaurant && restaurant.rating) ?? '';
+  resAddress.value = (restaurant && restaurant.address) || '';
+  resPhone.value = (restaurant && restaurant.phone) || '';
+  resWebsite.value = (restaurant && restaurant.website) || '';
+  resMenuUrl.value = (restaurant && restaurant.menu_url) || '';
+  resMapsUrl.value = (restaurant && restaurant.google_maps_url) || '';
+  resHours.value = ((restaurant && restaurant.opening_hours && restaurant.opening_hours.weekday_text) || []).join('\n');
+
+  switchTab('restaurantform');
+}
+
+document.getElementById('restaurantFormCancelBtn').addEventListener('click', () => switchTab('restaurants'));
+
+restaurantForm.addEventListener('submit', async (e) => {
+  e.preventDefault();
+
+  const payload = {
+    name: resName.value,
+    rating: resRating.value,
+    address: resAddress.value,
+    phone: resPhone.value,
+    website: resWebsite.value,
+    menu_url: resMenuUrl.value,
+    google_maps_url: resMapsUrl.value,
+    weekday_text: resHours.value.split('\n').map(s => s.trim()).filter(Boolean)
+  };
+
+  const mode = resFormMode.value;
+  const id = resFormId.value;
+  const url = mode === 'create' ? '/api/restaurants' : `/api/restaurants/${id}`;
+  const method = mode === 'create' ? 'POST' : 'PUT';
+
+  try {
+    await apiJson(url, method, payload);
+    showToast(mode === 'create' ? 'Restaurant created' : 'Restaurant saved');
+    await loadRestaurants();
+    switchTab('restaurants');
+  } catch (err) {
+    showToast(err.message, true);
+  }
+});
 
 // ------------------------------------------------------------------
 // Auto-Tag Runner
@@ -608,7 +1026,7 @@ dishForm.addEventListener('submit', async (e) => {
 
 (async function init() {
   try {
-    restaurantsCache = await api('/api/restaurants');
+    await loadRestaurants();   // also feeds the dish form's "served at" picker
     await loadDishes();
     updateSelectionUI();
   } catch (err) {

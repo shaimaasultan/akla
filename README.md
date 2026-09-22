@@ -74,11 +74,20 @@ admin panel for managing dish data and automatic tagging.
 
 ### Admin panel (`admin/`)
 - Dishes table with search/filter, create, edit, and delete
+- **Recipes & Drinks** table (search, filter by All/Recipes only/Drinks only, "No video") with create,
+  edit, and delete — ingredients and their measures are edited as paired rows, instructions as one step
+  per line, and a "This is a drink" checkbox sets the `drinks` tag for you. Calories and nutrition are
+  estimated from the ingredients automatically on save unless confidence is set to 0.9+ (real numbers
+  entered by hand) — the same rule `npm run estimate-nutrition` uses
+- **Restaurants** table with create, edit, and delete (name, address, phone, rating, website, menu and
+  map links, opening hours). One created here gets an id like `local_001`, distinct from the `ChIJ…`
+  ids collected from Google Places, and immediately shows up in the dish form's "served at" picker.
+  Deleting a restaurant does not touch dishes that still list it as served there
 - Auto-Tag Runner — preview tag changes before writing them to disk
 - Tag Rules editor — edit the auto-tagger's keyword lists from the browser instead of source code
 - Run History log of every auto-tag pass
-- Automatically regenerates the dish index and restaurant/dish maps after every change, so the
-  public site never sees stale data
+- Automatically regenerates the dish index, recipe index, and restaurant/dish maps after every
+  change, so the public site never sees stale data
 
 ## Tech stack
 

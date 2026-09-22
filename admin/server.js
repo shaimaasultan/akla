@@ -15,6 +15,8 @@ const {
 } = require("./lib/rebuildIndex.js");
 const { readHistory, appendRun } = require("./lib/history.js");
 const { writeFileAtomic, writeJsonAtomic } = require("./lib/atomicWrite.js");
+const { rebuildRecipeIndex, readRecipeFiles, recipeFilePath } = require("./lib/rebuildRecipeIndex.js");
+const { estimateRecipe } = require("./lib/estimateRecipeNutrition.js");
 
 const REPO_ROOT = path.resolve(__dirname, "..");
 const IMAGES_DIR = path.join(REPO_ROOT, "images");
@@ -189,9 +191,9 @@ function dishFromRequestBody(body, existing) {
 // reading these same files) assumes, with size limits — so a malformed request 400s up front instead
 // of writing a dish file that later throws wherever something expects an array and finds a string.
 const MAX_LIST_ITEMS = 100, MAX_ITEM_LENGTH = 200, MAX_RESTAURANTS = 50;
-function isStringArray(value, maxItems = MAX_LIST_ITEMS) {
+function isStringArray(value, maxItems = MAX_LIST_ITEMS, maxLen = MAX_ITEM_LENGTH) {
   return Array.isArray(value) && value.length <= maxItems &&
-    value.every(v => typeof v === "string" && v.length <= MAX_ITEM_LENGTH);
+    value.every(v => typeof v === "string" && v.length <= maxLen);
 }
 function validateDishShape(dish) {
   if (dish.name != null && (typeof dish.name !== "string" || !dish.name.trim() || dish.name.length > 200)) {
@@ -283,7 +285,158 @@ app.delete("/api/dishes/:id", (req, res) => {
 });
 
 // ------------------------------------------------------------------
-// Restaurants (read-only — for the dish form's "served at" picker)
+// Recipes and drinks (a drink is a recipe tagged "drinks" — see data/recipes/Contract.json)
+// ------------------------------------------------------------------
+
+function nextRecipeId(recipes) {
+  let max = 0;
+  for (const r of recipes) {
+    const m = /^recipe_(\d+)$/.exec(r.recipe_id || "");
+    if (m) max = Math.max(max, parseInt(m[1], 10));
+  }
+  return `recipe_${String(max + 1).padStart(3, "0")}`;
+}
+
+function toRecipeSummary(r) {
+  return {
+    recipe_id: r.recipe_id,
+    name: r.name,
+    tags: r.tags || [],
+    allergens: r.allergens || [],
+    servings: r.servings ?? null,
+    total_minutes: (r.prep_minutes || 0) + (r.cook_minutes || 0),
+    calories: (r.calories && r.calories.value) ?? null,
+    thumbnail: (r.images && r.images[0] && r.images[0].url) || null,
+    has_video: !!r.video_url,
+    is_drink: (r.tags || []).includes("drinks")
+  };
+}
+
+function recipeFromRequestBody(body, existing) {
+  const recipe = existing ? { ...existing } : {};
+  if (body.name != null) recipe.name = body.name;
+  if (body.description != null) recipe.description = body.description || null;
+  recipe.ingredients = parseJsonField(body.ingredients, recipe.ingredients || []);
+  recipe.measures = parseJsonField(body.measures, recipe.measures || []);
+  recipe.allergens = parseJsonField(body.allergens, recipe.allergens || []);
+  recipe.tags = parseJsonField(body.tags, recipe.tags || []);
+  recipe.instructions = parseJsonField(body.instructions, recipe.instructions || []);
+  if (body.prep_minutes != null) recipe.prep_minutes = body.prep_minutes === "" ? null : Number(body.prep_minutes);
+  if (body.cook_minutes != null) recipe.cook_minutes = body.cook_minutes === "" ? null : Number(body.cook_minutes);
+  if (body.servings != null) recipe.servings = body.servings === "" ? null : Number(body.servings);
+  recipe.nutrition = parseJsonField(body.nutrition, recipe.nutrition || {});
+  if (body.calories_value != null || body.calories_confidence != null) {
+    recipe.calories = {
+      value: body.calories_value != null && body.calories_value !== "" ? Number(body.calories_value) : null,
+      confidence: body.calories_confidence != null && body.calories_confidence !== "" ? Number(body.calories_confidence) : 0.7
+    };
+  } else if (!recipe.calories) {
+    recipe.calories = { value: null, confidence: 0 };
+  }
+  if (body.video_url != null) recipe.video_url = body.video_url.trim() || undefined; // "" -> omit the field entirely
+  return recipe;
+}
+
+function validateRecipeShape(recipe) {
+  if (recipe.name != null && (typeof recipe.name !== "string" || !recipe.name.trim() || recipe.name.length > 200)) {
+    return "name must be a non-empty string up to 200 characters";
+  }
+  if (recipe.description != null && (typeof recipe.description !== "string" || recipe.description.length > 4000)) {
+    return "description must be a string up to 4000 characters";
+  }
+  if (!isStringArray(recipe.ingredients)) return "ingredients must be an array of short strings";
+  if (!isStringArray(recipe.measures, MAX_LIST_ITEMS, 300)) return "measures must be an array of short strings";
+  if (recipe.measures.length !== recipe.ingredients.length) return "measures must have one entry per ingredient, in the same order";
+  if (!isStringArray(recipe.allergens)) return "allergens must be an array of short strings";
+  if (!isStringArray(recipe.tags)) return "tags must be an array of short strings";
+  if (!isStringArray(recipe.instructions, 100, 2000)) return "instructions must be an array of steps (up to 2000 characters each)";
+  for (const [key, val] of [["prep_minutes", recipe.prep_minutes], ["cook_minutes", recipe.cook_minutes], ["servings", recipe.servings]]) {
+    if (val != null && (typeof val !== "number" || isNaN(val) || val < 0)) return `${key} must be a non-negative number`;
+  }
+  if (recipe.nutrition == null || typeof recipe.nutrition !== "object" || Array.isArray(recipe.nutrition) ||
+      Object.values(recipe.nutrition).some(v => v != null && typeof v !== "number")) {
+    return "nutrition must be an object of numeric values";
+  }
+  if (recipe.video_url != null && (typeof recipe.video_url !== "string" || recipe.video_url.length > 500)) {
+    return "video_url must be a string up to 500 characters";
+  }
+  return null;
+}
+
+// A recipe saved without real numbers set by hand (calories.confidence >= 0.9, same rule the CLI
+// estimator uses) gets its calories/nutrition estimated from its own ingredients + measures right
+// here, so the admin form doesn't need a separate "recalculate" step.
+function autoEstimateRecipeNutrition(recipe) {
+  if (recipe.calories && recipe.calories.confidence >= 0.9) return;
+  if (!(recipe.ingredients || []).length) return;
+  const est = estimateRecipe(recipe);
+  recipe.calories = { value: est.calories, confidence: 0.7 };
+  recipe.nutrition = est.nutrition;
+}
+
+app.get("/api/recipes", (req, res) => {
+  res.json(readRecipeFiles().map(toRecipeSummary));
+});
+
+app.get("/api/recipes/:id", (req, res) => {
+  const file = recipeFilePath(req.params.id);
+  if (!fs.existsSync(file)) return res.status(404).json({ error: "Recipe not found" });
+  res.json(JSON.parse(fs.readFileSync(file, "utf8")));
+});
+
+app.post("/api/recipes", upload.single("image"), (req, res) => {
+  if (!req.body.name) return res.status(400).json({ error: "name is required" });
+
+  const recipe = recipeFromRequestBody(req.body, null);
+  const shapeError = validateRecipeShape(recipe);
+  if (shapeError) return res.status(400).json({ error: shapeError });
+
+  const recipe_id = nextRecipeId(readRecipeFiles());
+  recipe.recipe_id = recipe_id;
+  recipe.collected_at = new Date().toISOString();
+  autoEstimateRecipeNutrition(recipe);
+
+  if (req.file) {
+    recipe.images = [saveUploadedImage(recipe_id, req.file)];
+  } else {
+    recipe.images = recipe.images || [];
+  }
+
+  writeJsonAtomic(recipeFilePath(recipe_id), recipe, { trailingNewline: true });
+  rebuildRecipeIndex();
+  res.status(201).json(recipe);
+});
+
+app.put("/api/recipes/:id", upload.single("image"), (req, res) => {
+  const file = recipeFilePath(req.params.id);
+  if (!fs.existsSync(file)) return res.status(404).json({ error: "Recipe not found" });
+
+  const existing = JSON.parse(fs.readFileSync(file, "utf8"));
+  const recipe = recipeFromRequestBody(req.body, existing);
+  recipe.recipe_id = existing.recipe_id;
+  const shapeError = validateRecipeShape(recipe);
+  if (shapeError) return res.status(400).json({ error: shapeError });
+  autoEstimateRecipeNutrition(recipe);
+
+  if (req.file) {
+    recipe.images = [saveUploadedImage(existing.recipe_id, req.file)];
+  }
+
+  writeJsonAtomic(file, recipe, { trailingNewline: true });
+  rebuildRecipeIndex();
+  res.json(recipe);
+});
+
+app.delete("/api/recipes/:id", (req, res) => {
+  const file = recipeFilePath(req.params.id);
+  if (!fs.existsSync(file)) return res.status(404).json({ error: "Recipe not found" });
+  fs.unlinkSync(file);
+  rebuildRecipeIndex();
+  res.json({ ok: true });
+});
+
+// ------------------------------------------------------------------
+// Restaurants (also used read-only for the dish form's "served at" picker)
 // ------------------------------------------------------------------
 
 app.get("/api/restaurants", (req, res) => {
@@ -291,6 +444,109 @@ app.get("/api/restaurants", (req, res) => {
     JSON.parse(fs.readFileSync(restaurantFilePath(id), "utf8"))
   );
   res.json(restaurants);
+});
+
+app.get("/api/restaurants/:id", (req, res) => {
+  const file = restaurantFilePath(req.params.id);
+  if (!fs.existsSync(file)) return res.status(404).json({ error: "Restaurant not found" });
+  res.json(JSON.parse(fs.readFileSync(file, "utf8")));
+});
+
+// Restaurants added by hand (as opposed to the ones collected from Google Places) get an id in
+// this form, so it can never collide with a real place_id.
+function nextRestaurantId(ids) {
+  let max = 0;
+  for (const id of ids) {
+    const m = /^local_(\d+)$/.exec(id || "");
+    if (m) max = Math.max(max, parseInt(m[1], 10));
+  }
+  return `local_${String(max + 1).padStart(3, "0")}`;
+}
+
+function isHttpUrlOrNull(value) {
+  if (value == null) return true;
+  if (typeof value !== "string" || value.length > 500) return false;
+  try {
+    const u = new URL(value);
+    return u.protocol === "http:" || u.protocol === "https:";
+  } catch (e) {
+    return false;
+  }
+}
+
+function restaurantFromRequestBody(body, existing) {
+  const r = existing ? { ...existing } : {};
+  if (body.name != null) r.name = body.name;
+  if (body.website != null) r.website = body.website.trim() || null;
+  if (body.menu_url != null) r.menu_url = body.menu_url.trim() || null;
+  if (body.google_maps_url != null) r.google_maps_url = body.google_maps_url.trim() || null;
+  if (body.phone != null) r.phone = body.phone.trim() || null;
+  if (body.address != null) r.address = body.address.trim() || null;
+  if (body.rating != null) r.rating = body.rating === "" ? null : Number(body.rating);
+  if (body.weekday_text != null) {
+    const weekday = parseJsonField(body.weekday_text, []);
+    r.opening_hours = weekday.length ? { weekday_text: weekday } : null;
+  }
+  if (!existing) r.source = "manual";
+  return r;
+}
+
+function validateRestaurantShape(r) {
+  if (r.name == null || typeof r.name !== "string" || !r.name.trim() || r.name.length > 200) {
+    return "name must be a non-empty string up to 200 characters";
+  }
+  if (!isHttpUrlOrNull(r.website)) return "website must be a valid http(s) URL";
+  if (!isHttpUrlOrNull(r.menu_url)) return "menu_url must be a valid http(s) URL";
+  if (!isHttpUrlOrNull(r.google_maps_url)) return "google_maps_url must be a valid http(s) URL";
+  if (r.phone != null && (typeof r.phone !== "string" || r.phone.length > 50)) return "phone must be a short string";
+  if (r.address != null && (typeof r.address !== "string" || r.address.length > 300)) return "address must be a string up to 300 characters";
+  if (r.rating != null && (typeof r.rating !== "number" || isNaN(r.rating) || r.rating < 0 || r.rating > 5)) {
+    return "rating must be a number from 0 to 5";
+  }
+  if (r.opening_hours != null) {
+    if (typeof r.opening_hours !== "object" || Array.isArray(r.opening_hours)) return "opening_hours must be an object";
+    if (!isStringArray(r.opening_hours.weekday_text, 14, 100)) return "opening_hours.weekday_text must be an array of short strings";
+  }
+  return null;
+}
+
+app.post("/api/restaurants", (req, res) => {
+  if (!req.body.name) return res.status(400).json({ error: "name is required" });
+
+  const restaurant = restaurantFromRequestBody(req.body, null);
+  const shapeError = validateRestaurantShape(restaurant);
+  if (shapeError) return res.status(400).json({ error: shapeError });
+
+  const place_id = nextRestaurantId(listRestaurantIds());
+  restaurant.place_id = place_id;
+  restaurant.collected_at = new Date().toISOString();
+
+  writeJsonAtomic(restaurantFilePath(place_id), restaurant);
+  rebuildIndex();
+  res.status(201).json(restaurant);
+});
+
+app.put("/api/restaurants/:id", (req, res) => {
+  const file = restaurantFilePath(req.params.id);
+  if (!fs.existsSync(file)) return res.status(404).json({ error: "Restaurant not found" });
+
+  const existing = JSON.parse(fs.readFileSync(file, "utf8"));
+  const restaurant = restaurantFromRequestBody(req.body, existing);
+  restaurant.place_id = existing.place_id;
+  const shapeError = validateRestaurantShape(restaurant);
+  if (shapeError) return res.status(400).json({ error: shapeError });
+
+  writeJsonAtomic(file, restaurant);
+  rebuildIndex();
+  res.json(restaurant);
+});
+
+app.delete("/api/restaurants/:id", (req, res) => {
+  const file = restaurantFilePath(req.params.id);
+  if (!fs.existsSync(file)) return res.status(404).json({ error: "Restaurant not found" });
+  fs.unlinkSync(file);
+  rebuildIndex();
+  res.json({ ok: true });
 });
 
 // ------------------------------------------------------------------
