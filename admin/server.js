@@ -22,6 +22,7 @@ const TAG_RULES_PATH = path.join(__dirname, "lib", "tagRules.json");
 const PORT = process.env.PORT || 4000;
 
 const app = express();
+app.disable("x-powered-by"); // no reason to advertise "Express" (and its version) to every caller
 app.use(express.json({ limit: "5mb" }));
 
 // A few standard response headers that cost nothing here and rule out a couple of browser-side

@@ -193,7 +193,7 @@ capped in its number of fields as well as its file size. Creating or editing a d
 against the shape the rest of the app expects (ingredients/allergens/tags as short-string arrays,
 restaurants as `{ place_id, price }` objects, nutrition values numeric, name/description length
 limits) before anything is written to disk. The repo has also been checked for committed secrets —
-none found.
+none found. The server also no longer sends an `X-Powered-By: Express` header.
 
 ## License
 
