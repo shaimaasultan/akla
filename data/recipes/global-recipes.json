@@ -41,7 +41,8 @@
         "sugar_g": 3,
         "sodium_mg": 1014
       },
-      "thumbnail": "./images/recipe_001.jpg"
+      "thumbnail": "./images/recipe_001.jpg",
+      "video_url": null
     },
     {
       "recipe_id": "recipe_002",
@@ -80,7 +81,8 @@
         "sugar_g": 3,
         "sodium_mg": 204
       },
-      "thumbnail": "./images/recipe_002.jpg"
+      "thumbnail": "./images/recipe_002.jpg",
+      "video_url": null
     },
     {
       "recipe_id": "recipe_003",
@@ -123,7 +125,8 @@
         "sugar_g": 10,
         "sodium_mg": 471
       },
-      "thumbnail": "./images/recipe_003.jpg"
+      "thumbnail": "./images/recipe_003.jpg",
+      "video_url": "https://www.youtube.com/watch?v=ShkKKGAjiRU"
     },
     {
       "recipe_id": "recipe_004",
@@ -164,7 +167,8 @@
         "sugar_g": 5,
         "sodium_mg": 796
       },
-      "thumbnail": "./images/recipe_004.jpg"
+      "thumbnail": "./images/recipe_004.jpg",
+      "video_url": null
     },
     {
       "recipe_id": "recipe_005",
@@ -207,7 +211,8 @@
         "sugar_g": 7,
         "sodium_mg": 661
       },
-      "thumbnail": "./images/recipe_005.jpg"
+      "thumbnail": "./images/recipe_005.jpg",
+      "video_url": "https://www.youtube.com/watch?v=ysUumkRFP8I"
     },
     {
       "recipe_id": "recipe_006",
@@ -249,7 +254,8 @@
         "sugar_g": 3,
         "sodium_mg": 308
       },
-      "thumbnail": "./images/recipe_006.jpg"
+      "thumbnail": "./images/recipe_006.jpg",
+      "video_url": null
     },
     {
       "recipe_id": "recipe_007",
@@ -293,7 +299,8 @@
         "sugar_g": 5,
         "sodium_mg": 946
       },
-      "thumbnail": "./images/recipe_007.jpg"
+      "thumbnail": "./images/recipe_007.jpg",
+      "video_url": null
     },
     {
       "recipe_id": "recipe_008",
@@ -334,7 +341,8 @@
         "sugar_g": 11,
         "sodium_mg": 1207
       },
-      "thumbnail": "./images/recipe_008.jpg"
+      "thumbnail": "./images/recipe_008.jpg",
+      "video_url": null
     },
     {
       "recipe_id": "recipe_009",
@@ -375,7 +383,8 @@
         "sugar_g": 16,
         "sodium_mg": 663
       },
-      "thumbnail": "./images/recipe_009.jpg"
+      "thumbnail": "./images/recipe_009.jpg",
+      "video_url": "https://www.youtube.com/watch?v=9zCVCL4V8JQ"
     },
     {
       "recipe_id": "recipe_010",
@@ -413,7 +422,8 @@
         "sugar_g": 5,
         "sodium_mg": 854
       },
-      "thumbnail": "./images/recipe_010.jpg"
+      "thumbnail": "./images/recipe_010.jpg",
+      "video_url": null
     },
     {
       "recipe_id": "recipe_011",
@@ -455,7 +465,8 @@
         "sugar_g": 2,
         "sodium_mg": 906
       },
-      "thumbnail": "./images/recipe_011.jpg"
+      "thumbnail": "./images/recipe_011.jpg",
+      "video_url": null
     },
     {
       "recipe_id": "recipe_012",
@@ -496,7 +507,8 @@
         "sugar_g": 13,
         "sodium_mg": 575
       },
-      "thumbnail": "./images/recipe_012.jpg"
+      "thumbnail": "./images/recipe_012.jpg",
+      "video_url": null
     },
     {
       "recipe_id": "recipe_013",
@@ -535,7 +547,8 @@
         "sugar_g": 3,
         "sodium_mg": 327
       },
-      "thumbnail": "./images/recipe_013.jpg"
+      "thumbnail": "./images/recipe_013.jpg",
+      "video_url": null
     },
     {
       "recipe_id": "recipe_014",
@@ -572,7 +585,8 @@
         "sugar_g": 6,
         "sodium_mg": 1663
       },
-      "thumbnail": "./images/recipe_014.jpg"
+      "thumbnail": "./images/recipe_014.jpg",
+      "video_url": "https://www.youtube.com/watch?v=4VSW29yWPlA"
     },
     {
       "recipe_id": "recipe_015",
@@ -614,7 +628,8 @@
         "sugar_g": 6,
         "sodium_mg": 1213
       },
-      "thumbnail": "./images/recipe_015.jpg"
+      "thumbnail": "./images/recipe_015.jpg",
+      "video_url": null
     },
     {
       "recipe_id": "recipe_016",
@@ -655,7 +670,8 @@
         "sugar_g": 7,
         "sodium_mg": 414
       },
-      "thumbnail": "./images/recipe_016.jpg"
+      "thumbnail": "./images/recipe_016.jpg",
+      "video_url": null
     },
     {
       "recipe_id": "recipe_017",
@@ -696,7 +712,8 @@
         "sugar_g": 3,
         "sodium_mg": 223
       },
-      "thumbnail": "./images/recipe_017.jpg"
+      "thumbnail": "./images/recipe_017.jpg",
+      "video_url": "https://www.youtube.com/watch?v=vj1xPYh1gJ4"
     },
     {
       "recipe_id": "recipe_018",
@@ -738,7 +755,8 @@
         "sugar_g": 5,
         "sodium_mg": 1265
       },
-      "thumbnail": "./images/recipe_018.jpg"
+      "thumbnail": "./images/recipe_018.jpg",
+      "video_url": null
     },
     {
       "recipe_id": "recipe_019",
@@ -778,7 +796,8 @@
         "sugar_g": 3,
         "sodium_mg": 805
       },
-      "thumbnail": "./images/recipe_019.jpg"
+      "thumbnail": "./images/recipe_019.jpg",
+      "video_url": null
     },
     {
       "recipe_id": "recipe_020",
@@ -817,7 +836,8 @@
         "sugar_g": 4,
         "sodium_mg": 837
       },
-      "thumbnail": "./images/recipe_020.jpg"
+      "thumbnail": "./images/recipe_020.jpg",
+      "video_url": null
     },
     {
       "recipe_id": "recipe_021",
@@ -857,7 +877,8 @@
         "sugar_g": 33,
         "sodium_mg": 108
       },
-      "thumbnail": "./images/recipe_021.jpg"
+      "thumbnail": "./images/recipe_021.jpg",
+      "video_url": null
     },
     {
       "recipe_id": "recipe_022",
@@ -896,7 +917,8 @@
         "sugar_g": 2,
         "sodium_mg": 965
       },
-      "thumbnail": "./images/recipe_022.jpg"
+      "thumbnail": "./images/recipe_022.jpg",
+      "video_url": null
     },
     {
       "recipe_id": "recipe_023",
@@ -937,7 +959,8 @@
         "sugar_g": 12,
         "sodium_mg": 1256
       },
-      "thumbnail": "./images/recipe_023.jpg"
+      "thumbnail": "./images/recipe_023.jpg",
+      "video_url": null
     },
     {
       "recipe_id": "recipe_024",
@@ -977,7 +1000,8 @@
         "sugar_g": 5,
         "sodium_mg": 913
       },
-      "thumbnail": "./images/recipe_024.jpg"
+      "thumbnail": "./images/recipe_024.jpg",
+      "video_url": null
     },
     {
       "recipe_id": "recipe_025",
@@ -1018,7 +1042,8 @@
         "sugar_g": 9,
         "sodium_mg": 1191
       },
-      "thumbnail": "./images/recipe_025.jpg"
+      "thumbnail": "./images/recipe_025.jpg",
+      "video_url": null
     },
     {
       "recipe_id": "recipe_026",
@@ -1059,7 +1084,8 @@
         "sugar_g": 2,
         "sodium_mg": 889
       },
-      "thumbnail": "./images/recipe_026.jpg"
+      "thumbnail": "./images/recipe_026.jpg",
+      "video_url": null
     },
     {
       "recipe_id": "recipe_027",
@@ -1100,7 +1126,8 @@
         "sugar_g": 6,
         "sodium_mg": 1983
       },
-      "thumbnail": "./images/recipe_027.jpg"
+      "thumbnail": "./images/recipe_027.jpg",
+      "video_url": null
     },
     {
       "recipe_id": "recipe_028",
@@ -1144,7 +1171,8 @@
         "sugar_g": 18,
         "sodium_mg": 2227
       },
-      "thumbnail": "./images/recipe_028.jpg"
+      "thumbnail": "./images/recipe_028.jpg",
+      "video_url": null
     },
     {
       "recipe_id": "recipe_029",
@@ -1183,7 +1211,8 @@
         "sugar_g": 5,
         "sodium_mg": 672
       },
-      "thumbnail": "./images/recipe_029.jpg"
+      "thumbnail": "./images/recipe_029.jpg",
+      "video_url": null
     },
     {
       "recipe_id": "recipe_030",
@@ -1227,7 +1256,8 @@
         "sugar_g": 16,
         "sodium_mg": 819
       },
-      "thumbnail": "./images/recipe_030.jpg"
+      "thumbnail": "./images/recipe_030.jpg",
+      "video_url": null
     },
     {
       "recipe_id": "recipe_031",
@@ -1269,7 +1299,8 @@
         "sugar_g": 6,
         "sodium_mg": 312
       },
-      "thumbnail": "./images/recipe_031.jpg"
+      "thumbnail": "./images/recipe_031.jpg",
+      "video_url": null
     },
     {
       "recipe_id": "recipe_032",
@@ -1311,7 +1342,8 @@
         "sugar_g": 18,
         "sodium_mg": 856
       },
-      "thumbnail": "./images/recipe_032.jpg"
+      "thumbnail": "./images/recipe_032.jpg",
+      "video_url": null
     },
     {
       "recipe_id": "recipe_033",
@@ -1350,7 +1382,8 @@
         "sugar_g": 7,
         "sodium_mg": 833
       },
-      "thumbnail": "./images/recipe_033.jpg"
+      "thumbnail": "./images/recipe_033.jpg",
+      "video_url": null
     },
     {
       "recipe_id": "recipe_034",
@@ -1390,7 +1423,8 @@
         "sugar_g": 8,
         "sodium_mg": 807
       },
-      "thumbnail": "./images/recipe_034.jpg"
+      "thumbnail": "./images/recipe_034.jpg",
+      "video_url": "https://www.youtube.com/watch?v=Sk_CGtA4HIY"
     },
     {
       "recipe_id": "recipe_035",
@@ -1435,7 +1469,8 @@
         "sugar_g": 8,
         "sodium_mg": 1115
       },
-      "thumbnail": "./images/recipe_035.jpg"
+      "thumbnail": "./images/recipe_035.jpg",
+      "video_url": null
     },
     {
       "recipe_id": "recipe_036",
@@ -1475,7 +1510,8 @@
         "sugar_g": 5,
         "sodium_mg": 802
       },
-      "thumbnail": "./images/recipe_036.jpg"
+      "thumbnail": "./images/recipe_036.jpg",
+      "video_url": "https://www.youtube.com/watch?v=foD42-73wdI"
     },
     {
       "recipe_id": "recipe_037",
@@ -1513,7 +1549,8 @@
         "sugar_g": 8,
         "sodium_mg": 506
       },
-      "thumbnail": "./images/recipe_037.jpg"
+      "thumbnail": "./images/recipe_037.jpg",
+      "video_url": null
     },
     {
       "recipe_id": "recipe_038",
@@ -1553,7 +1590,8 @@
         "sugar_g": 24,
         "sodium_mg": 146
       },
-      "thumbnail": "./images/recipe_038.jpg"
+      "thumbnail": "./images/recipe_038.jpg",
+      "video_url": "https://www.youtube.com/watch?v=qUmDpPfY_h0"
     },
     {
       "recipe_id": "recipe_039",
@@ -1593,7 +1631,8 @@
         "sugar_g": 20,
         "sodium_mg": 571
       },
-      "thumbnail": "./images/recipe_039.jpg"
+      "thumbnail": "./images/recipe_039.jpg",
+      "video_url": null
     },
     {
       "recipe_id": "recipe_040",
@@ -1633,7 +1672,8 @@
         "sugar_g": 12,
         "sodium_mg": 117
       },
-      "thumbnail": "./images/recipe_040.jpg"
+      "thumbnail": "./images/recipe_040.jpg",
+      "video_url": null
     },
     {
       "recipe_id": "recipe_041",
@@ -1674,7 +1714,8 @@
         "sugar_g": 14,
         "sodium_mg": 746
       },
-      "thumbnail": "./images/recipe_041.jpg"
+      "thumbnail": "./images/recipe_041.jpg",
+      "video_url": null
     },
     {
       "recipe_id": "recipe_042",
@@ -1714,7 +1755,8 @@
         "sugar_g": 6,
         "sodium_mg": 986
       },
-      "thumbnail": "./images/recipe_042.jpg"
+      "thumbnail": "./images/recipe_042.jpg",
+      "video_url": null
     },
     {
       "recipe_id": "recipe_043",
@@ -1754,7 +1796,8 @@
         "sugar_g": 35,
         "sodium_mg": 84
       },
-      "thumbnail": "./images/recipe_043.jpg"
+      "thumbnail": "./images/recipe_043.jpg",
+      "video_url": "https://www.youtube.com/watch?v=wXQXhLEk_hI"
     },
     {
       "recipe_id": "recipe_044",
@@ -1794,7 +1837,8 @@
         "sugar_g": 20,
         "sodium_mg": 56
       },
-      "thumbnail": "./images/recipe_044.jpg"
+      "thumbnail": "./images/recipe_044.jpg",
+      "video_url": null
     },
     {
       "recipe_id": "recipe_045",
@@ -1835,7 +1879,8 @@
         "sugar_g": 18,
         "sodium_mg": 34
       },
-      "thumbnail": "./images/recipe_045.jpg"
+      "thumbnail": "./images/recipe_045.jpg",
+      "video_url": null
     },
     {
       "recipe_id": "recipe_046",
@@ -1872,7 +1917,8 @@
         "sugar_g": 25,
         "sodium_mg": 84
       },
-      "thumbnail": "./images/recipe_046.jpg"
+      "thumbnail": "./images/recipe_046.jpg",
+      "video_url": null
     },
     {
       "recipe_id": "recipe_047",
@@ -1911,7 +1957,8 @@
         "sugar_g": 10,
         "sodium_mg": 56
       },
-      "thumbnail": "./images/recipe_047.jpg"
+      "thumbnail": "./images/recipe_047.jpg",
+      "video_url": "https://www.youtube.com/watch?v=8fQAxZahx_U"
     },
     {
       "recipe_id": "recipe_048",
@@ -1946,7 +1993,8 @@
         "sugar_g": 9,
         "sodium_mg": 8
       },
-      "thumbnail": "./images/recipe_048.jpg"
+      "thumbnail": "./images/recipe_048.jpg",
+      "video_url": null
     },
     {
       "recipe_id": "recipe_049",
@@ -1983,7 +2031,8 @@
         "sugar_g": 18,
         "sodium_mg": 105
       },
-      "thumbnail": "./images/recipe_049.jpg"
+      "thumbnail": "./images/recipe_049.jpg",
+      "video_url": null
     },
     {
       "recipe_id": "recipe_050",
@@ -2018,7 +2067,8 @@
         "sugar_g": 6,
         "sodium_mg": 4
       },
-      "thumbnail": "./images/recipe_050.jpg"
+      "thumbnail": "./images/recipe_050.jpg",
+      "video_url": null
     },
     {
       "recipe_id": "recipe_051",
@@ -2055,7 +2105,8 @@
         "sugar_g": 25,
         "sodium_mg": 110
       },
-      "thumbnail": "./images/recipe_051.jpg"
+      "thumbnail": "./images/recipe_051.jpg",
+      "video_url": null
     },
     {
       "recipe_id": "recipe_052",
@@ -2091,7 +2142,8 @@
         "sugar_g": 5,
         "sodium_mg": 31
       },
-      "thumbnail": "./images/recipe_052.jpg"
+      "thumbnail": "./images/recipe_052.jpg",
+      "video_url": null
     },
     {
       "recipe_id": "recipe_053",
@@ -2126,7 +2178,8 @@
         "sugar_g": 26,
         "sodium_mg": 1
       },
-      "thumbnail": "./images/recipe_053.jpg"
+      "thumbnail": "./images/recipe_053.jpg",
+      "video_url": "https://www.youtube.com/watch?v=5_sHXJC9ocA"
     },
     {
       "recipe_id": "recipe_054",
@@ -2159,7 +2212,8 @@
         "sugar_g": 17,
         "sodium_mg": 0
       },
-      "thumbnail": "./images/recipe_054.jpg"
+      "thumbnail": "./images/recipe_054.jpg",
+      "video_url": null
     },
     {
       "recipe_id": "recipe_055",
@@ -2195,7 +2249,8 @@
         "sugar_g": 17,
         "sodium_mg": 127
       },
-      "thumbnail": "./images/recipe_055.jpg"
+      "thumbnail": "./images/recipe_055.jpg",
+      "video_url": null
     },
     {
       "recipe_id": "recipe_056",
@@ -2233,7 +2288,8 @@
         "sugar_g": 13,
         "sodium_mg": 3
       },
-      "thumbnail": "./images/recipe_056.jpg"
+      "thumbnail": "./images/recipe_056.jpg",
+      "video_url": null
     },
     {
       "recipe_id": "recipe_057",
@@ -2269,7 +2325,8 @@
         "sugar_g": 14,
         "sodium_mg": 27
       },
-      "thumbnail": "./images/recipe_057.jpg"
+      "thumbnail": "./images/recipe_057.jpg",
+      "video_url": null
     },
     {
       "recipe_id": "recipe_058",
@@ -2306,7 +2363,8 @@
         "sugar_g": 11,
         "sodium_mg": 29
       },
-      "thumbnail": "./images/recipe_058.jpg"
+      "thumbnail": "./images/recipe_058.jpg",
+      "video_url": null
     },
     {
       "recipe_id": "recipe_059",
@@ -2341,7 +2399,8 @@
         "sugar_g": 12,
         "sodium_mg": 25
       },
-      "thumbnail": "./images/recipe_059.jpg"
+      "thumbnail": "./images/recipe_059.jpg",
+      "video_url": null
     },
     {
       "recipe_id": "recipe_060",
@@ -2377,7 +2436,8 @@
         "sugar_g": 25,
         "sodium_mg": 106
       },
-      "thumbnail": "./images/recipe_060.jpg"
+      "thumbnail": "./images/recipe_060.jpg",
+      "video_url": null
     },
     {
       "recipe_id": "recipe_061",
@@ -2415,7 +2475,8 @@
         "sugar_g": 21,
         "sodium_mg": 106
       },
-      "thumbnail": "./images/recipe_061.jpg"
+      "thumbnail": "./images/recipe_061.jpg",
+      "video_url": null
     },
     {
       "recipe_id": "recipe_062",
@@ -2450,7 +2511,8 @@
         "sugar_g": 18,
         "sodium_mg": 2
       },
-      "thumbnail": "./images/recipe_062.jpg"
+      "thumbnail": "./images/recipe_062.jpg",
+      "video_url": null
     }
   ],
   "tags": [

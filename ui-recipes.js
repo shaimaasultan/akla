@@ -391,6 +391,13 @@ if (typeof document !== 'undefined') (function recipesUi() {
     return m ? m[1] : null;
   }
 
+  // Whether recipeVideoHtml would show anything for this recipe — a recognized YouTube link, or any
+  // other plain http(s) link. Used for the small "Video" badge on cards, without building the panel.
+  function recipeHasVideo(recipe) {
+    const url = recipe.video_url;
+    return !!url && typeof url === 'string' && (!!youtubeVideoId(url) || !!safeUrl(url));
+  }
+
   // A recipe's optional video (Contract.json: video_url). A recognized YouTube link is embedded —
   // via our own markup and the privacy-enhanced youtube-nocookie.com domain, built from the id we
   // parsed out, never the given url dropped straight into an iframe src. Anything else that's still
@@ -444,6 +451,7 @@ if (typeof document !== 'undefined') (function recipesUi() {
           <span>${msi('schedule')} ${Number(r.total_minutes) || 0} min</span>
           <span>${msi('group')} ${Number(r.servings) || 0} serving${r.servings !== 1 ? 's' : ''}</span>
           ${r.calories != null ? `<span title="Calories per serving">${msi('local_fire_department')} ${Number(r.calories) || 0} kcal</span>` : ''}
+          ${recipeHasVideo(r) ? `<span class="recipe-video-tag" title="Has a video">${msi('play_circle')} Video</span>` : ''}
           ${votes.buttonHtml(r.recipe_id)}
         </div>
         <div class="recipe-card-tags">${tags}</div>

@@ -3108,6 +3108,13 @@ html[data-theme="dark"] .recipe-card:hover {
   gap: 4px;
 }
 
+/* The small "has a video" tag on a recipe/drink card — a bit more eye-catching than the plain
+   time/servings/calories meta it sits beside */
+.recipe-video-tag {
+  color: var(--accent-text);
+  font-weight: 700;
+}
+
 .recipe-card-tags {
   display: flex;
   flex-wrap: wrap;

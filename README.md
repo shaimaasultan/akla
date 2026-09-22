@@ -36,7 +36,8 @@ admin panel for managing dish data and automatic tagging.
   it. Every recipe shows its calories and a nutrition panel (protein, carbs, fat, fiber, sugar, sodium per serving,
   estimated from the ingredients), and you can filter with "under 500 calories". A recipe can also have a
   `video_url` (data/recipes/Contract.json): a YouTube link (watch, `youtu.be`, or `/shorts/`) is embedded on
-  the recipe page, any other http(s) link shows as a plain "Watch the video" link instead
+  the recipe page, any other http(s) link shows as a plain "Watch the video" link instead. A recipe with one
+  shows a small "Video" tag on its card too (List, Grid and the Recipes/Drinks tabs)
   Recipes live in `data/recipes/`, separate from the menu dishes
 - A **Drinks** tab lists 20 non-alcoholic drink recipes (smoothies, tea, coffee, juices, mocktails, hot drinks)
   with the same search, List/Grid, Sort, paging, images, nutrition and ingredient matching as the recipes —

@@ -40,7 +40,8 @@ function rebuildRecipeIndex() {
       servings: r.servings ?? null,
       calories: (r.calories && r.calories.value) ?? null,          // per serving
       nutrition: r.nutrition || null,                              // per serving
-      thumbnail: (r.images && r.images[0] && r.images[0].url) || null
+      thumbnail: (r.images && r.images[0] && r.images[0].url) || null,
+      video_url: r.video_url || null                               // for the card's "Video" tag; the full page loads its own file anyway
     };
   });
 
