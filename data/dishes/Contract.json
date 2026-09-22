@@ -43,7 +43,7 @@
   "images": [
     {
       "url": "string",
-      "source": "google | scraped | ai-generated",
+      "source": "google | scraped | ai-generated | local | generic",
       "confidence": "number (0–1)"
     }
   ],

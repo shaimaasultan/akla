@@ -2,9 +2,22 @@
   "dish_id": "dish_039",
   "name": "Burrito",
   "description": "Large flour tortilla filled with rice, beans, protein, and salsa.",
-  "ingredients": ["flour tortilla", "rice", "beans", "protein", "salsa", "cheese"],
-  "allergens": ["gluten", "dairy"],
-  "tags": ["mexican", "dinner"],
+  "ingredients": [
+    "flour tortilla",
+    "rice",
+    "beans",
+    "protein",
+    "salsa",
+    "cheese"
+  ],
+  "allergens": [
+    "gluten",
+    "dairy"
+  ],
+  "tags": [
+    "mexican",
+    "dinner"
+  ],
   "calories": {
     "value": 750,
     "confidence": 0.4
@@ -31,6 +44,12 @@
       "restaurant_website": "https://elmariachitacos.ca"
     }
   ],
-  "images": [],
+  "images": [
+    {
+      "url": "./images/dish_039.jpg",
+      "source": "generic",
+      "confidence": 0.3
+    }
+  ],
   "collected_at": "2026-09-22T00:00:00Z"
 }

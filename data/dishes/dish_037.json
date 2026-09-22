@@ -2,9 +2,26 @@
   "dish_id": "dish_037",
   "name": "Aussie Burger (6oz)",
   "description": "6oz beef patty with bacon, avocado, fried egg, cheddar cheese, and Best Burger sauce.",
-  "ingredients": ["beef patty", "bacon", "avocado", "fried egg", "cheddar cheese", "burger bun", "burger sauce"],
-  "allergens": ["gluten", "dairy", "egg"],
-  "tags": ["lunch", "dinner", "burger", "high-protein"],
+  "ingredients": [
+    "beef patty",
+    "bacon",
+    "avocado",
+    "fried egg",
+    "cheddar cheese",
+    "burger bun",
+    "burger sauce"
+  ],
+  "allergens": [
+    "gluten",
+    "dairy",
+    "egg"
+  ],
+  "tags": [
+    "lunch",
+    "dinner",
+    "burger",
+    "high-protein"
+  ],
   "calories": {
     "value": 735,
     "confidence": 0.9
@@ -31,6 +48,12 @@
       "restaurant_website": "https://bestburgersto.com"
     }
   ],
-  "images": [],
+  "images": [
+    {
+      "url": "./images/dish_037.jpg",
+      "source": "generic",
+      "confidence": 0.3
+    }
+  ],
   "collected_at": "2026-09-22T00:00:00Z"
 }

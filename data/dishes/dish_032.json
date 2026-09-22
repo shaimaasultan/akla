@@ -2,9 +2,21 @@
   "dish_id": "dish_032",
   "name": "Chicken Momos",
   "description": "Hand-made steamed chicken dumplings, tossed in chili garlic sauce or fried Delhi-style.",
-  "ingredients": ["chicken", "flour wrapper", "ginger", "garlic", "chili sauce"],
-  "allergens": ["gluten", "soy"],
-  "tags": ["appetizer", "indian"],
+  "ingredients": [
+    "chicken",
+    "flour wrapper",
+    "ginger",
+    "garlic",
+    "chili sauce"
+  ],
+  "allergens": [
+    "gluten",
+    "soy"
+  ],
+  "tags": [
+    "appetizer",
+    "indian"
+  ],
   "calories": {
     "value": 420,
     "confidence": 0.4
@@ -31,6 +43,12 @@
       "restaurant_website": "https://www.avani.ca"
     }
   ],
-  "images": [],
+  "images": [
+    {
+      "url": "./images/dish_032.jpg",
+      "source": "generic",
+      "confidence": 0.3
+    }
+  ],
   "collected_at": "2026-09-22T00:00:00Z"
 }

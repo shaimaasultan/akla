@@ -2,9 +2,22 @@
   "dish_id": "dish_022",
   "name": "Cheese Pizza (16\" Thin Crust)",
   "description": "Mozzarella and tomato sauce on a hand-stretched thin crust.",
-  "ingredients": ["pizza dough", "tomato sauce", "mozzarella cheese", "oregano"],
-  "allergens": ["gluten", "dairy"],
-  "tags": ["vegetarian", "dinner", "italian", "pizza"],
+  "ingredients": [
+    "pizza dough",
+    "tomato sauce",
+    "mozzarella cheese",
+    "oregano"
+  ],
+  "allergens": [
+    "gluten",
+    "dairy"
+  ],
+  "tags": [
+    "vegetarian",
+    "dinner",
+    "italian",
+    "pizza"
+  ],
   "calories": {
     "value": 1900,
     "confidence": 0.4
@@ -31,6 +44,12 @@
       "restaurant_website": "https://www.pizzanostrainc.com"
     }
   ],
-  "images": [],
+  "images": [
+    {
+      "url": "./images/dish_022.jpg",
+      "source": "generic",
+      "confidence": 0.3
+    }
+  ],
   "collected_at": "2026-09-22T00:00:00Z"
 }

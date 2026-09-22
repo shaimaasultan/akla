@@ -1084,6 +1084,15 @@ function selectDish(dishId) {
   navigate('dish/' + encodeURIComponent(dishId));
 }
 
+// A "generic" image is a representative stock photo of the dish type, not a photo of this
+// specific restaurant's actual plate — shown so the note travels with the image everywhere
+// it's used (dish detail gallery), not just in a doc.
+function genericImageNote(img) {
+  return img && img.source === 'generic'
+    ? `<div class="image-generic-note">Generic photo for illustration — not an actual photo from this restaurant.</div>`
+    : '';
+}
+
 // Build an image gallery / carousel for a dish's image list
 function renderGallery(dish) {
   const images = (dish.images || []).filter(img => img && img.url);
@@ -1094,6 +1103,7 @@ function renderGallery(dish) {
       <div class="detail-section">
         <div class="detail-section-title">Photo</div>
         <img src="${safeUrl(images[0].url)}" alt="${escapeHtml(dish.name)}" class="small-image-box" loading="lazy" decoding="async" onerror="this.style.display='none'">
+        ${genericImageNote(images[0])}
       </div>
     `;
   }
@@ -1109,6 +1119,7 @@ function renderGallery(dish) {
         <button class="gallery-nav gallery-next" type="button" aria-label="Next photo">›</button>
       </div>
       <div class="gallery-dots">${dots}</div>
+      ${genericImageNote(images[galleryIndex])}
     </div>
   `;
 }

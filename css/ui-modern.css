@@ -1072,6 +1072,14 @@ button:active {
   margin: 0;
 }
 
+.image-generic-note {
+  margin-top: var(--spacing-xs);
+  max-width: 320px;
+  font-size: 0.75rem;
+  font-style: italic;
+  color: var(--text-light);
+}
+
 .ingredient-list,
 .tag-list,
 .allergen-list {

@@ -2,9 +2,19 @@
   "dish_id": "dish_038",
   "name": "Al Pastor Tacos (3 pc)",
   "description": "Marinated pork tacos topped with pineapple, onion, and cilantro, served three per order.",
-  "ingredients": ["pork", "corn tortilla", "pineapple", "onion", "cilantro"],
+  "ingredients": [
+    "pork",
+    "corn tortilla",
+    "pineapple",
+    "onion",
+    "cilantro"
+  ],
   "allergens": [],
-  "tags": ["mexican", "dinner", "spicy"],
+  "tags": [
+    "mexican",
+    "dinner",
+    "spicy"
+  ],
   "calories": {
     "value": 570,
     "confidence": 0.4
@@ -31,6 +41,12 @@
       "restaurant_website": "https://elmariachitacos.ca"
     }
   ],
-  "images": [],
+  "images": [
+    {
+      "url": "./images/dish_038.jpg",
+      "source": "generic",
+      "confidence": 0.3
+    }
+  ],
   "collected_at": "2026-09-22T00:00:00Z"
 }

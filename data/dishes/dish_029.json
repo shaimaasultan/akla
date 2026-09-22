@@ -2,9 +2,21 @@
   "dish_id": "dish_029",
   "name": "Chicken Vindaloo",
   "description": "Fiery hot Goan-style chicken curry.",
-  "ingredients": ["chicken", "vinegar", "chili", "garlic", "ginger", "potato"],
+  "ingredients": [
+    "chicken",
+    "vinegar",
+    "chili",
+    "garlic",
+    "ginger",
+    "potato"
+  ],
   "allergens": [],
-  "tags": ["dinner", "indian", "spicy", "high-protein"],
+  "tags": [
+    "dinner",
+    "indian",
+    "spicy",
+    "high-protein"
+  ],
   "calories": {
     "value": 520,
     "confidence": 0.4
@@ -31,6 +43,12 @@
       "restaurant_website": "https://www.avani.ca"
     }
   ],
-  "images": [],
+  "images": [
+    {
+      "url": "./images/dish_029.jpg",
+      "source": "generic",
+      "confidence": 0.3
+    }
+  ],
   "collected_at": "2026-09-22T00:00:00Z"
 }

@@ -2,9 +2,22 @@
   "dish_id": "dish_030",
   "name": "Samosa Rolls",
   "description": "Spiced potatoes and peas in a crispy pastry wrapper, served with chana masala and chutneys.",
-  "ingredients": ["potato", "peas", "pastry", "chickpeas", "tamarind chutney", "mint chutney"],
-  "allergens": ["gluten"],
-  "tags": ["vegetarian", "appetizer", "indian"],
+  "ingredients": [
+    "potato",
+    "peas",
+    "pastry",
+    "chickpeas",
+    "tamarind chutney",
+    "mint chutney"
+  ],
+  "allergens": [
+    "gluten"
+  ],
+  "tags": [
+    "vegetarian",
+    "appetizer",
+    "indian"
+  ],
   "calories": {
     "value": 380,
     "confidence": 0.4
@@ -31,6 +44,12 @@
       "restaurant_website": "https://www.avani.ca"
     }
   ],
-  "images": [],
+  "images": [
+    {
+      "url": "./images/dish_030.jpg",
+      "source": "generic",
+      "confidence": 0.3
+    }
+  ],
   "collected_at": "2026-09-22T00:00:00Z"
 }

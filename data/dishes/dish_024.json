@@ -2,9 +2,24 @@
   "dish_id": "dish_024",
   "name": "Marco Special Pizza (16\" Thin Crust)",
   "description": "Pepperoni, oregano, fresh basil, fresh mozzarella, aged mozzarella, and tomato sauce.",
-  "ingredients": ["pizza dough", "tomato sauce", "fresh mozzarella", "aged mozzarella", "pepperoni", "fresh basil", "oregano"],
-  "allergens": ["gluten", "dairy"],
-  "tags": ["dinner", "italian", "pizza"],
+  "ingredients": [
+    "pizza dough",
+    "tomato sauce",
+    "fresh mozzarella",
+    "aged mozzarella",
+    "pepperoni",
+    "fresh basil",
+    "oregano"
+  ],
+  "allergens": [
+    "gluten",
+    "dairy"
+  ],
+  "tags": [
+    "dinner",
+    "italian",
+    "pizza"
+  ],
   "calories": {
     "value": 2500,
     "confidence": 0.4
@@ -31,6 +46,12 @@
       "restaurant_website": "https://www.pizzanostrainc.com"
     }
   ],
-  "images": [],
+  "images": [
+    {
+      "url": "./images/dish_024.jpg",
+      "source": "generic",
+      "confidence": 0.3
+    }
+  ],
   "collected_at": "2026-09-22T00:00:00Z"
 }

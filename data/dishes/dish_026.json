@@ -2,9 +2,21 @@
   "dish_id": "dish_026",
   "name": "Double Pepperoni Pizza (16\" Thin Crust)",
   "description": "Extra pepperoni, mozzarella, and tomato sauce on a hand-stretched thin crust.",
-  "ingredients": ["pizza dough", "tomato sauce", "mozzarella cheese", "pepperoni"],
-  "allergens": ["gluten", "dairy"],
-  "tags": ["dinner", "italian", "pizza"],
+  "ingredients": [
+    "pizza dough",
+    "tomato sauce",
+    "mozzarella cheese",
+    "pepperoni"
+  ],
+  "allergens": [
+    "gluten",
+    "dairy"
+  ],
+  "tags": [
+    "dinner",
+    "italian",
+    "pizza"
+  ],
   "calories": {
     "value": 2450,
     "confidence": 0.4
@@ -31,6 +43,12 @@
       "restaurant_website": "https://www.pizzanostrainc.com"
     }
   ],
-  "images": [],
+  "images": [
+    {
+      "url": "./images/dish_026.jpg",
+      "source": "generic",
+      "confidence": 0.3
+    }
+  ],
   "collected_at": "2026-09-22T00:00:00Z"
 }

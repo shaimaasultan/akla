@@ -2,9 +2,23 @@
   "dish_id": "dish_027",
   "name": "Signature Butter Chicken",
   "description": "Boneless tandoori chicken simmered in a mildly spiced creamy tomato butter sauce.",
-  "ingredients": ["chicken", "tomato", "butter", "cream", "garlic", "ginger", "garam masala"],
-  "allergens": ["dairy"],
-  "tags": ["dinner", "indian", "high-protein"],
+  "ingredients": [
+    "chicken",
+    "tomato",
+    "butter",
+    "cream",
+    "garlic",
+    "ginger",
+    "garam masala"
+  ],
+  "allergens": [
+    "dairy"
+  ],
+  "tags": [
+    "dinner",
+    "indian",
+    "high-protein"
+  ],
   "calories": {
     "value": 620,
     "confidence": 0.4
@@ -31,6 +45,12 @@
       "restaurant_website": "https://www.avani.ca"
     }
   ],
-  "images": [],
+  "images": [
+    {
+      "url": "./images/dish_027.jpg",
+      "source": "generic",
+      "confidence": 0.3
+    }
+  ],
   "collected_at": "2026-09-22T00:00:00Z"
 }

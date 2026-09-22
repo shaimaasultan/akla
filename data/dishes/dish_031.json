@@ -2,9 +2,24 @@
   "dish_id": "dish_031",
   "name": "Chili Chicken",
   "description": "Battered chicken wok-fried with chilies, ginger, garlic, and green onions, Indo-Chinese style.",
-  "ingredients": ["chicken", "chili", "ginger", "garlic", "green onion", "soy sauce", "cornstarch"],
-  "allergens": ["soy", "gluten"],
-  "tags": ["dinner", "indian", "spicy"],
+  "ingredients": [
+    "chicken",
+    "chili",
+    "ginger",
+    "garlic",
+    "green onion",
+    "soy sauce",
+    "cornstarch"
+  ],
+  "allergens": [
+    "soy",
+    "gluten"
+  ],
+  "tags": [
+    "dinner",
+    "indian",
+    "spicy"
+  ],
   "calories": {
     "value": 550,
     "confidence": 0.4
@@ -31,6 +46,12 @@
       "restaurant_website": "https://www.avani.ca"
     }
   ],
-  "images": [],
+  "images": [
+    {
+      "url": "./images/dish_031.jpg",
+      "source": "generic",
+      "confidence": 0.3
+    }
+  ],
   "collected_at": "2026-09-22T00:00:00Z"
 }

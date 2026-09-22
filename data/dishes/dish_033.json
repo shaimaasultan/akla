@@ -2,9 +2,23 @@
   "dish_id": "dish_033",
   "name": "Classic Burger (4oz)",
   "description": "4oz beef smash patty with lettuce, tomato, onions, pickles, and Best Burger sauce.",
-  "ingredients": ["beef patty", "lettuce", "tomato", "onion", "pickles", "burger bun", "burger sauce"],
-  "allergens": ["gluten"],
-  "tags": ["lunch", "dinner", "burger"],
+  "ingredients": [
+    "beef patty",
+    "lettuce",
+    "tomato",
+    "onion",
+    "pickles",
+    "burger bun",
+    "burger sauce"
+  ],
+  "allergens": [
+    "gluten"
+  ],
+  "tags": [
+    "lunch",
+    "dinner",
+    "burger"
+  ],
   "calories": {
     "value": 389,
     "confidence": 0.9
@@ -31,6 +45,12 @@
       "restaurant_website": "https://bestburgersto.com"
     }
   ],
-  "images": [],
+  "images": [
+    {
+      "url": "./images/dish_033.jpg",
+      "source": "generic",
+      "confidence": 0.3
+    }
+  ],
   "collected_at": "2026-09-22T00:00:00Z"
 }

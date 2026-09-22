@@ -2,9 +2,29 @@
   "dish_id": "dish_025",
   "name": "Vodka Pepperoni Pizza (16\" Thin Crust)",
   "description": "Bacon, heavy cream, onions, vodka, tomatoes, and crushed chilies, topped with aged and fresh mozzarella, oregano, and pepperoni.",
-  "ingredients": ["pizza dough", "tomato sauce", "heavy cream", "vodka", "bacon", "onions", "crushed chilies", "fresh mozzarella", "aged mozzarella", "pepperoni", "oregano"],
-  "allergens": ["gluten", "dairy"],
-  "tags": ["dinner", "italian", "pizza", "spicy"],
+  "ingredients": [
+    "pizza dough",
+    "tomato sauce",
+    "heavy cream",
+    "vodka",
+    "bacon",
+    "onions",
+    "crushed chilies",
+    "fresh mozzarella",
+    "aged mozzarella",
+    "pepperoni",
+    "oregano"
+  ],
+  "allergens": [
+    "gluten",
+    "dairy"
+  ],
+  "tags": [
+    "dinner",
+    "italian",
+    "pizza",
+    "spicy"
+  ],
   "calories": {
     "value": 2600,
     "confidence": 0.4
@@ -31,6 +51,12 @@
       "restaurant_website": "https://www.pizzanostrainc.com"
     }
   ],
-  "images": [],
+  "images": [
+    {
+      "url": "./images/dish_025.jpg",
+      "source": "generic",
+      "confidence": 0.3
+    }
+  ],
   "collected_at": "2026-09-22T00:00:00Z"
 }

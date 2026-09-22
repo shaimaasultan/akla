@@ -2,9 +2,24 @@
   "dish_id": "dish_035",
   "name": "Bella Burger (6oz)",
   "description": "6oz beef patty with pesto sauce, roasted bell peppers, sauteed portobello mushroom, and swiss cheese.",
-  "ingredients": ["beef patty", "pesto sauce", "roasted bell peppers", "portobello mushroom", "swiss cheese", "burger bun"],
-  "allergens": ["gluten", "dairy", "tree nuts"],
-  "tags": ["lunch", "dinner", "burger"],
+  "ingredients": [
+    "beef patty",
+    "pesto sauce",
+    "roasted bell peppers",
+    "portobello mushroom",
+    "swiss cheese",
+    "burger bun"
+  ],
+  "allergens": [
+    "gluten",
+    "dairy",
+    "tree nuts"
+  ],
+  "tags": [
+    "lunch",
+    "dinner",
+    "burger"
+  ],
   "calories": {
     "value": 710,
     "confidence": 0.9
@@ -31,6 +46,12 @@
       "restaurant_website": "https://bestburgersto.com"
     }
   ],
-  "images": [],
+  "images": [
+    {
+      "url": "./images/dish_035.jpg",
+      "source": "generic",
+      "confidence": 0.3
+    }
+  ],
   "collected_at": "2026-09-22T00:00:00Z"
 }
