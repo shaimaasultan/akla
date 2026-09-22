@@ -44,6 +44,12 @@ admin panel for managing dish data and automatic tagging.
   dishes, recipes and drinks with at most 45 g carbs and 10 g sugar per dish or serving; both limits can be edited
   right there. It shows as a chip, is remembered in the browser, and Clear Filters leaves it alone. It is not
   medical advice: the figures are estimates
+- **Votes**: every dish, recipe and drink has a thumbs-up button (on the cards and on its page) with the total
+  number of votes, and each list can be sorted by **Most voted**. The totals are shared by everyone using the
+  same server and saved in `data/votes.json` (created on the first vote, not committed). This browser remembers what it
+  has voted for, so it gives one vote per item, and clicking again takes the vote back. There are no accounts, so
+  this is a friendly count, not a secure poll. When the site is opened without the server (a plain static host)
+  the vote buttons and the sort option are hidden
 - Every page has its own URL (`#/dishes`, `#/dish/<id>`, `#/restaurant/<id>`, …), so the browser's
   Back button, refresh and shared links all work
 - Responsive layout that works from phones to wide desktops
@@ -71,6 +77,7 @@ Akla/
 ├── ui-loader.js / ui-controller.js / ui-render.js   Public site logic
 ├── ui-voice.js                      Chef-hat voice/text request -> filters (parser + shared voice panel)
 ├── ui-recipes.js                    Recipe button: ingredients -> suggested recipes (matching + pages)
+├── ui-votes.js                      Thumbs-up votes (buttons + totals via /api/votes)
 ├── ui-theme.js                      Saved theme/accent + contrast tuning (shared with the admin)
 ├── css/ui-modern.css                Design system + all public site styles
 ├── config.js                        Data root path

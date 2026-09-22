@@ -253,8 +253,11 @@ const RECIPE_SORTS = {
   time: (a, b) => (a.recipe.total_minutes || 0) - (b.recipe.total_minutes || 0) || a.recipe.name.localeCompare(b.recipe.name),
   servings: (a, b) => (b.recipe.servings || 0) - (a.recipe.servings || 0) || a.recipe.name.localeCompare(b.recipe.name),
   calories: (a, b) => (a.recipe.calories ?? Infinity) - (b.recipe.calories ?? Infinity) || a.recipe.name.localeCompare(b.recipe.name),
-  protein: (a, b) => ((b.recipe.nutrition && b.recipe.nutrition.protein_g) || 0) - ((a.recipe.nutrition && a.recipe.nutrition.protein_g) || 0) || a.recipe.name.localeCompare(b.recipe.name)
+  protein: (a, b) => ((b.recipe.nutrition && b.recipe.nutrition.protein_g) || 0) - ((a.recipe.nutrition && a.recipe.nutrition.protein_g) || 0) || a.recipe.name.localeCompare(b.recipe.name),
+  // `votes` (ui-votes.js) only exists in the browser; the tests run without it
+  votes: (a, b) => recipeVotes(b.recipe.recipe_id) - recipeVotes(a.recipe.recipe_id) || a.recipe.name.localeCompare(b.recipe.name)
 };
+function recipeVotes(id) { return typeof votes !== 'undefined' ? votes.count(id) : 0; }
 
 // state = { ingredients, tags, allergens, exclude, maxMinutes, servings, maxCalories, search, diabetes: {maxCarbs, maxSugar} | null }
 // With ingredients, only recipes that use at least one are listed; without, every recipe that passes
@@ -388,6 +391,7 @@ if (typeof document !== 'undefined') (function recipesUi() {
           <span>${msi('schedule')} ${r.total_minutes} min</span>
           <span>${msi('group')} ${r.servings} serving${r.servings !== 1 ? 's' : ''}</span>
           ${r.calories != null ? `<span title="Calories per serving">${msi('local_fire_department')} ${r.calories} kcal</span>` : ''}
+          ${votes.buttonHtml(r.recipe_id)}
         </div>
         <div class="recipe-card-tags">${tags}</div>
         ${state.ingredients.length ? `
@@ -431,6 +435,7 @@ if (typeof document !== 'undefined') (function recipesUi() {
       results.innerHTML = `<div class="empty-state"><div>Couldn't load the ${page.noun}s.</div></div>`;
       return;
     }
+    await votes.ready;
     if (currentRoute.view !== page.view) return;   // navigated away while loading
 
     const items = itemsOf(page);
@@ -499,7 +504,7 @@ if (typeof document !== 'undefined') (function recipesUi() {
     if (!wrap) return;
     wrap.innerHTML = '<div class="view-panel"><div class="skeleton-detail"><div class="skeleton-line skeleton-line-title" style="width:50%;height:24px;"></div><div class="skeleton-line" style="width:80%;"></div></div></div>';
     let recipe = null;
-    try { await ensureIndex(); recipe = await loadRecipe(id); } catch (e) { /* shown below */ }
+    try { await ensureIndex(); recipe = await loadRecipe(id); await votes.ready; } catch (e) { /* shown below */ }
     if (currentRoute.view !== 'recipe' || currentRoute.id !== id) return;
     if (!recipe) {
       wrap.innerHTML = '<div class="view-panel"><div class="empty-state"><div>That recipe couldn\'t be found.</div></div></div>';
@@ -560,6 +565,7 @@ if (typeof document !== 'undefined') (function recipesUi() {
             <span>${msi('group')} ${recipe.servings} serving${recipe.servings !== 1 ? 's' : ''}</span>
           </div>
           <div class="recipe-card-tags">${tags}</div>
+          ${votes.available ? `<div class="recipe-actions">${votes.buttonHtml(recipe.recipe_id, 'detail-vote-btn')}</div>` : ''}
           ${allergens ? `<div class="recipe-allergens"><span class="recipe-allergens-label">Contains:</span> ${allergens}</div>` : ''}
         </div>
       </div>

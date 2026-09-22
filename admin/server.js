@@ -289,6 +289,48 @@ app.get("/api/history", (req, res) => {
 });
 
 // ------------------------------------------------------------------
+// Votes (thumbs-up counts for dishes, recipes and drinks)
+// ------------------------------------------------------------------
+// One shared file: { "<dish_id or recipe_id>": count }. The public site remembers
+// which items a browser has voted for and sends +1 / -1, so one browser gives one vote.
+
+const VOTES_PATH = path.join(REPO_ROOT, "data", "votes.json");
+const VOTE_ID = /^(dish|recipe)_[A-Za-z0-9_-]{1,60}$/;
+
+function readVotes() {
+  try {
+    const votes = JSON.parse(fs.readFileSync(VOTES_PATH, "utf8"));
+    return votes && typeof votes === "object" && !Array.isArray(votes) ? votes : {};
+  } catch (e) {
+    return {};
+  }
+}
+
+function writeVotes(votes) {
+  const tmp = VOTES_PATH + ".tmp";
+  fs.writeFileSync(tmp, JSON.stringify(votes, null, 2));
+  fs.renameSync(tmp, VOTES_PATH);
+}
+
+app.get("/api/votes", (req, res) => {
+  res.set("Cache-Control", "no-store");
+  res.json(readVotes());
+});
+
+// body: { delta: 1 | -1 } -> { id, count }
+app.post("/api/votes/:id", (req, res) => {
+  const id = req.params.id;
+  const delta = req.body && req.body.delta;
+  if (!VOTE_ID.test(id)) return res.status(400).json({ error: "Bad id" });
+  if (delta !== 1 && delta !== -1) return res.status(400).json({ error: "delta must be 1 or -1" });
+  const votes = readVotes();
+  const count = Math.max(0, (Number(votes[id]) || 0) + delta);
+  if (count > 0) votes[id] = count; else delete votes[id];
+  writeVotes(votes);
+  res.json({ id, count });
+});
+
+// ------------------------------------------------------------------
 
 app.use((err, req, res, next) => {
   console.error(err);

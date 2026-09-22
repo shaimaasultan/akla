@@ -2,3 +2,5 @@ node_modules/
 *.log
 .env
 .tools/
+data/votes.json
+data/votes.json.tmp

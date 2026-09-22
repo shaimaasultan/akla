@@ -316,6 +316,7 @@ async function initializeApp() {
     if (listBtn) listBtn.classList.toggle("active", viewMode === "list");
     if (gridBtn) gridBtn.classList.toggle("active", viewMode === "grid");
 
+    await votes.ready;   // the vote buttons and the Most voted sort need the totals
     await clearAllFilters();
     return true;
   } catch (error) {
@@ -768,6 +769,9 @@ function sortDishes(dishes) {
     case 'rating':
       arr.sort((a, b) => (b.best_rating ?? -1) - (a.best_rating ?? -1));
       break;
+    case 'votes':
+      arr.sort((a, b) => votes.count(b.dish_id) - votes.count(a.dish_id) || a.name.localeCompare(b.name));
+      break;
     case 'name':
     default:
       arr.sort((a, b) => a.name.localeCompare(b.name));
@@ -823,13 +827,14 @@ function buildDishCard(dish, opts = {}) {
       <div class="dish-name">${tags} ${escapeHtml(dish.name)}</div>
       <div class="dish-price">$${price ? Number(price).toFixed(2) : 'N/A'} CAD</div>${restaurantHtml}
       ${metaText ? `<div class="dish-tags">${metaText}</div>` : ''}
+      ${votes.buttonHtml(dish.dish_id) ? `<div class="dish-vote-row">${votes.buttonHtml(dish.dish_id)}</div>` : ''}
     </div>
     <button class="favorite-btn ${isFav ? 'active' : ''}" type="button" aria-label="Toggle favorite" title="Save to favorites">${msi('favorite')}</button>
   `;
 
   const open = () => navigate('dish/' + encodeURIComponent(dish.dish_id));
   item.addEventListener('click', (e) => {
-    if (e.target.closest('.favorite-btn, .dish-restaurant-link')) return;
+    if (e.target.closest('.favorite-btn, .vote-btn, .dish-restaurant-link')) return;
     open();
   });
   item.addEventListener('keydown', (e) => {
@@ -1123,6 +1128,7 @@ async function renderDishDetails(dishId) {
 
   try {
     const dish = await loadDish(dishId);
+    await votes.ready;
     if (currentSelectedDishId !== dishId) return; // user already navigated away
     document.title = `${dish.name} – Akla`;
 
@@ -1132,7 +1138,10 @@ async function renderDishDetails(dishId) {
     html += `
       <div class="detail-section detail-header-row">
         <div class="card-header">${dish.name}</div>
-        <button id="detailFavBtn" class="favorite-btn detail-favorite-btn ${isFav ? 'active' : ''}" type="button">${msi('favorite')} ${isFav ? 'Saved' : 'Save'}</button>
+        <div class="detail-actions">
+          ${votes.buttonHtml(dishId, 'detail-vote-btn')}
+          <button id="detailFavBtn" class="favorite-btn detail-favorite-btn ${isFav ? 'active' : ''}" type="button">${msi('favorite')} ${isFav ? 'Saved' : 'Save'}</button>
+        </div>
       </div>
     `;
 
