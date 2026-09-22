@@ -32,6 +32,29 @@ const RECIPE_SYNONYMS = {
   'chilli': 'red chili', 'chili': 'red chili', 'chilies': 'red chili', 'chillies': 'red chili', 'chili pepper': 'red chili'
 };
 
+// Categories you can say instead of naming each ingredient: "fish" covers salmon and tuna, "meat" covers
+// chicken, beef ... A member may be a plain word ("chicken" also covers "chicken breast").
+const RECIPE_GROUPS = {
+  fish: ['salmon', 'tuna', 'cod', 'trout', 'sardines', 'anchovies', 'tilapia', 'haddock'],
+  seafood: ['salmon', 'tuna', 'cod', 'trout', 'sardines', 'anchovies', 'shrimp', 'prawns', 'crab', 'lobster', 'squid'],
+  meat: ['chicken', 'beef', 'pork', 'lamb', 'turkey', 'bacon', 'sausage', 'ham'],
+  poultry: ['chicken', 'turkey', 'duck'],
+  berries: ['strawberries', 'blueberries', 'raspberries', 'blackberries', 'cranberries', 'mixed berries'],
+  citrus: ['lemon', 'lime', 'oranges', 'grapefruit'],
+  cheese: ['cheddar cheese', 'feta cheese', 'mozzarella', 'parmesan', 'cheese'],
+  herbs: ['basil', 'thai basil', 'cilantro', 'parsley', 'mint', 'thyme', 'oregano', 'dill', 'rosemary'],
+  nuts: ['peanuts', 'almonds', 'almond butter', 'walnuts', 'cashews', 'pine nuts', 'pistachios'],
+  pasta: ['pasta', 'spaghetti', 'penne', 'macaroni'],
+  legumes: ['chickpeas', 'red lentils', 'white beans', 'lentils', 'black beans', 'kidney beans'],
+  vegetables: ['carrot', 'broccoli', 'celery', 'onion', 'red onion', 'green onion', 'tomatoes', 'zucchini', 'eggplant', 'spinach',
+    'mushrooms', 'cucumber', 'red bell pepper', 'sweet potato', 'lettuce', 'peas', 'kale', 'cabbage', 'cauliflower'],
+  fruit: ['banana', 'bananas', 'apple', 'mango', 'oranges', 'lemon', 'lime', 'strawberries', 'blueberries', 'raspberries',
+    'mixed berries', 'watermelon', 'avocado']
+};
+// looked up the way words are compared (singular): "berries" -> "berry", "citrus" -> "citru"
+const RECIPE_GROUP_LOOKUP = new Map(Object.entries(RECIPE_GROUPS).map(([name, members]) => [recipeWords(name).join(' '), members]));
+const recipeGroupOf = term => RECIPE_GROUP_LOOKUP.get(recipeWords(term).join(' ')) || null;
+
 // Words in a request that are not ingredients
 const RECIPE_FILLER = new Set(('i ive have got we are is there what can make cook with using use some any a an the of my please ' +
   'show me give suggest recipe recipes meal meals dish dishes idea ideas something anything ingredient ingredients fridge pantry ' +
@@ -44,14 +67,24 @@ function recipeWords(name) {
   return voiceNormalise(name).trim().split(' ').filter(Boolean).map(voiceSingular);
 }
 
-// Does what you have ("chicken") cover this recipe ingredient ("chicken breast")?
+// Does what you have ("chicken", or a category like "fish") cover this recipe ingredient ("chicken breast")?
 function recipeIngredientMatches(userTerm, recipeIngredient) {
+  const members = recipeGroupOf(userTerm);
+  if (members) return members.some(m => recipeIngredientMatchesOne(m, recipeIngredient));
+  return recipeIngredientMatchesOne(userTerm, recipeIngredient);
+}
+
+// The same for one plain ingredient name
+function recipeIngredientMatchesOne(userTerm, recipeIngredient) {
   const u = recipeWords(userTerm), r = recipeWords(recipeIngredient);
   if (!u.length || !r.length) return false;
+  // plain "butter" / "milk" / "cream" is not covered by "almond butter" / "coconut milk" (a different thing)
+  if (r.length === 1 && RECIPE_PRODUCT_HEADS.has(r[0]) && u.length > 1) return false;
   if (r.every(w => u.includes(w))) return true;                    // you named everything the recipe needs
   if (u.every(w => r.includes(w))) {                                // the recipe is more specific than you
-    const head = r[r.length - 1];
-    if (r.length > 1 && RECIPE_PRODUCT_HEADS.has(head) && !u.includes(head)) return false;
+    // "chicken" covers "chicken breast", but not "chicken broth" / "coconut milk" / "almond butter": the last
+    // word makes those a different thing, so only naming all of it (the rule above) counts
+    if (r.length > 1 && RECIPE_PRODUCT_HEADS.has(r[r.length - 1])) return false;
     return true;
   }
   // spelled or heard differently ("tomatoe", "coriander"/"cilantro" are handled by the synonym table)
@@ -135,6 +168,7 @@ function parseRecipeQuery(rawText, vocab) {
   // A spoken phrase is an ingredient name when it fits inside a recipe's ingredient ("chicken" and
   // "chicken breast" fit "chicken breast"; "tomatoes onions eggs" fits nothing, so it is split up)
   const known = phrase => {
+    if (recipeGroupOf(phrase)) return true;                         // "fish", "meat", "berries" ...
     const u = recipeWords(phrase);
     return u.length > 0 && vocab.ingredients.some(r => { const rw = recipeWords(r); return u.every(w => rw.includes(w)); });
   };
@@ -578,7 +612,11 @@ if (typeof document !== 'undefined') (function recipesUi() {
         if (dropFrom('ingredients', x => voiceSameThing(t, x), t)) return;      // "drop tea" can mean the ingredient
         missing.push(t);
       });
-      rem.allergens.forEach(a => { if (!dropFrom('allergens', x => x.toLowerCase() === a.toLowerCase(), `no ${a}`)) missing.push(a); });
+      rem.allergens.forEach(a => {
+        if (dropFrom('allergens', x => x.toLowerCase() === a.toLowerCase(), `no ${a}`)) return;
+        if (dropFrom('ingredients', x => voiceSameThing(a, x), a)) return;      // "drop fish" can mean the ingredient
+        missing.push(a);
+      });
       if (rem.time) {
         if (state.maxMinutes != null) { state.maxMinutes = null; dropped.push('time limit'); } else missing.push('time limit');
       }

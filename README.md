@@ -29,8 +29,9 @@ admin panel for managing dish data and automatic tagging.
   have. Say or type them — "chicken, rice and garlic", "also tomatoes", "drop garlic", "vegan, no nuts,
   under 30 minutes, serves 4" — and the Recipe ideas page lists what you can cook now, what is one or two
   ingredients away (with what's missing), and more. Open a recipe for its ingredients (ticked if you have
-  them) and method. It works like the chef hat: spoken welcome, the mic stays on until "done" or "stop",
-  "reset" to start over. A **Recipes** tab (next to Dishes) lists every recipe, with search by name or ingredient, List/Grid and
+  them) and method. You can also say a category — "fish", "seafood", "meat", "berries", "cheese", "pasta",
+  "vegetables", "herbs" ... — and it covers every ingredient in it. It works like the chef hat: spoken welcome,
+  the mic stays on until "done" or "stop", "reset" to start over. A **Recipes** tab (next to Dishes) lists every recipe, with search by name or ingredient, List/Grid and
   Sort (best match, name, quickest, servings, fewest calories, most protein), narrowed by whatever ingredients you have told
   it. Every recipe shows its calories and a nutrition panel (protein, carbs, fat, fiber, sugar, sodium per serving,
   estimated from the ingredients), and you can filter with "under 500 calories"
