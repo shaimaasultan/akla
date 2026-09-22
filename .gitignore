@@ -4,3 +4,5 @@ node_modules/
 .tools/
 data/votes.json
 data/votes.json.tmp
+data/.trash/
+backups/

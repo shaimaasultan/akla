@@ -8,6 +8,7 @@
     "auto-tag": "node autoTagDishs/autoTagDishes.js",
     "rebuild-recipes": "node admin/lib/rebuildRecipeIndex.js",
     "estimate-nutrition": "node admin/lib/estimateRecipeNutrition.js",
+    "backup": "node admin/lib/backup.js",
     "validate": "node -c autoTagDishs/autoTagDishes.js && echo 'Syntax OK'"
   },
   "keywords": [

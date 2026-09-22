@@ -17,6 +17,8 @@ const { readHistory, appendRun } = require("./lib/history.js");
 const { writeFileAtomic, writeJsonAtomic } = require("./lib/atomicWrite.js");
 const { rebuildRecipeIndex, readRecipeFiles, recipeFilePath } = require("./lib/rebuildRecipeIndex.js");
 const { estimateRecipe } = require("./lib/estimateRecipeNutrition.js");
+const { moveToTrash, listTrash, trashFilePath, checkType: checkTrashType } = require("./lib/trash.js");
+const { runBackup } = require("./lib/backup.js");
 
 const REPO_ROOT = path.resolve(__dirname, "..");
 const IMAGES_DIR = path.join(REPO_ROOT, "images");
@@ -48,8 +50,10 @@ app.use((req, res, next) => {
 // and ../ui.html all resolve — Express serves admin/ as its own web root, so
 // without this fallback those "../" paths 404 and every shared CSS variable
 // (colors, spacing, shadows) silently fails to apply.
-// dotfiles: "ignore" keeps .git/ (and any other dotfile) out of what gets served —
-// without it the whole repo history is fetchable through the static server.
+// dotfiles: "ignore" keeps .git/ (and any other dotfile, including data/.trash/ — every path
+// segment is checked, not just the first) out of what gets served — without it the whole repo
+// history is fetchable through the static server. backups/ isn't a dotfile, so it needs its own line.
+app.use("/backups", (req, res) => res.status(404).end());
 app.use(express.static(__dirname, { dotfiles: "ignore" }));
 app.use(express.static(REPO_ROOT, { dotfiles: "ignore" }));
 app.get("/", (req, res) => res.redirect("/admin.html"));
@@ -279,7 +283,7 @@ app.put("/api/dishes/:id", upload.single("image"), (req, res) => {
 app.delete("/api/dishes/:id", (req, res) => {
   const file = dishFilePath(req.params.id);
   if (!fs.existsSync(file)) return res.status(404).json({ error: "Dish not found" });
-  fs.unlinkSync(file);
+  moveToTrash("dishes", file); // recoverable from the admin panel's Trash tab, not erased outright
   rebuildIndex();
   res.json({ ok: true });
 });
@@ -430,7 +434,7 @@ app.put("/api/recipes/:id", upload.single("image"), (req, res) => {
 app.delete("/api/recipes/:id", (req, res) => {
   const file = recipeFilePath(req.params.id);
   if (!fs.existsSync(file)) return res.status(404).json({ error: "Recipe not found" });
-  fs.unlinkSync(file);
+  moveToTrash("recipes", file);
   rebuildRecipeIndex();
   res.json({ ok: true });
 });
@@ -544,7 +548,7 @@ app.put("/api/restaurants/:id", (req, res) => {
 app.delete("/api/restaurants/:id", (req, res) => {
   const file = restaurantFilePath(req.params.id);
   if (!fs.existsSync(file)) return res.status(404).json({ error: "Restaurant not found" });
-  fs.unlinkSync(file);
+  moveToTrash("restaurants", file);
   rebuildIndex();
   res.json({ ok: true });
 });
@@ -723,6 +727,63 @@ app.post("/api/votes/:id", (req, res) => {
   if (count > 0) votes[id] = count; else delete votes[id];
   writeVotes(votes);
   res.json({ id, count });
+});
+
+// ------------------------------------------------------------------
+// Trash — a deleted dish/recipe/restaurant lands here instead of being erased outright (see
+// moveToTrash in the dish/recipe/restaurant DELETE routes above and admin/lib/trash.js)
+// ------------------------------------------------------------------
+
+app.get("/api/trash", (req, res) => {
+  res.json(listTrash());
+});
+
+const TRASH_ID_FIELD = { dishes: "dish_id", recipes: "recipe_id", restaurants: "place_id" };
+const TRASH_SINGULAR = { dishes: "dish", recipes: "recipe", restaurants: "restaurant" };
+function realFilePathFor(type, id) {
+  if (type === "dishes") return dishFilePath(id);
+  if (type === "recipes") return recipeFilePath(id);
+  return restaurantFilePath(id);
+}
+function rebuildIndexFor(type) {
+  if (type === "recipes") rebuildRecipeIndex();
+  else rebuildIndex();
+}
+
+app.post("/api/trash/:type/:filename/restore", (req, res) => {
+  const type = checkTrashType(req.params.type);
+  const file = trashFilePath(type, req.params.filename);
+  if (!fs.existsSync(file)) return res.status(404).json({ error: "Not in trash" });
+
+  const data = JSON.parse(fs.readFileSync(file, "utf8"));
+  const id = data[TRASH_ID_FIELD[type]];
+  if (!id) return res.status(400).json({ error: "Trashed file is missing its id" });
+  const dest = realFilePathFor(type, id);
+  if (fs.existsSync(dest)) {
+    return res.status(409).json({ error: `A ${TRASH_SINGULAR[type]} with this id already exists — delete or rename it first` });
+  }
+
+  fs.renameSync(file, dest);
+  rebuildIndexFor(type);
+  res.json({ ok: true, type, id });
+});
+
+// Permanently removes one item from the trash (as opposed to DELETE /api/<type>/:id, which moves
+// it into the trash in the first place)
+app.delete("/api/trash/:type/:filename", (req, res) => {
+  const type = checkTrashType(req.params.type);
+  const file = trashFilePath(type, req.params.filename);
+  if (!fs.existsSync(file)) return res.status(404).json({ error: "Not in trash" });
+  fs.unlinkSync(file);
+  res.json({ ok: true });
+});
+
+// ------------------------------------------------------------------
+// Backup (data/ + images/ -> backups/<timestamp>/, pruned to the last 10 — see admin/lib/backup.js)
+// ------------------------------------------------------------------
+
+app.post("/api/backup", (req, res) => {
+  res.json(runBackup());
 });
 
 // ------------------------------------------------------------------

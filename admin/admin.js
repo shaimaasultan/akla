@@ -144,6 +144,7 @@ const panels = {
   autotag: document.getElementById('tab-autotag'),
   tagrules: document.getElementById('tab-tagrules'),
   history: document.getElementById('tab-history'),
+  trash: document.getElementById('tab-trash'),
   dishform: document.getElementById('tab-dishform'),
   recipeform: document.getElementById('tab-recipeform'),
   restaurantform: document.getElementById('tab-restaurantform')
@@ -161,6 +162,7 @@ function switchTab(name) {
   if (name === 'tagrules' && !tagRulesCache) loadTagRules();
   if (name === 'recipes' && !recipesCache.length) loadRecipes();
   if (name === 'restaurants') renderRestaurantsTable();
+  if (name === 'trash') loadTrash();
 }
 
 tabButtons.forEach(t => t.addEventListener('click', () => switchTab(t.dataset.tab)));
@@ -289,7 +291,7 @@ dishesTableBody.addEventListener('click', async (e) => {
       openDishForm('edit', dish);
     } else if (action === 'delete') {
       const dish = dishesCache.find(d => d.dish_id === id);
-      if (!confirm(`Delete "${dish ? dish.name : id}"? This cannot be undone.`)) return;
+      if (!confirm(`Delete "${dish ? dish.name : id}"? You can restore it from the Trash tab.`)) return;
       await api(`/api/dishes/${id}`, { method: 'DELETE' });
       selectedDishIds.delete(id);
       showToast('Dish deleted');
@@ -393,7 +395,7 @@ recipesTableBody.addEventListener('click', async (e) => {
       openRecipeForm('edit', recipe);
     } else if (action === 'delete') {
       const recipe = recipesCache.find(r => r.recipe_id === id);
-      if (!confirm(`Delete "${recipe ? recipe.name : id}"? This cannot be undone.`)) return;
+      if (!confirm(`Delete "${recipe ? recipe.name : id}"? You can restore it from the Trash tab.`)) return;
       await api(`/api/recipes/${id}`, { method: 'DELETE' });
       showToast('Recipe deleted');
       await loadRecipes();
@@ -641,7 +643,7 @@ restaurantsTableBody.addEventListener('click', async (e) => {
       openRestaurantForm('edit', restaurant);
     } else if (action === 'delete') {
       const restaurant = restaurantsCache.find(r => r.place_id === id);
-      if (!confirm(`Delete "${restaurant ? restaurant.name : id}"? Any dish still listing it as served here will keep showing it until edited. This cannot be undone.`)) return;
+      if (!confirm(`Delete "${restaurant ? restaurant.name : id}"? Any dish still listing it as served here will keep showing it until edited. You can restore it from the Trash tab.`)) return;
       await api(`/api/restaurants/${id}`, { method: 'DELETE' });
       showToast('Restaurant deleted');
       await loadRestaurants();
@@ -856,6 +858,89 @@ async function loadHistory() {
     historyTableBody.appendChild(tr);
   });
 }
+
+// ------------------------------------------------------------------
+// Trash (a deleted dish/recipe/restaurant lands here — see admin/lib/trash.js)
+// ------------------------------------------------------------------
+
+const trashTableBody = document.getElementById('trashTableBody');
+const TRASH_ICON = { dishes: 'restaurant', recipes: 'menu_book', restaurants: 'storefront' };
+const TRASH_LABEL = { dishes: 'Dish', recipes: 'Recipe', restaurants: 'Restaurant' };
+
+function timeAgo(iso) {
+  const seconds = Math.max(0, Math.round((Date.now() - new Date(iso).getTime()) / 1000));
+  if (seconds < 60) return 'just now';
+  const minutes = Math.round(seconds / 60);
+  if (minutes < 60) return `${minutes} min ago`;
+  const hours = Math.round(minutes / 60);
+  if (hours < 24) return `${hours} hr ago`;
+  const days = Math.round(hours / 24);
+  return days === 1 ? 'yesterday' : `${days} days ago`;
+}
+
+async function loadTrash() {
+  const rows = await api('/api/trash');
+  trashTableBody.innerHTML = '';
+  if (rows.length === 0) {
+    trashTableBody.innerHTML = '<tr><td colspan="4" class="admin-table-empty">Nothing in the trash.</td></tr>';
+    return;
+  }
+  rows.forEach(row => {
+    const tr = document.createElement('tr');
+    const name = (row.data && row.data.name) || '(unreadable)';
+    tr.innerHTML = `
+      <td>${msi(TRASH_ICON[row.type])} ${TRASH_LABEL[row.type]}</td>
+      <td class="admin-name-cell">${escapeHtml(name)}</td>
+      <td title="${escapeHtml(new Date(row.deleted_at).toLocaleString())}">${timeAgo(row.deleted_at)}</td>
+      <td>
+        <div class="admin-row-actions">
+          <button class="admin-btn admin-btn-small" data-action="restore" data-type="${row.type}" data-filename="${escapeHtml(row.filename)}" type="button">
+            <span class="msi" aria-hidden="true">restore_from_trash</span> Restore
+          </button>
+          <button class="admin-btn admin-btn-icon admin-btn-danger" data-action="purge" data-type="${row.type}" data-filename="${escapeHtml(row.filename)}" title="Delete forever" type="button">${msi('delete_forever')}</button>
+        </div>
+      </td>
+    `;
+    trashTableBody.appendChild(tr);
+  });
+}
+
+trashTableBody.addEventListener('click', async (e) => {
+  const btn = e.target.closest('button[data-action]');
+  if (!btn) return;
+  const { action, type, filename } = btn.dataset;
+
+  try {
+    if (action === 'restore') {
+      await api(`/api/trash/${type}/${encodeURIComponent(filename)}/restore`, { method: 'POST' });
+      showToast('Restored');
+      await loadTrash();
+      if (type === 'dishes') await loadDishes();
+      else if (type === 'recipes') await loadRecipes();
+      else await loadRestaurants();
+    } else if (action === 'purge') {
+      if (!confirm('Delete this forever? This cannot be undone.')) return;
+      await api(`/api/trash/${type}/${encodeURIComponent(filename)}`, { method: 'DELETE' });
+      showToast('Removed from trash');
+      await loadTrash();
+    }
+  } catch (err) {
+    showToast(err.message, true);
+  }
+});
+
+// ------------------------------------------------------------------
+// Back Up Now (data/ + images/ -> backups/<timestamp>/ — see admin/lib/backup.js)
+// ------------------------------------------------------------------
+
+document.getElementById('backupNowBtn').addEventListener('click', async () => {
+  try {
+    const result = await api('/api/backup', { method: 'POST' });
+    showToast(`Backed up to backups/${result.timestamp}`);
+  } catch (err) {
+    showToast(err.message, true);
+  }
+});
 
 // ------------------------------------------------------------------
 // New / Edit Dish form

@@ -86,6 +86,13 @@ admin panel for managing dish data and automatic tagging.
 - Auto-Tag Runner — preview tag changes before writing them to disk
 - Tag Rules editor — edit the auto-tagger's keyword lists from the browser instead of source code
 - Run History log of every auto-tag pass
+- **Trash** — deleting a dish, recipe or restaurant moves it to `data/.trash/` instead of erasing it
+  right away; the Trash tab lists what's there with a Restore or a permanent "Delete forever". Not
+  committed to git (a local undo buffer, not an archive) and not touched by the confirm dialog's old
+  "this cannot be undone" wording — that now only applies to deleting forever
+- **Back Up Now** button (and `npm run backup`) copies `data/` and `images/` to a timestamped folder
+  under `backups/` (also not committed), keeping the last 10. A safety net for whatever you've
+  changed since your last "commit and push" — git remains the permanent history
 - Automatically regenerates the dish index, recipe index, and restaurant/dish maps after every
   change, so the public site never sees stale data
 
@@ -199,6 +206,7 @@ editing a recipe. Salt, pepper, oil, water and ice are treated as pantry items, 
 | `npm run auto-tag` | Run the auto-tagger once from the CLI |
 | `npm run rebuild-recipes` | Rebuild `data/recipes/global-recipes.json` after adding or editing a recipe file |
 | `npm run estimate-nutrition` | Re-estimate every recipe's calories and nutrition per serving from its ingredients (then rebuilds the index) |
+| `npm run backup` | Copy `data/` and `images/` to a timestamped folder under `backups/` (also available as "Back Up Now" in the admin panel) |
 | `npm run validate` | Syntax-check the auto-tagger script |
 
 ## Security

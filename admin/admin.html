@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..24,400,0..1,0" rel="stylesheet">
-  <link rel="stylesheet" href="../css/ui-modern.css?v=2026-09-tools63">
+  <link rel="stylesheet" href="../css/ui-modern.css?v=2026-09-tools64">
   <link rel="stylesheet" href="./admin.css">
   <link rel="icon" type="image/svg+xml" href="../images/favicon.svg">
   <!-- Follow the theme + accent chosen on the public site (same origin, same saved setting) -->
@@ -18,9 +18,14 @@
 
 <header id="adminTopBar">
   <h1><span class="msi" aria-hidden="true">tune</span> Akla Admin</h1>
-  <a class="admin-public-link" href="../ui.html" target="_blank" rel="noopener">
-    <span class="msi" aria-hidden="true">open_in_new</span> View public site
-  </a>
+  <div class="admin-topbar-actions">
+    <button id="backupNowBtn" class="admin-btn" type="button" title="Copy data/ and images/ to a timestamped backup folder">
+      <span class="msi" aria-hidden="true">backup</span> Back Up Now
+    </button>
+    <a class="admin-public-link" href="../ui.html" target="_blank" rel="noopener">
+      <span class="msi" aria-hidden="true">open_in_new</span> View public site
+    </a>
+  </div>
 </header>
 
 <nav id="adminTabs" role="tablist" aria-label="Admin sections">
@@ -41,6 +46,9 @@
   </button>
   <button class="admin-tab" type="button" data-tab="history" role="tab" aria-selected="false">
     <span class="msi" aria-hidden="true">history</span> Run History
+  </button>
+  <button class="admin-tab" type="button" data-tab="trash" role="tab" aria-selected="false">
+    <span class="msi" aria-hidden="true">delete</span> Trash
   </button>
   <button class="admin-tab" type="button" data-tab="dishform" role="tab" aria-selected="false">
     <span class="msi" aria-hidden="true">add_circle</span> <span id="dishFormTabLabel">New Dish</span>
@@ -225,6 +233,29 @@
         </thead>
         <tbody id="historyTableBody">
           <tr><td colspan="5" class="admin-table-empty">Loading history…</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ============================= TRASH ============================= -->
+  <section id="tab-trash" class="admin-panel" role="tabpanel" hidden>
+    <h3 class="admin-panel-header"><span class="msi" aria-hidden="true">delete</span> Trash</h3>
+    <p class="admin-hint">Deleting a dish, recipe or restaurant moves it here instead of erasing it right
+      away. Restore it to undo the delete, or remove it forever. "Back Up Now" includes whatever's
+      still here, but it's never committed to git — it only lives on this machine.</p>
+    <div class="admin-table-wrap">
+      <table class="admin-table">
+        <thead>
+          <tr>
+            <th>Kind</th>
+            <th>Name</th>
+            <th>Deleted</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody id="trashTableBody">
+          <tr><td colspan="4" class="admin-table-empty">Loading trash…</td></tr>
         </tbody>
       </table>
     </div>
