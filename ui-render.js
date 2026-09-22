@@ -1690,12 +1690,21 @@ function setActiveNavTab(navKey) {
 
 async function route() {
   savedScroll[routeKey(currentRoute)] = window.scrollY;
+  const previousView = currentRoute.view;
   currentRoute = parseRoute();
   const { view, id } = currentRoute;
 
   if ((view === 'dish' || view === 'restaurant') && !id) {
     navigate(view === 'dish' ? 'dishes' : 'restaurants');
     return;
+  }
+
+  // Leaving a recipe/drink page: hiding its section (below) doesn't stop a playing embedded video —
+  // the iframe is still there, just invisible — so remove it outright. Switching straight to another
+  // recipe's page is already handled by renderRecipePage starting with a fresh skeleton every time.
+  if (previousView === 'recipe' && view !== 'recipe') {
+    const recipePage = document.getElementById('recipePage');
+    if (recipePage) recipePage.querySelectorAll('iframe').forEach(f => f.remove());
   }
 
   document.querySelectorAll('#main > .view').forEach(section => {
