@@ -1,0 +1,36 @@
+{
+  "dish_id": "dish_033",
+  "name": "Classic Burger (4oz)",
+  "description": "4oz beef smash patty with lettuce, tomato, onions, pickles, and Best Burger sauce.",
+  "ingredients": ["beef patty", "lettuce", "tomato", "onion", "pickles", "burger bun", "burger sauce"],
+  "allergens": ["gluten"],
+  "tags": ["lunch", "dinner", "burger"],
+  "calories": {
+    "value": 389,
+    "confidence": 0.9
+  },
+  "nutritions": {
+    "protein_g": 20,
+    "carbs_g": 35,
+    "fat_g": 18,
+    "fiber_g": 2,
+    "sugar_g": 6,
+    "sodium_mg": 650
+  },
+  "restaurants": [
+    {
+      "place_id": "local_003",
+      "restaurant_name": "Best Burgers",
+      "price": 9.98,
+      "currency": "CAD",
+      "menu_section": "Burgers",
+      "menu_url": "https://bestburgersto.com",
+      "restaurant_rating": 4.8,
+      "restaurant_address": "9750 Weston Rd Unit 2, Woodbridge, ON L4H 2Z7",
+      "restaurant_phone": "(905) 417-8808",
+      "restaurant_website": "https://bestburgersto.com"
+    }
+  ],
+  "images": [],
+  "collected_at": "2026-09-22T00:00:00Z"
+}

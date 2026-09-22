@@ -1,0 +1,36 @@
+{
+  "dish_id": "dish_026",
+  "name": "Double Pepperoni Pizza (16\" Thin Crust)",
+  "description": "Extra pepperoni, mozzarella, and tomato sauce on a hand-stretched thin crust.",
+  "ingredients": ["pizza dough", "tomato sauce", "mozzarella cheese", "pepperoni"],
+  "allergens": ["gluten", "dairy"],
+  "tags": ["dinner", "italian", "pizza"],
+  "calories": {
+    "value": 2450,
+    "confidence": 0.4
+  },
+  "nutritions": {
+    "protein_g": 115,
+    "carbs_g": 220,
+    "fat_g": 110,
+    "fiber_g": 12,
+    "sugar_g": 20,
+    "sodium_mg": 5100
+  },
+  "restaurants": [
+    {
+      "place_id": "local_001",
+      "restaurant_name": "Pizza Nostra",
+      "price": 32,
+      "currency": "CAD",
+      "menu_section": "Pizza",
+      "menu_url": "https://www.pizzanostrainc.com",
+      "restaurant_rating": 4.7,
+      "restaurant_address": "362 Lakeshore Rd W, Mississauga, ON L5H 1H3",
+      "restaurant_phone": "(905) 891-3978",
+      "restaurant_website": "https://www.pizzanostrainc.com"
+    }
+  ],
+  "images": [],
+  "collected_at": "2026-09-22T00:00:00Z"
+}

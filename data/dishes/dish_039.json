@@ -1,0 +1,36 @@
+{
+  "dish_id": "dish_039",
+  "name": "Burrito",
+  "description": "Large flour tortilla filled with rice, beans, protein, and salsa.",
+  "ingredients": ["flour tortilla", "rice", "beans", "protein", "salsa", "cheese"],
+  "allergens": ["gluten", "dairy"],
+  "tags": ["mexican", "dinner"],
+  "calories": {
+    "value": 750,
+    "confidence": 0.4
+  },
+  "nutritions": {
+    "protein_g": 32,
+    "carbs_g": 80,
+    "fat_g": 30,
+    "fiber_g": 8,
+    "sugar_g": 5,
+    "sodium_mg": 1200
+  },
+  "restaurants": [
+    {
+      "place_id": "local_004",
+      "restaurant_name": "El Mariachi Tacos And Churros",
+      "price": 22,
+      "currency": "CAD",
+      "menu_section": "Burritos",
+      "menu_url": "https://elmariachitacos.ca",
+      "restaurant_rating": 4.5,
+      "restaurant_address": "235 Queen St S, Mississauga, ON L5M 1L7",
+      "restaurant_phone": "(905) 997-8333",
+      "restaurant_website": "https://elmariachitacos.ca"
+    }
+  ],
+  "images": [],
+  "collected_at": "2026-09-22T00:00:00Z"
+}

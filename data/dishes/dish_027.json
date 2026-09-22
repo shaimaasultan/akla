@@ -1,0 +1,36 @@
+{
+  "dish_id": "dish_027",
+  "name": "Signature Butter Chicken",
+  "description": "Boneless tandoori chicken simmered in a mildly spiced creamy tomato butter sauce.",
+  "ingredients": ["chicken", "tomato", "butter", "cream", "garlic", "ginger", "garam masala"],
+  "allergens": ["dairy"],
+  "tags": ["dinner", "indian", "high-protein"],
+  "calories": {
+    "value": 620,
+    "confidence": 0.4
+  },
+  "nutritions": {
+    "protein_g": 40,
+    "carbs_g": 25,
+    "fat_g": 38,
+    "fiber_g": 3,
+    "sugar_g": 8,
+    "sodium_mg": 950
+  },
+  "restaurants": [
+    {
+      "place_id": "local_002",
+      "restaurant_name": "Avani Asian Indian Bistro",
+      "price": 22,
+      "currency": "CAD",
+      "menu_section": "Mains",
+      "menu_url": "https://www.avani.ca",
+      "restaurant_rating": 4.3,
+      "restaurant_address": "801 Matheson Blvd W, Mississauga, ON L5V 2N6",
+      "restaurant_phone": "(905) 501-0021",
+      "restaurant_website": "https://www.avani.ca"
+    }
+  ],
+  "images": [],
+  "collected_at": "2026-09-22T00:00:00Z"
+}

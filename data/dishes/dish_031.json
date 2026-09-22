@@ -1,0 +1,36 @@
+{
+  "dish_id": "dish_031",
+  "name": "Chili Chicken",
+  "description": "Battered chicken wok-fried with chilies, ginger, garlic, and green onions, Indo-Chinese style.",
+  "ingredients": ["chicken", "chili", "ginger", "garlic", "green onion", "soy sauce", "cornstarch"],
+  "allergens": ["soy", "gluten"],
+  "tags": ["dinner", "indian", "spicy"],
+  "calories": {
+    "value": 550,
+    "confidence": 0.4
+  },
+  "nutritions": {
+    "protein_g": 35,
+    "carbs_g": 30,
+    "fat_g": 30,
+    "fiber_g": 2,
+    "sugar_g": 6,
+    "sodium_mg": 1100
+  },
+  "restaurants": [
+    {
+      "place_id": "local_002",
+      "restaurant_name": "Avani Asian Indian Bistro",
+      "price": 21,
+      "currency": "CAD",
+      "menu_section": "Indo-Chinese",
+      "menu_url": "https://www.avani.ca",
+      "restaurant_rating": 4.3,
+      "restaurant_address": "801 Matheson Blvd W, Mississauga, ON L5V 2N6",
+      "restaurant_phone": "(905) 501-0021",
+      "restaurant_website": "https://www.avani.ca"
+    }
+  ],
+  "images": [],
+  "collected_at": "2026-09-22T00:00:00Z"
+}

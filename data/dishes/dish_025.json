@@ -1,0 +1,36 @@
+{
+  "dish_id": "dish_025",
+  "name": "Vodka Pepperoni Pizza (16\" Thin Crust)",
+  "description": "Bacon, heavy cream, onions, vodka, tomatoes, and crushed chilies, topped with aged and fresh mozzarella, oregano, and pepperoni.",
+  "ingredients": ["pizza dough", "tomato sauce", "heavy cream", "vodka", "bacon", "onions", "crushed chilies", "fresh mozzarella", "aged mozzarella", "pepperoni", "oregano"],
+  "allergens": ["gluten", "dairy"],
+  "tags": ["dinner", "italian", "pizza", "spicy"],
+  "calories": {
+    "value": 2600,
+    "confidence": 0.4
+  },
+  "nutritions": {
+    "protein_g": 105,
+    "carbs_g": 225,
+    "fat_g": 130,
+    "fiber_g": 12,
+    "sugar_g": 25,
+    "sodium_mg": 5000
+  },
+  "restaurants": [
+    {
+      "place_id": "local_001",
+      "restaurant_name": "Pizza Nostra",
+      "price": 33,
+      "currency": "CAD",
+      "menu_section": "Pizza",
+      "menu_url": "https://www.pizzanostrainc.com",
+      "restaurant_rating": 4.7,
+      "restaurant_address": "362 Lakeshore Rd W, Mississauga, ON L5H 1H3",
+      "restaurant_phone": "(905) 891-3978",
+      "restaurant_website": "https://www.pizzanostrainc.com"
+    }
+  ],
+  "images": [],
+  "collected_at": "2026-09-22T00:00:00Z"
+}

@@ -284,12 +284,251 @@
       "min_price": 13.99,
       "max_price": 13.99,
       "thumbnail": "./images/dish_021.jpg"
+    },
+    {
+      "dish_id": "dish_022",
+      "name": "Cheese Pizza (16\" Thin Crust)",
+      "tags": [
+        "vegetarian",
+        "dinner",
+        "italian",
+        "pizza"
+      ],
+      "restaurants_count": 1,
+      "min_price": 26,
+      "max_price": 26,
+      "thumbnail": null
+    },
+    {
+      "dish_id": "dish_023",
+      "name": "Pepperoni Pizza (16\" Thin Crust)",
+      "tags": [
+        "dinner",
+        "italian",
+        "pizza"
+      ],
+      "restaurants_count": 1,
+      "min_price": 29,
+      "max_price": 29,
+      "thumbnail": null
+    },
+    {
+      "dish_id": "dish_024",
+      "name": "Marco Special Pizza (16\" Thin Crust)",
+      "tags": [
+        "dinner",
+        "italian",
+        "pizza"
+      ],
+      "restaurants_count": 1,
+      "min_price": 34,
+      "max_price": 34,
+      "thumbnail": null
+    },
+    {
+      "dish_id": "dish_025",
+      "name": "Vodka Pepperoni Pizza (16\" Thin Crust)",
+      "tags": [
+        "dinner",
+        "italian",
+        "pizza",
+        "spicy"
+      ],
+      "restaurants_count": 1,
+      "min_price": 33,
+      "max_price": 33,
+      "thumbnail": null
+    },
+    {
+      "dish_id": "dish_026",
+      "name": "Double Pepperoni Pizza (16\" Thin Crust)",
+      "tags": [
+        "dinner",
+        "italian",
+        "pizza"
+      ],
+      "restaurants_count": 1,
+      "min_price": 32,
+      "max_price": 32,
+      "thumbnail": null
+    },
+    {
+      "dish_id": "dish_027",
+      "name": "Signature Butter Chicken",
+      "tags": [
+        "dinner",
+        "indian",
+        "high-protein"
+      ],
+      "restaurants_count": 1,
+      "min_price": 22,
+      "max_price": 22,
+      "thumbnail": null
+    },
+    {
+      "dish_id": "dish_028",
+      "name": "Chicken Tikka Masala",
+      "tags": [
+        "dinner",
+        "indian",
+        "high-protein"
+      ],
+      "restaurants_count": 1,
+      "min_price": 22,
+      "max_price": 22,
+      "thumbnail": null
+    },
+    {
+      "dish_id": "dish_029",
+      "name": "Chicken Vindaloo",
+      "tags": [
+        "dinner",
+        "indian",
+        "spicy",
+        "high-protein"
+      ],
+      "restaurants_count": 1,
+      "min_price": 22,
+      "max_price": 22,
+      "thumbnail": null
+    },
+    {
+      "dish_id": "dish_030",
+      "name": "Samosa Rolls",
+      "tags": [
+        "vegetarian",
+        "appetizer",
+        "indian"
+      ],
+      "restaurants_count": 1,
+      "min_price": 16,
+      "max_price": 16,
+      "thumbnail": null
+    },
+    {
+      "dish_id": "dish_031",
+      "name": "Chili Chicken",
+      "tags": [
+        "dinner",
+        "indian",
+        "spicy"
+      ],
+      "restaurants_count": 1,
+      "min_price": 21,
+      "max_price": 21,
+      "thumbnail": null
+    },
+    {
+      "dish_id": "dish_032",
+      "name": "Chicken Momos",
+      "tags": [
+        "appetizer",
+        "indian"
+      ],
+      "restaurants_count": 1,
+      "min_price": 18,
+      "max_price": 18,
+      "thumbnail": null
+    },
+    {
+      "dish_id": "dish_033",
+      "name": "Classic Burger (4oz)",
+      "tags": [
+        "lunch",
+        "dinner",
+        "burger"
+      ],
+      "restaurants_count": 1,
+      "min_price": 9.98,
+      "max_price": 9.98,
+      "thumbnail": null
+    },
+    {
+      "dish_id": "dish_034",
+      "name": "Cheese Burger (4oz)",
+      "tags": [
+        "lunch",
+        "dinner",
+        "burger"
+      ],
+      "restaurants_count": 1,
+      "min_price": 10.98,
+      "max_price": 10.98,
+      "thumbnail": null
+    },
+    {
+      "dish_id": "dish_035",
+      "name": "Bella Burger (6oz)",
+      "tags": [
+        "lunch",
+        "dinner",
+        "burger"
+      ],
+      "restaurants_count": 1,
+      "min_price": 14.98,
+      "max_price": 14.98,
+      "thumbnail": null
+    },
+    {
+      "dish_id": "dish_036",
+      "name": "Best Burger (8oz)",
+      "tags": [
+        "lunch",
+        "dinner",
+        "burger",
+        "high-protein"
+      ],
+      "restaurants_count": 1,
+      "min_price": 18.98,
+      "max_price": 18.98,
+      "thumbnail": null
+    },
+    {
+      "dish_id": "dish_037",
+      "name": "Aussie Burger (6oz)",
+      "tags": [
+        "lunch",
+        "dinner",
+        "burger",
+        "high-protein"
+      ],
+      "restaurants_count": 1,
+      "min_price": 15.98,
+      "max_price": 15.98,
+      "thumbnail": null
+    },
+    {
+      "dish_id": "dish_038",
+      "name": "Al Pastor Tacos (3 pc)",
+      "tags": [
+        "mexican",
+        "dinner",
+        "spicy"
+      ],
+      "restaurants_count": 1,
+      "min_price": 23.5,
+      "max_price": 23.5,
+      "thumbnail": null
+    },
+    {
+      "dish_id": "dish_039",
+      "name": "Burrito",
+      "tags": [
+        "mexican",
+        "dinner"
+      ],
+      "restaurants_count": 1,
+      "min_price": 22,
+      "max_price": 22,
+      "thumbnail": null
     }
   ],
   "tags": [
     "american",
+    "appetizer",
     "asian",
     "breakfast",
+    "burger",
     "dinner",
     "fried",
     "gluten-free",
@@ -299,9 +538,11 @@
     "indian",
     "italian",
     "japanese",
+    "lunch",
     "mediterranean",
     "mexican",
     "middle-eastern",
+    "pizza",
     "soup",
     "spicy",
     "sweet",

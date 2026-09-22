@@ -1,0 +1,36 @@
+{
+  "dish_id": "dish_029",
+  "name": "Chicken Vindaloo",
+  "description": "Fiery hot Goan-style chicken curry.",
+  "ingredients": ["chicken", "vinegar", "chili", "garlic", "ginger", "potato"],
+  "allergens": [],
+  "tags": ["dinner", "indian", "spicy", "high-protein"],
+  "calories": {
+    "value": 520,
+    "confidence": 0.4
+  },
+  "nutritions": {
+    "protein_g": 40,
+    "carbs_g": 20,
+    "fat_g": 28,
+    "fiber_g": 3,
+    "sugar_g": 5,
+    "sodium_mg": 1000
+  },
+  "restaurants": [
+    {
+      "place_id": "local_002",
+      "restaurant_name": "Avani Asian Indian Bistro",
+      "price": 22,
+      "currency": "CAD",
+      "menu_section": "Mains",
+      "menu_url": "https://www.avani.ca",
+      "restaurant_rating": 4.3,
+      "restaurant_address": "801 Matheson Blvd W, Mississauga, ON L5V 2N6",
+      "restaurant_phone": "(905) 501-0021",
+      "restaurant_website": "https://www.avani.ca"
+    }
+  ],
+  "images": [],
+  "collected_at": "2026-09-22T00:00:00Z"
+}

@@ -1,0 +1,36 @@
+{
+  "dish_id": "dish_032",
+  "name": "Chicken Momos",
+  "description": "Hand-made steamed chicken dumplings, tossed in chili garlic sauce or fried Delhi-style.",
+  "ingredients": ["chicken", "flour wrapper", "ginger", "garlic", "chili sauce"],
+  "allergens": ["gluten", "soy"],
+  "tags": ["appetizer", "indian"],
+  "calories": {
+    "value": 420,
+    "confidence": 0.4
+  },
+  "nutritions": {
+    "protein_g": 22,
+    "carbs_g": 40,
+    "fat_g": 18,
+    "fiber_g": 3,
+    "sugar_g": 3,
+    "sodium_mg": 780
+  },
+  "restaurants": [
+    {
+      "place_id": "local_002",
+      "restaurant_name": "Avani Asian Indian Bistro",
+      "price": 18,
+      "currency": "CAD",
+      "menu_section": "Starters",
+      "menu_url": "https://www.avani.ca",
+      "restaurant_rating": 4.3,
+      "restaurant_address": "801 Matheson Blvd W, Mississauga, ON L5V 2N6",
+      "restaurant_phone": "(905) 501-0021",
+      "restaurant_website": "https://www.avani.ca"
+    }
+  ],
+  "images": [],
+  "collected_at": "2026-09-22T00:00:00Z"
+}

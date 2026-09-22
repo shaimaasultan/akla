@@ -1,0 +1,13 @@
+{
+  "place_id": "local_001",
+  "name": "Pizza Nostra",
+  "website": "https://www.pizzanostrainc.com",
+  "menu_url": "https://www.pizzanostrainc.com",
+  "google_maps_url": "https://www.google.com/maps/search/?api=1&query=Pizza+Nostra+362+Lakeshore+Rd+W+Mississauga+ON",
+  "phone": "(905) 891-3978",
+  "rating": 4.7,
+  "opening_hours": null,
+  "address": "362 Lakeshore Rd W, Mississauga, ON L5H 1H3",
+  "collected_at": "2026-09-22T00:00:00Z",
+  "source": "manual"
+}

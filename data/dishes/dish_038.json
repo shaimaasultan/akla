@@ -1,0 +1,36 @@
+{
+  "dish_id": "dish_038",
+  "name": "Al Pastor Tacos (3 pc)",
+  "description": "Marinated pork tacos topped with pineapple, onion, and cilantro, served three per order.",
+  "ingredients": ["pork", "corn tortilla", "pineapple", "onion", "cilantro"],
+  "allergens": [],
+  "tags": ["mexican", "dinner", "spicy"],
+  "calories": {
+    "value": 570,
+    "confidence": 0.4
+  },
+  "nutritions": {
+    "protein_g": 30,
+    "carbs_g": 45,
+    "fat_g": 26,
+    "fiber_g": 5,
+    "sugar_g": 4,
+    "sodium_mg": 850
+  },
+  "restaurants": [
+    {
+      "place_id": "local_004",
+      "restaurant_name": "El Mariachi Tacos And Churros",
+      "price": 23.5,
+      "currency": "CAD",
+      "menu_section": "Tacos",
+      "menu_url": "https://elmariachitacos.ca",
+      "restaurant_rating": 4.5,
+      "restaurant_address": "235 Queen St S, Mississauga, ON L5M 1L7",
+      "restaurant_phone": "(905) 997-8333",
+      "restaurant_website": "https://elmariachitacos.ca"
+    }
+  ],
+  "images": [],
+  "collected_at": "2026-09-22T00:00:00Z"
+}

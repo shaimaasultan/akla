@@ -1,0 +1,23 @@
+{
+  "place_id": "local_003",
+  "name": "Best Burgers",
+  "website": "https://bestburgersto.com",
+  "menu_url": "https://bestburgersto.com",
+  "google_maps_url": "https://www.google.com/maps/search/?api=1&query=Best+Burgers+9750+Weston+Rd+Woodbridge+ON",
+  "phone": "(905) 417-8808",
+  "rating": 4.8,
+  "opening_hours": {
+    "weekday_text": [
+      "Monday: 11:00 AM – 9:00 PM",
+      "Tuesday: 11:00 AM – 9:00 PM",
+      "Wednesday: 11:00 AM – 9:00 PM",
+      "Thursday: 11:00 AM – 9:00 PM",
+      "Friday: 11:00 AM – 9:00 PM",
+      "Saturday: 11:00 AM – 9:00 PM",
+      "Sunday: Closed"
+    ]
+  },
+  "address": "9750 Weston Rd Unit 2, Woodbridge, ON L4H 2Z7",
+  "collected_at": "2026-09-22T00:00:00Z",
+  "source": "manual"
+}

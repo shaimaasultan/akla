@@ -1,0 +1,36 @@
+{
+  "dish_id": "dish_028",
+  "name": "Chicken Tikka Masala",
+  "description": "Chunks of tender chicken simmered in a creamy spiced tomato sauce with diced bell peppers.",
+  "ingredients": ["chicken", "tomato", "cream", "bell peppers", "garlic", "ginger", "garam masala"],
+  "allergens": ["dairy"],
+  "tags": ["dinner", "indian", "high-protein"],
+  "calories": {
+    "value": 600,
+    "confidence": 0.4
+  },
+  "nutritions": {
+    "protein_g": 38,
+    "carbs_g": 22,
+    "fat_g": 36,
+    "fiber_g": 3,
+    "sugar_g": 7,
+    "sodium_mg": 900
+  },
+  "restaurants": [
+    {
+      "place_id": "local_002",
+      "restaurant_name": "Avani Asian Indian Bistro",
+      "price": 22,
+      "currency": "CAD",
+      "menu_section": "Mains",
+      "menu_url": "https://www.avani.ca",
+      "restaurant_rating": 4.3,
+      "restaurant_address": "801 Matheson Blvd W, Mississauga, ON L5V 2N6",
+      "restaurant_phone": "(905) 501-0021",
+      "restaurant_website": "https://www.avani.ca"
+    }
+  ],
+  "images": [],
+  "collected_at": "2026-09-22T00:00:00Z"
+}

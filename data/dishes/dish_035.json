@@ -1,0 +1,36 @@
+{
+  "dish_id": "dish_035",
+  "name": "Bella Burger (6oz)",
+  "description": "6oz beef patty with pesto sauce, roasted bell peppers, sauteed portobello mushroom, and swiss cheese.",
+  "ingredients": ["beef patty", "pesto sauce", "roasted bell peppers", "portobello mushroom", "swiss cheese", "burger bun"],
+  "allergens": ["gluten", "dairy", "tree nuts"],
+  "tags": ["lunch", "dinner", "burger"],
+  "calories": {
+    "value": 710,
+    "confidence": 0.9
+  },
+  "nutritions": {
+    "protein_g": 34,
+    "carbs_g": 40,
+    "fat_g": 42,
+    "fiber_g": 3,
+    "sugar_g": 5,
+    "sodium_mg": 950
+  },
+  "restaurants": [
+    {
+      "place_id": "local_003",
+      "restaurant_name": "Best Burgers",
+      "price": 14.98,
+      "currency": "CAD",
+      "menu_section": "Burgers",
+      "menu_url": "https://bestburgersto.com",
+      "restaurant_rating": 4.8,
+      "restaurant_address": "9750 Weston Rd Unit 2, Woodbridge, ON L4H 2Z7",
+      "restaurant_phone": "(905) 417-8808",
+      "restaurant_website": "https://bestburgersto.com"
+    }
+  ],
+  "images": [],
+  "collected_at": "2026-09-22T00:00:00Z"
+}

@@ -1,0 +1,36 @@
+{
+  "dish_id": "dish_037",
+  "name": "Aussie Burger (6oz)",
+  "description": "6oz beef patty with bacon, avocado, fried egg, cheddar cheese, and Best Burger sauce.",
+  "ingredients": ["beef patty", "bacon", "avocado", "fried egg", "cheddar cheese", "burger bun", "burger sauce"],
+  "allergens": ["gluten", "dairy", "egg"],
+  "tags": ["lunch", "dinner", "burger", "high-protein"],
+  "calories": {
+    "value": 735,
+    "confidence": 0.9
+  },
+  "nutritions": {
+    "protein_g": 38,
+    "carbs_g": 38,
+    "fat_g": 45,
+    "fiber_g": 2,
+    "sugar_g": 5,
+    "sodium_mg": 1050
+  },
+  "restaurants": [
+    {
+      "place_id": "local_003",
+      "restaurant_name": "Best Burgers",
+      "price": 15.98,
+      "currency": "CAD",
+      "menu_section": "Burgers",
+      "menu_url": "https://bestburgersto.com",
+      "restaurant_rating": 4.8,
+      "restaurant_address": "9750 Weston Rd Unit 2, Woodbridge, ON L4H 2Z7",
+      "restaurant_phone": "(905) 417-8808",
+      "restaurant_website": "https://bestburgersto.com"
+    }
+  ],
+  "images": [],
+  "collected_at": "2026-09-22T00:00:00Z"
+}
