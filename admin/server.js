@@ -179,6 +179,38 @@ function dishFromRequestBody(body, existing) {
   return dish;
 }
 
+// dishFromRequestBody trusts whatever JSON the ingredients/allergens/tags/restaurants/nutritions
+// fields parse to. This checks the *result* is the shape the rest of the app (and the public site
+// reading these same files) assumes, with size limits — so a malformed request 400s up front instead
+// of writing a dish file that later throws wherever something expects an array and finds a string.
+const MAX_LIST_ITEMS = 100, MAX_ITEM_LENGTH = 200, MAX_RESTAURANTS = 50;
+function isStringArray(value, maxItems = MAX_LIST_ITEMS) {
+  return Array.isArray(value) && value.length <= maxItems &&
+    value.every(v => typeof v === "string" && v.length <= MAX_ITEM_LENGTH);
+}
+function validateDishShape(dish) {
+  if (dish.name != null && (typeof dish.name !== "string" || !dish.name.trim() || dish.name.length > 200)) {
+    return "name must be a non-empty string up to 200 characters";
+  }
+  if (dish.description != null && (typeof dish.description !== "string" || dish.description.length > 4000)) {
+    return "description must be a string up to 4000 characters";
+  }
+  if (!isStringArray(dish.ingredients)) return "ingredients must be an array of short strings";
+  if (!isStringArray(dish.allergens)) return "allergens must be an array of short strings";
+  if (!isStringArray(dish.tags)) return "tags must be an array of short strings";
+  if (!Array.isArray(dish.restaurants) || dish.restaurants.length > MAX_RESTAURANTS ||
+      !dish.restaurants.every(r => r && typeof r === "object" && !Array.isArray(r) &&
+        (r.place_id == null || typeof r.place_id === "string") &&
+        (r.price == null || typeof r.price === "number"))) {
+    return "restaurants must be an array of { place_id, price } objects";
+  }
+  if (dish.nutritions == null || typeof dish.nutritions !== "object" || Array.isArray(dish.nutritions) ||
+      Object.values(dish.nutritions).some(v => v != null && typeof v !== "number")) {
+    return "nutritions must be an object of numeric values";
+  }
+  return null;
+}
+
 // ------------------------------------------------------------------
 // Dishes
 // ------------------------------------------------------------------
@@ -196,9 +228,12 @@ app.get("/api/dishes/:id", (req, res) => {
 app.post("/api/dishes", upload.single("image"), (req, res) => {
   if (!req.body.name) return res.status(400).json({ error: "name is required" });
 
+  const dish = dishFromRequestBody(req.body, null);
+  const shapeError = validateDishShape(dish);
+  if (shapeError) return res.status(400).json({ error: shapeError });
+
   const dishes = readDishFiles();
   const dish_id = nextDishId(dishes);
-  const dish = dishFromRequestBody(req.body, null);
   dish.dish_id = dish_id;
   dish.collected_at = new Date().toISOString();
 
@@ -222,6 +257,8 @@ app.put("/api/dishes/:id", upload.single("image"), (req, res) => {
   const existing = JSON.parse(fs.readFileSync(file, "utf8"));
   const dish = dishFromRequestBody(req.body, existing);
   dish.dish_id = existing.dish_id;
+  const shapeError = validateDishShape(dish);
+  if (shapeError) return res.status(400).json({ error: shapeError });
 
   if (req.file) {
     dish.images = [saveUploadedImage(existing.dish_id, req.file)];

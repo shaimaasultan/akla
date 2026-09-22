@@ -189,7 +189,11 @@ saving them, and a server error only says "Internal error" to the caller (the re
 the console this server is running in, not the response). A vote is only accepted for a dish or
 recipe that actually exists, every response sets `X-Content-Type-Options`, a frame-blocking
 Content-Security-Policy/`X-Frame-Options` and `Referrer-Policy: no-referrer`, and an upload form is
-capped in its number of fields as well as its file size.
+capped in its number of fields as well as its file size. Creating or editing a dish is checked
+against the shape the rest of the app expects (ingredients/allergens/tags as short-string arrays,
+restaurants as `{ place_id, price }` objects, nutrition values numeric, name/description length
+limits) before anything is written to disk. The repo has also been checked for committed secrets —
+none found.
 
 ## License
 
