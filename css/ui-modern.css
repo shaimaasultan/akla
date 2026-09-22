@@ -3601,14 +3601,21 @@ four nav tabs
 }
 
 /* ============================================================
-   Diabetes-friendly mode: toggle + editable limits (one bar, moved into the page showing)
+   Diabetes-friendly + Fitness-friendly: one shared bar (one toggle row, moved into the page
+   showing), each mode's own panel appearing below when that toggle is on
    ============================================================ */
-.diabetes-slot {
+.health-slot {
   margin-bottom: var(--spacing-lg);
 }
 
-.diabetes-slot:empty {
+.health-slot:empty {
   display: none;
+}
+
+.health-panel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-sm);
 }
 
 .diabetes-bar {
@@ -3731,6 +3738,146 @@ four nav tabs
 /* the disclaimer matters while the mode is on; the toggle's tooltip carries it otherwise */
 .diabetes-bar:not(.is-on) .diabetes-note {
   display: none;
+}
+
+/* ============================================================
+   Fitness-friendly mode: calculator + result (reuses .diabetes-bar/.diabetes-toggle/
+   .diabetes-switch/.diabetes-note/.health-panel for the shared look; see ui-fitness.js)
+   ============================================================ */
+.fitness-calc,
+.fitness-result {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-sm) var(--spacing-md);
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  flex-basis: 100%;
+}
+
+.fitness-result {
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.fitness-calc-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--spacing-sm) var(--spacing-md);
+}
+
+.fitness-calc-row label,
+.fitness-result label,
+.fitness-daily {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-weight: 600;
+  min-width: 0;
+}
+
+.fitness-calc-row input,
+.fitness-calc-row select,
+.fitness-result input {
+  padding: 5px var(--spacing-sm);
+  border: 1.5px solid var(--border-color);
+  border-radius: var(--border-radius-md);
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  font: inherit;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.fitness-calc-row input[type="number"],
+.fitness-result input[type="number"] {
+  width: 52px;
+  text-align: center;
+}
+
+/* Calorie values run to 4 digits (e.g. 1620), wider than the other small number boxes here */
+#fitnessPerMeal {
+  width: 68px;
+}
+
+.fitness-calc-row input:focus,
+.fitness-calc-row select:focus,
+.fitness-result input:focus {
+  outline: none;
+  border-color: var(--accent-line);
+  box-shadow: 0 0 0 3px var(--accent-soft);
+}
+
+.fitness-units-btn {
+  padding: 4px var(--spacing-md);
+  border: 1.5px solid var(--border-color);
+  border-radius: var(--border-radius-pill);
+  background: var(--bg-primary);
+  color: var(--text-secondary);
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+
+.fitness-units-btn:hover {
+  border-color: var(--accent-line);
+  color: var(--text-primary);
+}
+
+.fitness-goal-row {
+  gap: var(--spacing-sm) var(--spacing-lg);
+}
+
+.fitness-goal-label {
+  font-weight: 600;
+}
+
+.fitness-goal-check {
+  font-weight: 500 !important;
+}
+
+.fitness-calculate-btn,
+.fitness-edit-btn {
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 6px var(--spacing-lg);
+  border: 1.5px solid var(--accent-fill);
+  border-radius: var(--border-radius-pill);
+  background: var(--accent-fill);
+  color: #fff;
+  font-size: 0.82rem;
+  font-weight: 600;
+}
+
+.fitness-calculate-btn:hover,
+.fitness-edit-btn:hover {
+  filter: brightness(1.08);
+}
+
+.fitness-edit-btn {
+  background: var(--bg-primary);
+  color: var(--text-secondary);
+  border-color: var(--border-color);
+}
+
+.fitness-edit-btn:hover {
+  border-color: var(--accent-line);
+  color: var(--text-primary);
+}
+
+/* The Activity dropdown's option text is long enough to overflow a narrow phone otherwise */
+@media (max-width: 480px) {
+  .fitness-calc-row label {
+    flex-direction: column;
+    align-items: flex-start;
+    flex: 1 1 100%;
+  }
+
+  .fitness-calc-row select {
+    width: 100%;
+  }
 }
 
 /* Five main tabs (Dishes, Recipes, Drinks, Restaurants, Search) on a small phone */

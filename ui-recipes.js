@@ -241,6 +241,8 @@ function recipePassesFilters(recipe, f) {
     if (!n || typeof n.carbs_g !== 'number' || typeof n.sugar_g !== 'number') return false;
     if (n.carbs_g > f.diabetes.maxCarbs || n.sugar_g > f.diabetes.maxSugar) return false;
   }
+  // fitness target { maxCalories } (kcal per serving): a recipe without calories cannot be checked
+  if (f.fitness && (typeof recipe.calories !== 'number' || recipe.calories > f.fitness.maxCalories)) return false;
   return true;
 }
 
@@ -325,7 +327,7 @@ if (typeof document !== 'undefined') (function recipesUi() {
   const pageOfRoute = () => PAGES[currentRoute.view] || null;
   function renderCurrentPage() { const p = pageOfRoute(); if (p) renderListPage(p); }
   // The filters as the ranking code sees them: yours, plus the site-wide diabetes limits (ui-render.js)
-  const activeFilters = () => ({ ...state, diabetes: diabetesFilter() });
+  const activeFilters = () => ({ ...state, diabetes: diabetesFilter(), fitness: fitnessFilter() });
 
   // The header pill: recipes shown / total (like the dishes count, it follows the recipe filters).
   // It counts the food recipes; the drinks have their own tab.
@@ -355,9 +357,10 @@ if (typeof document !== 'undefined') (function recipesUi() {
     if (state.maxCalories != null) add(`${msi('local_fire_department')} Under ${state.maxCalories} kcal`, () => { state.maxCalories = null; });
     if (state.servings != null) add(`${msi('group')} ${state.servings}+ servings`, () => { state.servings = null; });
     if (state.search) add(`${msi('search')} "${escapeHtml(state.search)}"`, () => { state.search = ''; });
-    // the diabetes limits are a standing site-wide setting: its chip switches it off (Clear Filters leaves it alone)
+    // the diabetes/fitness limits are standing site-wide settings: their chip switches them off (Clear Filters leaves them alone)
     if (diabetesFilter()) bar.appendChild(createFilterChip(`${msi('glucose')} ${escapeHtml(diabetesChipText())}`, () => setDiabetes({ on: false })));
-    if (!hasAny() && !diabetesFilter()) bar.innerHTML = '<span class="no-filters-text">No filters applied</span>';
+    if (fitnessFilter()) bar.appendChild(createFilterChip(`${msi('fitness_center')} ${escapeHtml(fitnessChipText())}`, () => setFitness({ on: false })));
+    if (!hasAny() && !diabetesFilter() && !fitnessFilter()) bar.innerHTML = '<span class="no-filters-text">No filters applied</span>';
 
     const clear = pageEl(page, 'ClearBtn');
     if (clear) { clear.disabled = !hasAny(); clear.classList.toggle('has-filters', hasAny()); }
@@ -445,10 +448,10 @@ if (typeof document !== 'undefined') (function recipesUi() {
     const countEl = pageEl(page, 'ResultsCount');
     if (countEl) {
       const n = rows.length, all = items.length;
-      countEl.textContent = (hasAny() || filters.diabetes) ? `${n} of ${all} ${page.noun}s` : `${all} ${page.noun}s`;
+      countEl.textContent = (hasAny() || filters.diabetes || filters.fitness) ? `${n} of ${all} ${page.noun}s` : `${all} ${page.noun}s`;
     }
 
-    const key = JSON.stringify([page.view, state, recipeSort, viewMode, filters.diabetes]);
+    const key = JSON.stringify([page.view, state, recipeSort, viewMode, filters.diabetes, filters.fitness]);
     if (key !== pagingKey) { pagingKey = key; recipePage = 1; }
     const limit = recipePage * PAGE_SIZE;
 
@@ -460,11 +463,12 @@ if (typeof document !== 'undefined') (function recipesUi() {
       </div>`;
 
     if (!rows.length) {
+      const relax = [filters.diabetes && 'relax the diabetes limits', filters.fitness && 'relax the fitness target'].filter(Boolean).join(' or ');
       results.innerHTML = ask + `
         <div class="empty-state recipe-empty">
           <div class="empty-state-icon">${msi('search_off')}</div>
           <div>No ${page.noun}s match${state.ingredients.length ? ' those ingredients and filters' : ' your search and filters'}.</div>
-          <div class="recipe-empty-hint">Try fewer filters or more ingredients (say "drop vegan"), clear the search${filters.diabetes ? ', or relax the diabetes limits' : ''}.</div>
+          <div class="recipe-empty-hint">Try fewer filters or more ingredients (say "drop vegan"), clear the search${relax ? `, or ${relax}` : ''}.</div>
         </div>`;
     } else {
       const listClass = viewMode === 'list' ? ' recipe-list' : '';

@@ -40,10 +40,21 @@ admin panel for managing dish data and automatic tagging.
   with the same search, List/Grid, Sort, paging, images, nutrition and ingredient matching as the recipes —
   say "mango, yogurt and milk" and it shows the drinks you can make. Drinks are ordinary recipe files tagged
   `drinks`; the Recipes tab shows the food ones and the Drinks tab the drinks
-- A **Diabetes-friendly** toggle (on the Dishes, Search & Filter, Recipes and Drinks pages) limits everything to
-  dishes, recipes and drinks with at most 45 g carbs and 10 g sugar per dish or serving; both limits can be edited
-  right there. It shows as a chip, is remembered in the browser, and Clear Filters leaves it alone. It is not
-  medical advice: the figures are estimates
+- **Diabetes-friendly** and **Fitness-friendly** toggles (on the Dishes, Search & Filter, Recipes and Drinks
+  pages), side by side in one bar; each shows its own panel below when it's on, and both can be on together
+  (a dish must pass both):
+  - **Diabetes-friendly** limits everything to dishes, recipes and drinks with at most 45 g carbs and 10 g
+    sugar per dish or serving; both limits can be edited right there
+  - **Fitness-friendly** asks once for your sex, age, height, weight, activity level and a goal (lose,
+    maintain or gain weight), calculates a daily calorie target with the Mifflin-St Jeor formula, and splits
+    it across your meals/day (3 by default) into a per-meal calorie ceiling that filters dishes, recipes and
+    drinks the same way. Height and weight can be entered in cm/kg or ft+in/lb. Once calculated, the chip
+    already shows the per-meal number, so the panel collapses; a small Edit button next to the toggle
+    reopens it to see or change the daily target, meals/day and per-meal ceiling (each directly editable),
+    with its own Edit button to reach the calculator and change your stats
+
+  Each shows as its own chip, both are remembered in the browser, and Clear Filters leaves them alone. Not
+  medical advice: the figures are estimates, not a professional's assessment
 - **Votes**: every dish, recipe and drink has a thumbs-up button (on the cards and on its page) with the total
   number of votes, and each list can be sorted by **Most voted**. The totals are shared by everyone using the
   same server and saved in `data/votes.json` (created on the first vote, not committed). This browser remembers what it
@@ -78,6 +89,7 @@ Akla/
 ├── ui-voice.js                      Chef-hat voice/text request -> filters (parser + shared voice panel)
 ├── ui-recipes.js                    Recipe button: ingredients -> suggested recipes (matching + pages)
 ├── ui-votes.js                      Thumbs-up votes (buttons + totals via /api/votes)
+├── ui-fitness.js                    Fitness-friendly mode: calorie calculator + per-meal filter
 ├── ui-theme.js                      Saved theme/accent + contrast tuning (shared with the admin)
 ├── css/ui-modern.css                Design system + all public site styles
 ├── config.js                        Data root path

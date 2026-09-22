@@ -486,13 +486,12 @@ function dishMeetsDiabetes(dish) {
 }
 
 function syncDiabetesBar() {
-  const bar = document.getElementById('diabetesBar');
-  if (!bar) return;
+  const panel = document.getElementById('diabetesPanel');
+  if (!panel) return;
   const toggle = document.getElementById('diabetesToggle');
   toggle.setAttribute('aria-checked', String(diabetes.on));
   toggle.classList.toggle('is-on', diabetes.on);
-  bar.classList.toggle('is-on', diabetes.on);
-  document.getElementById('diabetesLimits').hidden = !diabetes.on;
+  panel.hidden = !diabetes.on;
   for (const [id, key] of [['diabetesCarbs', 'maxCarbs'], ['diabetesSugar', 'maxSugar']]) {
     const input = document.getElementById(id);
     if (input && document.activeElement !== input) input.value = diabetes[key];   // never rewrite a box being typed in
@@ -506,6 +505,9 @@ function setDiabetes(patch) {
   if ('maxSugar' in patch) diabetes.maxSugar = clampLimit(patch.maxSugar, diabetes.maxSugar, 300);
   try { localStorage.setItem(DIABETES_KEY, JSON.stringify(diabetes)); } catch (e) { /* not saved */ }
   syncDiabetesBar();
+  // ui-fitness.js: keeps the shared bar's accent tint in step with both toggles (loads after this
+  // file, but setDiabetes only ever runs from a click, well after every script has loaded)
+  if (typeof syncHealthBarShell === 'function') syncHealthBarShell();
   currentPage = 1;
   const view = currentRoute.view;
   if (view === 'dishes' || view === 'search') { renderDishList(); updateActiveFilterChips(); }
@@ -514,11 +516,12 @@ function setDiabetes(patch) {
   if (typeof updateRecipeHeaderCounts === 'function') updateRecipeHeaderCounts();
 }
 
-// The bar is one element moved into the list page that is showing (Dishes, Search & Filter, Recipes, Drinks)
-function placeDiabetesBar(view) {
-  const bar = document.getElementById('diabetesBar');
+// The bar (Diabetes-friendly + Fitness-friendly, one toggle row) is one element moved into the list
+// page that is showing (Dishes, Search & Filter, Recipes, Drinks)
+function placeHealthBar(view) {
+  const bar = document.getElementById('healthBar');
   if (!bar) return;
-  const slot = document.getElementById('diabetesSlot-' + view);
+  const slot = document.getElementById('healthSlot-' + view);
   bar.hidden = !slot;
   if (slot && bar.parentElement !== slot) slot.appendChild(bar);
 }
@@ -730,6 +733,12 @@ function updateActiveFilterChips() {
     container.appendChild(createFilterChip(`${msi('glucose')} ${diabetesChipText()}`, () => setDiabetes({ on: false })));
   }
 
+  // Fitness-friendly mode: same as above, once a target has been calculated
+  if (fitnessFilter()) {
+    hasFilters = true;
+    container.appendChild(createFilterChip(`${msi('fitness_center')} ${fitnessChipText()}`, () => setFitness({ on: false })));
+  }
+
   if (!hasFilters) {
     container.innerHTML = '<span class="no-filters-text">No filters applied</span>';
   }
@@ -902,6 +911,9 @@ async function renderDishList() {
 
     // Diabetes-friendly mode (standing setting, see above)
     if (diabetes.on && !dishMeetsDiabetes(dish)) return false;
+
+    // Fitness-friendly mode (standing setting, see ui-fitness.js)
+    if (fitness.on && fitness.calculated && !dishMeetsFitness(dish)) return false;
 
     // Search filter
     if (allFilters.search && !dish.name.toLowerCase().includes(allFilters.search)
@@ -1688,7 +1700,7 @@ async function route() {
     if (hasChips) updateActiveFilterChips();
   }
   document.getElementById('mainNav').classList.toggle('show-filters', isDishList);
-  placeDiabetesBar(view);
+  placeHealthBar(view);
   placeViewControls(view);
 
   document.title = PAGE_TITLES[view] || 'Akla';
