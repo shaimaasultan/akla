@@ -1,0 +1,55 @@
+{
+  "recipe_id": "recipe_062",
+  "name": "Ginger Lemon Honey Tea",
+  "description": "Fresh ginger simmered in water with lemon and honey: a classic for cold days.",
+  "ingredients": [
+    "ginger",
+    "lemon",
+    "honey",
+    "water"
+  ],
+  "measures": [
+    "2 tbsp sliced fresh ginger",
+    "1 lemon, juiced",
+    "2 tbsp honey",
+    "3 cups water"
+  ],
+  "allergens": [],
+  "tags": [
+    "drinks",
+    "gluten-free",
+    "healthy",
+    "hot-drink",
+    "quick",
+    "tea",
+    "vegetarian"
+  ],
+  "prep_minutes": 5,
+  "cook_minutes": 10,
+  "servings": 2,
+  "calories": {
+    "value": 75,
+    "confidence": 0.7
+  },
+  "nutrition": {
+    "protein_g": 0,
+    "carbs_g": 20,
+    "fat_g": 0,
+    "fiber_g": 1,
+    "sugar_g": 18,
+    "sodium_mg": 2
+  },
+  "instructions": [
+    "Simmer the ginger in the water for 8 to 10 minutes.",
+    "Strain into two mugs.",
+    "Stir in the lemon juice and honey and drink hot."
+  ],
+  "images": [
+    {
+      "url": "./images/recipe_062.jpg",
+      "source": "generated",
+      "confidence": 1
+    }
+  ],
+  "collected_at": "2026-09-21T00:00:00Z"
+}

@@ -1,0 +1,54 @@
+{
+  "recipe_id": "recipe_050",
+  "name": "Moroccan Mint Tea",
+  "description": "Sweet green tea steeped with a big bunch of fresh mint.",
+  "ingredients": [
+    "green tea",
+    "mint",
+    "sugar"
+  ],
+  "measures": [
+    "2 cups strong brewed green tea",
+    "A big handful of fresh mint",
+    "1 tbsp sugar"
+  ],
+  "allergens": [],
+  "tags": [
+    "drinks",
+    "gluten-free",
+    "hot-drink",
+    "middle-eastern",
+    "quick",
+    "tea",
+    "vegan",
+    "vegetarian"
+  ],
+  "prep_minutes": 5,
+  "cook_minutes": 5,
+  "servings": 2,
+  "calories": {
+    "value": 29,
+    "confidence": 0.7
+  },
+  "nutrition": {
+    "protein_g": 1,
+    "carbs_g": 7,
+    "fat_g": 0,
+    "fiber_g": 0,
+    "sugar_g": 6,
+    "sodium_mg": 4
+  },
+  "instructions": [
+    "Heat the tea with the sugar until just below boiling.",
+    "Pour it over the mint in a teapot and let it steep for 3 to 4 minutes.",
+    "Pour from a height into glasses to make it frothy."
+  ],
+  "images": [
+    {
+      "url": "./images/recipe_050.jpg",
+      "source": "generated",
+      "confidence": 1
+    }
+  ],
+  "collected_at": "2026-09-21T00:00:00Z"
+}

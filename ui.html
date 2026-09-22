@@ -8,11 +8,11 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..24,400,0..1,0" rel="stylesheet">
-  <link rel="stylesheet" href="./css/ui-modern.css?v=2026-09-tools43">
+  <link rel="stylesheet" href="./css/ui-modern.css?v=2026-09-tools50">
   <link rel="icon" type="image/svg+xml" href="./images/favicon.svg">
   <!-- Applies the saved theme + accent before the first paint (no light flash for dark-mode
        users) and defines tuneAccent(), which keeps accent colours readable in both themes -->
-  <script src="./ui-theme.js?v=2026-09-tools43"></script>
+  <script src="./ui-theme.js?v=2026-09-tools50"></script>
 </head>
 <body>
 
@@ -64,7 +64,7 @@
         <button id="recipeApplyBtn" type="submit" class="voice-apply">Find</button>
       </form>
       <div id="recipeSummary" class="voice-summary"></div>
-      <div class="voice-hint">The mic stays on until you say "done" or "stop". Say "also tomatoes" to add more, "drop garlic" to remove one, or "reset" to start over. You can add "vegan", "no nuts", "under 30 minutes", "serves 4" or "under 500 calories" too.</div>
+      <div class="voice-hint">The mic stays on until you say "done" or "stop". Say "also tomatoes" to add more, "drop garlic" to remove one, or "reset" to start over. You can add "vegan", "no nuts", "under 30 minutes", "serves 4" or "under 500 calories" too. Drinks are included.</div>
     </div>
 
     <div id="appearancePopover" class="appearance-popover" role="dialog" aria-label="Appearance" hidden>
@@ -83,6 +83,7 @@
 <nav id="mainNav" aria-label="Main navigation">
   <a class="nav-tab active" href="#/dishes" data-route="dishes"><span class="msi" aria-hidden="true">restaurant</span> Dishes</a>
   <a class="nav-tab" href="#/recipes" data-route="recipes"><span class="msi" aria-hidden="true">menu_book</span> Recipes</a>
+  <a class="nav-tab" href="#/drinks" data-route="drinks"><span class="msi" aria-hidden="true">local_cafe</span> Drinks</a>
   <a class="nav-tab" href="#/restaurants" data-route="restaurants"><span class="msi" aria-hidden="true">storefront</span> Restaurants</a>
   <a class="nav-tab" href="#/search" data-route="search"><span class="msi" aria-hidden="true">search</span> Search<span class="nav-extra"> &amp; Filter</span></a>
   <!-- On wide screens the price/calorie sliders are moved in here (see placeFilterSliders() in ui-render.js) -->
@@ -139,6 +140,23 @@
           </section>
         </div>
       </div>
+      <!-- Diabetes-friendly mode: limits dishes, recipes and drinks by carbs and sugar (see ui-render.js) -->
+      <div class="diabetes-slot" id="diabetesSlot-dishes">
+        <div id="diabetesBar" class="diabetes-bar">
+          <div class="diabetes-main">
+            <button id="diabetesToggle" class="diabetes-toggle" type="button" role="switch" aria-checked="false" aria-describedby="diabetesNote" title="Show only dishes, recipes and drinks with limited carbs and sugar. Not medical advice.">
+              <span class="msi" aria-hidden="true">glucose</span>
+              <span class="diabetes-toggle-label">Diabetes-friendly</span>
+              <span class="diabetes-switch" aria-hidden="true"><span class="diabetes-switch-thumb"></span></span>
+            </button>
+            <div id="diabetesLimits" class="diabetes-limits" hidden>
+              <label>Max carbs <input id="diabetesCarbs" type="number" inputmode="numeric" min="0" max="500" step="1" value="45" aria-label="Maximum carbs in grams"> g</label>
+              <label>Max sugar <input id="diabetesSugar" type="number" inputmode="numeric" min="0" max="300" step="1" value="10" aria-label="Maximum sugar in grams"> g</label>
+            </div>
+          </div>
+          <p id="diabetesNote" class="diabetes-note">Not medical advice. Figures are estimates per dish or serving: check with your doctor or dietitian.</p>
+        </div>
+      </div>
       <div id="dishControls">
         <button id="refreshBtn"><span class="msi" aria-hidden="true">refresh</span> Clear Filters</button>
         <div id="viewSortControls">
@@ -165,6 +183,7 @@
         <h3><span class="msi" aria-hidden="true">search</span> Search &amp; Filter</h3>
         <div class="panel-head-slot" id="filtersSlot-search"></div>
       </div>
+      <div class="diabetes-slot" id="diabetesSlot-search"></div>
       <div id="searchControls">
         <input id="searchBox" type="text" placeholder="Search dishes..." aria-label="Search dishes by name">
         <input id="restaurantSearchBox" type="text" placeholder="Search by restaurant name..." aria-label="Search dishes by restaurant name">
@@ -236,6 +255,7 @@
         <h3><span class="msi" aria-hidden="true">menu_book</span> Recipe ideas</h3>
         <div class="panel-head-slot" id="recipeChips"></div>
       </div>
+      <div class="diabetes-slot" id="diabetesSlot-recipes"></div>
       <input id="recipeSearchBox" type="search" placeholder="Search recipes by name or ingredient..." aria-label="Search recipes by name or ingredient" autocomplete="off">
       <div id="recipeControls">
         <span id="recipeResultsCount"></span>
@@ -253,6 +273,34 @@
         </div>
       </div>
       <div id="recipeResults"></div>
+    </div>
+  </section>
+
+  <!-- DRINKS: the drinks recipes (data/recipes, tagged "drinks"), same page code as Recipes (ui-recipes.js) -->
+  <section id="view-drinks" class="view" aria-label="Drinks" hidden>
+    <div class="view-panel">
+      <div class="panel-head">
+        <h3><span class="msi" aria-hidden="true">local_cafe</span> Drinks</h3>
+        <div class="panel-head-slot" id="drinkChips"></div>
+      </div>
+      <div class="diabetes-slot" id="diabetesSlot-drinks"></div>
+      <input id="drinkSearchBox" type="search" placeholder="Search drinks by name or ingredient..." aria-label="Search drinks by name or ingredient" autocomplete="off">
+      <div id="drinkControls">
+        <span id="drinkResultsCount"></span>
+        <!-- the shared List/Grid toggle is moved in here on this view (placeViewControls()) -->
+        <div id="drinkToolsSlot" class="results-tools">
+          <select id="drinkSortSelect" aria-label="Sort drinks">
+            <option value="best">Sort: Best match</option>
+            <option value="name">Sort: Name (A-Z)</option>
+            <option value="time">Sort: Quickest first</option>
+            <option value="servings">Sort: Most servings</option>
+            <option value="calories">Sort: Fewest calories</option>
+            <option value="protein">Sort: Most protein</option>
+          </select>
+          <button id="drinkClearBtn" class="search-clear-btn" type="button"><span class="msi" aria-hidden="true">close</span> Clear Filters</button>
+        </div>
+      </div>
+      <div id="drinkResults"></div>
     </div>
   </section>
 
@@ -278,12 +326,12 @@
   </section>
 </main>
 
-<script src="config.js?v=2026-09-tools43"></script>
-<script src="ui-loader.js?v=2026-09-tools43"></script>
-<script src="ui-controller.js?v=2026-09-tools43"></script>
-<script src="ui-render.js?v=2026-09-tools43"></script>
-<script src="ui-voice.js?v=2026-09-tools43"></script>
-<script src="ui-recipes.js?v=2026-09-tools43"></script>
+<script src="config.js?v=2026-09-tools50"></script>
+<script src="ui-loader.js?v=2026-09-tools50"></script>
+<script src="ui-controller.js?v=2026-09-tools50"></script>
+<script src="ui-render.js?v=2026-09-tools50"></script>
+<script src="ui-voice.js?v=2026-09-tools50"></script>
+<script src="ui-recipes.js?v=2026-09-tools50"></script>
 
 <script>
   document.getElementById("refreshBtn").onclick = async () => {

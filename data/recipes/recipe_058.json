@@ -1,0 +1,59 @@
+{
+  "recipe_id": "recipe_058",
+  "name": "Cucumber Mint Cooler",
+  "description": "Cool cucumber, mint and lime with a little honey and sparkling water.",
+  "ingredients": [
+    "cucumber",
+    "mint",
+    "lime",
+    "honey",
+    "sparkling water",
+    "ice"
+  ],
+  "measures": [
+    "1 cucumber, sliced",
+    "A handful of mint",
+    "1 lime, juiced",
+    "1 tbsp honey",
+    "2 cups sparkling water",
+    "1 cup ice"
+  ],
+  "allergens": [],
+  "tags": [
+    "cold-drink",
+    "drinks",
+    "gluten-free",
+    "healthy",
+    "mocktail",
+    "quick",
+    "vegetarian"
+  ],
+  "prep_minutes": 10,
+  "cook_minutes": 0,
+  "servings": 2,
+  "calories": {
+    "value": 61,
+    "confidence": 0.7
+  },
+  "nutrition": {
+    "protein_g": 1,
+    "carbs_g": 16,
+    "fat_g": 0,
+    "fiber_g": 2,
+    "sugar_g": 11,
+    "sodium_mg": 29
+  },
+  "instructions": [
+    "Muddle half the cucumber with the mint, lime juice and honey in a jug.",
+    "Add the remaining cucumber slices and the ice.",
+    "Top with sparkling water and stir."
+  ],
+  "images": [
+    {
+      "url": "./images/recipe_058.jpg",
+      "source": "generated",
+      "confidence": 1
+    }
+  ],
+  "collected_at": "2026-09-21T00:00:00Z"
+}

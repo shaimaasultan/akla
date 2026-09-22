@@ -1,0 +1,57 @@
+{
+  "recipe_id": "recipe_049",
+  "name": "Matcha Latte",
+  "description": "Frothy steamed milk whisked with vivid green matcha.",
+  "ingredients": [
+    "matcha powder",
+    "water",
+    "milk",
+    "honey"
+  ],
+  "measures": [
+    "2 tsp matcha powder",
+    "1/4 cup hot water",
+    "1 cup milk",
+    "1 tsp honey"
+  ],
+  "allergens": [
+    "dairy"
+  ],
+  "tags": [
+    "drinks",
+    "gluten-free",
+    "hot-drink",
+    "japanese",
+    "quick",
+    "tea",
+    "vegetarian"
+  ],
+  "prep_minutes": 5,
+  "cook_minutes": 3,
+  "servings": 1,
+  "calories": {
+    "value": 183,
+    "confidence": 0.7
+  },
+  "nutrition": {
+    "protein_g": 9,
+    "carbs_g": 19,
+    "fat_g": 8,
+    "fiber_g": 2,
+    "sugar_g": 18,
+    "sodium_mg": 105
+  },
+  "instructions": [
+    "Whisk the matcha with the hot water until smooth and frothy with no lumps.",
+    "Warm the milk with the honey and froth it with a whisk.",
+    "Pour the milk over the matcha and serve."
+  ],
+  "images": [
+    {
+      "url": "./images/recipe_049.jpg",
+      "source": "generated",
+      "confidence": 1
+    }
+  ],
+  "collected_at": "2026-09-21T00:00:00Z"
+}

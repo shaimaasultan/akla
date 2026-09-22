@@ -1,0 +1,57 @@
+{
+  "recipe_id": "recipe_046",
+  "name": "Berry Yogurt Smoothie",
+  "description": "Mixed berries and yogurt make a tangy, protein-rich smoothie.",
+  "ingredients": [
+    "mixed berries",
+    "yogurt",
+    "milk",
+    "honey"
+  ],
+  "measures": [
+    "1.5 cups mixed berries, fresh or frozen",
+    "1 cup plain yogurt",
+    "1/2 cup milk",
+    "1 tbsp honey"
+  ],
+  "allergens": [
+    "dairy"
+  ],
+  "tags": [
+    "breakfast",
+    "cold-drink",
+    "drinks",
+    "gluten-free",
+    "quick",
+    "smoothie",
+    "vegetarian"
+  ],
+  "prep_minutes": 5,
+  "cook_minutes": 0,
+  "servings": 2,
+  "calories": {
+    "value": 198,
+    "confidence": 0.7
+  },
+  "nutrition": {
+    "protein_g": 7,
+    "carbs_g": 30,
+    "fat_g": 6,
+    "fiber_g": 4,
+    "sugar_g": 25,
+    "sodium_mg": 84
+  },
+  "instructions": [
+    "Put the berries, yogurt, milk and honey in a blender.",
+    "Blend for 1 minute until smooth, adding a splash more milk if it is too thick.",
+    "Pour and drink cold."
+  ],
+  "images": [
+    {
+      "url": "./images/recipe_046.jpg",
+      "source": "generated",
+      "confidence": 1
+    }
+  ],
+  "collected_at": "2026-09-21T00:00:00Z"
+}

@@ -765,7 +765,8 @@ input[type="range"]::-moz-range-thumb:hover {
 #restaurantSearchBox,
 #restaurantNameSearchBox,
 #recipeSearchBox,
-#excludeIngredientsBox {
+#excludeIngredientsBox,
+#drinkSearchBox {
   width: 100%;
   padding: var(--spacing-md) var(--spacing-lg);
   border: 1.5px solid var(--border-color);
@@ -780,7 +781,8 @@ input[type="range"]::-moz-range-thumb:hover {
 #restaurantSearchBox:focus,
 #restaurantNameSearchBox:focus,
 #recipeSearchBox:focus,
-#excludeIngredientsBox:focus {
+#excludeIngredientsBox:focus,
+#drinkSearchBox:focus {
   outline: none;
   border-color: var(--accent-line);
   box-shadow: 0 0 0 3px var(--accent-soft);
@@ -791,7 +793,8 @@ input[type="range"]::-moz-range-thumb:hover {
 #restaurantSearchBox::placeholder,
 #restaurantNameSearchBox::placeholder,
 #recipeSearchBox::placeholder,
-#excludeIngredientsBox::placeholder {
+#excludeIngredientsBox::placeholder,
+#drinkSearchBox::placeholder {
   color: var(--text-light);
 }
 
@@ -1707,7 +1710,8 @@ html[data-theme="dark"] .tag-badge:not(.allergen) {
 
 #sortSelect,
 #restaurantSortSelect,
-#recipeSortSelect {
+#recipeSortSelect,
+#drinkSortSelect {
   flex: 0 1 220px;
   min-width: 160px;
   padding: var(--spacing-sm) var(--spacing-md);
@@ -2084,7 +2088,8 @@ html[data-theme="dark"] .tag-badge:not(.allergen) {
 }
 
 #restaurantNameSearchBox,
-#recipeSearchBox {
+#recipeSearchBox,
+#drinkSearchBox {
   margin-bottom: var(--spacing-md);
 }
 
@@ -2437,19 +2442,23 @@ html[data-theme="dark"] .tag-badge:not(.allergen) {
 
   #sortSelect,
   #restaurantSortSelect,
-  #recipeSortSelect {
+  #recipeSortSelect,
+  #drinkSortSelect {
     flex: 1 1 auto;
     min-width: 0;
   }
-  /* List/Grid + Sort on one row, Clear Filters wraps onto its own row below */
+  /* List/Grid + Sort on one row,
+  Clear Filters wraps onto its own row below */
   #searchToolsSlot,
   #restaurantToolsSlot,
-  #recipeToolsSlot {
+  #recipeToolsSlot,
+  #drinkToolsSlot {
     flex-wrap: wrap;
   }
 
   #restaurantSortSelect,
-  #recipeSortSelect {
+  #recipeSortSelect,
+  #drinkSortSelect {
     flex: 1 1 140px;
     min-width: 140px;
   }
@@ -2935,9 +2944,14 @@ html[data-theme="dark"] :where(.dish-item, .restaurant-card, .restaurant-tile):h
 }
 
 /* ============================================================
-   Recipe finder: header button, Recipe ideas page, single recipe page (ui-recipes.js)
+   Recipe finder: header button,
+Recipe ideas page,
+single recipe page (ui-recipes.js)
    ============================================================ */
-#recipeControls {
+#recipeControls,
+single recipe page (ui-recipes.js)
+   ============================================================ */
+#drinkControls {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -3277,7 +3291,8 @@ html[data-theme="dark"] .recipe-card:hover {
     grid-template-columns: minmax(0, 1fr);
   }
 
-  #recipeControls .results-tools {
+  #recipeControls .results-tools,
+  #drinkControls .results-tools {
     flex: 1 1 100%;
     margin-left: 0;
   }
@@ -3317,14 +3332,21 @@ html[data-theme="dark"] .recipe-card:hover {
 }
 
 /* ============================================================
-   Recipes page: count, List / Grid, the "tell me what you have" nudge, four nav tabs
+   Recipes page: count,
+List / Grid,
+the "tell me what you have" nudge,
+four nav tabs
    ============================================================ */
-#recipeResultsCount {
+#recipeResultsCount,
+four nav tabs
+   ============================================================ */
+#drinkResultsCount {
   font-weight: 600;
   font-size: 0.9rem;
 }
 
-#recipeControls .results-tools {
+#recipeControls .results-tools,
+#drinkControls .results-tools {
   margin-left: auto;
 }
 
@@ -3576,4 +3598,169 @@ html[data-theme="dark"] .recipe-card:hover {
 .detail-section-title .nutrition-note {
   text-transform: none;
   letter-spacing: 0;
+}
+
+/* ============================================================
+   Diabetes-friendly mode: toggle + editable limits (one bar, moved into the page showing)
+   ============================================================ */
+.diabetes-slot {
+  margin-bottom: var(--spacing-lg);
+}
+
+.diabetes-slot:empty {
+  display: none;
+}
+
+.diabetes-bar {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-sm);
+  padding: var(--spacing-md) var(--spacing-lg);
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-color);
+  border-radius: var(--border-radius-lg);
+  transition: background var(--transition-fast), border-color var(--transition-fast);
+}
+
+.diabetes-bar.is-on {
+  background: var(--accent-soft);
+  border-color: var(--accent-line);
+}
+
+.diabetes-main {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--spacing-md) var(--spacing-xl);
+}
+
+.diabetes-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+  padding: 5px var(--spacing-md) 5px var(--spacing-lg);
+  background: var(--bg-primary);
+  color: var(--text-secondary);
+  border: 1.5px solid var(--border-color);
+  border-radius: var(--border-radius-pill);
+  font-size: 0.85rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.diabetes-toggle:hover {
+  border-color: var(--accent-line);
+  color: var(--text-primary);
+}
+
+.diabetes-toggle.is-on {
+  border-color: var(--accent-fill);
+  color: var(--accent-text);
+}
+
+.diabetes-switch {
+  position: relative;
+  flex: 0 0 auto;
+  width: 38px;
+  height: 22px;
+  border-radius: 999px;
+  background: var(--border-color);
+  transition: background var(--transition-fast);
+}
+
+.diabetes-switch-thumb {
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: var(--shadow-sm);
+  transition: transform var(--transition-fast);
+}
+
+.diabetes-toggle.is-on .diabetes-switch {
+  background: var(--accent-fill);
+}
+
+.diabetes-toggle.is-on .diabetes-switch-thumb {
+  transform: translateX(16px);
+}
+
+.diabetes-limits {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--spacing-sm) var(--spacing-md);
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+}
+
+.diabetes-limits label {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-weight: 600;
+}
+
+.diabetes-limits input {
+  width: 52px;
+  padding: 5px var(--spacing-sm);
+  border: 1.5px solid var(--border-color);
+  border-radius: var(--border-radius-md);
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  font: inherit;
+  text-align: center;
+}
+
+.diabetes-limits input:focus {
+  outline: none;
+  border-color: var(--accent-line);
+  box-shadow: 0 0 0 3px var(--accent-soft);
+}
+
+.diabetes-note {
+  margin: 0;
+  font-size: 0.75rem;
+  line-height: 1.4;
+  color: var(--text-secondary);
+}
+
+/* the disclaimer matters while the mode is on; the toggle's tooltip carries it otherwise */
+.diabetes-bar:not(.is-on) .diabetes-note {
+  display: none;
+}
+
+/* Five main tabs (Dishes, Recipes, Drinks, Restaurants, Search) on a small phone */
+@media (max-width: 430px) {
+  #mainNav .nav-tab {
+    font-size: 0.66rem;
+    padding: var(--spacing-xs) 2px;
+  }
+}
+
+@media (max-width: 350px) {
+  #mainNav {
+    padding: var(--spacing-xs);
+    gap: 2px;
+  }
+
+  #mainNav .nav-tab {
+    font-size: 0.6rem;
+  }
+}
+
+/* Five main tabs plus the price/calorie sliders share the nav bar on 1220-1439px screens: make the tabs
+   a little more compact there (the sliders would otherwise spill past the page edge) */
+@media (min-width: 1220px) and (max-width: 1439px) {
+  #mainNav .nav-tab {
+    padding-left: var(--spacing-lg);
+    padding-right: var(--spacing-lg);
+  }
+
+  #mainNav .nav-extra {
+    display: none;
+  }
 }

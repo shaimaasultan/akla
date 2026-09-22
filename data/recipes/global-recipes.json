@@ -1715,30 +1715,774 @@
         "sodium_mg": 986
       },
       "thumbnail": "./images/recipe_042.jpg"
+    },
+    {
+      "recipe_id": "recipe_043",
+      "name": "Mango Lassi",
+      "description": "A cool, creamy Indian yogurt drink with ripe mango and a hint of cardamom.",
+      "ingredients": [
+        "mango",
+        "yogurt",
+        "milk",
+        "honey",
+        "cardamom",
+        "ice"
+      ],
+      "allergens": [
+        "dairy"
+      ],
+      "tags": [
+        "cold-drink",
+        "drinks",
+        "gluten-free",
+        "indian",
+        "quick",
+        "smoothie",
+        "sweet",
+        "vegetarian"
+      ],
+      "prep_minutes": 5,
+      "cook_minutes": 0,
+      "total_minutes": 5,
+      "servings": 2,
+      "calories": 220,
+      "nutrition": {
+        "protein_g": 7,
+        "carbs_g": 36,
+        "fat_g": 7,
+        "fiber_g": 2,
+        "sugar_g": 35,
+        "sodium_mg": 84
+      },
+      "thumbnail": "./images/recipe_043.jpg"
+    },
+    {
+      "recipe_id": "recipe_044",
+      "name": "Strawberry Banana Smoothie",
+      "description": "A thick, fruity smoothie that is ready in two minutes.",
+      "ingredients": [
+        "strawberries",
+        "banana",
+        "yogurt",
+        "milk",
+        "honey",
+        "ice"
+      ],
+      "allergens": [
+        "dairy"
+      ],
+      "tags": [
+        "breakfast",
+        "cold-drink",
+        "drinks",
+        "gluten-free",
+        "quick",
+        "smoothie",
+        "sweet",
+        "vegetarian"
+      ],
+      "prep_minutes": 5,
+      "cook_minutes": 0,
+      "total_minutes": 5,
+      "servings": 2,
+      "calories": 162,
+      "nutrition": {
+        "protein_g": 5,
+        "carbs_g": 28,
+        "fat_g": 4,
+        "fiber_g": 3,
+        "sugar_g": 20,
+        "sodium_mg": 56
+      },
+      "thumbnail": "./images/recipe_044.jpg"
+    },
+    {
+      "recipe_id": "recipe_045",
+      "name": "Green Detox Smoothie",
+      "description": "Spinach, apple and cucumber blended with ginger and lemon for a fresh, light start.",
+      "ingredients": [
+        "spinach",
+        "banana",
+        "apple",
+        "cucumber",
+        "lemon",
+        "ginger",
+        "water",
+        "ice"
+      ],
+      "allergens": [],
+      "tags": [
+        "breakfast",
+        "cold-drink",
+        "drinks",
+        "gluten-free",
+        "healthy",
+        "quick",
+        "smoothie",
+        "vegan",
+        "vegetarian"
+      ],
+      "prep_minutes": 5,
+      "cook_minutes": 0,
+      "total_minutes": 5,
+      "servings": 2,
+      "calories": 124,
+      "nutrition": {
+        "protein_g": 3,
+        "carbs_g": 32,
+        "fat_g": 1,
+        "fiber_g": 5,
+        "sugar_g": 18,
+        "sodium_mg": 34
+      },
+      "thumbnail": "./images/recipe_045.jpg"
+    },
+    {
+      "recipe_id": "recipe_046",
+      "name": "Berry Yogurt Smoothie",
+      "description": "Mixed berries and yogurt make a tangy, protein-rich smoothie.",
+      "ingredients": [
+        "mixed berries",
+        "yogurt",
+        "milk",
+        "honey"
+      ],
+      "allergens": [
+        "dairy"
+      ],
+      "tags": [
+        "breakfast",
+        "cold-drink",
+        "drinks",
+        "gluten-free",
+        "quick",
+        "smoothie",
+        "vegetarian"
+      ],
+      "prep_minutes": 5,
+      "cook_minutes": 0,
+      "total_minutes": 5,
+      "servings": 2,
+      "calories": 198,
+      "nutrition": {
+        "protein_g": 7,
+        "carbs_g": 30,
+        "fat_g": 6,
+        "fiber_g": 4,
+        "sugar_g": 25,
+        "sodium_mg": 84
+      },
+      "thumbnail": "./images/recipe_046.jpg"
+    },
+    {
+      "recipe_id": "recipe_047",
+      "name": "Masala Chai",
+      "description": "Strong black tea simmered with milk, ginger, cardamom and cinnamon.",
+      "ingredients": [
+        "black tea",
+        "milk",
+        "ginger",
+        "cardamom",
+        "cinnamon",
+        "sugar"
+      ],
+      "allergens": [
+        "dairy"
+      ],
+      "tags": [
+        "drinks",
+        "gluten-free",
+        "hot-drink",
+        "indian",
+        "quick",
+        "tea",
+        "vegetarian"
+      ],
+      "prep_minutes": 5,
+      "cook_minutes": 10,
+      "total_minutes": 15,
+      "servings": 2,
+      "calories": 96,
+      "nutrition": {
+        "protein_g": 4,
+        "carbs_g": 11,
+        "fat_g": 4,
+        "fiber_g": 1,
+        "sugar_g": 10,
+        "sodium_mg": 56
+      },
+      "thumbnail": "./images/recipe_047.jpg"
+    },
+    {
+      "recipe_id": "recipe_048",
+      "name": "Iced Lemon Tea",
+      "description": "Chilled black tea with fresh lemon: the classic summer refresher.",
+      "ingredients": [
+        "black tea",
+        "lemon",
+        "sugar",
+        "ice"
+      ],
+      "allergens": [],
+      "tags": [
+        "cold-drink",
+        "drinks",
+        "gluten-free",
+        "quick",
+        "tea",
+        "vegan",
+        "vegetarian"
+      ],
+      "prep_minutes": 10,
+      "cook_minutes": 0,
+      "total_minutes": 10,
+      "servings": 3,
+      "calories": 43,
+      "nutrition": {
+        "protein_g": 0,
+        "carbs_g": 12,
+        "fat_g": 0,
+        "fiber_g": 1,
+        "sugar_g": 9,
+        "sodium_mg": 8
+      },
+      "thumbnail": "./images/recipe_048.jpg"
+    },
+    {
+      "recipe_id": "recipe_049",
+      "name": "Matcha Latte",
+      "description": "Frothy steamed milk whisked with vivid green matcha.",
+      "ingredients": [
+        "matcha powder",
+        "water",
+        "milk",
+        "honey"
+      ],
+      "allergens": [
+        "dairy"
+      ],
+      "tags": [
+        "drinks",
+        "gluten-free",
+        "hot-drink",
+        "japanese",
+        "quick",
+        "tea",
+        "vegetarian"
+      ],
+      "prep_minutes": 5,
+      "cook_minutes": 3,
+      "total_minutes": 8,
+      "servings": 1,
+      "calories": 183,
+      "nutrition": {
+        "protein_g": 9,
+        "carbs_g": 19,
+        "fat_g": 8,
+        "fiber_g": 2,
+        "sugar_g": 18,
+        "sodium_mg": 105
+      },
+      "thumbnail": "./images/recipe_049.jpg"
+    },
+    {
+      "recipe_id": "recipe_050",
+      "name": "Moroccan Mint Tea",
+      "description": "Sweet green tea steeped with a big bunch of fresh mint.",
+      "ingredients": [
+        "green tea",
+        "mint",
+        "sugar"
+      ],
+      "allergens": [],
+      "tags": [
+        "drinks",
+        "gluten-free",
+        "hot-drink",
+        "middle-eastern",
+        "quick",
+        "tea",
+        "vegan",
+        "vegetarian"
+      ],
+      "prep_minutes": 5,
+      "cook_minutes": 5,
+      "total_minutes": 10,
+      "servings": 2,
+      "calories": 29,
+      "nutrition": {
+        "protein_g": 1,
+        "carbs_g": 7,
+        "fat_g": 0,
+        "fiber_g": 0,
+        "sugar_g": 6,
+        "sodium_mg": 4
+      },
+      "thumbnail": "./images/recipe_050.jpg"
+    },
+    {
+      "recipe_id": "recipe_051",
+      "name": "Iced Vanilla Latte",
+      "description": "Cold milk and chilled strong coffee with a touch of vanilla.",
+      "ingredients": [
+        "coffee",
+        "milk",
+        "vanilla extract",
+        "sugar",
+        "ice"
+      ],
+      "allergens": [
+        "dairy"
+      ],
+      "tags": [
+        "coffee",
+        "cold-drink",
+        "drinks",
+        "gluten-free",
+        "quick",
+        "vegetarian"
+      ],
+      "prep_minutes": 5,
+      "cook_minutes": 0,
+      "total_minutes": 5,
+      "servings": 1,
+      "calories": 206,
+      "nutrition": {
+        "protein_g": 8,
+        "carbs_g": 24,
+        "fat_g": 8,
+        "fiber_g": 0,
+        "sugar_g": 25,
+        "sodium_mg": 110
+      },
+      "thumbnail": "./images/recipe_051.jpg"
+    },
+    {
+      "recipe_id": "recipe_052",
+      "name": "Cold Brew Coffee",
+      "description": "Smooth, low-acid coffee steeped overnight and served over ice with a splash of milk.",
+      "ingredients": [
+        "coffee",
+        "milk",
+        "ice",
+        "sugar"
+      ],
+      "allergens": [
+        "dairy"
+      ],
+      "tags": [
+        "coffee",
+        "cold-drink",
+        "drinks",
+        "gluten-free",
+        "quick",
+        "vegetarian"
+      ],
+      "prep_minutes": 5,
+      "cook_minutes": 0,
+      "total_minutes": 5,
+      "servings": 2,
+      "calories": 48,
+      "nutrition": {
+        "protein_g": 2,
+        "carbs_g": 5,
+        "fat_g": 2,
+        "fiber_g": 0,
+        "sugar_g": 5,
+        "sodium_mg": 31
+      },
+      "thumbnail": "./images/recipe_052.jpg"
+    },
+    {
+      "recipe_id": "recipe_053",
+      "name": "Classic Lemonade",
+      "description": "Tart, sweet and ice cold, made with real lemons.",
+      "ingredients": [
+        "lemon",
+        "sugar",
+        "water",
+        "ice"
+      ],
+      "allergens": [],
+      "tags": [
+        "cold-drink",
+        "drinks",
+        "gluten-free",
+        "quick",
+        "sweet",
+        "vegan",
+        "vegetarian"
+      ],
+      "prep_minutes": 10,
+      "cook_minutes": 0,
+      "total_minutes": 10,
+      "servings": 4,
+      "calories": 110,
+      "nutrition": {
+        "protein_g": 0,
+        "carbs_g": 29,
+        "fat_g": 0,
+        "fiber_g": 1,
+        "sugar_g": 26,
+        "sodium_mg": 1
+      },
+      "thumbnail": "./images/recipe_053.jpg"
+    },
+    {
+      "recipe_id": "recipe_054",
+      "name": "Fresh Orange Juice",
+      "description": "Nothing added: just freshly squeezed oranges.",
+      "ingredients": [
+        "oranges"
+      ],
+      "allergens": [],
+      "tags": [
+        "breakfast",
+        "cold-drink",
+        "drinks",
+        "gluten-free",
+        "juice",
+        "quick",
+        "vegan",
+        "vegetarian"
+      ],
+      "prep_minutes": 10,
+      "cook_minutes": 0,
+      "total_minutes": 10,
+      "servings": 3,
+      "calories": 85,
+      "nutrition": {
+        "protein_g": 2,
+        "carbs_g": 22,
+        "fat_g": 0,
+        "fiber_g": 4,
+        "sugar_g": 17,
+        "sodium_mg": 0
+      },
+      "thumbnail": "./images/recipe_054.jpg"
+    },
+    {
+      "recipe_id": "recipe_055",
+      "name": "Carrot Ginger Juice",
+      "description": "Sweet carrot juice with a warm kick of ginger and a squeeze of orange.",
+      "ingredients": [
+        "carrot",
+        "ginger",
+        "oranges",
+        "lemon"
+      ],
+      "allergens": [],
+      "tags": [
+        "cold-drink",
+        "drinks",
+        "gluten-free",
+        "healthy",
+        "juice",
+        "quick",
+        "vegan",
+        "vegetarian"
+      ],
+      "prep_minutes": 10,
+      "cook_minutes": 0,
+      "total_minutes": 10,
+      "servings": 2,
+      "calories": 123,
+      "nutrition": {
+        "protein_g": 3,
+        "carbs_g": 30,
+        "fat_g": 1,
+        "fiber_g": 8,
+        "sugar_g": 17,
+        "sodium_mg": 127
+      },
+      "thumbnail": "./images/recipe_055.jpg"
+    },
+    {
+      "recipe_id": "recipe_056",
+      "name": "Watermelon Agua Fresca",
+      "description": "A light, refreshing Mexican watermelon drink with lime and mint.",
+      "ingredients": [
+        "watermelon",
+        "lime",
+        "sugar",
+        "mint",
+        "water",
+        "ice"
+      ],
+      "allergens": [],
+      "tags": [
+        "cold-drink",
+        "drinks",
+        "gluten-free",
+        "healthy",
+        "mexican",
+        "quick",
+        "vegan",
+        "vegetarian"
+      ],
+      "prep_minutes": 10,
+      "cook_minutes": 0,
+      "total_minutes": 10,
+      "servings": 4,
+      "calories": 63,
+      "nutrition": {
+        "protein_g": 1,
+        "carbs_g": 16,
+        "fat_g": 0,
+        "fiber_g": 1,
+        "sugar_g": 13,
+        "sodium_mg": 3
+      },
+      "thumbnail": "./images/recipe_056.jpg"
+    },
+    {
+      "recipe_id": "recipe_057",
+      "name": "Virgin Mojito",
+      "description": "Muddled lime and mint topped with sparkling water. All the fizz, no alcohol.",
+      "ingredients": [
+        "lime",
+        "mint",
+        "sugar",
+        "sparkling water",
+        "ice"
+      ],
+      "allergens": [],
+      "tags": [
+        "cold-drink",
+        "drinks",
+        "gluten-free",
+        "mocktail",
+        "quick",
+        "vegan",
+        "vegetarian"
+      ],
+      "prep_minutes": 10,
+      "cook_minutes": 0,
+      "total_minutes": 10,
+      "servings": 2,
+      "calories": 71,
+      "nutrition": {
+        "protein_g": 1,
+        "carbs_g": 20,
+        "fat_g": 0,
+        "fiber_g": 2,
+        "sugar_g": 14,
+        "sodium_mg": 27
+      },
+      "thumbnail": "./images/recipe_057.jpg"
+    },
+    {
+      "recipe_id": "recipe_058",
+      "name": "Cucumber Mint Cooler",
+      "description": "Cool cucumber, mint and lime with a little honey and sparkling water.",
+      "ingredients": [
+        "cucumber",
+        "mint",
+        "lime",
+        "honey",
+        "sparkling water",
+        "ice"
+      ],
+      "allergens": [],
+      "tags": [
+        "cold-drink",
+        "drinks",
+        "gluten-free",
+        "healthy",
+        "mocktail",
+        "quick",
+        "vegetarian"
+      ],
+      "prep_minutes": 10,
+      "cook_minutes": 0,
+      "total_minutes": 10,
+      "servings": 2,
+      "calories": 61,
+      "nutrition": {
+        "protein_g": 1,
+        "carbs_g": 16,
+        "fat_g": 0,
+        "fiber_g": 2,
+        "sugar_g": 11,
+        "sodium_mg": 29
+      },
+      "thumbnail": "./images/recipe_058.jpg"
+    },
+    {
+      "recipe_id": "recipe_059",
+      "name": "Sparkling Berry Spritzer",
+      "description": "Crushed raspberries and lemon with sparkling water.",
+      "ingredients": [
+        "raspberries",
+        "lemon",
+        "honey",
+        "sparkling water",
+        "ice"
+      ],
+      "allergens": [],
+      "tags": [
+        "cold-drink",
+        "drinks",
+        "gluten-free",
+        "mocktail",
+        "quick",
+        "vegetarian"
+      ],
+      "prep_minutes": 5,
+      "cook_minutes": 0,
+      "total_minutes": 5,
+      "servings": 2,
+      "calories": 67,
+      "nutrition": {
+        "protein_g": 1,
+        "carbs_g": 17,
+        "fat_g": 0,
+        "fiber_g": 4,
+        "sugar_g": 12,
+        "sodium_mg": 25
+      },
+      "thumbnail": "./images/recipe_059.jpg"
+    },
+    {
+      "recipe_id": "recipe_060",
+      "name": "Classic Hot Chocolate",
+      "description": "Rich, creamy hot chocolate made from cocoa and milk.",
+      "ingredients": [
+        "milk",
+        "cocoa powder",
+        "sugar",
+        "vanilla extract"
+      ],
+      "allergens": [
+        "dairy"
+      ],
+      "tags": [
+        "drinks",
+        "gluten-free",
+        "hot-drink",
+        "quick",
+        "sweet",
+        "vegetarian"
+      ],
+      "prep_minutes": 3,
+      "cook_minutes": 7,
+      "total_minutes": 10,
+      "servings": 2,
+      "calories": 213,
+      "nutrition": {
+        "protein_g": 9,
+        "carbs_g": 27,
+        "fat_g": 9,
+        "fiber_g": 2,
+        "sugar_g": 25,
+        "sodium_mg": 106
+      },
+      "thumbnail": "./images/recipe_060.jpg"
+    },
+    {
+      "recipe_id": "recipe_061",
+      "name": "Golden Milk",
+      "description": "A soothing turmeric latte with cinnamon, ginger and honey.",
+      "ingredients": [
+        "milk",
+        "turmeric",
+        "cinnamon",
+        "ginger",
+        "black pepper",
+        "honey"
+      ],
+      "allergens": [
+        "dairy"
+      ],
+      "tags": [
+        "drinks",
+        "gluten-free",
+        "healthy",
+        "hot-drink",
+        "quick",
+        "vegetarian"
+      ],
+      "prep_minutes": 3,
+      "cook_minutes": 7,
+      "total_minutes": 10,
+      "servings": 2,
+      "calories": 188,
+      "nutrition": {
+        "protein_g": 8,
+        "carbs_g": 22,
+        "fat_g": 8,
+        "fiber_g": 1,
+        "sugar_g": 21,
+        "sodium_mg": 106
+      },
+      "thumbnail": "./images/recipe_061.jpg"
+    },
+    {
+      "recipe_id": "recipe_062",
+      "name": "Ginger Lemon Honey Tea",
+      "description": "Fresh ginger simmered in water with lemon and honey: a classic for cold days.",
+      "ingredients": [
+        "ginger",
+        "lemon",
+        "honey",
+        "water"
+      ],
+      "allergens": [],
+      "tags": [
+        "drinks",
+        "gluten-free",
+        "healthy",
+        "hot-drink",
+        "quick",
+        "tea",
+        "vegetarian"
+      ],
+      "prep_minutes": 5,
+      "cook_minutes": 10,
+      "total_minutes": 15,
+      "servings": 2,
+      "calories": 75,
+      "nutrition": {
+        "protein_g": 0,
+        "carbs_g": 20,
+        "fat_g": 0,
+        "fiber_g": 1,
+        "sugar_g": 18,
+        "sodium_mg": 2
+      },
+      "thumbnail": "./images/recipe_062.jpg"
     }
   ],
   "tags": [
     "american",
     "asian",
     "breakfast",
+    "coffee",
+    "cold-drink",
     "dinner",
+    "drinks",
     "french",
     "gluten-free",
     "healthy",
     "high-protein",
+    "hot-drink",
     "indian",
     "italian",
     "japanese",
+    "juice",
     "korean",
     "lunch",
     "mediterranean",
     "mexican",
     "middle-eastern",
+    "mocktail",
     "quick",
+    "smoothie",
     "snacks",
     "soup",
     "spicy",
     "sweet",
+    "tea",
     "thai",
     "vegan",
     "vegetarian",

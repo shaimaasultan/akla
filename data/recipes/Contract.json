@@ -15,7 +15,8 @@
     "dinner",
     "vegan",
     "spicy",
-    "quick"
+    "quick",
+    "drinks (marks a drink: shown in the Drinks tab)"
   ],
   "prep_minutes": "number",
   "cook_minutes": "number",

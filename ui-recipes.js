@@ -8,7 +8,7 @@
 
 if (typeof module !== 'undefined' && module.exports) {
   // In the browser these helpers are globals from ui-voice.js
-  var { voiceNormalise, voiceSingular, voiceLooseKey, voiceSameThing, parseVoiceQuery, parseVoiceRemoval } = require('./ui-voice.js');
+  var { voiceNormalise, voiceSingular, voiceLooseKey, voiceSameThing, voiceEscapeRegExp, parseVoiceQuery, parseVoiceRemoval } = require('./ui-voice.js');
 }
 
 // ============================================================
@@ -16,7 +16,7 @@ if (typeof module !== 'undefined' && module.exports) {
 // ============================================================
 
 // Things a kitchen is assumed to have: they are never listed as "missing"
-const RECIPE_PANTRY = new Set(['salt', 'pepper', 'black pepper', 'water', 'oil', 'olive oil', 'vegetable oil', 'cooking oil']);
+const RECIPE_PANTRY = new Set(['salt', 'pepper', 'black pepper', 'water', 'ice', 'oil', 'olive oil', 'vegetable oil', 'cooking oil']);
 
 // In "chicken broth" or "coconut milk" the last word changes what the thing is, so having
 // "chicken" or "coconut" does not mean you have it (but "chicken" does cover "chicken breast")
@@ -116,7 +116,15 @@ function parseRecipeQuery(rawText, vocab) {
   spec.servings = servings;
 
   // tags ("vegan", "quick"), allergens and ingredients to avoid ("no nuts", "without onion"), "also ..."
-  const parsed = parseVoiceQuery(rest, vocab);
+  // A word that is both a tag and an ingredient ("tea", "coffee") means the ingredient you have here:
+  // "black tea, milk and ginger" is not a request for tea-tagged drinks. Those words get a trailing "__"
+  // so the tag pass skips them (the ingredient pass below strips it again) and "black tea" stays whole.
+  const ingredientWords = new Set(vocab.ingredients.flatMap(recipeWords));
+  const ambiguous = (vocab.tags || []).filter(t => ingredientWords.has(voiceSingular(t.toLowerCase())));
+  const protectedRest = ambiguous.length
+    ? rest.replace(new RegExp(`\\b(${ambiguous.map(voiceEscapeRegExp).join('|')})\\b`, 'gi'), '$1__')
+    : rest;
+  const parsed = parseVoiceQuery(protectedRest, vocab);
   spec.additive = parsed.additive;
   spec.tags = parsed.tags;
   spec.allergens = parsed.allergens;
@@ -193,6 +201,12 @@ function recipePassesFilters(recipe, f) {
   if (f.maxMinutes != null && (recipe.total_minutes || 0) > f.maxMinutes) return false;
   if (f.servings != null && (recipe.servings || 0) < f.servings) return false;      // serves at least that many
   if (f.maxCalories != null && recipe.calories != null && recipe.calories > f.maxCalories) return false;   // per serving
+  // diabetes limits { maxCarbs, maxSugar } (g per serving): a recipe without nutrition data cannot be checked, so it is left out
+  if (f.diabetes) {
+    const n = recipe.nutrition;
+    if (!n || typeof n.carbs_g !== 'number' || typeof n.sugar_g !== 'number') return false;
+    if (n.carbs_g > f.diabetes.maxCarbs || n.sugar_g > f.diabetes.maxSugar) return false;
+  }
   return true;
 }
 
@@ -208,7 +222,7 @@ const RECIPE_SORTS = {
   protein: (a, b) => ((b.recipe.nutrition && b.recipe.nutrition.protein_g) || 0) - ((a.recipe.nutrition && a.recipe.nutrition.protein_g) || 0) || a.recipe.name.localeCompare(b.recipe.name)
 };
 
-// state = { ingredients, tags, allergens, exclude, maxMinutes, servings, maxCalories, search }
+// state = { ingredients, tags, allergens, exclude, maxMinutes, servings, maxCalories, search, diabetes: {maxCarbs, maxSugar} | null }
 // With ingredients, only recipes that use at least one are listed; without, every recipe that passes
 // the filters is. Returns { rows, ready, almost, more }: rows sorted by `sort`; ready / almost / more
 // group the same rows by how many ingredients are missing (0 / 1-2 / more), best match first.
@@ -261,23 +275,41 @@ if (typeof document !== 'undefined') (function recipesUi() {
     return index;
   }
 
-  // The header pill: recipes shown / total (like the dishes count, it follows the recipe filters)
+  // ---- two pages share this code: Recipes (food) and Drinks (recipes tagged `drinks`) ----
+  const isDrink = r => (r.tags || []).includes('drinks');
+  const PAGES = {
+    recipes: { view: 'recipes', prefix: 'recipe', noun: 'recipe', ready: 'Ready to cook',
+               ask: 'what you can cook', pick: r => !isDrink(r) },
+    drinks:  { view: 'drinks',  prefix: 'drink',  noun: 'drink',  ready: 'Ready to make',
+               ask: 'which drinks you can make', pick: isDrink }
+  };
+  const pageEl = (page, suffix) => $(page.prefix + suffix);          // e.g. recipeResults / drinkResults
+  const itemsOf = page => index.recipes.filter(page.pick);
+  const pageOfRoute = () => PAGES[currentRoute.view] || null;
+  function renderCurrentPage() { const p = pageOfRoute(); if (p) renderListPage(p); }
+  // The filters as the ranking code sees them: yours, plus the site-wide diabetes limits (ui-render.js)
+  const activeFilters = () => ({ ...state, diabetes: diabetesFilter() });
+
+  // The header pill: recipes shown / total (like the dishes count, it follows the recipe filters).
+  // It counts the food recipes; the drinks have their own tab.
   function updateHeaderCounts() {
     if (!index) return;
-    const shown = suggestRecipes(index.recipes, state, 'best').rows.length;
+    const food = itemsOf(PAGES.recipes);
+    const shown = suggestRecipes(food, activeFilters(), 'best').rows.length;
     const a = $('recipeCount'), b = $('totalRecipes');
     if (a) a.textContent = shown;
-    if (b) b.textContent = index.recipes.length;
+    if (b) b.textContent = food.length;
   }
+  window.updateRecipeHeaderCounts = updateHeaderCounts;   // called when the diabetes limits change
 
   const minutesText = n => n >= 60 && n % 60 === 0 ? `${n / 60} h` : `${n} min`;
 
   // ---- what you have: chips + Clear Filters ----
-  function renderChips() {
-    const bar = $('recipeChips');
+  function renderChips(page) {
+    const bar = pageEl(page, 'Chips');
     if (!bar) return;
     bar.innerHTML = '';
-    const add = (html, onClose) => bar.appendChild(createFilterChip(html, () => { onClose(); save(); renderRecipesPage(); }));
+    const add = (html, onClose) => bar.appendChild(createFilterChip(html, () => { onClose(); save(); renderCurrentPage(); }));
     state.ingredients.forEach(t => add(`${msi('kitchen')} ${escapeHtml(t)}`, () => { state.ingredients = state.ingredients.filter(x => x !== t); }));
     state.tags.forEach(t => add(`${msi('label')} ${escapeHtml(t)}`, () => { state.tags = state.tags.filter(x => x !== t); }));
     state.allergens.forEach(a => add(`${msi('block')} No ${escapeHtml(a)}`, () => { state.allergens = state.allergens.filter(x => x !== a); }));
@@ -286,19 +318,21 @@ if (typeof document !== 'undefined') (function recipesUi() {
     if (state.maxCalories != null) add(`${msi('local_fire_department')} Under ${state.maxCalories} kcal`, () => { state.maxCalories = null; });
     if (state.servings != null) add(`${msi('group')} ${state.servings}+ servings`, () => { state.servings = null; });
     if (state.search) add(`${msi('search')} "${escapeHtml(state.search)}"`, () => { state.search = ''; });
-    if (!hasAny()) bar.innerHTML = '<span class="no-filters-text">No filters applied</span>';
+    // the diabetes limits are a standing site-wide setting: its chip switches it off (Clear Filters leaves it alone)
+    if (diabetesFilter()) bar.appendChild(createFilterChip(`${msi('glucose')} ${escapeHtml(diabetesChipText())}`, () => setDiabetes({ on: false })));
+    if (!hasAny() && !diabetesFilter()) bar.innerHTML = '<span class="no-filters-text">No filters applied</span>';
 
-    const clear = $('recipeClearBtn');
+    const clear = pageEl(page, 'ClearBtn');
     if (clear) { clear.disabled = !hasAny(); clear.classList.toggle('has-filters', hasAny()); }
   }
 
-  // ---- the Recipe ideas page ----
-  function cardHtml(row, kind) {
+  // ---- the Recipes / Drinks list pages ----
+  function cardHtml(row, kind, page) {
     const r = row.recipe;
     // no badge when browsing without ingredients: nothing to be "ready" or "missing" yet
     const badge = kind === 'plain' ? ''
       : kind === 'ready'
-      ? `<span class="recipe-badge is-ready">${msi('check_circle')} Ready to cook</span>`
+      ? `<span class="recipe-badge is-ready">${msi('check_circle')} ${page.ready}</span>`
       : `<span class="recipe-badge ${kind === 'almost' ? 'is-almost' : 'is-more'}">Missing ${row.missing.length}</span>`;
     const have = row.have.slice(0, 5).map(escapeHtml).join(', ') + (row.have.length > 5 ? ` +${row.have.length - 5}` : '');
     const missing = row.missing.map(m => `<span class="recipe-missing">${escapeHtml(m)}</span>`).join('');
@@ -329,7 +363,7 @@ if (typeof document !== 'undefined') (function recipesUi() {
       </a>`;
   }
 
-  function sectionHtml(title, hint, rows, kind, gridClass, total = rows.length) {
+  function sectionHtml(title, hint, rows, kind, gridClass, page, total = rows.length) {
     if (!rows.length) return '';
     return `
       <section class="recipe-group">
@@ -337,87 +371,89 @@ if (typeof document !== 'undefined') (function recipesUi() {
           <h4 class="recipe-group-title">${title} <span class="recipe-group-count">${total}</span></h4>
           <span class="recipe-group-hint">${hint}</span>
         </div>
-        <div class="recipe-grid${gridClass}" role="list">${rows.map(row => cardHtml(row, kind)).join('')}</div>
+        <div class="recipe-grid${gridClass}" role="list">${rows.map(row => cardHtml(row, kind, page)).join('')}</div>
       </section>`;
   }
 
   // Keep the search box and the sort dropdown in step with the state (without disturbing typing)
-  function syncControls() {
-    const box = $('recipeSearchBox');
+  function syncControls(page) {
+    const box = pageEl(page, 'SearchBox');
     if (box && document.activeElement !== box && box.value !== state.search) box.value = state.search;
-    const sel = $('recipeSortSelect');
+    const sel = pageEl(page, 'SortSelect');
     if (sel) sel.value = recipeSort;
   }
 
-  // Paging, like the dishes list: PAGE_SIZE recipes at a time and "Load More (N remaining)".
-  // Any change to the filters, sort or List/Grid starts again from the first page.
+  // Paging, like the dishes list: PAGE_SIZE items at a time and "Load More (N remaining)".
+  // Any change to the filters, sort, List/Grid, diabetes limits or tab starts again from the first page.
   let recipePage = 1;
   let pagingKey = '';
 
-  async function renderRecipesPage() {
-    const results = $('recipeResults');
+  async function renderListPage(page) {
+    const results = pageEl(page, 'Results');
     if (!results) return;
-    renderChips();
-    syncControls();
+    renderChips(page);
+    syncControls(page);
     try { await ensureIndex(); } catch (e) {
-      results.innerHTML = '<div class="empty-state"><div>Couldn\'t load the recipes.</div></div>';
+      results.innerHTML = `<div class="empty-state"><div>Couldn't load the ${page.noun}s.</div></div>`;
       return;
     }
-    if (currentRoute.view !== 'recipes') return;   // navigated away while loading
+    if (currentRoute.view !== page.view) return;   // navigated away while loading
 
-    const { rows, ready, almost, more } = suggestRecipes(index.recipes, state, recipeSort);
+    const items = itemsOf(page);
+    const filters = activeFilters();
+    const { rows, ready, almost, more } = suggestRecipes(items, filters, recipeSort);
     updateHeaderCounts();
-    const countEl = $('recipeResultsCount');
+    const countEl = pageEl(page, 'ResultsCount');
     if (countEl) {
-      const n = rows.length, all = index.recipes.length;
-      countEl.textContent = hasAny() ? `${n} of ${all} recipes` : `${all} recipes`;
+      const n = rows.length, all = items.length;
+      countEl.textContent = (hasAny() || filters.diabetes) ? `${n} of ${all} ${page.noun}s` : `${all} ${page.noun}s`;
     }
 
-    const key = JSON.stringify([state, recipeSort, viewMode]);
+    const key = JSON.stringify([page.view, state, recipeSort, viewMode, filters.diabetes]);
     if (key !== pagingKey) { pagingKey = key; recipePage = 1; }
     const limit = recipePage * PAGE_SIZE;
 
-    // Browsing with no ingredients yet: every recipe is listed, with a nudge to say what you have
+    // Browsing with no ingredients yet: everything is listed, with a nudge to say what you have
     const ask = state.ingredients.length ? '' : `
       <div class="recipe-ask">
-        <span>${msi('kitchen')} Tell me what's in your kitchen and I'll show what you can cook.</span>
-        <button id="recipeAskBtn" class="recipe-ask-btn" type="button">${msi('mic')} Tell me what you have</button>
+        <span>${msi('kitchen')} Tell me what's in your kitchen and I'll show ${page.ask}.</span>
+        <button id="${page.prefix}AskBtn" class="recipe-ask-btn" type="button">${msi('mic')} Tell me what you have</button>
       </div>`;
 
     if (!rows.length) {
       results.innerHTML = ask + `
         <div class="empty-state recipe-empty">
           <div class="empty-state-icon">${msi('search_off')}</div>
-          <div>No recipes match${state.ingredients.length ? ' those ingredients and filters' : ' your search'}.</div>
-          <div class="recipe-empty-hint">Try fewer filters or more ingredients (say "drop vegan"), or clear the search.</div>
+          <div>No ${page.noun}s match${state.ingredients.length ? ' those ingredients and filters' : ' your search and filters'}.</div>
+          <div class="recipe-empty-hint">Try fewer filters or more ingredients (say "drop vegan"), clear the search${filters.diabetes ? ', or relax the diabetes limits' : ''}.</div>
         </div>`;
     } else {
       const listClass = viewMode === 'list' ? ' recipe-list' : '';
       let body;
       if (state.ingredients.length && recipeSort === 'best') {
-        // grouped by how close you are (cook now / almost / need more); the page limit runs across the groups
+        // grouped by how close you are (ready / almost / need more); the page limit runs across the groups
         let budget = limit;
         const part = (title, hint, group, kind) => {
           const shown = group.slice(0, Math.max(0, budget));
           budget -= shown.length;
-          return sectionHtml(title, hint, shown, kind, listClass, group.length);
+          return sectionHtml(title, hint, shown, kind, listClass, page, group.length);
         };
-        body = part('Ready to cook', 'You have everything (salt, pepper, oil and water are assumed).', ready, 'ready') +
+        body = part(page.ready, 'You have everything (salt, pepper, oil, water and ice are assumed).', ready, 'ready') +
                part('Almost there', 'Just 1 or 2 ingredients away.', almost, 'almost') +
                part('Need more ingredients', 'These use some of what you have.', more, 'more');
       } else {
         const kindOf = row => !state.ingredients.length ? 'plain' : row.missing.length === 0 ? 'ready' : row.missing.length <= 2 ? 'almost' : 'more';
-        body = `<div class="recipe-grid${listClass}" role="list">${rows.slice(0, limit).map(row => cardHtml(row, kindOf(row))).join('')}</div>`;
+        body = `<div class="recipe-grid${listClass}" role="list">${rows.slice(0, limit).map(row => cardHtml(row, kindOf(row), page)).join('')}</div>`;
       }
       const remaining = rows.length - Math.min(rows.length, limit);
       const loadMore = remaining > 0
-        ? `<div class="load-more-wrap"><button id="recipeLoadMoreBtn" class="load-more-btn" type="button">Load More (${remaining} remaining)</button></div>`
+        ? `<div class="load-more-wrap"><button id="${page.prefix}LoadMoreBtn" class="load-more-btn" type="button">Load More (${remaining} remaining)</button></div>`
         : '';
       results.innerHTML = ask + body + loadMore;
-      const moreBtn = $('recipeLoadMoreBtn');
-      if (moreBtn) moreBtn.onclick = () => { recipePage += 1; renderRecipesPage(); };
+      const moreBtn = pageEl(page, 'LoadMoreBtn');
+      if (moreBtn) moreBtn.onclick = () => { recipePage += 1; renderListPage(page); };
     }
-    const askBtn = $('recipeAskBtn');
+    const askBtn = pageEl(page, 'AskBtn');
     // stopPropagation: otherwise this same click reaches the page's "click outside closes the panel"
     // handler right after the panel opens, and closes it again
     if (askBtn) askBtn.onclick = e => { e.stopPropagation(); $('recipeBtn').click(); };
@@ -436,6 +472,12 @@ if (typeof document !== 'undefined') (function recipesUi() {
       return;
     }
     document.title = `${recipe.name} – Akla`;
+
+    // a drink belongs under the Drinks tab (highlight it, and Back falls back to it)
+    const drink = isDrink(recipe);
+    const backBtn = document.querySelector('#view-recipe .back-btn');
+    if (backBtn) backBtn.dataset.back = drink ? 'drinks' : 'recipes';
+    setActiveNavTab(drink ? 'drinks' : 'recipes');
 
     const terms = state.ingredients;
     const match = matchRecipe(recipe, terms);
@@ -475,11 +517,11 @@ if (typeof document !== 'undefined') (function recipesUi() {
       <div class="view-panel recipe-hero${image ? ' has-image' : ''}">
         ${imageHtml}
         <div class="recipe-hero-body">
-          <h3 class="recipe-title">${msi('menu_book')} ${escapeHtml(recipe.name)}</h3>
+          <h3 class="recipe-title">${msi(drink ? 'local_cafe' : 'menu_book')} ${escapeHtml(recipe.name)}</h3>
           <p class="recipe-desc">${escapeHtml(recipe.description || '')}</p>
           <div class="recipe-meta">
             <span>${msi('schedule')} Prep ${recipe.prep_minutes} min</span>
-            <span>${msi('skillet')} Cook ${recipe.cook_minutes} min</span>
+            <span>${msi(drink ? 'local_cafe' : 'skillet')} ${drink ? 'Make' : 'Cook'} ${recipe.cook_minutes} min</span>
             <span>${msi('timer')} Total ${(recipe.prep_minutes || 0) + (recipe.cook_minutes || 0)} min</span>
             <span>${msi('group')} ${recipe.servings} serving${recipe.servings !== 1 ? 's' : ''}</span>
           </div>
@@ -503,7 +545,7 @@ if (typeof document !== 'undefined') (function recipesUi() {
 
   // ---- reading what you say ----
   function refresh() {
-    if (currentRoute.view === 'recipes') renderRecipesPage();
+    if (pageOfRoute()) renderCurrentPage();
     else navigate('recipes');
   }
 
@@ -531,7 +573,11 @@ if (typeof document !== 'undefined') (function recipesUi() {
         if (state[key].length < before) { dropped.push(label); return true; }
         return false;
       };
-      rem.tags.forEach(t => { if (!dropFrom('tags', x => x.toLowerCase() === t.toLowerCase(), t)) missing.push(t); });
+      rem.tags.forEach(t => {
+        if (dropFrom('tags', x => x.toLowerCase() === t.toLowerCase(), t)) return;
+        if (dropFrom('ingredients', x => voiceSameThing(t, x), t)) return;      // "drop tea" can mean the ingredient
+        missing.push(t);
+      });
       rem.allergens.forEach(a => { if (!dropFrom('allergens', x => x.toLowerCase() === a.toLowerCase(), `no ${a}`)) missing.push(a); });
       if (rem.time) {
         if (state.maxMinutes != null) { state.maxMinutes = null; dropped.push('time limit'); } else missing.push('time limit');
@@ -579,14 +625,16 @@ if (typeof document !== 'undefined') (function recipesUi() {
     if (spec.maxCalories != null) state.maxCalories = spec.maxCalories;
     save();
 
-    const { ready, almost, more } = suggestRecipes(index.recipes, state);
-    const total = ready.length + almost.length + more.length;
+    const foodHits = suggestRecipes(itemsOf(PAGES.recipes), activeFilters());
+    const drinkHits = suggestRecipes(itemsOf(PAGES.drinks), activeFilters());
+    const total = foodHits.rows.length, ready = foodHits.ready, drinkTotal = drinkHits.rows.length;
     const parts = [...spec.ingredients, ...spec.tags, ...spec.allergens.map(a => `no ${a}`), ...spec.exclude.map(e => `no ${e}`)];
     if (spec.maxMinutes != null) parts.push(`under ${minutesText(spec.maxMinutes)}`);
     if (spec.servings != null) parts.push(`serves ${spec.servings}+`);
     if (spec.maxCalories != null) parts.push(`under ${spec.maxCalories} kcal`);
     say(`${adding ? 'Added' : 'Got it'}: ${parts.join(', ')}`,
-        [total ? `${total} recipe idea${total !== 1 ? 's' : ''}, ${ready.length} ready to cook` : 'No recipe matches yet',
+        [`${total} recipe idea${total !== 1 ? 's' : ''}${total ? `, ${ready.length} ready to cook` : ''}`,
+         `${drinkTotal} drink${drinkTotal !== 1 ? 's' : ''}`,
          spec.unknown.length ? `No recipe uses: ${spec.unknown.join(', ')}` : ''].filter(Boolean).join(' · '));
     refresh();
     return true;
@@ -594,34 +642,32 @@ if (typeof document !== 'undefined') (function recipesUi() {
 
   // ---- wiring ----
   ensureIndex().then(updateHeaderCounts).catch(() => { /* the header just keeps its placeholder */ });
-  window.renderRecipesPage = renderRecipesPage;
+  window.renderRecipesPage = () => renderListPage(PAGES.recipes);
+  window.renderDrinksPage = () => renderListPage(PAGES.drinks);
   window.renderRecipePage = renderRecipePage;
 
-  const clearBtn = $('recipeClearBtn');
-  if (clearBtn) {
-    clearBtn.onclick = () => { state = emptyState(); save(); renderRecipesPage(); };
-  }
+  // Controls of both pages (they share one state: your ingredients and filters)
+  Object.values(PAGES).forEach(page => {
+    const clearBtn = pageEl(page, 'ClearBtn');
+    if (clearBtn) clearBtn.onclick = () => { state = emptyState(); save(); renderListPage(page); };
 
-  // Search text (recipe name / ingredient / tag) filters the list as you type
-  const searchBox = $('recipeSearchBox');
-  if (searchBox) {
-    searchBox.oninput = () => { state.search = searchBox.value.trim(); save(); renderRecipesPage(); };
-  }
+    // Search text (name / ingredient / tag) filters the list as you type
+    const searchBox = pageEl(page, 'SearchBox');
+    if (searchBox) searchBox.oninput = () => { state.search = searchBox.value.trim(); save(); renderListPage(page); };
 
-  const sortSelect = $('recipeSortSelect');
-  if (sortSelect) {
-    sortSelect.onchange = () => {
+    const sortSelect = pageEl(page, 'SortSelect');
+    if (sortSelect) sortSelect.onchange = () => {
       recipeSort = sortSelect.value;
       try { sessionStorage.setItem(SORT_KEY, recipeSort); } catch (e) { /* not saved */ }
-      renderRecipesPage();
+      renderListPage(page);
     };
-  }
+  });
 
   panel = createVoicePanel({
     btn: 'recipeBtn', popover: 'recipePopover', mic: 'recipeMicBtn', form: 'recipeForm', input: 'recipeText',
     status: 'recipeStatus', summary: 'recipeSummary', sound: 'recipeSoundBtn',
     listeningHint: 'Listening… tell me your ingredients, then "done" or "stop" when you\'re finished.',
-    greetingFirst: 'Hi! Tell me which ingredients you have, and I\'ll suggest meals you can cook with them. You can also add things like vegan, no nuts, or under thirty minutes. When you\'re finished, just say "done" or "stop".',
+    greetingFirst: 'Hi! Tell me which ingredients you have, and I\'ll suggest meals and drinks you can make with them. You can also add things like vegan, no nuts, or under thirty minutes. When you\'re finished, just say "done" or "stop".',
     greetingAgain: 'I\'m listening. Which ingredients do you have? Say "done" when you\'re finished.',
     greetedKey: 'akla_recipe_greeted',
     onRequest: applyRequest

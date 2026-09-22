@@ -1,0 +1,50 @@
+{
+  "recipe_id": "recipe_054",
+  "name": "Fresh Orange Juice",
+  "description": "Nothing added: just freshly squeezed oranges.",
+  "ingredients": [
+    "oranges"
+  ],
+  "measures": [
+    "6 oranges, juiced"
+  ],
+  "allergens": [],
+  "tags": [
+    "breakfast",
+    "cold-drink",
+    "drinks",
+    "gluten-free",
+    "juice",
+    "quick",
+    "vegan",
+    "vegetarian"
+  ],
+  "prep_minutes": 10,
+  "cook_minutes": 0,
+  "servings": 3,
+  "calories": {
+    "value": 85,
+    "confidence": 0.7
+  },
+  "nutrition": {
+    "protein_g": 2,
+    "carbs_g": 22,
+    "fat_g": 0,
+    "fiber_g": 4,
+    "sugar_g": 17,
+    "sodium_mg": 0
+  },
+  "instructions": [
+    "Roll the oranges on the counter to loosen the juice, then cut them in half.",
+    "Squeeze them with a juicer or by hand.",
+    "Strain if you like and serve cold."
+  ],
+  "images": [
+    {
+      "url": "./images/recipe_054.jpg",
+      "source": "generated",
+      "confidence": 1
+    }
+  ],
+  "collected_at": "2026-09-21T00:00:00Z"
+}

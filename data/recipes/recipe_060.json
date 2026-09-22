@@ -1,0 +1,56 @@
+{
+  "recipe_id": "recipe_060",
+  "name": "Classic Hot Chocolate",
+  "description": "Rich, creamy hot chocolate made from cocoa and milk.",
+  "ingredients": [
+    "milk",
+    "cocoa powder",
+    "sugar",
+    "vanilla extract"
+  ],
+  "measures": [
+    "2 cups milk",
+    "2 tbsp cocoa powder",
+    "2 tbsp sugar",
+    "1/2 tsp vanilla extract"
+  ],
+  "allergens": [
+    "dairy"
+  ],
+  "tags": [
+    "drinks",
+    "gluten-free",
+    "hot-drink",
+    "quick",
+    "sweet",
+    "vegetarian"
+  ],
+  "prep_minutes": 3,
+  "cook_minutes": 7,
+  "servings": 2,
+  "calories": {
+    "value": 213,
+    "confidence": 0.7
+  },
+  "nutrition": {
+    "protein_g": 9,
+    "carbs_g": 27,
+    "fat_g": 9,
+    "fiber_g": 2,
+    "sugar_g": 25,
+    "sodium_mg": 106
+  },
+  "instructions": [
+    "Whisk the cocoa and sugar with a splash of the milk in a pan to make a smooth paste.",
+    "Add the rest of the milk and heat gently, whisking, until steaming.",
+    "Stir in the vanilla and pour into mugs."
+  ],
+  "images": [
+    {
+      "url": "./images/recipe_060.jpg",
+      "source": "generated",
+      "confidence": 1
+    }
+  ],
+  "collected_at": "2026-09-21T00:00:00Z"
+}

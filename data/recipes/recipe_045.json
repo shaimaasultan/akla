@@ -1,0 +1,65 @@
+{
+  "recipe_id": "recipe_045",
+  "name": "Green Detox Smoothie",
+  "description": "Spinach, apple and cucumber blended with ginger and lemon for a fresh, light start.",
+  "ingredients": [
+    "spinach",
+    "banana",
+    "apple",
+    "cucumber",
+    "lemon",
+    "ginger",
+    "water",
+    "ice"
+  ],
+  "measures": [
+    "2 big handfuls spinach",
+    "1 ripe banana",
+    "1 apple, cored and chopped",
+    "1/2 cucumber, chopped",
+    "1/2 lemon, juiced",
+    "1 tsp grated ginger",
+    "1 cup cold water",
+    "1 cup ice"
+  ],
+  "allergens": [],
+  "tags": [
+    "breakfast",
+    "cold-drink",
+    "drinks",
+    "gluten-free",
+    "healthy",
+    "quick",
+    "smoothie",
+    "vegan",
+    "vegetarian"
+  ],
+  "prep_minutes": 5,
+  "cook_minutes": 0,
+  "servings": 2,
+  "calories": {
+    "value": 124,
+    "confidence": 0.7
+  },
+  "nutrition": {
+    "protein_g": 3,
+    "carbs_g": 32,
+    "fat_g": 1,
+    "fiber_g": 5,
+    "sugar_g": 18,
+    "sodium_mg": 34
+  },
+  "instructions": [
+    "Blend the water, spinach and cucumber first until smooth.",
+    "Add the banana, apple, lemon juice, ginger and ice.",
+    "Blend again for 1 minute and serve cold."
+  ],
+  "images": [
+    {
+      "url": "./images/recipe_045.jpg",
+      "source": "generated",
+      "confidence": 1
+    }
+  ],
+  "collected_at": "2026-09-21T00:00:00Z"
+}

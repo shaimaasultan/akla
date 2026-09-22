@@ -1,0 +1,55 @@
+{
+  "recipe_id": "recipe_053",
+  "name": "Classic Lemonade",
+  "description": "Tart, sweet and ice cold, made with real lemons.",
+  "ingredients": [
+    "lemon",
+    "sugar",
+    "water",
+    "ice"
+  ],
+  "measures": [
+    "4 lemons, juiced",
+    "1/2 cup sugar",
+    "4 cups cold water",
+    "2 cups ice"
+  ],
+  "allergens": [],
+  "tags": [
+    "cold-drink",
+    "drinks",
+    "gluten-free",
+    "quick",
+    "sweet",
+    "vegan",
+    "vegetarian"
+  ],
+  "prep_minutes": 10,
+  "cook_minutes": 0,
+  "servings": 4,
+  "calories": {
+    "value": 110,
+    "confidence": 0.7
+  },
+  "nutrition": {
+    "protein_g": 0,
+    "carbs_g": 29,
+    "fat_g": 0,
+    "fiber_g": 1,
+    "sugar_g": 26,
+    "sodium_mg": 1
+  },
+  "instructions": [
+    "Stir the sugar into half a cup of warm water until dissolved.",
+    "Add the lemon juice and the cold water and stir well.",
+    "Serve over plenty of ice."
+  ],
+  "images": [
+    {
+      "url": "./images/recipe_053.jpg",
+      "source": "generated",
+      "confidence": 1
+    }
+  ],
+  "collected_at": "2026-09-21T00:00:00Z"
+}

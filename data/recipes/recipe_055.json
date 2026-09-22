@@ -1,0 +1,56 @@
+{
+  "recipe_id": "recipe_055",
+  "name": "Carrot Ginger Juice",
+  "description": "Sweet carrot juice with a warm kick of ginger and a squeeze of orange.",
+  "ingredients": [
+    "carrot",
+    "ginger",
+    "oranges",
+    "lemon"
+  ],
+  "measures": [
+    "6 carrots, chopped",
+    "1 tbsp grated ginger",
+    "2 oranges, juiced",
+    "1/2 lemon, juiced"
+  ],
+  "allergens": [],
+  "tags": [
+    "cold-drink",
+    "drinks",
+    "gluten-free",
+    "healthy",
+    "juice",
+    "quick",
+    "vegan",
+    "vegetarian"
+  ],
+  "prep_minutes": 10,
+  "cook_minutes": 0,
+  "servings": 2,
+  "calories": {
+    "value": 123,
+    "confidence": 0.7
+  },
+  "nutrition": {
+    "protein_g": 3,
+    "carbs_g": 30,
+    "fat_g": 1,
+    "fiber_g": 8,
+    "sugar_g": 17,
+    "sodium_mg": 127
+  },
+  "instructions": [
+    "Juice the carrots and the ginger in a juicer, or blend them with a little water and strain.",
+    "Stir in the orange and lemon juice.",
+    "Serve chilled."
+  ],
+  "images": [
+    {
+      "url": "./images/recipe_055.jpg",
+      "source": "generated",
+      "confidence": 1
+    }
+  ],
+  "collected_at": "2026-09-21T00:00:00Z"
+}

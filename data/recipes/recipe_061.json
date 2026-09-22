@@ -1,0 +1,60 @@
+{
+  "recipe_id": "recipe_061",
+  "name": "Golden Milk",
+  "description": "A soothing turmeric latte with cinnamon, ginger and honey.",
+  "ingredients": [
+    "milk",
+    "turmeric",
+    "cinnamon",
+    "ginger",
+    "black pepper",
+    "honey"
+  ],
+  "measures": [
+    "2 cups milk",
+    "1 tsp turmeric",
+    "1/2 tsp cinnamon",
+    "1 tsp grated ginger",
+    "A pinch of black pepper",
+    "1 tbsp honey"
+  ],
+  "allergens": [
+    "dairy"
+  ],
+  "tags": [
+    "drinks",
+    "gluten-free",
+    "healthy",
+    "hot-drink",
+    "quick",
+    "vegetarian"
+  ],
+  "prep_minutes": 3,
+  "cook_minutes": 7,
+  "servings": 2,
+  "calories": {
+    "value": 188,
+    "confidence": 0.7
+  },
+  "nutrition": {
+    "protein_g": 8,
+    "carbs_g": 22,
+    "fat_g": 8,
+    "fiber_g": 1,
+    "sugar_g": 21,
+    "sodium_mg": 106
+  },
+  "instructions": [
+    "Whisk everything except the honey together in a small pan.",
+    "Warm over medium-low heat for 5 minutes without boiling.",
+    "Strain into mugs and stir in the honey."
+  ],
+  "images": [
+    {
+      "url": "./images/recipe_061.jpg",
+      "source": "generated",
+      "confidence": 1
+    }
+  ],
+  "collected_at": "2026-09-21T00:00:00Z"
+}

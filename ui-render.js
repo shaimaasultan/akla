@@ -217,6 +217,7 @@ function toggleViewMode(mode) {
   // The toggle is shared by every list page, so redraw whichever one is showing
   if (currentRoute.view === 'restaurants') renderRestaurantsPage();
   else if (currentRoute.view === 'recipes') renderRecipesPage();
+  else if (currentRoute.view === 'drinks') renderDrinksPage();
   else renderDishList();
 }
 
@@ -434,6 +435,94 @@ function updateFilterCounts() {
   if (stylesCountEl) stylesCountEl.textContent = allFilters.selectedStyles.size > 0 ? allFilters.selectedStyles.size : '';
 }
 
+// ============================================================
+// Diabetes-friendly mode: one site-wide toggle. While it is on, dishes, recipes and drinks are limited to
+// those with at most maxCarbs g carbs and maxSugar g sugar (per dish / per serving); both limits can be
+// edited. It is a standing setting kept in this browser, so Clear Filters leaves it alone (its chip or the
+// toggle turns it off). Not medical advice: the values are estimates.
+// ============================================================
+const DIABETES_KEY = 'akla_diabetes';
+const DIABETES_DEFAULTS = { on: false, maxCarbs: 45, maxSugar: 10 };
+const clampLimit = (value, fallback, max) => {
+  const n = Math.round(Number(value));
+  return Number.isFinite(n) && n >= 0 ? Math.min(n, max) : fallback;
+};
+let diabetes = { ...DIABETES_DEFAULTS };
+try {
+  const saved = JSON.parse(localStorage.getItem(DIABETES_KEY));
+  if (saved && typeof saved === 'object') diabetes = { ...DIABETES_DEFAULTS, ...saved };
+} catch (e) { /* no saved setting */ }
+diabetes.on = diabetes.on === true;
+diabetes.maxCarbs = clampLimit(diabetes.maxCarbs, DIABETES_DEFAULTS.maxCarbs, 500);
+diabetes.maxSugar = clampLimit(diabetes.maxSugar, DIABETES_DEFAULTS.maxSugar, 300);
+
+// { maxCarbs, maxSugar } while the mode is on, otherwise null
+function diabetesFilter() {
+  return diabetes.on ? { maxCarbs: diabetes.maxCarbs, maxSugar: diabetes.maxSugar } : null;
+}
+
+function diabetesChipText() {
+  return `Diabetes: carbs \u2264${diabetes.maxCarbs} g, sugar \u2264${diabetes.maxSugar} g`;
+}
+
+// A dish without carbs/sugar figures cannot be checked, so it does not pass
+function dishMeetsDiabetes(dish) {
+  const n = dish && dish.nutritions;
+  if (!n || typeof n.carbs_g !== 'number' || typeof n.sugar_g !== 'number') return false;
+  return n.carbs_g <= diabetes.maxCarbs && n.sugar_g <= diabetes.maxSugar;
+}
+
+function syncDiabetesBar() {
+  const bar = document.getElementById('diabetesBar');
+  if (!bar) return;
+  const toggle = document.getElementById('diabetesToggle');
+  toggle.setAttribute('aria-checked', String(diabetes.on));
+  toggle.classList.toggle('is-on', diabetes.on);
+  bar.classList.toggle('is-on', diabetes.on);
+  document.getElementById('diabetesLimits').hidden = !diabetes.on;
+  for (const [id, key] of [['diabetesCarbs', 'maxCarbs'], ['diabetesSugar', 'maxSugar']]) {
+    const input = document.getElementById(id);
+    if (input && document.activeElement !== input) input.value = diabetes[key];   // never rewrite a box being typed in
+  }
+}
+
+// Switch it on/off or change a limit: save it and redraw whichever list is showing
+function setDiabetes(patch) {
+  if ('on' in patch) diabetes.on = patch.on === true;
+  if ('maxCarbs' in patch) diabetes.maxCarbs = clampLimit(patch.maxCarbs, diabetes.maxCarbs, 500);
+  if ('maxSugar' in patch) diabetes.maxSugar = clampLimit(patch.maxSugar, diabetes.maxSugar, 300);
+  try { localStorage.setItem(DIABETES_KEY, JSON.stringify(diabetes)); } catch (e) { /* not saved */ }
+  syncDiabetesBar();
+  currentPage = 1;
+  const view = currentRoute.view;
+  if (view === 'dishes' || view === 'search') { renderDishList(); updateActiveFilterChips(); }
+  else if (view === 'recipes') renderRecipesPage();
+  else if (view === 'drinks') renderDrinksPage();
+  if (typeof updateRecipeHeaderCounts === 'function') updateRecipeHeaderCounts();
+}
+
+// The bar is one element moved into the list page that is showing (Dishes, Search & Filter, Recipes, Drinks)
+function placeDiabetesBar(view) {
+  const bar = document.getElementById('diabetesBar');
+  if (!bar) return;
+  const slot = document.getElementById('diabetesSlot-' + view);
+  bar.hidden = !slot;
+  if (slot && bar.parentElement !== slot) slot.appendChild(bar);
+}
+
+function wireDiabetesBar() {
+  const toggle = document.getElementById('diabetesToggle');
+  if (!toggle) return;
+  toggle.addEventListener('click', () => setDiabetes({ on: !diabetes.on }));
+  for (const [id, key] of [['diabetesCarbs', 'maxCarbs'], ['diabetesSugar', 'maxSugar']]) {
+    const input = document.getElementById(id);
+    if (!input) continue;
+    input.addEventListener('input', () => { if (input.value !== '') setDiabetes({ [key]: input.value }); });
+    input.addEventListener('blur', () => { input.value = diabetes[key]; });                        // empty / invalid: show the value in use
+  }
+  syncDiabetesBar();
+}
+
 // Any dish filter (chips, sliders, search boxes, favorites) currently narrowing the lists?
 function hasActiveDishFilters() {
   return allFilters.favoritesOnly ||
@@ -622,6 +711,12 @@ function updateActiveFilterChips() {
     container.appendChild(chip);
   }
 
+  // Diabetes-friendly mode: its chip switches the mode off (Clear Filters leaves it alone)
+  if (diabetes.on) {
+    hasFilters = true;
+    container.appendChild(createFilterChip(`${msi('glucose')} ${diabetesChipText()}`, () => setDiabetes({ on: false })));
+  }
+
   if (!hasFilters) {
     container.innerHTML = '<span class="no-filters-text">No filters applied</span>';
   }
@@ -787,6 +882,9 @@ async function renderDishList() {
     if (allFilters.favoritesOnly && !favorites.has(dish.dish_id)) {
       return false;
     }
+
+    // Diabetes-friendly mode (standing setting, see above)
+    if (diabetes.on && !dishMeetsDiabetes(dish)) return false;
 
     // Search filter
     if (allFilters.search && !dish.name.toLowerCase().includes(allFilters.search)
@@ -1463,11 +1561,11 @@ async function renderRestaurantPage(placeId) {
 //   #/dish/<id>         full dish page + where to eat
 // Hash routes keep Back, refresh and shared links working with no server support.
 // ============================================================
-const VALID_VIEWS = ['dishes', 'search', 'restaurants', 'restaurant', 'dish', 'recipes', 'recipe'];
+const VALID_VIEWS = ['dishes', 'search', 'restaurants', 'restaurant', 'dish', 'recipes', 'recipe', 'drinks'];
 const PAGE_TITLES = {
   dishes: 'Dishes – Akla', search: 'Search & Filter – Akla', restaurants: 'Restaurants – Akla',
   restaurant: 'Restaurant – Akla', dish: 'Dish – Akla',
-  recipes: 'Recipe ideas – Akla', recipe: 'Recipe – Akla'
+  recipes: 'Recipe ideas – Akla', recipe: 'Recipe – Akla', drinks: 'Drinks – Akla'
 };
 let currentRoute = { view: 'dishes', id: null };
 let routerStarted = false;
@@ -1506,6 +1604,7 @@ function placeViewControls(view) {
   const searchSlot = document.getElementById('searchToolsSlot');
   const restaurantSlot = document.getElementById('restaurantToolsSlot');
   const recipeSlot = document.getElementById('recipeToolsSlot');
+  const drinkSlot = document.getElementById('drinkToolsSlot');
   if (!group || !toggle || !dishesRow || !searchSlot || !restaurantSlot) return;
 
   if (view === 'restaurants') {
@@ -1516,11 +1615,25 @@ function placeViewControls(view) {
     if (recipeSlot && toggle.parentElement !== recipeSlot) recipeSlot.prepend(toggle);
     return;
   }
+  if (view === 'drinks') {
+    if (drinkSlot && toggle.parentElement !== drinkSlot) drinkSlot.prepend(toggle);
+    return;
+  }
   if (view === 'dishes' || view === 'search') {
     if (toggle.parentElement !== group) group.prepend(toggle);
     if (view === 'dishes' && group.parentElement !== dishesRow) dishesRow.appendChild(group);
     if (view === 'search' && group.parentElement !== searchSlot) searchSlot.prepend(group);
   }
+}
+
+// Highlight one tab of the main navigation
+function setActiveNavTab(navKey) {
+  document.querySelectorAll('#mainNav .nav-tab').forEach(tab => {
+    const active = tab.dataset.route === navKey;
+    tab.classList.toggle('active', active);
+    if (active) tab.setAttribute('aria-current', 'page');
+    else tab.removeAttribute('aria-current');
+  });
 }
 
 async function route() {
@@ -1538,13 +1651,8 @@ async function route() {
   });
 
   // A dish page belongs under "Dishes", a restaurant page under "Restaurants"
-  const navKey = view === 'dish' ? 'dishes' : view === 'restaurant' ? 'restaurants' : view === 'recipe' ? 'recipes' : view;
-  document.querySelectorAll('#mainNav .nav-tab').forEach(tab => {
-    const active = tab.dataset.route === navKey;
-    tab.classList.toggle('active', active);
-    if (active) tab.setAttribute('aria-current', 'page');
-    else tab.removeAttribute('aria-current');
-  });
+  // (a recipe page starts under "Recipes"; ui-recipes.js moves it to "Drinks" for a drink once it has loaded)
+  setActiveNavTab(view === 'dish' ? 'dishes' : view === 'restaurant' ? 'restaurants' : view === 'recipe' ? 'recipes' : view);
 
   // The chips bar belongs to the list pages (dish filters on Dishes / Search & Filter, the name
   // filter on Restaurants); the price/calorie sliders only make sense for dish lists
@@ -1559,6 +1667,7 @@ async function route() {
     if (hasChips) updateActiveFilterChips();
   }
   document.getElementById('mainNav').classList.toggle('show-filters', isDishList);
+  placeDiabetesBar(view);
   placeViewControls(view);
 
   document.title = PAGE_TITLES[view] || 'Akla';
@@ -1571,6 +1680,8 @@ async function route() {
     await renderRestaurantPage(id);
   } else if (view === 'recipes') {
     await renderRecipesPage();          // ui-recipes.js
+  } else if (view === 'drinks') {
+    await renderDrinksPage();           // ui-recipes.js
   } else if (view === 'recipe') {
     await renderRecipePage(id);         // ui-recipes.js
   } else if (view === 'dish') {
@@ -1580,7 +1691,7 @@ async function route() {
     renderRestaurants(id);
   }
 
-  const isListView = view === 'dishes' || view === 'search' || view === 'restaurants' || view === 'recipes';
+  const isListView = view === 'dishes' || view === 'search' || view === 'restaurants' || view === 'recipes' || view === 'drinks';
   // 'instant': the page has scroll-behavior: smooth, which would animate every page change
   window.scrollTo({ top: isListView ? (savedScroll[routeKey(currentRoute)] || 0) : 0, left: 0, behavior: 'instant' });
 
@@ -1608,7 +1719,7 @@ function startRouter() {
 // doesn't eat a phone's screen. It is the same element moved (not copied), so
 // the ids, slider values and handlers all carry over.
 // ============================================================
-const WIDE_NAV_QUERY = window.matchMedia('(min-width: 1180px)');
+const WIDE_NAV_QUERY = window.matchMedia('(min-width: 1220px)');
 
 function placeFilterSliders() {
   const sliders = document.querySelector('.price-filter-container');
@@ -1643,3 +1754,6 @@ function placePrepareButton() {
 placePrepareButton();
 COMPACT_QUERY.addEventListener('change', placePrepareButton);
 window.addEventListener('resize', placePrepareButton);
+
+// The diabetes toggle bar (markup in ui.html)
+wireDiabetesBar();

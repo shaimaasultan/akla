@@ -1,0 +1,57 @@
+{
+  "recipe_id": "recipe_057",
+  "name": "Virgin Mojito",
+  "description": "Muddled lime and mint topped with sparkling water. All the fizz, no alcohol.",
+  "ingredients": [
+    "lime",
+    "mint",
+    "sugar",
+    "sparkling water",
+    "ice"
+  ],
+  "measures": [
+    "2 limes, cut into wedges",
+    "A handful of fresh mint",
+    "2 tbsp sugar",
+    "2 cups sparkling water",
+    "2 cups crushed ice"
+  ],
+  "allergens": [],
+  "tags": [
+    "cold-drink",
+    "drinks",
+    "gluten-free",
+    "mocktail",
+    "quick",
+    "vegan",
+    "vegetarian"
+  ],
+  "prep_minutes": 10,
+  "cook_minutes": 0,
+  "servings": 2,
+  "calories": {
+    "value": 71,
+    "confidence": 0.7
+  },
+  "nutrition": {
+    "protein_g": 1,
+    "carbs_g": 20,
+    "fat_g": 0,
+    "fiber_g": 2,
+    "sugar_g": 14,
+    "sodium_mg": 27
+  },
+  "instructions": [
+    "Muddle the lime wedges, mint and sugar in the bottom of two tall glasses.",
+    "Fill with crushed ice.",
+    "Top with sparkling water and stir gently."
+  ],
+  "images": [
+    {
+      "url": "./images/recipe_057.jpg",
+      "source": "generated",
+      "confidence": 1
+    }
+  ],
+  "collected_at": "2026-09-21T00:00:00Z"
+}

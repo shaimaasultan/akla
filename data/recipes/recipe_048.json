@@ -1,0 +1,55 @@
+{
+  "recipe_id": "recipe_048",
+  "name": "Iced Lemon Tea",
+  "description": "Chilled black tea with fresh lemon: the classic summer refresher.",
+  "ingredients": [
+    "black tea",
+    "lemon",
+    "sugar",
+    "ice"
+  ],
+  "measures": [
+    "3 cups strong brewed black tea, chilled",
+    "2 lemons, juiced",
+    "2 tbsp sugar",
+    "2 cups ice"
+  ],
+  "allergens": [],
+  "tags": [
+    "cold-drink",
+    "drinks",
+    "gluten-free",
+    "quick",
+    "tea",
+    "vegan",
+    "vegetarian"
+  ],
+  "prep_minutes": 10,
+  "cook_minutes": 0,
+  "servings": 3,
+  "calories": {
+    "value": 43,
+    "confidence": 0.7
+  },
+  "nutrition": {
+    "protein_g": 0,
+    "carbs_g": 12,
+    "fat_g": 0,
+    "fiber_g": 1,
+    "sugar_g": 9,
+    "sodium_mg": 8
+  },
+  "instructions": [
+    "Stir the sugar into the tea until dissolved.",
+    "Add the lemon juice and taste for sweetness.",
+    "Fill three glasses with ice and pour the tea over."
+  ],
+  "images": [
+    {
+      "url": "./images/recipe_048.jpg",
+      "source": "generated",
+      "confidence": 1
+    }
+  ],
+  "collected_at": "2026-09-21T00:00:00Z"
+}

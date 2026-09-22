@@ -1,0 +1,62 @@
+{
+  "recipe_id": "recipe_044",
+  "name": "Strawberry Banana Smoothie",
+  "description": "A thick, fruity smoothie that is ready in two minutes.",
+  "ingredients": [
+    "strawberries",
+    "banana",
+    "yogurt",
+    "milk",
+    "honey",
+    "ice"
+  ],
+  "measures": [
+    "1 cup strawberries, hulled",
+    "1 ripe banana",
+    "1/2 cup plain yogurt",
+    "1/2 cup milk",
+    "1 tsp honey",
+    "1/2 cup ice"
+  ],
+  "allergens": [
+    "dairy"
+  ],
+  "tags": [
+    "breakfast",
+    "cold-drink",
+    "drinks",
+    "gluten-free",
+    "quick",
+    "smoothie",
+    "sweet",
+    "vegetarian"
+  ],
+  "prep_minutes": 5,
+  "cook_minutes": 0,
+  "servings": 2,
+  "calories": {
+    "value": 162,
+    "confidence": 0.7
+  },
+  "nutrition": {
+    "protein_g": 5,
+    "carbs_g": 28,
+    "fat_g": 4,
+    "fiber_g": 3,
+    "sugar_g": 20,
+    "sodium_mg": 56
+  },
+  "instructions": [
+    "Add everything to a blender.",
+    "Blend on high for 45 seconds until thick and smooth.",
+    "Taste, add a little more honey if you like, and pour."
+  ],
+  "images": [
+    {
+      "url": "./images/recipe_044.jpg",
+      "source": "generated",
+      "confidence": 1
+    }
+  ],
+  "collected_at": "2026-09-21T00:00:00Z"
+}

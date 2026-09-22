@@ -35,6 +35,14 @@ admin panel for managing dish data and automatic tagging.
   it. Every recipe shows its calories and a nutrition panel (protein, carbs, fat, fiber, sugar, sodium per serving,
   estimated from the ingredients), and you can filter with "under 500 calories"
   Recipes live in `data/recipes/`, separate from the menu dishes
+- A **Drinks** tab lists 20 non-alcoholic drink recipes (smoothies, tea, coffee, juices, mocktails, hot drinks)
+  with the same search, List/Grid, Sort, paging, images, nutrition and ingredient matching as the recipes —
+  say "mango, yogurt and milk" and it shows the drinks you can make. Drinks are ordinary recipe files tagged
+  `drinks`; the Recipes tab shows the food ones and the Drinks tab the drinks
+- A **Diabetes-friendly** toggle (on the Dishes, Search & Filter, Recipes and Drinks pages) limits everything to
+  dishes, recipes and drinks with at most 45 g carbs and 10 g sugar per dish or serving; both limits can be edited
+  right there. It shows as a chip, is remembered in the browser, and Clear Filters leaves it alone. It is not
+  medical advice: the figures are estimates
 - Every page has its own URL (`#/dishes`, `#/dish/<id>`, `#/restaurant/<id>`, …), so the browser's
   Back button, refresh and shared links all work
 - Responsive layout that works from phones to wide desktops
@@ -144,7 +152,8 @@ photo in with the same file name to replace it). `calories` and `nutrition` are 
 measures with the per-100 g values in `admin/lib/ingredientNutrition.json` (`npm run estimate-nutrition`); set a recipe's
 `calories.confidence` to 0.9 or more after entering real numbers by hand and the script will leave it alone.
 `data/recipes/global-recipes.json` is generated from them — run `npm run rebuild-recipes` after adding or
-editing a recipe. Salt, pepper, oil and water are treated as pantry items, never as "missing".
+editing a recipe. Salt, pepper, oil, water and ice are treated as pantry items, never as "missing". A recipe tagged
+`drinks` is a drink: it appears in the Drinks tab instead of the Recipes tab.
 
 ## Scripts
 
