@@ -3981,3 +3981,38 @@ four nav tabs
 .recipe-actions {
   margin: var(--spacing-sm) 0;
 }
+
+/* ---- "Within your limits" badge: shown on a dish/recipe/drink card or its page whenever
+   Diabetes-friendly and/or Fitness-friendly are on and the item meets them (ui-render.js /
+   ui-recipes.js), including places the site doesn't already filter by these modes ---- */
+.limits-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px var(--spacing-md);
+  border-radius: var(--border-radius-pill);
+  border: 1px solid color-mix(in oklab, var(--success-color) 40%, var(--bg-primary));
+  background: color-mix(in oklab, var(--success-color) 14%, var(--bg-primary));
+  color: var(--success-color);
+  font-size: 0.72rem;
+  font-weight: 700;
+  max-width: 100%;
+}
+
+.limits-badge .msi {
+  flex-shrink: 0;
+}
+
+.dish-badges,
+.recipe-card-badges {
+  margin-top: 2px;
+}
+
+.dishes-grid .dish-badges {
+  display: flex;
+  justify-content: center;
+}
+
+.detail-badges {
+  margin: calc(-1 * var(--spacing-xs)) 0 0;
+}

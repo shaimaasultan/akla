@@ -367,6 +367,22 @@ if (typeof document !== 'undefined') (function recipesUi() {
   }
 
   // ---- the Recipes / Drinks list pages ----
+  // Small badge shown on a recipe/drink card or its page when Diabetes-friendly and/or
+  // Fitness-friendly are on and this recipe meets whichever of them is active (mirrors
+  // dishHealthBadge in ui-render.js). No badge when neither mode is on, or when it fails one.
+  function recipeHealthBadge(recipe) {
+    const dOn = diabetes.on, fOn = !!fitnessFilter();
+    if (!dOn && !fOn) return '';
+    const n = recipe.nutrition;
+    if (dOn && !(n && typeof n.carbs_g === 'number' && typeof n.sugar_g === 'number' &&
+      n.carbs_g <= diabetes.maxCarbs && n.sugar_g <= diabetes.maxSugar)) return '';
+    if (fOn && !(typeof recipe.calories === 'number' && recipe.calories <= fitness.perMeal)) return '';
+    const parts = [];
+    if (dOn) parts.push(`carbs ≤${diabetes.maxCarbs} g, sugar ≤${diabetes.maxSugar} g`);
+    if (fOn) parts.push(`≤${fitness.perMeal} kcal/meal`);
+    return `<span class="limits-badge" title="Meets: ${escapeHtml(parts.join(' and '))}">${msi('check_circle')} Within your limits</span>`;
+  }
+
   function cardHtml(row, kind, page) {
     const r = row.recipe;
     // no badge when browsing without ingredients: nothing to be "ready" or "missing" yet
@@ -397,6 +413,7 @@ if (typeof document !== 'undefined') (function recipesUi() {
           ${votes.buttonHtml(r.recipe_id)}
         </div>
         <div class="recipe-card-tags">${tags}</div>
+        ${recipeHealthBadge(r) ? `<div class="recipe-card-badges">${recipeHealthBadge(r)}</div>` : ''}
         ${state.ingredients.length ? `
           <div class="recipe-card-have">${msi('check')} You have: ${have || '-'}</div>
           ${missing ? `<div class="recipe-card-missing">${msi('shopping_basket')} You need: ${missing}</div>` : ''}` : ''}
@@ -569,6 +586,7 @@ if (typeof document !== 'undefined') (function recipesUi() {
             <span>${msi('group')} ${Number(recipe.servings) || 0} serving${recipe.servings !== 1 ? 's' : ''}</span>
           </div>
           <div class="recipe-card-tags">${tags}</div>
+          ${recipeHealthBadge(recipe) ? `<div class="detail-badges">${recipeHealthBadge(recipe)}</div>` : ''}
           ${votes.available ? `<div class="recipe-actions">${votes.buttonHtml(recipe.recipe_id, 'detail-vote-btn')}</div>` : ''}
           ${allergens ? `<div class="recipe-allergens"><span class="recipe-allergens-label">Contains:</span> ${allergens}</div>` : ''}
         </div>

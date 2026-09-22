@@ -55,6 +55,10 @@ admin panel for managing dish data and automatic tagging.
 
   Each shows as its own chip, both are remembered in the browser, and Clear Filters leaves them alone. Not
   medical advice: the figures are estimates, not a professional's assessment
+- Whenever either of those is on, a small green **"Within your limits"** badge appears on any dish, recipe or
+  drink that meets it — on its card and its own page — including places the site doesn't already filter by
+  them, like a restaurant's own menu or a dish opened from Favorites or a direct link. No badge at all when
+  neither mode is on, and none on something that doesn't meet them: it only ever confirms, never warns
 - **Votes**: every dish, recipe and drink has a thumbs-up button (on the cards and on its page) with the total
   number of votes, and each list can be sorted by **Most voted**. The totals are shared by everyone using the
   same server and saved in `data/votes.json` (created on the first vote, not committed). This browser remembers what it

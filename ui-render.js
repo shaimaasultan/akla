@@ -777,6 +777,22 @@ function renderStars(rating) {
   return `<span class="star-rating" title="${rating.toFixed(1)} / 5">${stars} <span class="star-rating-value">${rating.toFixed(1)}</span></span>`;
 }
 
+// Small badge shown on a dish card or its own page when Diabetes-friendly and/or Fitness-friendly
+// are on and this dish meets whichever of them is currently active. Shown wherever a dish card
+// appears, including places the site doesn't already filter by these modes (a restaurant's own
+// menu, a dish reached from Favorites or a direct link) — that's the point of it. No badge at all
+// when neither mode is on, and none when the dish fails one of them: this affirms, it doesn't warn.
+function dishHealthBadge(dish) {
+  const dOn = diabetes.on, fOn = !!fitnessFilter();
+  if (!dOn && !fOn) return '';
+  if (dOn && !dishMeetsDiabetes(dish)) return '';
+  if (fOn && !dishMeetsFitness(dish)) return '';
+  const parts = [];
+  if (dOn) parts.push(`carbs ≤${diabetes.maxCarbs} g, sugar ≤${diabetes.maxSugar} g`);
+  if (fOn) parts.push(`≤${fitness.perMeal} kcal/meal`);
+  return `<span class="limits-badge" title="Meets: ${escapeHtml(parts.join(' and '))}">${msi('check_circle')} Within your limits</span>`;
+}
+
 // Sort the given dish array in-place-safe (returns new array) according to sortBy
 function sortDishes(dishes) {
   const arr = dishes.slice();
@@ -848,6 +864,7 @@ function buildDishCard(dish, opts = {}) {
       <div class="dish-name">${tags} ${escapeHtml(dish.name)}</div>
       <div class="dish-price">$${price ? Number(price).toFixed(2) : 'N/A'} CAD</div>${restaurantHtml}
       ${metaText ? `<div class="dish-tags">${metaText}</div>` : ''}
+      ${dishHealthBadge(dish) ? `<div class="dish-badges">${dishHealthBadge(dish)}</div>` : ''}
       ${votes.buttonHtml(dish.dish_id) ? `<div class="dish-vote-row">${votes.buttonHtml(dish.dish_id)}</div>` : ''}
     </div>
     <button class="favorite-btn ${isFav ? 'active' : ''}" type="button" aria-label="Toggle favorite" title="Save to favorites">${msi('favorite')}</button>
@@ -1159,6 +1176,10 @@ async function renderDishDetails(dishId) {
     let html = '';
 
     const isFav = favorites.has(dishId);
+    // calories arrives as {value, confidence} from the dish file, or as a plain number from the list
+    const cal = dish.calories && typeof dish.calories === 'object'
+      ? dish.calories : { value: dish.calories, confidence: dish.calories_confidence };
+    const healthBadge = dishHealthBadge({ ...dish, calories: cal.value });
     html += `
       <div class="detail-section detail-header-row">
         <div class="card-header">${escapeHtml(dish.name)}</div>
@@ -1167,6 +1188,7 @@ async function renderDishDetails(dishId) {
           <button id="detailFavBtn" class="favorite-btn detail-favorite-btn ${isFav ? 'active' : ''}" type="button">${msi('favorite')} ${isFav ? 'Saved' : 'Save'}</button>
         </div>
       </div>
+      ${healthBadge ? `<div class="detail-badges">${healthBadge}</div>` : ''}
     `;
 
     // Description
@@ -1222,9 +1244,6 @@ async function renderDishDetails(dishId) {
     }
 
     // Nutrition Info: calories + macros (a confidence below 0.9 means the numbers are estimates)
-    // (calories arrives as {value, confidence} from the dish file, or as a plain number from the list)
-    const cal = dish.calories && typeof dish.calories === 'object'
-      ? dish.calories : { value: dish.calories, confidence: dish.calories_confidence };
     const nutritionBody = nutritionBodyHtml(cal.value, dish.nutritions);
     if (nutritionBody) {
       const estimated = !(cal.confidence >= 0.9);
