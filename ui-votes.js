@@ -53,8 +53,9 @@ const votes = (function () {
     } catch (e) {
       available = false;
     }
-    // no server, no "Most voted" sort
-    if (!available) document.querySelectorAll('option[value="votes"]').forEach(o => o.remove());
+    // no server, no "Most voted" sort — hidden rather than removed, so it can reappear if a later
+    // load() succeeds (removing it would be permanent even after voting itself recovers)
+    document.querySelectorAll('option[value="votes"]').forEach(o => { o.hidden = !available; o.disabled = !available; });
     refresh();
     return available;
   }
@@ -62,7 +63,12 @@ const votes = (function () {
   // Vote, or take the vote back. The button changes at once; the server has the final say on the total.
   const busy = new Set();
   async function toggle(id) {
-    if (!available || busy.has(id)) return;
+    if (busy.has(id)) return;
+    // `available` only reflects the last check, which can go stale (the server was briefly
+    // unreachable, the tab sat in the background through a restart, ...) — without this, one bad
+    // check would silently disable every vote button for the rest of the page's life. Recheck
+    // before giving up, so voting recovers on its own once the server answers again.
+    if (!available) { await load(); if (!available) return; }
     busy.add(id);
     const adding = !has(id);
     if (adding) mine.add(id); else mine.delete(id);
@@ -98,8 +104,10 @@ const votes = (function () {
     toggle(btn.dataset.voteId);
   });
 
-  // Totals change while the page is open (other people voting): pick them up when you come back to it
-  document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible' && available) load(); });
+  // Totals change while the page is open (other people voting): pick them up when you come back to
+  // it. This also runs while `available` is false, so voting can recover on its own if the earlier
+  // check merely caught the server between restarts, instead of staying broken until a reload.
+  document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') load(); });
 
   const ready = load();
   return { ready, load, count, has, buttonHtml, refresh, get available() { return available; } };
