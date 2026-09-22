@@ -11,6 +11,7 @@
 const fs = require("fs");
 const path = require("path");
 const { rebuildRecipeIndex } = require("./rebuildRecipeIndex");
+const { writeJsonAtomic } = require("./atomicWrite.js");
 
 const REPO_ROOT = path.resolve(__dirname, "..", "..");
 const RECIPE_DIR = path.join(REPO_ROOT, "data", "recipes");
@@ -125,7 +126,7 @@ function estimateAll({ write }) {
         out.nutrition = est.nutrition;
       }
     }
-    fs.writeFileSync(file, JSON.stringify(out, null, 2) + "\n");
+    writeJsonAtomic(file, out, { trailingNewline: true });
   }
   if (write) rebuildRecipeIndex();
   return rows;

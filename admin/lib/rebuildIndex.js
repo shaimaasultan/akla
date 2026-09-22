@@ -1,5 +1,6 @@
 const fs = require("fs");
 const path = require("path");
+const { writeJsonAtomic } = require("./atomicWrite.js");
 
 const REPO_ROOT = path.resolve(__dirname, "..", "..");
 const DISH_DIR = path.join(REPO_ROOT, "data", "dishes");
@@ -87,9 +88,9 @@ function rebuildIndex() {
     Object.entries(restaurantToDishes).sort(([a], [b]) => a.localeCompare(b))
   );
 
-  fs.writeFileSync(GLOBAL_DISHES_PATH, JSON.stringify(globalDishes, null, 2));
-  fs.writeFileSync(DISH_TO_RESTAURANT_MAP_PATH, JSON.stringify(sortedDishMap, null, 2));
-  fs.writeFileSync(RESTAURANT_TO_DISH_MAP_PATH, JSON.stringify(sortedRestaurantMap, null, 2));
+  writeJsonAtomic(GLOBAL_DISHES_PATH, globalDishes);
+  writeJsonAtomic(DISH_TO_RESTAURANT_MAP_PATH, sortedDishMap);
+  writeJsonAtomic(RESTAURANT_TO_DISH_MAP_PATH, sortedRestaurantMap);
 
   return { dishCount: summaries.length, tagCount: allTags.size };
 }

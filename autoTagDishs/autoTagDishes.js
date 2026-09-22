@@ -1,5 +1,6 @@
 const fs = require("fs");
 const path = require("path");
+const { writeJsonAtomic } = require("../admin/lib/atomicWrite.js");
 
 // Anchor all paths to this file's location, not the process cwd — this script
 // is documented/run both from the repo root and from inside this folder.
@@ -235,7 +236,7 @@ function processAllDishes() {
             });
           }
 
-          fs.writeFileSync(fullPath, JSON.stringify(updated, null, 2));
+          writeJsonAtomic(fullPath, updated);
 
           console.log(`${colors.green}✓${colors.reset} ${file}`);
           if (addedTags.length > 0) {
@@ -310,7 +311,7 @@ function saveResults() {
     errors: stats.errorLog.length > 0 ? stats.errorLog : null
   };
 
-  fs.writeFileSync(RESULTS_LOG, JSON.stringify(results, null, 2));
+  writeJsonAtomic(RESULTS_LOG, results);
   console.log(`${colors.cyan}Results saved to: ${RESULTS_LOG}${colors.reset}`);
 }
 

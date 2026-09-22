@@ -1,5 +1,6 @@
 const fs = require("fs");
 const path = require("path");
+const { writeJsonAtomic } = require("./atomicWrite.js");
 
 const REPO_ROOT = path.resolve(__dirname, "..", "..");
 const RECIPE_DIR = path.join(REPO_ROOT, "data", "recipes");
@@ -48,7 +49,7 @@ function rebuildRecipeIndex() {
     tags: Array.from(tags).sort(),
     allergens: Array.from(allergens).sort()
   };
-  fs.writeFileSync(GLOBAL_RECIPES_PATH, JSON.stringify(index, null, 2) + "\n");
+  writeJsonAtomic(GLOBAL_RECIPES_PATH, index, { trailingNewline: true });
   return { recipes: summaries.length, tags: index.tags.length };
 }
 

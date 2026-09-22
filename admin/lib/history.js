@@ -1,5 +1,6 @@
 const fs = require("fs");
 const path = require("path");
+const { writeJsonAtomic } = require("./atomicWrite.js");
 
 const HISTORY_PATH = path.join(__dirname, "..", "run-history.json");
 const MAX_ENTRIES = 200;
@@ -19,7 +20,7 @@ function appendRun(entry) {
   const history = readHistory();
   history.push({ timestamp: new Date().toISOString(), ...entry });
   const trimmed = history.slice(-MAX_ENTRIES);
-  fs.writeFileSync(HISTORY_PATH, JSON.stringify(trimmed, null, 2));
+  writeJsonAtomic(HISTORY_PATH, trimmed);
   return trimmed;
 }
 

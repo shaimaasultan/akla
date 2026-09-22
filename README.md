@@ -195,6 +195,11 @@ restaurants as `{ place_id, price }` objects, nutrition values numeric, name/des
 limits) before anything is written to disk. The repo has also been checked for committed secrets —
 none found. The server also no longer sends an `X-Powered-By: Express` header.
 
+Every JSON file this app writes — dish files, the generated indexes, `tagRules.json`,
+`run-history.json`, `votes.json`, recipe files touched by the nutrition estimator — is written
+atomically (`admin/lib/atomicWrite.js`: write to a temp file, then rename it into place), so a crash
+or power loss mid-write can't leave a half-written, unparseable file behind.
+
 ## License
 
 MIT

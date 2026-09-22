@@ -14,6 +14,7 @@ const {
   RESTAURANT_DIR
 } = require("./lib/rebuildIndex.js");
 const { readHistory, appendRun } = require("./lib/history.js");
+const { writeFileAtomic, writeJsonAtomic } = require("./lib/atomicWrite.js");
 
 const REPO_ROOT = path.resolve(__dirname, "..");
 const IMAGES_DIR = path.join(REPO_ROOT, "images");
@@ -139,7 +140,7 @@ function saveUploadedImage(dishId, file) {
   // never fall back to the client-supplied original filename's extension.
   const ext = EXT_BY_MIME[file.mimetype];
   const filename = `${dishId}${ext}`;
-  fs.writeFileSync(path.join(IMAGES_DIR, filename), file.buffer);
+  writeFileAtomic(path.join(IMAGES_DIR, filename), file.buffer);
   return {
     url: `./images/${filename}`,
     source: "local",
@@ -246,7 +247,7 @@ app.post("/api/dishes", upload.single("image"), (req, res) => {
 
   autoTagDish(dish); // seed tags for a brand-new dish
 
-  fs.writeFileSync(dishFilePath(dish_id), JSON.stringify(dish, null, 2));
+  writeJsonAtomic(dishFilePath(dish_id), dish);
   rebuildIndex();
   res.status(201).json(dish);
 });
@@ -265,7 +266,7 @@ app.put("/api/dishes/:id", upload.single("image"), (req, res) => {
     dish.images = [saveUploadedImage(existing.dish_id, req.file)];
   }
 
-  fs.writeFileSync(file, JSON.stringify(dish, null, 2));
+  writeJsonAtomic(file, dish);
   rebuildIndex();
   res.json(dish);
 });
@@ -336,7 +337,7 @@ app.post("/api/autotag/apply", (req, res) => {
     if (added.length || removed.length) {
       updated++;
       added.forEach(t => { tagsApplied[t] = (tagsApplied[t] || 0) + 1; });
-      fs.writeFileSync(dishFilePath(dish.dish_id), JSON.stringify(clone, null, 2));
+      writeJsonAtomic(dishFilePath(dish.dish_id), clone);
     }
     results.push({ dish_id: dish.dish_id, name: dish.name, before, after, added, removed });
   }
@@ -403,7 +404,7 @@ app.put("/api/tag-rules", (req, res) => {
   const body = req.body || {};
   const error = validateTagRules(body);
   if (error) return res.status(400).json({ error });
-  fs.writeFileSync(TAG_RULES_PATH, JSON.stringify(body, null, 2));
+  writeJsonAtomic(TAG_RULES_PATH, body);
   res.json(body);
 });
 
@@ -443,9 +444,7 @@ function readVotes() {
 }
 
 function writeVotes(votes) {
-  const tmp = VOTES_PATH + ".tmp";
-  fs.writeFileSync(tmp, JSON.stringify(votes, null, 2));
-  fs.renameSync(tmp, VOTES_PATH);
+  writeJsonAtomic(VOTES_PATH, votes);
 }
 
 app.get("/api/votes", (req, res) => {
