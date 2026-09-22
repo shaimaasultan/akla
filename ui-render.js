@@ -43,6 +43,18 @@ function escapeHtml(str) {
   }[c]));
 }
 
+// A URL that is safe to put in an href/src (already HTML-escaped): http(s) or relative only, so a data
+// file can't smuggle in javascript: / data: links. Returns '' for anything else.
+function safeUrl(url) {
+  const raw = String(url ?? '').trim();
+  if (!raw) return '';
+  try {
+    const u = new URL(raw, location.href);
+    if (u.protocol !== 'http:' && u.protocol !== 'https:') return '';
+  } catch (e) { return ''; }
+  return escapeHtml(raw);
+}
+
 let currentSelectedDishId = null;
 let allDishes = [];
 let allFilters = {
@@ -398,7 +410,7 @@ function populateFilterMenu(type, items) {
     chip.dataset.value = item;
 
     const iconName = TAG_ICONS[item.toLowerCase()] || TAG_ICON_FALLBACK;
-    chip.innerHTML = `${msi(iconName)} ${item}`;
+    chip.innerHTML = `${msi(iconName)} ${escapeHtml(item)}`;
     chip.setAttribute('aria-pressed', 'false');
 
     chip.addEventListener('click', () => {
@@ -620,9 +632,9 @@ function updateActiveFilterChips() {
   // Add tag chips
   allFilters.selectedTags.forEach(tag => {
     hasFilters = true;
-    const chip = createFilterChip(`${msi(TAG_ICONS[tag.toLowerCase()] || TAG_ICON_FALLBACK)} ${tag}`, () => {
+    const chip = createFilterChip(`${msi(TAG_ICONS[tag.toLowerCase()] || TAG_ICON_FALLBACK)} ${escapeHtml(tag)}`, () => {
       allFilters.selectedTags.delete(tag);
-      const item = document.querySelector(`#tags-menu .chip-picker-item[data-value="${tag}"]`);
+      const item = document.querySelector(`#tags-menu .chip-picker-item[data-value="${CSS.escape(tag)}"]`);
       if (item) { item.classList.remove('selected'); item.setAttribute('aria-pressed', 'false'); }
       renderDishList();
       updateFilterCounts();
@@ -676,7 +688,7 @@ function updateActiveFilterChips() {
   // Add search chip
   if (allFilters.search) {
     hasFilters = true;
-    const chip = createFilterChip(`${msi('search')} "${allFilters.search}"`, () => {
+    const chip = createFilterChip(`${msi('search')} "${escapeHtml(allFilters.search)}"`, () => {
       allFilters.search = '';
       const searchBox = document.getElementById('searchBox');
       if (searchBox) searchBox.value = '';
@@ -689,7 +701,7 @@ function updateActiveFilterChips() {
   // Add restaurant search chip
   if (allFilters.restaurantSearch) {
     hasFilters = true;
-    const chip = createFilterChip(`${msi('storefront')} "${allFilters.restaurantSearch}"`, () => {
+    const chip = createFilterChip(`${msi('storefront')} "${escapeHtml(allFilters.restaurantSearch)}"`, () => {
       allFilters.restaurantSearch = '';
       const restaurantSearchBox = document.getElementById('restaurantSearchBox');
       if (restaurantSearchBox) restaurantSearchBox.value = '';
@@ -702,7 +714,7 @@ function updateActiveFilterChips() {
   // Add excluded ingredients chip
   if (allFilters.excludeIngredients) {
     hasFilters = true;
-    const chip = createFilterChip(`${msi('block')} Exclude: ${allFilters.excludeIngredients}`, () => {
+    const chip = createFilterChip(`${msi('block')} Exclude: ${escapeHtml(allFilters.excludeIngredients)}`, () => {
       allFilters.excludeIngredients = '';
       const box = document.getElementById('excludeIngredientsBox');
       if (box) box.value = '';
@@ -1052,7 +1064,7 @@ function renderGallery(dish) {
     return `
       <div class="detail-section">
         <div class="detail-section-title">Photo</div>
-        <img src="${images[0].url}" alt="${dish.name}" class="small-image-box" loading="lazy" decoding="async" onerror="this.style.display='none'">
+        <img src="${safeUrl(images[0].url)}" alt="${escapeHtml(dish.name)}" class="small-image-box" loading="lazy" decoding="async" onerror="this.style.display='none'">
       </div>
     `;
   }
@@ -1064,7 +1076,7 @@ function renderGallery(dish) {
       <div class="detail-section-title">Photos (${galleryIndex + 1}/${images.length})</div>
       <div class="gallery-wrap">
         <button class="gallery-nav gallery-prev" type="button" aria-label="Previous photo">‹</button>
-        <img src="${images[galleryIndex].url}" alt="${dish.name}" class="small-image-box gallery-image" loading="lazy" decoding="async" onerror="this.style.display='none'">
+        <img src="${safeUrl(images[galleryIndex].url)}" alt="${escapeHtml(dish.name)}" class="small-image-box gallery-image" loading="lazy" decoding="async" onerror="this.style.display='none'">
         <button class="gallery-nav gallery-next" type="button" aria-label="Next photo">›</button>
       </div>
       <div class="gallery-dots">${dots}</div>
@@ -1106,8 +1118,8 @@ function nutritionBodyHtml(kcal, nutrition) {
   if (kcal == null || !n) return '';
   const has = v => typeof v === 'number' && !isNaN(v);
   const card = (value, label) =>
-    `<div class="nutritions-card"><span class="nutritions-value">${value}</span><span class="nutritions-label">${label}</span></div>`;
-  const cards = [card(kcal, 'kcal')];
+    `<div class="nutritions-card"><span class="nutritions-value">${escapeHtml(value)}</span><span class="nutritions-label">${label}</span></div>`;
+  const cards = [card(Number(kcal) || 0, 'kcal')];
   if (has(n.protein_g)) cards.push(card(n.protein_g + ' g', 'protein'));
   if (has(n.carbs_g)) cards.push(card(n.carbs_g + ' g', 'carbs'));
   if (has(n.fat_g)) cards.push(card(n.fat_g + ' g', 'fat'));
@@ -1137,7 +1149,7 @@ async function renderDishDetails(dishId) {
     const isFav = favorites.has(dishId);
     html += `
       <div class="detail-section detail-header-row">
-        <div class="card-header">${dish.name}</div>
+        <div class="card-header">${escapeHtml(dish.name)}</div>
         <div class="detail-actions">
           ${votes.buttonHtml(dishId, 'detail-vote-btn')}
           <button id="detailFavBtn" class="favorite-btn detail-favorite-btn ${isFav ? 'active' : ''}" type="button">${msi('favorite')} ${isFav ? 'Saved' : 'Save'}</button>
@@ -1150,7 +1162,7 @@ async function renderDishDetails(dishId) {
       html += `
         <div class="detail-section">
           <div class="detail-section-title">Description</div>
-          <div class="detail-item">${dish.description}</div>
+          <div class="detail-item">${escapeHtml(dish.description)}</div>
         </div>
       `;
     }
@@ -1164,7 +1176,7 @@ async function renderDishDetails(dishId) {
         <div class="detail-section">
           <div class="detail-section-title">Ingredients</div>
           <div class="ingredient-list">
-            ${dish.ingredients.map(ing => `<span class="tag-badge">${ing}</span>`).join(' | ')}
+            ${dish.ingredients.map(ing => `<span class="tag-badge">${escapeHtml(ing)}</span>`).join(' | ')}
           </div>
         </div>
       `;
@@ -1178,7 +1190,7 @@ async function renderDishDetails(dishId) {
           <div class="allergen-list">
             ${dish.allergens.map(a => {
               const name = typeof a === 'string' ? a : (a.name || a.type || a.allergen || 'Unknown');
-              return `<span class="tag-badge allergen">${name}</span>`;
+              return `<span class="tag-badge allergen">${escapeHtml(name)}</span>`;
             }).join('')}
           </div>
         </div>
@@ -1191,7 +1203,7 @@ async function renderDishDetails(dishId) {
         <div class="detail-section">
           <div class="detail-section-title">Tags</div>
           <div class="tag-list">
-            ${dish.tags.map(tag => `<span class="tag-badge">${msi(TAG_ICONS[tag.toLowerCase()] || TAG_ICON_FALLBACK)} ${tag}</span>`).join('')}
+            ${dish.tags.map(tag => `<span class="tag-badge">${msi(TAG_ICONS[tag.toLowerCase()] || TAG_ICON_FALLBACK)} ${escapeHtml(tag)}</span>`).join('')}
           </div>
         </div>
       `;
@@ -1278,7 +1290,7 @@ async function renderRestaurants(dishId) {
           html += `
             <div class="restaurant-section">
               <div class="restaurant-section-title">Website</div>
-              <a href="${restaurant.website}" target="_blank" class="restaurant-link">${msi('language')} Visit Website</a>
+              <a href="${safeUrl(restaurant.website)}" target="_blank" rel="noopener" class="restaurant-link">${msi('language')} Visit Website</a>
             </div>
           `;
         }
@@ -1288,7 +1300,7 @@ async function renderRestaurants(dishId) {
           html += `
             <div class="restaurant-section">
               <div class="restaurant-section-title">Phone</div>
-              <a href="tel:${restaurant.phone}" class="restaurant-link">${msi('call')} ${restaurant.phone}</a>
+              <a href="tel:${escapeHtml(restaurant.phone)}" class="restaurant-link">${msi('call')} ${escapeHtml(restaurant.phone)}</a>
             </div>
           `;
         }
@@ -1298,7 +1310,7 @@ async function renderRestaurants(dishId) {
           html += `
             <div class="restaurant-section">
               <div class="restaurant-section-title">Location</div>
-              <a href="https://maps.google.com/?q=${encodeURIComponent(restaurant.address)}" target="_blank" class="restaurant-link">${msi('location_on')} ${restaurant.address}</a>
+              <a href="https://maps.google.com/?q=${encodeURIComponent(restaurant.address)}" target="_blank" rel="noopener" class="restaurant-link">${msi('location_on')} ${escapeHtml(restaurant.address)}</a>
             </div>
           `;
         }
@@ -1529,8 +1541,8 @@ async function renderRestaurantPage(placeId) {
   const hours = (info.opening_hours && Array.isArray(info.opening_hours.weekday_text)) ? info.opening_hours.weekday_text : [];
 
   const links = [];
-  if (info.website) links.push(`<a href="${escapeHtml(info.website)}" target="_blank" rel="noopener" class="restaurant-link">${msi('language')} Website</a>`);
-  if (info.menu_url) links.push(`<a href="${escapeHtml(info.menu_url)}" target="_blank" rel="noopener" class="restaurant-link">${msi('menu_book')} Full menu</a>`);
+  if (info.website) links.push(`<a href="${safeUrl(info.website)}" target="_blank" rel="noopener" class="restaurant-link">${msi('language')} Website</a>`);
+  if (info.menu_url) links.push(`<a href="${safeUrl(info.menu_url)}" target="_blank" rel="noopener" class="restaurant-link">${msi('menu_book')} Full menu</a>`);
   if (info.phone) links.push(`<a href="tel:${escapeHtml(info.phone)}" class="restaurant-link">${msi('call')} ${escapeHtml(info.phone)}</a>`);
   if (info.address) links.push(`<a href="https://maps.google.com/?q=${encodeURIComponent(info.address)}" target="_blank" rel="noopener" class="restaurant-link">${msi('location_on')} ${escapeHtml(info.address)}</a>`);
 

@@ -22,14 +22,14 @@ const votes = (function () {
   function buttonHtml(id, extra) {
     if (!available) return '';
     const n = count(id);
-    return `<button class="vote-btn${extra ? ' ' + extra : ''}${has(id) ? ' active' : ''}" type="button" data-vote-id="${id}" ` +
+    return `<button class="vote-btn${extra ? ' ' + extra : ''}${has(id) ? ' active' : ''}" type="button" data-vote-id="${escapeHtml(id)}" ` +
       `aria-pressed="${has(id)}" aria-label="${label(id)}" title="${label(id)} (${n} vote${n === 1 ? '' : 's'})">` +
       `${msi('thumb_up')}<span class="vote-count">${n}</span></button>`;
   }
 
   // Bring every button on the page for this id (or for all ids) in step with the numbers
   function refresh(id) {
-    const sel = id ? `.vote-btn[data-vote-id="${id}"]` : '.vote-btn[data-vote-id]';
+    const sel = id ? `.vote-btn[data-vote-id="${CSS.escape(id)}"]` : '.vote-btn[data-vote-id]';
     document.querySelectorAll(sel).forEach(btn => {
       const bid = btn.dataset.voteId;
       const n = count(bid);

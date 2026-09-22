@@ -94,12 +94,22 @@ function rebuildIndex() {
   return { dishCount: summaries.length, tagCount: allTags.size };
 }
 
+// Ids arrive in URLs (/api/dishes/:id), so they must not be able to point outside the data folders
+function checkId(id) {
+  if (typeof id !== 'string' || !/^[A-Za-z0-9_-]{1,120}$/.test(id)) {
+    const err = new Error('Invalid id');
+    err.status = 400;
+    throw err;
+  }
+  return id;
+}
+
 function dishFilePath(dishId) {
-  return path.join(DISH_DIR, `${dishId}.json`);
+  return path.join(DISH_DIR, `${checkId(dishId)}.json`);
 }
 
 function restaurantFilePath(placeId) {
-  return path.join(RESTAURANT_DIR, `${placeId}.json`);
+  return path.join(RESTAURANT_DIR, `${checkId(placeId)}.json`);
 }
 
 module.exports = {

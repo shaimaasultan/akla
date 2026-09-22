@@ -388,9 +388,9 @@ if (typeof document !== 'undefined') (function recipesUi() {
         </div>
         <p class="recipe-card-desc">${escapeHtml(r.description || '')}</p>
         <div class="recipe-card-meta">
-          <span>${msi('schedule')} ${r.total_minutes} min</span>
-          <span>${msi('group')} ${r.servings} serving${r.servings !== 1 ? 's' : ''}</span>
-          ${r.calories != null ? `<span title="Calories per serving">${msi('local_fire_department')} ${r.calories} kcal</span>` : ''}
+          <span>${msi('schedule')} ${Number(r.total_minutes) || 0} min</span>
+          <span>${msi('group')} ${Number(r.servings) || 0} serving${r.servings !== 1 ? 's' : ''}</span>
+          ${r.calories != null ? `<span title="Calories per serving">${msi('local_fire_department')} ${Number(r.calories) || 0} kcal</span>` : ''}
           ${votes.buttonHtml(r.recipe_id)}
         </div>
         <div class="recipe-card-tags">${tags}</div>
@@ -559,10 +559,10 @@ if (typeof document !== 'undefined') (function recipesUi() {
           <h3 class="recipe-title">${msi(drink ? 'local_cafe' : 'menu_book')} ${escapeHtml(recipe.name)}</h3>
           <p class="recipe-desc">${escapeHtml(recipe.description || '')}</p>
           <div class="recipe-meta">
-            <span>${msi('schedule')} Prep ${recipe.prep_minutes} min</span>
-            <span>${msi(drink ? 'local_cafe' : 'skillet')} ${drink ? 'Make' : 'Cook'} ${recipe.cook_minutes} min</span>
+            <span>${msi('schedule')} Prep ${Number(recipe.prep_minutes) || 0} min</span>
+            <span>${msi(drink ? 'local_cafe' : 'skillet')} ${drink ? 'Make' : 'Cook'} ${Number(recipe.cook_minutes) || 0} min</span>
             <span>${msi('timer')} Total ${(recipe.prep_minutes || 0) + (recipe.cook_minutes || 0)} min</span>
-            <span>${msi('group')} ${recipe.servings} serving${recipe.servings !== 1 ? 's' : ''}</span>
+            <span>${msi('group')} ${Number(recipe.servings) || 0} serving${recipe.servings !== 1 ? 's' : ''}</span>
           </div>
           <div class="recipe-card-tags">${tags}</div>
           ${votes.available ? `<div class="recipe-actions">${votes.buttonHtml(recipe.recipe_id, 'detail-vote-btn')}</div>` : ''}
