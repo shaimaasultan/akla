@@ -473,7 +473,7 @@ function addRestaurantRow(initial) {
 
   const select = document.createElement('select');
   select.innerHTML = '<option value="">Select restaurant…</option>' +
-    restaurantsCache.map(r => `<option value="${r.place_id}">${escapeHtml(r.name)}</option>`).join('');
+    restaurantsCache.map(r => `<option value="${escapeHtml(r.place_id)}">${escapeHtml(r.name)}</option>`).join('');
   if (initial.place_id) select.value = initial.place_id;
 
   const priceInput = document.createElement('input');

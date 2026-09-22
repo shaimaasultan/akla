@@ -24,6 +24,18 @@ const PORT = process.env.PORT || 4000;
 const app = express();
 app.use(express.json({ limit: "5mb" }));
 
+// A few standard response headers that cost nothing here and rule out a couple of browser-side
+// tricks: nosniff stops a served file being reinterpreted as a different type than it's served as,
+// frame-ancestors stops this admin panel being embedded in another site's invisible iframe to trick
+// a click, and no-referrer keeps a local URL out of any outgoing request's Referer header.
+app.use((req, res, next) => {
+  res.set("X-Content-Type-Options", "nosniff");
+  res.set("Content-Security-Policy", "frame-ancestors 'none'");
+  res.set("X-Frame-Options", "DENY");
+  res.set("Referrer-Policy", "no-referrer");
+  next();
+});
+
 // Admin UI (admin.html/admin.js/admin.css) takes priority, then fall back to
 // the repo root so admin.html's links to ../css/ui-modern.css, ../images/*
 // and ../ui.html all resolve — Express serves admin/ as its own web root, so
@@ -59,7 +71,9 @@ app.use((req, res, next) => {
 const ALLOWED_IMAGE_MIMES = new Set(Object.keys({ "image/png": 1, "image/jpeg": 1, "image/webp": 1, "image/gif": 1 }));
 const upload = multer({
   storage: multer.memoryStorage(),
-  limits: { fileSize: 8 * 1024 * 1024 },
+  // fileSize bounds the one image; fields/files/parts bound the rest of the form, so a request
+  // with an absurd number of fields can't be used to run the server out of memory.
+  limits: { fileSize: 8 * 1024 * 1024, fields: 30, files: 1, parts: 32 },
   fileFilter: (req, file, cb) => {
     // Only ever write a file with an extension we chose ourselves (see EXT_BY_MIME) — never one
     // taken from the uploaded file's own name, which the browser/attacker controls. Rejecting with
@@ -370,7 +384,16 @@ app.get("/api/history", (req, res) => {
 // which items a browser has voted for and sends +1 / -1, so one browser gives one vote.
 
 const VOTES_PATH = path.join(REPO_ROOT, "data", "votes.json");
+const RECIPE_DIR = path.join(REPO_ROOT, "data", "recipes");
 const VOTE_ID = /^(dish|recipe)_[A-Za-z0-9_-]{1,60}$/;
+
+// A vote is only accepted for a dish or recipe that actually exists, so votes.json can't be used
+// to stash arbitrary junk entries and "Most voted" never has to skip over ids nothing points to.
+function voteTargetExists(id) {
+  if (id.startsWith("dish_")) return fs.existsSync(dishFilePath(id));
+  if (id.startsWith("recipe_")) return fs.existsSync(path.join(RECIPE_DIR, `${id}.json`));
+  return false;
+}
 
 function readVotes() {
   try {
@@ -398,6 +421,7 @@ app.post("/api/votes/:id", (req, res) => {
   const delta = req.body && req.body.delta;
   if (!VOTE_ID.test(id)) return res.status(400).json({ error: "Bad id" });
   if (delta !== 1 && delta !== -1) return res.status(400).json({ error: "delta must be 1 or -1" });
+  if (!voteTargetExists(id)) return res.status(404).json({ error: "No such dish or recipe" });
   const votes = readVotes();
   const count = Math.max(0, (Number(votes[id]) || 0) + delta);
   if (count > 0) votes[id] = count; else delete votes[id];
@@ -409,7 +433,8 @@ app.post("/api/votes/:id", (req, res) => {
 
 app.use((err, req, res, next) => {
   console.error(err);
-  const status = err.status || 500;
+  // A Multer limit (file too big, too many fields, ...) is a client mistake, not a server fault
+  const status = err.status || (err.name === "MulterError" ? 400 : 500);
   // A 4xx here is one of our own checks (bad id, bad upload, bad tag rules, ...) explaining itself
   // to the user; a 500 is unexpected, and its message (a stack trace's first line, a file path from
   // a filesystem error, ...) is for this console, not the response — this is only run on your own

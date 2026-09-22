@@ -186,7 +186,10 @@ open tab can't quietly edit your dishes), never serves dotfiles like `.git/`, an
 PNG/JPEG/WEBP/GIF uploads (the file's own extension is never trusted for the saved filename). The
 Tag Rules editor checks the keyword lists it's given are the shape the auto-tagger expects before
 saving them, and a server error only says "Internal error" to the caller (the real detail goes to
-the console this server is running in, not the response).
+the console this server is running in, not the response). A vote is only accepted for a dish or
+recipe that actually exists, every response sets `X-Content-Type-Options`, a frame-blocking
+Content-Security-Policy/`X-Frame-Options` and `Referrer-Policy: no-referrer`, and an upload form is
+capped in its number of fields as well as its file size.
 
 ## License
 
