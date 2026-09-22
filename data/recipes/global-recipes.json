@@ -42,7 +42,7 @@
         "sodium_mg": 1014
       },
       "thumbnail": "./images/recipe_001.jpg",
-      "video_url": null
+      "video_url": "https://www.youtube.com/watch?v=7AxydboW8v8"
     },
     {
       "recipe_id": "recipe_002",
@@ -82,7 +82,7 @@
         "sodium_mg": 204
       },
       "thumbnail": "./images/recipe_002.jpg",
-      "video_url": null
+      "video_url": "https://www.youtube.com/watch?v=6iwZ0y3QMD0"
     },
     {
       "recipe_id": "recipe_003",
@@ -168,7 +168,7 @@
         "sodium_mg": 796
       },
       "thumbnail": "./images/recipe_004.jpg",
-      "video_url": null
+      "video_url": "https://www.youtube.com/watch?v=-QrQgd5fjqg"
     },
     {
       "recipe_id": "recipe_005",
@@ -255,7 +255,7 @@
         "sodium_mg": 308
       },
       "thumbnail": "./images/recipe_006.jpg",
-      "video_url": null
+      "video_url": "https://www.youtube.com/watch?v=v1Clj5toOWY"
     },
     {
       "recipe_id": "recipe_007",
@@ -342,7 +342,7 @@
         "sodium_mg": 1207
       },
       "thumbnail": "./images/recipe_008.jpg",
-      "video_url": null
+      "video_url": "https://www.youtube.com/watch?v=FUR6oujbCCs"
     },
     {
       "recipe_id": "recipe_009",
@@ -466,7 +466,7 @@
         "sodium_mg": 906
       },
       "thumbnail": "./images/recipe_011.jpg",
-      "video_url": null
+      "video_url": "https://www.youtube.com/watch?v=SoFSmNaKTVU"
     },
     {
       "recipe_id": "recipe_012",
@@ -548,7 +548,7 @@
         "sodium_mg": 327
       },
       "thumbnail": "./images/recipe_013.jpg",
-      "video_url": null
+      "video_url": "https://www.youtube.com/watch?v=2uYoqclu6so"
     },
     {
       "recipe_id": "recipe_014",
@@ -629,7 +629,7 @@
         "sodium_mg": 1213
       },
       "thumbnail": "./images/recipe_015.jpg",
-      "video_url": null
+      "video_url": "https://www.youtube.com/watch?v=BBABeZjlRM8"
     },
     {
       "recipe_id": "recipe_016",
@@ -756,7 +756,7 @@
         "sodium_mg": 1265
       },
       "thumbnail": "./images/recipe_018.jpg",
-      "video_url": null
+      "video_url": "https://www.youtube.com/watch?v=06Vrqqo1SaU"
     },
     {
       "recipe_id": "recipe_019",
@@ -960,7 +960,7 @@
         "sodium_mg": 1256
       },
       "thumbnail": "./images/recipe_023.jpg",
-      "video_url": null
+      "video_url": "https://www.youtube.com/watch?v=A4yY7rkzATI"
     },
     {
       "recipe_id": "recipe_024",
@@ -1383,7 +1383,7 @@
         "sodium_mg": 833
       },
       "thumbnail": "./images/recipe_033.jpg",
-      "video_url": null
+      "video_url": "https://www.youtube.com/watch?v=gOcfUgd4ekA"
     },
     {
       "recipe_id": "recipe_034",
@@ -1470,7 +1470,7 @@
         "sodium_mg": 1115
       },
       "thumbnail": "./images/recipe_035.jpg",
-      "video_url": null
+      "video_url": "https://www.youtube.com/watch?v=TTvBfBHa1qQ"
     },
     {
       "recipe_id": "recipe_036",
@@ -1550,7 +1550,7 @@
         "sodium_mg": 506
       },
       "thumbnail": "./images/recipe_037.jpg",
-      "video_url": null
+      "video_url": "https://www.youtube.com/watch?v=6-WK8KLbO3g"
     },
     {
       "recipe_id": "recipe_038",
@@ -1673,7 +1673,7 @@
         "sodium_mg": 117
       },
       "thumbnail": "./images/recipe_040.jpg",
-      "video_url": null
+      "video_url": "https://www.youtube.com/watch?v=b3H1utLhVBM"
     },
     {
       "recipe_id": "recipe_041",
@@ -2437,7 +2437,7 @@
         "sodium_mg": 106
       },
       "thumbnail": "./images/recipe_060.jpg",
-      "video_url": null
+      "video_url": "https://www.youtube.com/watch?v=pn-W0DVQw8Y"
     },
     {
       "recipe_id": "recipe_061",
@@ -2476,7 +2476,7 @@
         "sodium_mg": 106
       },
       "thumbnail": "./images/recipe_061.jpg",
-      "video_url": null
+      "video_url": "https://www.youtube.com/watch?v=QBkZHx48Yzs"
     },
     {
       "recipe_id": "recipe_062",
