@@ -29,10 +29,13 @@ app.use(express.json({ limit: "5mb" }));
 // A few standard response headers that cost nothing here and rule out a couple of browser-side
 // tricks: nosniff stops a served file being reinterpreted as a different type than it's served as,
 // frame-ancestors stops this admin panel being embedded in another site's invisible iframe to trick
-// a click, and no-referrer keeps a local URL out of any outgoing request's Referer header.
+// a click, no-referrer keeps a local URL out of any outgoing request's Referer header, and frame-src
+// means the browser itself will refuse to load an <iframe> pointed anywhere but our own origin or
+// YouTube's privacy-enhanced domain (a recipe's video_url, see ui-recipes.js) — even if a bad value
+// ever got past the code that builds that iframe's src, this is the backstop.
 app.use((req, res, next) => {
   res.set("X-Content-Type-Options", "nosniff");
-  res.set("Content-Security-Policy", "frame-ancestors 'none'");
+  res.set("Content-Security-Policy", "frame-ancestors 'none'; frame-src 'self' https://www.youtube-nocookie.com");
   res.set("X-Frame-Options", "DENY");
   res.set("Referrer-Policy", "no-referrer");
   next();

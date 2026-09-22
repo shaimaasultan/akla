@@ -43,5 +43,6 @@
       "confidence": "number (0-1)"
     }
   ],
+  "video_url": "string | omit (optional; a YouTube link — youtube.com/watch?v=, youtu.be/ or youtube.com/shorts/ are all recognized and embedded on the recipe page; any other http(s) link is shown as a plain 'Watch the video' link instead)",
   "collected_at": "ISO-8601 timestamp"
 }

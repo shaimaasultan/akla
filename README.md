@@ -34,7 +34,9 @@ admin panel for managing dish data and automatic tagging.
   the mic stays on until "done" or "stop", "reset" to start over. A **Recipes** tab (next to Dishes) lists every recipe, with search by name or ingredient, List/Grid and
   Sort (best match, name, quickest, servings, fewest calories, most protein), narrowed by whatever ingredients you have told
   it. Every recipe shows its calories and a nutrition panel (protein, carbs, fat, fiber, sugar, sodium per serving,
-  estimated from the ingredients), and you can filter with "under 500 calories"
+  estimated from the ingredients), and you can filter with "under 500 calories". A recipe can also have a
+  `video_url` (data/recipes/Contract.json): a YouTube link (watch, `youtu.be`, or `/shorts/`) is embedded on
+  the recipe page, any other http(s) link shows as a plain "Watch the video" link instead
   Recipes live in `data/recipes/`, separate from the menu dishes
 - A **Drinks** tab lists 20 non-alcoholic drink recipes (smoothies, tea, coffee, juices, mocktails, hot drinks)
   with the same search, List/Grid, Sort, paging, images, nutrition and ingredient matching as the recipes —
@@ -209,7 +211,10 @@ capped in its number of fields as well as its file size. Creating or editing a d
 against the shape the rest of the app expects (ingredients/allergens/tags as short-string arrays,
 restaurants as `{ place_id, price }` objects, nutrition values numeric, name/description length
 limits) before anything is written to disk. The repo has also been checked for committed secrets —
-none found. The server also no longer sends an `X-Powered-By: Express` header.
+none found. The server also no longer sends an `X-Powered-By: Express` header. Its
+Content-Security-Policy also sets `frame-src` to just this site and YouTube's privacy-enhanced
+domain, so a recipe's embedded video (`video_url`, see the Recipes feature above) can't come from
+anywhere else even in principle.
 
 Every JSON file this app writes — dish files, the generated indexes, `tagRules.json`,
 `run-history.json`, `votes.json`, recipe files touched by the nutrition estimator — is written

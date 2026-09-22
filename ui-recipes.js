@@ -383,6 +383,40 @@ if (typeof document !== 'undefined') (function recipesUi() {
     return `<span class="limits-badge" title="Meets: ${escapeHtml(parts.join(' and '))}">${msi('check_circle')} Within your limits</span>`;
   }
 
+  // Pulls the 11-character video id out of a YouTube link — watch/shorts/youtu.be/already-an-embed
+  // link, with or without extra query params — or null if it isn't a recognizable YouTube link.
+  function youtubeVideoId(url) {
+    if (typeof url !== 'string') return null;
+    const m = url.match(/(?:youtube(?:-nocookie)?\.com\/(?:watch\?(?:.*&)?v=|embed\/|shorts\/)|youtu\.be\/)([A-Za-z0-9_-]{11})/);
+    return m ? m[1] : null;
+  }
+
+  // A recipe's optional video (Contract.json: video_url). A recognized YouTube link is embedded —
+  // via our own markup and the privacy-enhanced youtube-nocookie.com domain, built from the id we
+  // parsed out, never the given url dropped straight into an iframe src. Anything else that's still
+  // a plain http(s) link (safeUrl, from ui-render.js) is shown as a plain link instead, so the field
+  // isn't wasted just because it points at a different video host.
+  function recipeVideoHtml(recipe) {
+    const url = recipe.video_url;
+    if (!url || typeof url !== 'string') return '';
+    const videoId = youtubeVideoId(url);
+    if (videoId) {
+      return `
+      <div class="view-panel recipe-video">
+        <h3>${msi('play_circle')} Video</h3>
+        <div class="recipe-video-frame">
+          <iframe src="https://www.youtube-nocookie.com/embed/${videoId}" title="${escapeHtml(recipe.name)} video" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+        </div>
+      </div>`;
+    }
+    const safe = safeUrl(url);
+    return safe ? `
+      <div class="view-panel recipe-video">
+        <h3>${msi('play_circle')} Video</h3>
+        <a class="restaurant-link" href="${safe}" target="_blank" rel="noopener noreferrer">${msi('open_in_new')} Watch the video</a>
+      </div>` : '';
+  }
+
   function cardHtml(row, kind, page) {
     const r = row.recipe;
     // no badge when browsing without ingredients: nothing to be "ready" or "missing" yet
@@ -591,6 +625,7 @@ if (typeof document !== 'undefined') (function recipesUi() {
           ${allergens ? `<div class="recipe-allergens"><span class="recipe-allergens-label">Contains:</span> ${allergens}</div>` : ''}
         </div>
       </div>
+      ${recipeVideoHtml(recipe)}
       ${nutritionHtml}
       <div class="recipe-columns">
         <div class="view-panel">
