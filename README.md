@@ -68,6 +68,15 @@ admin panel for managing dish data and automatic tagging.
   has voted for, so it gives one vote per item, and clicking again takes the vote back. There are no accounts, so
   this is a friendly count, not a secure poll. When the site is opened without the server (a plain static host)
   the vote buttons and the sort option are hidden
+- **Flyers & Deals** (its own tab): food and drink deals from big Canadian stores' flyers (Walmart, No Frills,
+  Canadian Tire, Metro, ...). Search by item or store, filter to one store or to Food / Drinks, sort by biggest
+  savings, price, calories, name or store, and open any deal for its details (sale and regular price, how much
+  you save, nutrition per serving, allergens) with a link to the store's own official flyer. The shared
+  **Diabetes-friendly** and **Fitness-friendly** toggles work here too, with the same "Within your limits" badge;
+  a deal with no nutrition figures is hidden while either is on. A flyer with an end date disappears from the
+  site once that date passes. **The bundled deals are labelled "Sample"**: the items and prices are examples, not
+  real offers, because store flyers change weekly and can't be copied automatically. Replace them with real
+  ones (see Data model) and the labels go away
 - Every page has its own URL (`#/dishes`, `#/dish/<id>`, `#/restaurant/<id>`, …), so the browser's
   Back button, refresh and shared links all work
 - Responsive layout that works from phones to wide desktops
@@ -113,19 +122,21 @@ Akla/
 ├── ui-recipes.js                    Recipe button: ingredients -> suggested recipes (matching + pages)
 ├── ui-votes.js                      Thumbs-up votes (buttons + totals via /api/votes)
 ├── ui-fitness.js                    Fitness-friendly mode: calorie calculator + per-meal filter
+├── ui-flyers.js                     Flyers & Deals tab: deal search/filters/sort + the single deal page
 ├── ui-theme.js                      Saved theme/accent + contrast tuning (shared with the admin)
 ├── css/ui-modern.css                Design system + all public site styles
 ├── config.js                        Data root path
 ├── data/
 │   ├── dishes/                      One JSON file per dish, plus the generated index/maps
 │   ├── restaurants/                 One JSON file per restaurant
-│   └── recipes/                     One JSON file per recipe, plus the generated global-recipes.json index
+│   ├── recipes/                     One JSON file per recipe, plus the generated global-recipes.json index
+│   └── flyers/                      One JSON file per store flyer, plus the generated global-flyers.json index
 ├── images/                          Dish photos
 ├── autoTagDishs/                    CLI auto-tagging script + wrapper scripts (bat/ps1/py)
 ├── admin/                           Admin panel
 │   ├── server.js                    Express app + JSON API
 │   ├── admin.html / admin.js / admin.css
-│   └── lib/                         rebuildIndex.js, tagRules.json, history.js
+│   └── lib/                         rebuildIndex.js, rebuildFlyerIndex.js, tagRules.json, history.js
 └── package.json
 ```
 
@@ -198,6 +209,14 @@ measures with the per-100 g values in `admin/lib/ingredientNutrition.json` (`npm
 editing a recipe. Salt, pepper, oil, water and ice are treated as pantry items, never as "missing". A recipe tagged
 `drinks` is a drink: it appears in the Drinks tab instead of the Recipes tab.
 
+**Flyers** are one `data/flyers/flyer_NNN.json` per store flyer (schema in `data/flyers/Contract.json`): the store
+(name, website, and the link to its official flyer page), an optional `valid_from` / `valid_to`, and a list of
+`deals` — each with a name, `food` or `drink` category, sale `price` and unit (`ea`, `lb`, `kg`, `100g`), an
+optional `regular_price` (used to show the saving) and optional per-serving `nutrition` (what the Diabetes /
+Fitness filters use). Set `"sample": false` on a flyer that holds real offers; `"sample": true` labels every one of its
+deals "Sample". `data/flyers/global-flyers.json` is generated from the flyer files — run `npm run rebuild-flyers`
+after editing one (it also checks the files and stops with a clear message if something is malformed).
+
 ## Scripts
 
 | Command | Description |
@@ -205,6 +224,7 @@ editing a recipe. Salt, pepper, oil, water and ice are treated as pantry items, 
 | `npm run admin` | Start the admin panel (Express server on port 4000) |
 | `npm run auto-tag` | Run the auto-tagger once from the CLI |
 | `npm run rebuild-recipes` | Rebuild `data/recipes/global-recipes.json` after adding or editing a recipe file |
+| `npm run rebuild-flyers` | Validate the flyer files and rebuild `data/flyers/global-flyers.json` after adding or editing a flyer |
 | `npm run estimate-nutrition` | Re-estimate every recipe's calories and nutrition per serving from its ingredients (then rebuilds the index) |
 | `npm run backup` | Copy `data/` and `images/` to a timestamped folder under `backups/` (also available as "Back Up Now" in the admin panel) |
 | `npm run validate` | Syntax-check the auto-tagger script |

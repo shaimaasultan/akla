@@ -8,11 +8,11 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..24,400,0..1,0" rel="stylesheet">
-  <link rel="stylesheet" href="./css/ui-modern.css?v=2026-09-tools64">
+  <link rel="stylesheet" href="./css/ui-modern.css?v=2026-09-tools65">
   <link rel="icon" type="image/svg+xml" href="./images/favicon.svg">
   <!-- Applies the saved theme + accent before the first paint (no light flash for dark-mode
        users) and defines tuneAccent(), which keeps accent colours readable in both themes -->
-  <script src="./ui-theme.js?v=2026-09-tools64"></script>
+  <script src="./ui-theme.js?v=2026-09-tools65"></script>
 </head>
 <body>
 
@@ -85,6 +85,7 @@
   <a class="nav-tab" href="#/recipes" data-route="recipes"><span class="msi" aria-hidden="true">menu_book</span> Recipes</a>
   <a class="nav-tab" href="#/drinks" data-route="drinks"><span class="msi" aria-hidden="true">local_cafe</span> Drinks</a>
   <a class="nav-tab" href="#/restaurants" data-route="restaurants"><span class="msi" aria-hidden="true">storefront</span> Restaurants</a>
+  <a class="nav-tab" href="#/flyers" data-route="flyers"><span class="msi" aria-hidden="true">local_offer</span> Flyers</a>
   <a class="nav-tab" href="#/search" data-route="search"><span class="msi" aria-hidden="true">search</span> Search<span class="nav-extra"> &amp; Filter</span></a>
   <!-- On wide screens the price/calorie sliders are moved in here (see placeFilterSliders() in ui-render.js) -->
   <div id="navFilters"></div>
@@ -368,6 +369,49 @@
     </div>
   </section>
 
+  <!-- FLYERS: food and drink deals from the big stores' flyers (ui-flyers.js, data in data/flyers) -->
+  <section id="view-flyers" class="view" aria-label="Flyers and deals" hidden>
+    <div class="view-panel">
+      <div class="panel-head">
+        <h3><span class="msi" aria-hidden="true">local_offer</span> Flyers &amp; Deals</h3>
+        <div class="panel-head-slot" id="flyerChips"></div>
+      </div>
+      <div class="health-slot" id="healthSlot-flyers"></div>
+      <input id="flyerSearchBox" type="search" placeholder="Search deals by item or store..." aria-label="Search deals by item or store" autocomplete="off">
+      <div id="flyerStores" class="flyer-stores" aria-label="Store flyers"></div>
+      <div id="flyerNotice" class="flyer-notice" hidden>
+        <span class="msi" aria-hidden="true">info</span>
+        <span>These are <strong>sample deals</strong>: example items and prices to show how flyers work here, not real offers. Use each store's <em>Official flyer</em> link for current deals.</span>
+      </div>
+      <div id="flyerControls">
+        <span id="flyerResultsCount"></span>
+        <div id="flyerCategory" class="flyer-category" role="group" aria-label="Food or drinks">
+          <button type="button" data-category="all" class="active" aria-pressed="true">All</button>
+          <button type="button" data-category="food" aria-pressed="false"><span class="msi" aria-hidden="true">restaurant</span> Food</button>
+          <button type="button" data-category="drink" aria-pressed="false"><span class="msi" aria-hidden="true">local_cafe</span> Drinks</button>
+        </div>
+        <!-- the shared List/Grid toggle is moved in here on this view (placeViewControls()) -->
+        <div id="flyerToolsSlot" class="results-tools">
+          <select id="flyerSortSelect" aria-label="Sort deals">
+            <option value="savings">Sort: Biggest savings</option>
+            <option value="price">Sort: Price (Low-High)</option>
+            <option value="calories">Sort: Fewest calories</option>
+            <option value="name">Sort: Name (A-Z)</option>
+            <option value="store">Sort: Store</option>
+          </select>
+          <button id="flyerClearBtn" class="search-clear-btn" type="button"><span class="msi" aria-hidden="true">close</span> Clear Filters</button>
+        </div>
+      </div>
+      <div id="flyerResults"></div>
+    </div>
+  </section>
+
+  <!-- DEAL: one flyer deal -->
+  <section id="view-deal" class="view" aria-label="Deal" hidden>
+    <button class="back-btn" type="button" data-back="flyers"><span class="msi" aria-hidden="true">arrow_back</span> Back</button>
+    <div id="dealPage"></div>
+  </section>
+
   <!-- RECIPE: one recipe (ingredients you have / need, and the method) -->
   <section id="view-recipe" class="view" aria-label="Recipe" hidden>
     <button class="back-btn" type="button" data-back="recipes"><span class="msi" aria-hidden="true">arrow_back</span> Back</button>
@@ -390,14 +434,15 @@
   </section>
 </main>
 
-<script src="config.js?v=2026-09-tools64"></script>
-<script src="ui-votes.js?v=2026-09-tools64"></script>
-<script src="ui-loader.js?v=2026-09-tools64"></script>
-<script src="ui-controller.js?v=2026-09-tools64"></script>
-<script src="ui-render.js?v=2026-09-tools64"></script>
-<script src="ui-voice.js?v=2026-09-tools64"></script>
-<script src="ui-recipes.js?v=2026-09-tools64"></script>
-<script src="ui-fitness.js?v=2026-09-tools64"></script>
+<script src="config.js?v=2026-09-tools65"></script>
+<script src="ui-votes.js?v=2026-09-tools65"></script>
+<script src="ui-loader.js?v=2026-09-tools65"></script>
+<script src="ui-controller.js?v=2026-09-tools65"></script>
+<script src="ui-render.js?v=2026-09-tools65"></script>
+<script src="ui-voice.js?v=2026-09-tools65"></script>
+<script src="ui-recipes.js?v=2026-09-tools65"></script>
+<script src="ui-fitness.js?v=2026-09-tools65"></script>
+<script src="ui-flyers.js?v=2026-09-tools65"></script>
 
 <script>
   document.getElementById("refreshBtn").onclick = async () => {

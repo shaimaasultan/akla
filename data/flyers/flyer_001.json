@@ -1,0 +1,49 @@
+{
+  "flyer_id": "flyer_001",
+  "store": {
+    "name": "Walmart Canada",
+    "website": "https://www.walmart.ca",
+    "flyer_url": "https://www.walmart.ca/en/flyer"
+  },
+  "title": "Weekly flyer",
+  "valid_from": null,
+  "valid_to": null,
+  "sample": true,
+  "deals": [
+    {
+      "deal_id": "f001_d01", "name": "Boneless skinless chicken breasts", "brand": null,
+      "description": "Fresh, family pack. Great for grilling, baking or stir-fries.",
+      "category": "food", "tags": ["meat", "high-protein"], "size": null,
+      "price": 6.97, "price_unit": "lb", "regular_price": 8.97, "allergens": [],
+      "nutrition": { "serving": "1 breast (170 g), raw", "calories": 190, "carbs_g": 0, "sugar_g": 0, "protein_g": 36, "fat_g": 4 }
+    },
+    {
+      "deal_id": "f001_d02", "name": "Large eggs", "brand": null,
+      "description": "Grade A large eggs.",
+      "category": "food", "tags": ["dairy-free", "high-protein"], "size": "12 pack",
+      "price": 3.47, "price_unit": "ea", "regular_price": 4.47, "allergens": ["egg"],
+      "nutrition": { "serving": "2 eggs (100 g)", "calories": 143, "carbs_g": 1, "sugar_g": 0, "protein_g": 13, "fat_g": 10 }
+    },
+    {
+      "deal_id": "f001_d03", "name": "Bananas", "brand": null,
+      "description": "Fresh bananas.",
+      "category": "food", "tags": ["produce", "fruit"], "size": null,
+      "price": 0.59, "price_unit": "lb", "regular_price": null, "allergens": [],
+      "nutrition": { "serving": "1 medium (118 g)", "calories": 105, "carbs_g": 27, "sugar_g": 14, "protein_g": 1, "fat_g": 0 }
+    },
+    {
+      "deal_id": "f001_d04", "name": "Cola soft drink cans", "brand": null,
+      "description": "Regular cola, 355 mL cans.",
+      "category": "drink", "tags": ["beverages", "soft-drink"], "size": "12 x 355 mL",
+      "price": 5.99, "price_unit": "ea", "regular_price": 8.49, "allergens": [],
+      "nutrition": { "serving": "1 can (355 mL)", "calories": 140, "carbs_g": 39, "sugar_g": 39, "protein_g": 0, "fat_g": 0 }
+    },
+    {
+      "deal_id": "f001_d05", "name": "Plain Greek yogurt", "brand": null,
+      "description": "Thick, high-protein plain Greek yogurt.",
+      "category": "food", "tags": ["dairy", "high-protein"], "size": "750 g",
+      "price": 4.47, "price_unit": "ea", "regular_price": 5.97, "allergens": ["dairy"],
+      "nutrition": { "serving": "3/4 cup (175 g)", "calories": 130, "carbs_g": 8, "sugar_g": 7, "protein_g": 17, "fat_g": 3 }
+    }
+  ]
+}

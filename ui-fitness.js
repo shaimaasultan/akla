@@ -218,6 +218,7 @@ function refreshAfterFitnessChange() {
   if (view === 'dishes' || view === 'search') { renderDishList(); updateActiveFilterChips(); }
   else if (view === 'recipes') renderRecipesPage();
   else if (view === 'drinks') renderDrinksPage();
+  else if (view === 'flyers') renderFlyersPage();
   if (typeof updateRecipeHeaderCounts === 'function') updateRecipeHeaderCounts();
 }
 

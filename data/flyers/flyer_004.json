@@ -1,0 +1,49 @@
+{
+  "flyer_id": "flyer_004",
+  "store": {
+    "name": "Metro",
+    "website": "https://www.metro.ca",
+    "flyer_url": "https://www.metro.ca/en/flyer"
+  },
+  "title": "Weekly flyer",
+  "valid_from": null,
+  "valid_to": null,
+  "sample": true,
+  "deals": [
+    {
+      "deal_id": "f004_d01", "name": "Strawberries", "brand": null,
+      "description": "Fresh strawberries, 1 lb clamshell.",
+      "category": "food", "tags": ["produce", "fruit"], "size": "1 lb",
+      "price": 3.49, "price_unit": "ea", "regular_price": 4.99, "allergens": [],
+      "nutrition": { "serving": "8 berries (147 g)", "calories": 50, "carbs_g": 12, "sugar_g": 7, "protein_g": 1, "fat_g": 0 }
+    },
+    {
+      "deal_id": "f004_d02", "name": "Pork tenderloin", "brand": null,
+      "description": "Lean fresh pork tenderloin.",
+      "category": "food", "tags": ["meat", "high-protein"], "size": null,
+      "price": 5.99, "price_unit": "lb", "regular_price": 7.99, "allergens": [],
+      "nutrition": { "serving": "100 g, raw", "calories": 120, "carbs_g": 0, "sugar_g": 0, "protein_g": 22, "fat_g": 3 }
+    },
+    {
+      "deal_id": "f004_d03", "name": "Whole milk", "brand": null,
+      "description": "3.25% whole milk.",
+      "category": "drink", "tags": ["beverages", "dairy"], "size": "4 L",
+      "price": 5.99, "price_unit": "ea", "regular_price": 6.99, "allergens": ["dairy"],
+      "nutrition": { "serving": "1 cup (250 mL)", "calories": 150, "carbs_g": 12, "sugar_g": 12, "protein_g": 8, "fat_g": 8 }
+    },
+    {
+      "deal_id": "f004_d04", "name": "Spaghetti pasta", "brand": null,
+      "description": "Durum wheat spaghetti.",
+      "category": "food", "tags": ["pantry", "pasta"], "size": "900 g",
+      "price": 1.99, "price_unit": "ea", "regular_price": 2.99, "allergens": ["gluten"],
+      "nutrition": { "serving": "85 g dry", "calories": 300, "carbs_g": 60, "sugar_g": 2, "protein_g": 10, "fat_g": 2 }
+    },
+    {
+      "deal_id": "f004_d05", "name": "Avocados", "brand": null,
+      "description": "Ripe-and-ready Hass avocados.",
+      "category": "food", "tags": ["produce", "vegan"], "size": "each",
+      "price": 1.0, "price_unit": "ea", "regular_price": 1.5, "allergens": [],
+      "nutrition": { "serving": "1/3 avocado (50 g)", "calories": 80, "carbs_g": 4, "sugar_g": 0, "protein_g": 1, "fat_g": 7 }
+    }
+  ]
+}

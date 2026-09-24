@@ -1,0 +1,676 @@
+{
+  "flyers": [
+    {
+      "flyer_id": "flyer_001",
+      "store_name": "Walmart Canada",
+      "store_website": "https://www.walmart.ca",
+      "flyer_url": "https://www.walmart.ca/en/flyer",
+      "title": "Weekly flyer",
+      "valid_from": null,
+      "valid_to": null,
+      "sample": true,
+      "deals_count": 5
+    },
+    {
+      "flyer_id": "flyer_002",
+      "store_name": "No Frills",
+      "store_website": "https://www.nofrills.ca",
+      "flyer_url": "https://www.nofrills.ca/en/print-flyer",
+      "title": "Weekly flyer",
+      "valid_from": null,
+      "valid_to": null,
+      "sample": true,
+      "deals_count": 5
+    },
+    {
+      "flyer_id": "flyer_003",
+      "store_name": "Canadian Tire",
+      "store_website": "https://www.canadiantire.ca",
+      "flyer_url": "https://www.canadiantire.ca/en/flyer.html",
+      "title": "Weekly flyer (food & drink picks)",
+      "valid_from": null,
+      "valid_to": null,
+      "sample": true,
+      "deals_count": 4
+    },
+    {
+      "flyer_id": "flyer_004",
+      "store_name": "Metro",
+      "store_website": "https://www.metro.ca",
+      "flyer_url": "https://www.metro.ca/en/flyer",
+      "title": "Weekly flyer",
+      "valid_from": null,
+      "valid_to": null,
+      "sample": true,
+      "deals_count": 5
+    }
+  ],
+  "deals": [
+    {
+      "deal_id": "f001_d01",
+      "name": "Boneless skinless chicken breasts",
+      "brand": null,
+      "description": "Fresh, family pack. Great for grilling, baking or stir-fries.",
+      "category": "food",
+      "tags": [
+        "meat",
+        "high-protein"
+      ],
+      "size": null,
+      "price": 6.97,
+      "price_unit": "lb",
+      "regular_price": 8.97,
+      "allergens": [],
+      "nutrition": {
+        "serving": "1 breast (170 g), raw",
+        "calories": 190,
+        "carbs_g": 0,
+        "sugar_g": 0,
+        "protein_g": 36,
+        "fat_g": 4
+      },
+      "flyer_id": "flyer_001",
+      "store_name": "Walmart Canada",
+      "store_website": "https://www.walmart.ca",
+      "flyer_url": "https://www.walmart.ca/en/flyer",
+      "valid_from": null,
+      "valid_to": null,
+      "sample": true
+    },
+    {
+      "deal_id": "f001_d02",
+      "name": "Large eggs",
+      "brand": null,
+      "description": "Grade A large eggs.",
+      "category": "food",
+      "tags": [
+        "dairy-free",
+        "high-protein"
+      ],
+      "size": "12 pack",
+      "price": 3.47,
+      "price_unit": "ea",
+      "regular_price": 4.47,
+      "allergens": [
+        "egg"
+      ],
+      "nutrition": {
+        "serving": "2 eggs (100 g)",
+        "calories": 143,
+        "carbs_g": 1,
+        "sugar_g": 0,
+        "protein_g": 13,
+        "fat_g": 10
+      },
+      "flyer_id": "flyer_001",
+      "store_name": "Walmart Canada",
+      "store_website": "https://www.walmart.ca",
+      "flyer_url": "https://www.walmart.ca/en/flyer",
+      "valid_from": null,
+      "valid_to": null,
+      "sample": true
+    },
+    {
+      "deal_id": "f001_d03",
+      "name": "Bananas",
+      "brand": null,
+      "description": "Fresh bananas.",
+      "category": "food",
+      "tags": [
+        "produce",
+        "fruit"
+      ],
+      "size": null,
+      "price": 0.59,
+      "price_unit": "lb",
+      "regular_price": null,
+      "allergens": [],
+      "nutrition": {
+        "serving": "1 medium (118 g)",
+        "calories": 105,
+        "carbs_g": 27,
+        "sugar_g": 14,
+        "protein_g": 1,
+        "fat_g": 0
+      },
+      "flyer_id": "flyer_001",
+      "store_name": "Walmart Canada",
+      "store_website": "https://www.walmart.ca",
+      "flyer_url": "https://www.walmart.ca/en/flyer",
+      "valid_from": null,
+      "valid_to": null,
+      "sample": true
+    },
+    {
+      "deal_id": "f001_d04",
+      "name": "Cola soft drink cans",
+      "brand": null,
+      "description": "Regular cola, 355 mL cans.",
+      "category": "drink",
+      "tags": [
+        "beverages",
+        "soft-drink"
+      ],
+      "size": "12 x 355 mL",
+      "price": 5.99,
+      "price_unit": "ea",
+      "regular_price": 8.49,
+      "allergens": [],
+      "nutrition": {
+        "serving": "1 can (355 mL)",
+        "calories": 140,
+        "carbs_g": 39,
+        "sugar_g": 39,
+        "protein_g": 0,
+        "fat_g": 0
+      },
+      "flyer_id": "flyer_001",
+      "store_name": "Walmart Canada",
+      "store_website": "https://www.walmart.ca",
+      "flyer_url": "https://www.walmart.ca/en/flyer",
+      "valid_from": null,
+      "valid_to": null,
+      "sample": true
+    },
+    {
+      "deal_id": "f001_d05",
+      "name": "Plain Greek yogurt",
+      "brand": null,
+      "description": "Thick, high-protein plain Greek yogurt.",
+      "category": "food",
+      "tags": [
+        "dairy",
+        "high-protein"
+      ],
+      "size": "750 g",
+      "price": 4.47,
+      "price_unit": "ea",
+      "regular_price": 5.97,
+      "allergens": [
+        "dairy"
+      ],
+      "nutrition": {
+        "serving": "3/4 cup (175 g)",
+        "calories": 130,
+        "carbs_g": 8,
+        "sugar_g": 7,
+        "protein_g": 17,
+        "fat_g": 3
+      },
+      "flyer_id": "flyer_001",
+      "store_name": "Walmart Canada",
+      "store_website": "https://www.walmart.ca",
+      "flyer_url": "https://www.walmart.ca/en/flyer",
+      "valid_from": null,
+      "valid_to": null,
+      "sample": true
+    },
+    {
+      "deal_id": "f002_d01",
+      "name": "Whole wheat bread",
+      "brand": null,
+      "description": "Sliced whole wheat sandwich loaf.",
+      "category": "food",
+      "tags": [
+        "bakery",
+        "whole-grain"
+      ],
+      "size": "675 g",
+      "price": 2.49,
+      "price_unit": "ea",
+      "regular_price": 3.49,
+      "allergens": [
+        "gluten"
+      ],
+      "nutrition": {
+        "serving": "2 slices (71 g)",
+        "calories": 170,
+        "carbs_g": 32,
+        "sugar_g": 4,
+        "protein_g": 7,
+        "fat_g": 2
+      },
+      "flyer_id": "flyer_002",
+      "store_name": "No Frills",
+      "store_website": "https://www.nofrills.ca",
+      "flyer_url": "https://www.nofrills.ca/en/print-flyer",
+      "valid_from": null,
+      "valid_to": null,
+      "sample": true
+    },
+    {
+      "deal_id": "f002_d02",
+      "name": "Lean ground beef",
+      "brand": null,
+      "description": "Fresh lean ground beef, family pack.",
+      "category": "food",
+      "tags": [
+        "meat",
+        "high-protein"
+      ],
+      "size": null,
+      "price": 4.99,
+      "price_unit": "lb",
+      "regular_price": 6.99,
+      "allergens": [],
+      "nutrition": {
+        "serving": "100 g, raw",
+        "calories": 215,
+        "carbs_g": 0,
+        "sugar_g": 0,
+        "protein_g": 21,
+        "fat_g": 14
+      },
+      "flyer_id": "flyer_002",
+      "store_name": "No Frills",
+      "store_website": "https://www.nofrills.ca",
+      "flyer_url": "https://www.nofrills.ca/en/print-flyer",
+      "valid_from": null,
+      "valid_to": null,
+      "sample": true
+    },
+    {
+      "deal_id": "f002_d03",
+      "name": "Orange juice",
+      "brand": null,
+      "description": "Not-from-concentrate orange juice.",
+      "category": "drink",
+      "tags": [
+        "beverages",
+        "juice"
+      ],
+      "size": "1.75 L",
+      "price": 3.99,
+      "price_unit": "ea",
+      "regular_price": 5.49,
+      "allergens": [],
+      "nutrition": {
+        "serving": "1 cup (250 mL)",
+        "calories": 110,
+        "carbs_g": 26,
+        "sugar_g": 21,
+        "protein_g": 2,
+        "fat_g": 0
+      },
+      "flyer_id": "flyer_002",
+      "store_name": "No Frills",
+      "store_website": "https://www.nofrills.ca",
+      "flyer_url": "https://www.nofrills.ca/en/print-flyer",
+      "valid_from": null,
+      "valid_to": null,
+      "sample": true
+    },
+    {
+      "deal_id": "f002_d04",
+      "name": "Russet potatoes",
+      "brand": null,
+      "description": "10 lb bag of russet potatoes.",
+      "category": "food",
+      "tags": [
+        "produce",
+        "vegetable"
+      ],
+      "size": "10 lb bag",
+      "price": 3.99,
+      "price_unit": "ea",
+      "regular_price": null,
+      "allergens": [],
+      "nutrition": {
+        "serving": "1 medium (173 g)",
+        "calories": 160,
+        "carbs_g": 37,
+        "sugar_g": 1,
+        "protein_g": 4,
+        "fat_g": 0
+      },
+      "flyer_id": "flyer_002",
+      "store_name": "No Frills",
+      "store_website": "https://www.nofrills.ca",
+      "flyer_url": "https://www.nofrills.ca/en/print-flyer",
+      "valid_from": null,
+      "valid_to": null,
+      "sample": true
+    },
+    {
+      "deal_id": "f002_d05",
+      "name": "Frozen salmon fillets",
+      "brand": null,
+      "description": "Skinless Atlantic salmon portions, individually wrapped.",
+      "category": "food",
+      "tags": [
+        "seafood",
+        "high-protein"
+      ],
+      "size": "4 fillets",
+      "price": 9.99,
+      "price_unit": "ea",
+      "regular_price": 12.99,
+      "allergens": [
+        "fish"
+      ],
+      "nutrition": {
+        "serving": "1 fillet (113 g)",
+        "calories": 230,
+        "carbs_g": 0,
+        "sugar_g": 0,
+        "protein_g": 25,
+        "fat_g": 14
+      },
+      "flyer_id": "flyer_002",
+      "store_name": "No Frills",
+      "store_website": "https://www.nofrills.ca",
+      "flyer_url": "https://www.nofrills.ca/en/print-flyer",
+      "valid_from": null,
+      "valid_to": null,
+      "sample": true
+    },
+    {
+      "deal_id": "f003_d01",
+      "name": "Bottled spring water",
+      "brand": null,
+      "description": "Natural spring water, 500 mL bottles.",
+      "category": "drink",
+      "tags": [
+        "beverages",
+        "water"
+      ],
+      "size": "24 x 500 mL",
+      "price": 3.99,
+      "price_unit": "ea",
+      "regular_price": 5.99,
+      "allergens": [],
+      "nutrition": {
+        "serving": "1 bottle (500 mL)",
+        "calories": 0,
+        "carbs_g": 0,
+        "sugar_g": 0,
+        "protein_g": 0,
+        "fat_g": 0
+      },
+      "flyer_id": "flyer_003",
+      "store_name": "Canadian Tire",
+      "store_website": "https://www.canadiantire.ca",
+      "flyer_url": "https://www.canadiantire.ca/en/flyer.html",
+      "valid_from": null,
+      "valid_to": null,
+      "sample": true
+    },
+    {
+      "deal_id": "f003_d02",
+      "name": "Medium roast ground coffee",
+      "brand": null,
+      "description": "Smooth medium roast ground coffee.",
+      "category": "drink",
+      "tags": [
+        "beverages",
+        "coffee"
+      ],
+      "size": "340 g",
+      "price": 7.99,
+      "price_unit": "ea",
+      "regular_price": 11.99,
+      "allergens": [],
+      "nutrition": {
+        "serving": "1 cup brewed (240 mL)",
+        "calories": 2,
+        "carbs_g": 0,
+        "sugar_g": 0,
+        "protein_g": 0,
+        "fat_g": 0
+      },
+      "flyer_id": "flyer_003",
+      "store_name": "Canadian Tire",
+      "store_website": "https://www.canadiantire.ca",
+      "flyer_url": "https://www.canadiantire.ca/en/flyer.html",
+      "valid_from": null,
+      "valid_to": null,
+      "sample": true
+    },
+    {
+      "deal_id": "f003_d03",
+      "name": "Roasted almonds",
+      "brand": null,
+      "description": "Dry roasted, lightly salted almonds.",
+      "category": "food",
+      "tags": [
+        "snacks",
+        "nuts"
+      ],
+      "size": "600 g",
+      "price": 9.99,
+      "price_unit": "ea",
+      "regular_price": 13.99,
+      "allergens": [
+        "tree nuts"
+      ],
+      "nutrition": {
+        "serving": "1/4 cup (30 g)",
+        "calories": 180,
+        "carbs_g": 6,
+        "sugar_g": 1,
+        "protein_g": 6,
+        "fat_g": 15
+      },
+      "flyer_id": "flyer_003",
+      "store_name": "Canadian Tire",
+      "store_website": "https://www.canadiantire.ca",
+      "flyer_url": "https://www.canadiantire.ca/en/flyer.html",
+      "valid_from": null,
+      "valid_to": null,
+      "sample": true
+    },
+    {
+      "deal_id": "f003_d04",
+      "name": "Energy drink 4-pack",
+      "brand": null,
+      "description": "Citrus energy drink, 250 mL cans.",
+      "category": "drink",
+      "tags": [
+        "beverages",
+        "energy-drink"
+      ],
+      "size": "4 x 250 mL",
+      "price": 6.99,
+      "price_unit": "ea",
+      "regular_price": 8.99,
+      "allergens": [],
+      "nutrition": {
+        "serving": "1 can (250 mL)",
+        "calories": 110,
+        "carbs_g": 27,
+        "sugar_g": 27,
+        "protein_g": 0,
+        "fat_g": 0
+      },
+      "flyer_id": "flyer_003",
+      "store_name": "Canadian Tire",
+      "store_website": "https://www.canadiantire.ca",
+      "flyer_url": "https://www.canadiantire.ca/en/flyer.html",
+      "valid_from": null,
+      "valid_to": null,
+      "sample": true
+    },
+    {
+      "deal_id": "f004_d01",
+      "name": "Strawberries",
+      "brand": null,
+      "description": "Fresh strawberries, 1 lb clamshell.",
+      "category": "food",
+      "tags": [
+        "produce",
+        "fruit"
+      ],
+      "size": "1 lb",
+      "price": 3.49,
+      "price_unit": "ea",
+      "regular_price": 4.99,
+      "allergens": [],
+      "nutrition": {
+        "serving": "8 berries (147 g)",
+        "calories": 50,
+        "carbs_g": 12,
+        "sugar_g": 7,
+        "protein_g": 1,
+        "fat_g": 0
+      },
+      "flyer_id": "flyer_004",
+      "store_name": "Metro",
+      "store_website": "https://www.metro.ca",
+      "flyer_url": "https://www.metro.ca/en/flyer",
+      "valid_from": null,
+      "valid_to": null,
+      "sample": true
+    },
+    {
+      "deal_id": "f004_d02",
+      "name": "Pork tenderloin",
+      "brand": null,
+      "description": "Lean fresh pork tenderloin.",
+      "category": "food",
+      "tags": [
+        "meat",
+        "high-protein"
+      ],
+      "size": null,
+      "price": 5.99,
+      "price_unit": "lb",
+      "regular_price": 7.99,
+      "allergens": [],
+      "nutrition": {
+        "serving": "100 g, raw",
+        "calories": 120,
+        "carbs_g": 0,
+        "sugar_g": 0,
+        "protein_g": 22,
+        "fat_g": 3
+      },
+      "flyer_id": "flyer_004",
+      "store_name": "Metro",
+      "store_website": "https://www.metro.ca",
+      "flyer_url": "https://www.metro.ca/en/flyer",
+      "valid_from": null,
+      "valid_to": null,
+      "sample": true
+    },
+    {
+      "deal_id": "f004_d03",
+      "name": "Whole milk",
+      "brand": null,
+      "description": "3.25% whole milk.",
+      "category": "drink",
+      "tags": [
+        "beverages",
+        "dairy"
+      ],
+      "size": "4 L",
+      "price": 5.99,
+      "price_unit": "ea",
+      "regular_price": 6.99,
+      "allergens": [
+        "dairy"
+      ],
+      "nutrition": {
+        "serving": "1 cup (250 mL)",
+        "calories": 150,
+        "carbs_g": 12,
+        "sugar_g": 12,
+        "protein_g": 8,
+        "fat_g": 8
+      },
+      "flyer_id": "flyer_004",
+      "store_name": "Metro",
+      "store_website": "https://www.metro.ca",
+      "flyer_url": "https://www.metro.ca/en/flyer",
+      "valid_from": null,
+      "valid_to": null,
+      "sample": true
+    },
+    {
+      "deal_id": "f004_d04",
+      "name": "Spaghetti pasta",
+      "brand": null,
+      "description": "Durum wheat spaghetti.",
+      "category": "food",
+      "tags": [
+        "pantry",
+        "pasta"
+      ],
+      "size": "900 g",
+      "price": 1.99,
+      "price_unit": "ea",
+      "regular_price": 2.99,
+      "allergens": [
+        "gluten"
+      ],
+      "nutrition": {
+        "serving": "85 g dry",
+        "calories": 300,
+        "carbs_g": 60,
+        "sugar_g": 2,
+        "protein_g": 10,
+        "fat_g": 2
+      },
+      "flyer_id": "flyer_004",
+      "store_name": "Metro",
+      "store_website": "https://www.metro.ca",
+      "flyer_url": "https://www.metro.ca/en/flyer",
+      "valid_from": null,
+      "valid_to": null,
+      "sample": true
+    },
+    {
+      "deal_id": "f004_d05",
+      "name": "Avocados",
+      "brand": null,
+      "description": "Ripe-and-ready Hass avocados.",
+      "category": "food",
+      "tags": [
+        "produce",
+        "vegan"
+      ],
+      "size": "each",
+      "price": 1,
+      "price_unit": "ea",
+      "regular_price": 1.5,
+      "allergens": [],
+      "nutrition": {
+        "serving": "1/3 avocado (50 g)",
+        "calories": 80,
+        "carbs_g": 4,
+        "sugar_g": 0,
+        "protein_g": 1,
+        "fat_g": 7
+      },
+      "flyer_id": "flyer_004",
+      "store_name": "Metro",
+      "store_website": "https://www.metro.ca",
+      "flyer_url": "https://www.metro.ca/en/flyer",
+      "valid_from": null,
+      "valid_to": null,
+      "sample": true
+    }
+  ],
+  "tags": [
+    "bakery",
+    "beverages",
+    "coffee",
+    "dairy",
+    "dairy-free",
+    "energy-drink",
+    "fruit",
+    "high-protein",
+    "juice",
+    "meat",
+    "nuts",
+    "pantry",
+    "pasta",
+    "produce",
+    "seafood",
+    "snacks",
+    "soft-drink",
+    "vegan",
+    "vegetable",
+    "water",
+    "whole-grain"
+  ]
+}

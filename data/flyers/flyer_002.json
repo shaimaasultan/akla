@@ -1,0 +1,49 @@
+{
+  "flyer_id": "flyer_002",
+  "store": {
+    "name": "No Frills",
+    "website": "https://www.nofrills.ca",
+    "flyer_url": "https://www.nofrills.ca/en/print-flyer"
+  },
+  "title": "Weekly flyer",
+  "valid_from": null,
+  "valid_to": null,
+  "sample": true,
+  "deals": [
+    {
+      "deal_id": "f002_d01", "name": "Whole wheat bread", "brand": null,
+      "description": "Sliced whole wheat sandwich loaf.",
+      "category": "food", "tags": ["bakery", "whole-grain"], "size": "675 g",
+      "price": 2.49, "price_unit": "ea", "regular_price": 3.49, "allergens": ["gluten"],
+      "nutrition": { "serving": "2 slices (71 g)", "calories": 170, "carbs_g": 32, "sugar_g": 4, "protein_g": 7, "fat_g": 2 }
+    },
+    {
+      "deal_id": "f002_d02", "name": "Lean ground beef", "brand": null,
+      "description": "Fresh lean ground beef, family pack.",
+      "category": "food", "tags": ["meat", "high-protein"], "size": null,
+      "price": 4.99, "price_unit": "lb", "regular_price": 6.99, "allergens": [],
+      "nutrition": { "serving": "100 g, raw", "calories": 215, "carbs_g": 0, "sugar_g": 0, "protein_g": 21, "fat_g": 14 }
+    },
+    {
+      "deal_id": "f002_d03", "name": "Orange juice", "brand": null,
+      "description": "Not-from-concentrate orange juice.",
+      "category": "drink", "tags": ["beverages", "juice"], "size": "1.75 L",
+      "price": 3.99, "price_unit": "ea", "regular_price": 5.49, "allergens": [],
+      "nutrition": { "serving": "1 cup (250 mL)", "calories": 110, "carbs_g": 26, "sugar_g": 21, "protein_g": 2, "fat_g": 0 }
+    },
+    {
+      "deal_id": "f002_d04", "name": "Russet potatoes", "brand": null,
+      "description": "10 lb bag of russet potatoes.",
+      "category": "food", "tags": ["produce", "vegetable"], "size": "10 lb bag",
+      "price": 3.99, "price_unit": "ea", "regular_price": null, "allergens": [],
+      "nutrition": { "serving": "1 medium (173 g)", "calories": 160, "carbs_g": 37, "sugar_g": 1, "protein_g": 4, "fat_g": 0 }
+    },
+    {
+      "deal_id": "f002_d05", "name": "Frozen salmon fillets", "brand": null,
+      "description": "Skinless Atlantic salmon portions, individually wrapped.",
+      "category": "food", "tags": ["seafood", "high-protein"], "size": "4 fillets",
+      "price": 9.99, "price_unit": "ea", "regular_price": 12.99, "allergens": ["fish"],
+      "nutrition": { "serving": "1 fillet (113 g)", "calories": 230, "carbs_g": 0, "sugar_g": 0, "protein_g": 25, "fat_g": 14 }
+    }
+  ]
+}

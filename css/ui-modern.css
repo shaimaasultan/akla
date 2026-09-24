@@ -1719,7 +1719,8 @@ html[data-theme="dark"] .tag-badge:not(.allergen) {
 #sortSelect,
 #restaurantSortSelect,
 #recipeSortSelect,
-#drinkSortSelect {
+#drinkSortSelect,
+#flyerSortSelect {
   flex: 0 1 220px;
   min-width: 160px;
   padding: var(--spacing-sm) var(--spacing-md);
@@ -2451,7 +2452,8 @@ html[data-theme="dark"] .tag-badge:not(.allergen) {
   #sortSelect,
   #restaurantSortSelect,
   #recipeSortSelect,
-  #drinkSortSelect {
+  #drinkSortSelect,
+  #flyerSortSelect {
     flex: 1 1 auto;
     min-width: 0;
   }
@@ -2466,7 +2468,8 @@ html[data-theme="dark"] .tag-badge:not(.allergen) {
 
   #restaurantSortSelect,
   #recipeSortSelect,
-  #drinkSortSelect {
+  #drinkSortSelect,
+  #flyerSortSelect {
     flex: 1 1 140px;
     min-width: 140px;
   }
@@ -4053,4 +4056,399 @@ four nav tabs
 
 .detail-badges {
   margin: calc(-1 * var(--spacing-xs)) 0 0;
+}
+
+/* ============================================================
+   Flyers & Deals page and single deal page (ui-flyers.js)
+   ============================================================ */
+#flyerSearchBox {
+  width: 100%;
+  padding: var(--spacing-md) var(--spacing-lg);
+  border: 1.5px solid var(--border-color);
+  border-radius: var(--border-radius-pill);
+  font-size: 0.9rem;
+  font-family: var(--font-primary);
+  transition: all var(--transition-fast);
+  background-color: var(--bg-secondary);
+  margin-bottom: var(--spacing-md);
+}
+
+#flyerSearchBox:focus {
+  outline: none;
+  border-color: var(--accent-line);
+  box-shadow: 0 0 0 3px var(--accent-soft);
+  background-color: var(--bg-primary);
+}
+
+#flyerSearchBox::placeholder {
+  color: var(--text-light);
+}
+
+/* One card per store flyer: the name filters the deals, the link opens the store's own flyer */
+.flyer-stores {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(210px, 100%), 1fr));
+  gap: var(--spacing-md);
+  margin-bottom: var(--spacing-lg);
+}
+
+.flyer-store {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-xs);
+  padding: var(--spacing-md);
+  background: var(--bg-secondary);
+  border: 1.5px solid var(--border-color);
+  border-radius: var(--border-radius-lg);
+  transition: all var(--transition-fast);
+}
+
+html[data-theme="dark"] .flyer-store {
+  background: var(--bg-raised);
+}
+
+.flyer-store.is-active {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.flyer-store-btn {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spacing-sm);
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--text-primary);
+  font: inherit;
+  font-weight: 700;
+  font-size: 0.95rem;
+  text-align: left;
+  cursor: pointer;
+}
+
+.flyer-store-count {
+  padding: 0 var(--spacing-sm);
+  border-radius: var(--border-radius-pill);
+  background: var(--accent-soft);
+  color: var(--accent-text);
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+.flyer-store.is-active .flyer-store-count {
+  background: var(--accent-fill);
+  color: #fff;
+}
+
+.flyer-store-sub {
+  color: var(--text-secondary);
+  font-size: 0.78rem;
+}
+
+.flyer-store-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  width: fit-content;
+  color: var(--accent-text);
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.flyer-store-link:hover {
+  text-decoration: underline;
+  color: var(--accent-text-hover);
+}
+
+.flyer-notice {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--spacing-sm);
+  margin-bottom: var(--spacing-lg);
+  padding: var(--spacing-md) var(--spacing-lg);
+  border: 1px solid color-mix(in oklab, var(--warning-color) 45%, var(--bg-primary));
+  border-radius: var(--border-radius-lg);
+  background: color-mix(in oklab, var(--warning-color) 12%, var(--bg-primary));
+  color: var(--text-primary);
+  font-size: 0.85rem;
+}
+
+.flyer-notice[hidden] {
+  display: none;
+}
+
+.flyer-notice .msi {
+  flex-shrink: 0;
+  color: var(--warning-color);
+}
+
+#flyerControls {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--spacing-md);
+  margin-bottom: var(--spacing-lg);
+  min-height: 34px;
+  color: var(--text-secondary);
+  font-size: 0.85rem;
+  font-weight: 500;
+}
+
+#flyerResultsCount {
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+#flyerControls .results-tools {
+  margin-left: auto;
+}
+
+/* All / Food / Drinks */
+.flyer-category {
+  display: inline-flex;
+  padding: 2px;
+  border: 1.5px solid var(--border-color);
+  border-radius: var(--border-radius-pill);
+  background: var(--bg-secondary);
+}
+
+.flyer-category button {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px var(--spacing-md);
+  border: 0;
+  border-radius: var(--border-radius-pill);
+  background: none;
+  color: var(--text-secondary);
+  font: inherit;
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.flyer-category button.active {
+  background: var(--accent-fill);
+  color: #fff;
+}
+
+.flyer-category .msi {
+  font-size: 1.05em;
+}
+
+.deal-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(240px, 100%), 1fr));
+  gap: var(--spacing-lg);
+}
+
+.deal-grid.deal-list {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.deal-card {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-xs);
+  padding: var(--spacing-lg);
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-color);
+  border-left: 4px solid var(--accent);
+  border-radius: var(--border-radius-lg);
+  color: var(--text-primary);
+  text-decoration: none;
+  transition: all var(--transition-fast);
+}
+
+.deal-card:hover {
+  background: var(--bg-primary);
+  box-shadow: var(--shadow-md);
+  transform: translateY(-2px);
+  text-decoration: none;
+  color: var(--text-primary);
+}
+
+html[data-theme="dark"] .deal-card {
+  background: var(--bg-raised);
+}
+
+html[data-theme="dark"] .deal-card:hover {
+  background: var(--bg-tertiary);
+}
+
+.deal-card-top,
+.deal-hero-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spacing-sm);
+}
+
+.deal-store {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--accent-text);
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+}
+
+.deal-sample {
+  padding: 1px var(--spacing-sm);
+  border-radius: var(--border-radius-pill);
+  border: 1px dashed color-mix(in oklab, var(--warning-color) 70%, var(--bg-primary));
+  background: color-mix(in oklab, var(--warning-color) 12%, var(--bg-primary));
+  color: var(--text-primary);
+  font-size: 0.68rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+}
+
+.deal-name {
+  margin: 0;
+  font-size: 1.05rem;
+  font-weight: 700;
+}
+
+.deal-size {
+  color: var(--text-secondary);
+  font-size: 0.82rem;
+}
+
+.deal-price-row {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: var(--spacing-sm);
+  margin-top: 2px;
+}
+
+.deal-price {
+  color: var(--success-color);
+  font-size: 1.5rem;
+  font-weight: 800;
+  letter-spacing: -0.3px;
+}
+
+.deal-was {
+  color: var(--text-light);
+  font-size: 0.9rem;
+  text-decoration: line-through;
+}
+
+.deal-save {
+  padding: 1px var(--spacing-sm);
+  border-radius: var(--border-radius-pill);
+  background: var(--danger-color);
+  color: #fff;
+  font-size: 0.72rem;
+  font-weight: 700;
+}
+
+.deal-card-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacing-xs) var(--spacing-md);
+  margin-top: auto;
+  padding-top: var(--spacing-xs);
+  color: var(--text-secondary);
+  font-size: 0.8rem;
+}
+
+.deal-card-meta > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.deal-card-badges {
+  margin-top: 2px;
+}
+
+/* Single deal page */
+.deal-hero {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-sm);
+}
+
+.deal-hero-name {
+  margin: 0;
+  font-size: 1.5rem;
+  font-weight: 800;
+}
+
+.deal-hero .deal-price {
+  font-size: 2.1rem;
+}
+
+.deal-save-line {
+  color: var(--success-color);
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.deal-desc {
+  margin: var(--spacing-xs) 0 0;
+  color: var(--text-primary);
+}
+
+.deal-allergens {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacing-sm);
+}
+
+.deal-where {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-sm);
+}
+
+.deal-where-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacing-sm) var(--spacing-lg);
+}
+
+.deal-disclaimer {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--spacing-sm);
+  margin: var(--spacing-md) 0 0;
+  color: var(--text-secondary);
+  font-size: 0.82rem;
+}
+
+.deal-disclaimer .msi {
+  flex-shrink: 0;
+}
+
+@media (max-width: 560px) {
+  #flyerControls .results-tools {
+    margin-left: 0;
+    width: 100%;
+  }
+
+  /* two store cards per row, so the deals aren't pushed a screen down */
+  .flyer-stores {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--spacing-sm);
+  }
+
+  .flyer-store {
+    padding: var(--spacing-sm) var(--spacing-md);
+  }
+
+  .flyer-store-sub {
+    font-size: 0.72rem;
+  }
 }

@@ -1,0 +1,42 @@
+{
+  "flyer_id": "flyer_003",
+  "store": {
+    "name": "Canadian Tire",
+    "website": "https://www.canadiantire.ca",
+    "flyer_url": "https://www.canadiantire.ca/en/flyer.html"
+  },
+  "title": "Weekly flyer (food & drink picks)",
+  "valid_from": null,
+  "valid_to": null,
+  "sample": true,
+  "deals": [
+    {
+      "deal_id": "f003_d01", "name": "Bottled spring water", "brand": null,
+      "description": "Natural spring water, 500 mL bottles.",
+      "category": "drink", "tags": ["beverages", "water"], "size": "24 x 500 mL",
+      "price": 3.99, "price_unit": "ea", "regular_price": 5.99, "allergens": [],
+      "nutrition": { "serving": "1 bottle (500 mL)", "calories": 0, "carbs_g": 0, "sugar_g": 0, "protein_g": 0, "fat_g": 0 }
+    },
+    {
+      "deal_id": "f003_d02", "name": "Medium roast ground coffee", "brand": null,
+      "description": "Smooth medium roast ground coffee.",
+      "category": "drink", "tags": ["beverages", "coffee"], "size": "340 g",
+      "price": 7.99, "price_unit": "ea", "regular_price": 11.99, "allergens": [],
+      "nutrition": { "serving": "1 cup brewed (240 mL)", "calories": 2, "carbs_g": 0, "sugar_g": 0, "protein_g": 0, "fat_g": 0 }
+    },
+    {
+      "deal_id": "f003_d03", "name": "Roasted almonds", "brand": null,
+      "description": "Dry roasted, lightly salted almonds.",
+      "category": "food", "tags": ["snacks", "nuts"], "size": "600 g",
+      "price": 9.99, "price_unit": "ea", "regular_price": 13.99, "allergens": ["tree nuts"],
+      "nutrition": { "serving": "1/4 cup (30 g)", "calories": 180, "carbs_g": 6, "sugar_g": 1, "protein_g": 6, "fat_g": 15 }
+    },
+    {
+      "deal_id": "f003_d04", "name": "Energy drink 4-pack", "brand": null,
+      "description": "Citrus energy drink, 250 mL cans.",
+      "category": "drink", "tags": ["beverages", "energy-drink"], "size": "4 x 250 mL",
+      "price": 6.99, "price_unit": "ea", "regular_price": 8.99, "allergens": [],
+      "nutrition": { "serving": "1 can (250 mL)", "calories": 110, "carbs_g": 27, "sugar_g": 27, "protein_g": 0, "fat_g": 0 }
+    }
+  ]
+}

@@ -48,6 +48,11 @@ async function loadDish(dishId) {
   return loadJSON(`${ROOT}/dishes/${safeId(dishId)}.json`);
 }
 
+// Flyers: every current deal from every store flyer, in one file (data/flyers, see its Contract.json)
+async function loadFlyerIndex() {
+  return loadJSON(`${ROOT}/flyers/global-flyers.json`);
+}
+
 // Recipes: the index (everything needed for matching) and one recipe's own file (steps, measures)
 async function loadRecipeIndex() {
   return loadJSON(`${ROOT}/recipes/global-recipes.json`);

@@ -1,0 +1,36 @@
+{
+  "_note": "One file per store flyer: data/flyers/flyer_NNN.json. Run `npm run rebuild-flyers` after editing to regenerate global-flyers.json (the file the public Flyers page reads).",
+  "flyer_id": "string (flyer_NNN, matches the file name)",
+  "store": {
+    "name": "string",
+    "website": "string | null (https://...)",
+    "flyer_url": "string | null (the store's own official flyer page, https://...)"
+  },
+  "title": "string (e.g. \"Weekly flyer\")",
+  "valid_from": "YYYY-MM-DD | null",
+  "valid_to": "YYYY-MM-DD | null (a flyer past this date is hidden from the site; null = never hidden)",
+  "sample": "boolean (true = example items/prices for layout, NOT a real offer; the site labels every such deal \"Sample\")",
+  "deals": [
+    {
+      "deal_id": "string (unique across all flyers, e.g. f001_d01)",
+      "name": "string",
+      "brand": "string | null",
+      "description": "string | null",
+      "category": "food | drink",
+      "tags": ["string"],
+      "size": "string | null (pack size, e.g. \"12 x 355 mL\")",
+      "price": "number (sale price)",
+      "price_unit": "ea | lb | kg | 100g",
+      "regular_price": "number | null (used to show the saving)",
+      "allergens": ["string"],
+      "nutrition": {
+        "serving": "string (e.g. \"1 medium (118 g)\")",
+        "calories": "number | null",
+        "carbs_g": "number | null",
+        "sugar_g": "number | null",
+        "protein_g": "number | null",
+        "fat_g": "number | null"
+      }
+    }
+  ]
+}
