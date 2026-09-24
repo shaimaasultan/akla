@@ -43,6 +43,17 @@
       "valid_to": null,
       "sample": true,
       "deals_count": 5
+    },
+    {
+      "flyer_id": "flyer_005",
+      "store_name": "Costco",
+      "store_website": "https://www.costco.ca",
+      "flyer_url": "https://www.costco.ca/grocery-household.html",
+      "title": "Warehouse savings (monthly)",
+      "valid_from": null,
+      "valid_to": null,
+      "sample": true,
+      "deals_count": 6
     }
   ],
   "deals": [
@@ -648,11 +659,211 @@
       "valid_from": null,
       "valid_to": null,
       "sample": true
+    },
+    {
+      "deal_id": "f005_d01",
+      "name": "Boneless skinless chicken breasts",
+      "brand": null,
+      "description": "Bulk family pack of fresh chicken breasts.",
+      "category": "food",
+      "tags": [
+        "meat",
+        "high-protein",
+        "bulk"
+      ],
+      "size": null,
+      "price": 13.99,
+      "price_unit": "kg",
+      "regular_price": 16.99,
+      "allergens": [],
+      "nutrition": {
+        "serving": "1 breast (170 g), raw",
+        "calories": 190,
+        "carbs_g": 0,
+        "sugar_g": 0,
+        "protein_g": 36,
+        "fat_g": 4
+      },
+      "flyer_id": "flyer_005",
+      "store_name": "Costco",
+      "store_website": "https://www.costco.ca",
+      "flyer_url": "https://www.costco.ca/grocery-household.html",
+      "valid_from": null,
+      "valid_to": null,
+      "sample": true
+    },
+    {
+      "deal_id": "f005_d02",
+      "name": "Large eggs",
+      "brand": null,
+      "description": "Grade A large eggs, bulk tray.",
+      "category": "food",
+      "tags": [
+        "dairy-free",
+        "high-protein",
+        "bulk"
+      ],
+      "size": "30 pack",
+      "price": 8.99,
+      "price_unit": "ea",
+      "regular_price": 10.99,
+      "allergens": [
+        "egg"
+      ],
+      "nutrition": {
+        "serving": "2 eggs (100 g)",
+        "calories": 143,
+        "carbs_g": 1,
+        "sugar_g": 0,
+        "protein_g": 13,
+        "fat_g": 10
+      },
+      "flyer_id": "flyer_005",
+      "store_name": "Costco",
+      "store_website": "https://www.costco.ca",
+      "flyer_url": "https://www.costco.ca/grocery-household.html",
+      "valid_from": null,
+      "valid_to": null,
+      "sample": true
+    },
+    {
+      "deal_id": "f005_d03",
+      "name": "Sparkling water",
+      "brand": null,
+      "description": "Unsweetened flavoured sparkling water cans.",
+      "category": "drink",
+      "tags": [
+        "beverages",
+        "water",
+        "bulk"
+      ],
+      "size": "35 x 355 mL",
+      "price": 10.99,
+      "price_unit": "ea",
+      "regular_price": 13.99,
+      "allergens": [],
+      "nutrition": {
+        "serving": "1 can (355 mL)",
+        "calories": 0,
+        "carbs_g": 0,
+        "sugar_g": 0,
+        "protein_g": 0,
+        "fat_g": 0
+      },
+      "flyer_id": "flyer_005",
+      "store_name": "Costco",
+      "store_website": "https://www.costco.ca",
+      "flyer_url": "https://www.costco.ca/grocery-household.html",
+      "valid_from": null,
+      "valid_to": null,
+      "sample": true
+    },
+    {
+      "deal_id": "f005_d04",
+      "name": "Mixed nuts",
+      "brand": null,
+      "description": "Lightly salted roasted mixed nuts, large tub.",
+      "category": "food",
+      "tags": [
+        "snacks",
+        "nuts",
+        "bulk"
+      ],
+      "size": "1.13 kg",
+      "price": 17.99,
+      "price_unit": "ea",
+      "regular_price": 21.99,
+      "allergens": [
+        "tree nuts",
+        "peanut"
+      ],
+      "nutrition": {
+        "serving": "1/4 cup (30 g)",
+        "calories": 180,
+        "carbs_g": 7,
+        "sugar_g": 1,
+        "protein_g": 5,
+        "fat_g": 16
+      },
+      "flyer_id": "flyer_005",
+      "store_name": "Costco",
+      "store_website": "https://www.costco.ca",
+      "flyer_url": "https://www.costco.ca/grocery-household.html",
+      "valid_from": null,
+      "valid_to": null,
+      "sample": true
+    },
+    {
+      "deal_id": "f005_d05",
+      "name": "Plain Greek yogurt",
+      "brand": null,
+      "description": "Thick, high-protein plain Greek yogurt, large tub.",
+      "category": "food",
+      "tags": [
+        "dairy",
+        "high-protein",
+        "bulk"
+      ],
+      "size": "1.5 kg",
+      "price": 7.49,
+      "price_unit": "ea",
+      "regular_price": 8.99,
+      "allergens": [
+        "dairy"
+      ],
+      "nutrition": {
+        "serving": "3/4 cup (175 g)",
+        "calories": 130,
+        "carbs_g": 8,
+        "sugar_g": 7,
+        "protein_g": 17,
+        "fat_g": 3
+      },
+      "flyer_id": "flyer_005",
+      "store_name": "Costco",
+      "store_website": "https://www.costco.ca",
+      "flyer_url": "https://www.costco.ca/grocery-household.html",
+      "valid_from": null,
+      "valid_to": null,
+      "sample": true
+    },
+    {
+      "deal_id": "f005_d06",
+      "name": "Orange juice",
+      "brand": null,
+      "description": "Not-from-concentrate orange juice, 2-pack.",
+      "category": "drink",
+      "tags": [
+        "beverages",
+        "juice",
+        "bulk"
+      ],
+      "size": "2 x 2.63 L",
+      "price": 8.99,
+      "price_unit": "ea",
+      "regular_price": 10.99,
+      "allergens": [],
+      "nutrition": {
+        "serving": "1 cup (250 mL)",
+        "calories": 110,
+        "carbs_g": 26,
+        "sugar_g": 21,
+        "protein_g": 2,
+        "fat_g": 0
+      },
+      "flyer_id": "flyer_005",
+      "store_name": "Costco",
+      "store_website": "https://www.costco.ca",
+      "flyer_url": "https://www.costco.ca/grocery-household.html",
+      "valid_from": null,
+      "valid_to": null,
+      "sample": true
     }
   ],
   "tags": [
     "bakery",
     "beverages",
+    "bulk",
     "coffee",
     "dairy",
     "dairy-free",

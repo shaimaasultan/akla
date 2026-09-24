@@ -2462,7 +2462,8 @@ html[data-theme="dark"] .tag-badge:not(.allergen) {
   #searchToolsSlot,
   #restaurantToolsSlot,
   #recipeToolsSlot,
-  #drinkToolsSlot {
+  #drinkToolsSlot,
+  #flyerToolsSlot {
     flex-wrap: wrap;
   }
 

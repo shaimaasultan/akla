@@ -68,7 +68,7 @@ admin panel for managing dish data and automatic tagging.
   has voted for, so it gives one vote per item, and clicking again takes the vote back. There are no accounts, so
   this is a friendly count, not a secure poll. When the site is opened without the server (a plain static host)
   the vote buttons and the sort option are hidden
-- **Flyers & Deals** (its own tab): food and drink deals from big Canadian stores' flyers (Walmart, No Frills,
+- **Flyers & Deals** (its own tab): food and drink deals from big Canadian stores' flyers (Walmart, No Frills, Costco,
   Canadian Tire, Metro, ...). Search by item or store, filter to one store or to Food / Drinks, sort by biggest
   savings, price, calories, name or store, and open any deal for its details (sale and regular price, how much
   you save, nutrition per serving, allergens) with a link to the store's own official flyer. The shared
