@@ -6,7 +6,7 @@ const path = require("path");
 
 const REPO_ROOT = path.resolve(__dirname, "..", "..");
 const TRASH_DIR = path.join(REPO_ROOT, "data", ".trash");
-const TYPES = new Set(["dishes", "recipes", "restaurants"]);
+const TYPES = new Set(["dishes", "recipes", "restaurants", "flyers"]);
 
 function checkType(type) {
   if (!TYPES.has(type)) {

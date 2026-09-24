@@ -122,6 +122,7 @@ function initChipInput(containerEl, initialItems) {
 let dishesCache = [];
 let restaurantsCache = [];
 let recipesCache = [];
+let flyersCache = [];
 let selectedDishIds = new Set();
 let tagRulesCache = null;
 let tagRuleChipInputs = {};
@@ -141,13 +142,15 @@ const panels = {
   dishes: document.getElementById('tab-dishes'),
   recipes: document.getElementById('tab-recipes'),
   restaurants: document.getElementById('tab-restaurants'),
+  flyers: document.getElementById('tab-flyers'),
   autotag: document.getElementById('tab-autotag'),
   tagrules: document.getElementById('tab-tagrules'),
   history: document.getElementById('tab-history'),
   trash: document.getElementById('tab-trash'),
   dishform: document.getElementById('tab-dishform'),
   recipeform: document.getElementById('tab-recipeform'),
-  restaurantform: document.getElementById('tab-restaurantform')
+  restaurantform: document.getElementById('tab-restaurantform'),
+  flyerform: document.getElementById('tab-flyerform')
 };
 
 function switchTab(name) {
@@ -162,6 +165,7 @@ function switchTab(name) {
   if (name === 'tagrules' && !tagRulesCache) loadTagRules();
   if (name === 'recipes' && !recipesCache.length) loadRecipes();
   if (name === 'restaurants') renderRestaurantsTable();
+  if (name === 'flyers') loadFlyers().catch(err => showToast(err.message, true));
   if (name === 'trash') loadTrash();
 }
 
@@ -725,6 +729,271 @@ restaurantForm.addEventListener('submit', async (e) => {
 });
 
 // ------------------------------------------------------------------
+// Flyers table (data/flyers — the public site's Flyers & Deals tab)
+// ------------------------------------------------------------------
+
+const flyerSearchBox = document.getElementById('flyerSearchBox');
+const flyersTableBody = document.getElementById('flyersTableBody');
+
+async function loadFlyers() {
+  flyersCache = await api('/api/flyers');
+  renderFlyersTable();
+}
+
+function getFilteredFlyers() {
+  const q = flyerSearchBox.value.trim().toLowerCase();
+  return flyersCache.filter(f => !q || `${f.store.name} ${f.title}`.toLowerCase().includes(q));
+}
+
+function flyerValidText(f) {
+  if (f.valid_from && f.valid_to) return `${f.valid_from} to ${f.valid_to}`;
+  if (f.valid_to) return `Until ${f.valid_to}`;
+  if (f.valid_from) return `From ${f.valid_from}`;
+  return 'No end date';
+}
+
+function renderFlyersTable() {
+  const rows = getFilteredFlyers();
+  flyersTableBody.innerHTML = '';
+
+  if (rows.length === 0) {
+    flyersTableBody.innerHTML = `<tr><td colspan="6" class="admin-table-empty">${flyersCache.length ? 'No flyers match.' : 'No flyers yet. Click "New Flyer" to add one.'}</td></tr>`;
+    return;
+  }
+
+  const today = new Date().toLocaleDateString('en-CA');   // YYYY-MM-DD, this machine's own date
+  rows.forEach(f => {
+    const tr = document.createElement('tr');
+    const expired = f.valid_to && f.valid_to < today;
+    tr.innerHTML = `
+      <td class="admin-name-cell">${escapeHtml(f.store.name)}</td>
+      <td>${escapeHtml(f.title)}</td>
+      <td>${escapeHtml(flyerValidText(f))}${expired ? ' <span class="admin-tag-chip allergen" title="Hidden from the public site">Expired</span>' : ''}</td>
+      <td>${f.deals_count}</td>
+      <td><span class="admin-tag-chip">${f.sample ? 'Sample' : 'Real'}</span></td>
+      <td>
+        <div class="admin-row-actions">
+          <button class="admin-btn admin-btn-icon" data-action="edit" data-id="${escapeHtml(f.flyer_id)}" title="Edit" type="button">${msi('edit')}</button>
+          <button class="admin-btn admin-btn-icon admin-btn-danger" data-action="delete" data-id="${escapeHtml(f.flyer_id)}" title="Delete" type="button">${msi('delete')}</button>
+        </div>
+      </td>
+    `;
+    flyersTableBody.appendChild(tr);
+  });
+}
+
+flyerSearchBox.addEventListener('input', renderFlyersTable);
+
+flyersTableBody.addEventListener('click', async (e) => {
+  const btn = e.target.closest('button[data-action]');
+  if (!btn) return;
+  const id = btn.dataset.id;
+
+  try {
+    if (btn.dataset.action === 'edit') {
+      openFlyerForm('edit', await api(`/api/flyers/${id}`));
+    } else if (btn.dataset.action === 'delete') {
+      const f = flyersCache.find(x => x.flyer_id === id);
+      const label = f ? `${f.store.name} - ${f.title}` : id;
+      if (!confirm(`Delete the flyer "${label}"${f ? ` and its ${f.deals_count} deal${f.deals_count === 1 ? '' : 's'}` : ''}? You can restore it from the Trash tab.`)) return;
+      await api(`/api/flyers/${id}`, { method: 'DELETE' });
+      showToast('Flyer deleted');
+      await loadFlyers();
+    }
+  } catch (err) {
+    showToast(err.message, true);
+  }
+});
+
+document.getElementById('newFlyerBtn').addEventListener('click', () => openFlyerForm('create', null));
+
+// ------------------------------------------------------------------
+// New / Edit Flyer form (the store details plus an editable list of deals)
+// ------------------------------------------------------------------
+
+const flyerForm = document.getElementById('flyerForm');
+const flFormMode = document.getElementById('flFormMode');
+const flFormId = document.getElementById('flFormId');
+const flyerFormTabLabel = document.getElementById('flyerFormTabLabel');
+const flyerFormPanelTitle = document.getElementById('flyerFormPanelTitle');
+const flyerFormSubmitLabel = document.getElementById('flyerFormSubmitLabel');
+const flStoreName = document.getElementById('flStoreName');
+const flTitle = document.getElementById('flTitle');
+const flWebsite = document.getElementById('flWebsite');
+const flFlyerUrl = document.getElementById('flFlyerUrl');
+const flValidFrom = document.getElementById('flValidFrom');
+const flValidTo = document.getElementById('flValidTo');
+const flSample = document.getElementById('flSample');
+const flDealRows = document.getElementById('flDealRows');
+
+const dealField = (row, f) => row.querySelector(`[data-f="${f}"]`);
+const commaList = text => text.split(',').map(s => s.trim()).filter(Boolean);
+
+function dealSummaryText(row) {
+  const price = dealField(row, 'price').value;
+  const unit = dealField(row, 'price_unit').value;
+  const cost = price !== '' && !isNaN(Number(price)) ? `$${Number(price).toFixed(2)}${unit === 'ea' ? '' : '/' + unit}` : '';
+  return { name: dealField(row, 'name').value.trim() || 'New deal', cost };
+}
+
+function refreshDealSummary(row) {
+  const { name, cost } = dealSummaryText(row);
+  row.querySelector('.admin-deal-title').textContent = name;
+  row.querySelector('.admin-deal-cost').textContent = cost;
+}
+
+// New deals start open; existing ones start collapsed so a long flyer stays scannable
+function addDealRow(deal) {
+  const d = deal || {};
+  const n = d.nutrition || {};
+  const row = document.createElement('details');
+  row.className = 'admin-deal';
+  row.open = !deal;
+  row.dataset.dealId = d.deal_id || '';
+  row.innerHTML = `
+    <summary>
+      <span class="admin-deal-title"></span>
+      <span class="admin-deal-cost"></span>
+      <button type="button" class="admin-btn admin-btn-icon admin-btn-danger" data-remove title="Remove this deal">${msi('delete')}</button>
+    </summary>
+    <div class="admin-form-grid admin-deal-grid">
+      <label class="admin-field admin-deal-wide"><span>Name</span><input data-f="name" type="text" maxlength="200" placeholder="e.g. Boneless chicken breasts"></label>
+      <label class="admin-field"><span>Brand</span><input data-f="brand" type="text" maxlength="100"></label>
+      <label class="admin-field"><span>Type</span>
+        <select data-f="category"><option value="food">Food</option><option value="drink">Drink</option></select></label>
+      <label class="admin-field"><span>Sale price ($)</span><input data-f="price" type="number" min="0" step="0.01"></label>
+      <label class="admin-field"><span>Priced per</span>
+        <select data-f="price_unit"><option value="ea">each / pack</option><option value="lb">lb</option><option value="kg">kg</option><option value="100g">100 g</option></select></label>
+      <label class="admin-field"><span>Regular price ($, optional)</span><input data-f="regular_price" type="number" min="0" step="0.01"></label>
+      <label class="admin-field"><span>Size (optional)</span><input data-f="size" type="text" maxlength="100" placeholder="e.g. 12 x 355 mL"></label>
+      <label class="admin-field admin-deal-wide"><span>Description (optional)</span><input data-f="description" type="text" maxlength="1000"></label>
+      <label class="admin-field"><span>Tags (comma separated)</span><input data-f="tags" type="text" placeholder="meat, high-protein"></label>
+      <label class="admin-field"><span>Allergens (comma separated)</span><input data-f="allergens" type="text" placeholder="dairy, gluten"></label>
+    </div>
+    <div class="admin-deal-nutrition">
+      <div class="admin-deal-nutrition-title">Nutrition per serving (used by the Diabetes / Fitness filters)</div>
+      <div class="admin-form-grid admin-deal-grid">
+        <label class="admin-field admin-deal-wide"><span>Serving</span><input data-f="serving" type="text" maxlength="100" placeholder="e.g. 1 breast (170 g)"></label>
+        <label class="admin-field"><span>Calories</span><input data-f="calories" type="number" min="0" step="1"></label>
+        <label class="admin-field"><span>Carbs (g)</span><input data-f="carbs_g" type="number" min="0" step="0.1"></label>
+        <label class="admin-field"><span>Sugar (g)</span><input data-f="sugar_g" type="number" min="0" step="0.1"></label>
+        <label class="admin-field"><span>Protein (g)</span><input data-f="protein_g" type="number" min="0" step="0.1"></label>
+        <label class="admin-field"><span>Fat (g)</span><input data-f="fat_g" type="number" min="0" step="0.1"></label>
+      </div>
+    </div>`;
+
+  const set = (f, v) => { dealField(row, f).value = v ?? ''; };
+  set('name', d.name); set('brand', d.brand); set('category', d.category || 'food');
+  set('price', d.price); set('price_unit', d.price_unit || 'ea'); set('regular_price', d.regular_price);
+  set('size', d.size); set('description', d.description);
+  set('tags', (d.tags || []).join(', ')); set('allergens', (d.allergens || []).join(', '));
+  set('serving', n.serving); set('calories', n.calories); set('carbs_g', n.carbs_g);
+  set('sugar_g', n.sugar_g); set('protein_g', n.protein_g); set('fat_g', n.fat_g);
+
+  refreshDealSummary(row);
+  row.addEventListener('input', () => refreshDealSummary(row));
+  row.querySelector('[data-remove]').addEventListener('click', e => {
+    e.preventDefault();      // a button inside <summary> must not also toggle the section
+    e.stopPropagation();
+    row.remove();
+  });
+  flDealRows.appendChild(row);
+  return row;
+}
+
+// Reads the deal rows back into the API's shape. Returns { deals } or { error, row } for the first row that can't be saved.
+function getDealsFromForm() {
+  const deals = [];
+  for (const row of Array.from(flDealRows.children)) {
+    const val = f => dealField(row, f).value.trim();
+    if (!val('name')) return { error: 'Every deal needs a name (or remove the empty one)', row, field: 'name' };
+    if (val('price') === '' || isNaN(Number(val('price'))) || Number(val('price')) < 0) return { error: `"${val('name')}" needs a sale price`, row, field: 'price' };
+    deals.push({
+      deal_id: row.dataset.dealId || undefined,
+      name: val('name'),
+      brand: val('brand'),
+      description: val('description'),
+      category: val('category'),
+      tags: commaList(val('tags')),
+      size: val('size'),
+      price: Number(val('price')),
+      price_unit: val('price_unit'),
+      regular_price: numOrNull(val('regular_price')),
+      allergens: commaList(val('allergens')),
+      nutrition: {
+        serving: val('serving'),
+        calories: numOrNull(val('calories')), carbs_g: numOrNull(val('carbs_g')), sugar_g: numOrNull(val('sugar_g')),
+        protein_g: numOrNull(val('protein_g')), fat_g: numOrNull(val('fat_g'))
+      }
+    });
+  }
+  return { deals };
+}
+
+function openFlyerForm(mode, flyer) {
+  flFormMode.value = mode;
+  flFormId.value = flyer ? flyer.flyer_id : '';
+  flyerFormTabLabel.textContent = mode === 'create' ? 'New Flyer' : `Edit: ${flyer.store.name}`;
+  flyerFormPanelTitle.textContent = flyerFormTabLabel.textContent;
+  flyerFormSubmitLabel.textContent = mode === 'create' ? 'Create Flyer' : 'Save Changes';
+
+  flStoreName.value = (flyer && flyer.store.name) || '';
+  flTitle.value = (flyer && flyer.title) || '';
+  flWebsite.value = (flyer && flyer.store.website) || '';
+  flFlyerUrl.value = (flyer && flyer.store.flyer_url) || '';
+  flValidFrom.value = (flyer && flyer.valid_from) || '';
+  flValidTo.value = (flyer && flyer.valid_to) || '';
+  // a brand-new flyer is assumed to hold real offers: sample data is the exception
+  flSample.checked = flyer ? flyer.sample === true : false;
+
+  flDealRows.innerHTML = '';
+  if (flyer) flyer.deals.forEach(d => addDealRow(d));
+  else addDealRow(null);
+
+  switchTab('flyerform');
+}
+
+document.getElementById('addDealBtn').addEventListener('click', () => {
+  const row = addDealRow(null);
+  dealField(row, 'name').focus();
+});
+
+document.getElementById('flyerFormCancelBtn').addEventListener('click', () => switchTab('flyers'));
+
+flyerForm.addEventListener('submit', async (e) => {
+  e.preventDefault();
+
+  const parsed = getDealsFromForm();
+  if (parsed.error) {
+    parsed.row.open = true;
+    dealField(parsed.row, parsed.field).focus();
+    showToast(parsed.error, true);
+    return;
+  }
+
+  const payload = {
+    store: { name: flStoreName.value, website: flWebsite.value, flyer_url: flFlyerUrl.value },
+    title: flTitle.value,
+    valid_from: flValidFrom.value,
+    valid_to: flValidTo.value,
+    sample: flSample.checked,
+    deals: parsed.deals
+  };
+
+  const mode = flFormMode.value;
+  const url = mode === 'create' ? '/api/flyers' : `/api/flyers/${flFormId.value}`;
+
+  try {
+    await apiJson(url, mode === 'create' ? 'POST' : 'PUT', payload);
+    showToast(mode === 'create' ? 'Flyer created' : 'Flyer saved');
+    await loadFlyers();
+    switchTab('flyers');
+  } catch (err) {
+    showToast(err.message, true);
+  }
+});
+
+// ------------------------------------------------------------------
 // Auto-Tag Runner
 // ------------------------------------------------------------------
 
@@ -864,8 +1133,17 @@ async function loadHistory() {
 // ------------------------------------------------------------------
 
 const trashTableBody = document.getElementById('trashTableBody');
-const TRASH_ICON = { dishes: 'restaurant', recipes: 'menu_book', restaurants: 'storefront' };
-const TRASH_LABEL = { dishes: 'Dish', recipes: 'Recipe', restaurants: 'Restaurant' };
+const TRASH_ICON = { dishes: 'restaurant', recipes: 'menu_book', restaurants: 'storefront', flyers: 'local_offer' };
+const TRASH_LABEL = { dishes: 'Dish', recipes: 'Recipe', restaurants: 'Restaurant', flyers: 'Flyer' };
+
+// A trashed flyer has no top-level name: it's "<store> - <title>"
+function trashItemName(row) {
+  const d = row.data;
+  if (!d) return '(unreadable)';
+  if (d.name) return d.name;
+  if (d.store && d.store.name) return d.title ? `${d.store.name} - ${d.title}` : d.store.name;
+  return '(unreadable)';
+}
 
 function timeAgo(iso) {
   const seconds = Math.max(0, Math.round((Date.now() - new Date(iso).getTime()) / 1000));
@@ -887,7 +1165,7 @@ async function loadTrash() {
   }
   rows.forEach(row => {
     const tr = document.createElement('tr');
-    const name = (row.data && row.data.name) || '(unreadable)';
+    const name = trashItemName(row);
     tr.innerHTML = `
       <td>${msi(TRASH_ICON[row.type])} ${TRASH_LABEL[row.type]}</td>
       <td class="admin-name-cell">${escapeHtml(name)}</td>
@@ -917,6 +1195,7 @@ trashTableBody.addEventListener('click', async (e) => {
       await loadTrash();
       if (type === 'dishes') await loadDishes();
       else if (type === 'recipes') await loadRecipes();
+      else if (type === 'flyers') await loadFlyers();
       else await loadRestaurants();
     } else if (action === 'purge') {
       if (!confirm('Delete this forever? This cannot be undone.')) return;

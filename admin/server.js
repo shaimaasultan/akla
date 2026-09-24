@@ -17,6 +17,7 @@ const { readHistory, appendRun } = require("./lib/history.js");
 const { writeFileAtomic, writeJsonAtomic } = require("./lib/atomicWrite.js");
 const { rebuildRecipeIndex, readRecipeFiles, recipeFilePath } = require("./lib/rebuildRecipeIndex.js");
 const { estimateRecipe } = require("./lib/estimateRecipeNutrition.js");
+const { rebuildFlyerIndex, validateFlyer, readFlyerFiles, flyerFilePath, nextFlyerId, dealIdPrefix } = require("./lib/rebuildFlyerIndex.js");
 const { moveToTrash, listTrash, trashFilePath, checkType: checkTrashType } = require("./lib/trash.js");
 const { runBackup } = require("./lib/backup.js");
 
@@ -554,6 +555,148 @@ app.delete("/api/restaurants/:id", (req, res) => {
 });
 
 // ------------------------------------------------------------------
+// Flyers (data/flyers/flyer_NNN.json — the public site's Flyers & Deals tab; see data/flyers/Contract.json)
+// ------------------------------------------------------------------
+
+const MAX_DEALS_PER_FLYER = 200;
+
+function toFlyerSummary(f) {
+  return {
+    flyer_id: f.flyer_id, store: f.store, title: f.title,
+    valid_from: f.valid_from || null, valid_to: f.valid_to || null,
+    sample: f.sample === true, deals_count: (f.deals || []).length
+  };
+}
+
+// The request body is never spread into the file: every field is picked out, trimmed, length-capped and
+// coerced here, so nothing unexpected (or oversized) can end up in data/flyers.
+const cleanText = (v, max) => (typeof v === "string" && v.trim() ? v.trim().slice(0, max) : null);
+const cleanNumber = v => (v === "" || v == null ? null : Number(v));
+const cleanList = (v, maxItems, maxLen) => (Array.isArray(v) ? v : []).filter(x => typeof x === "string")
+  .map(x => x.trim().slice(0, maxLen)).filter(Boolean).slice(0, maxItems);
+
+function flyerFromRequestBody(body, flyerId, existing) {
+  const b = body && typeof body === "object" ? body : {};
+  const store = b.store && typeof b.store === "object" ? b.store : {};
+  const prefix = dealIdPrefix(flyerId);
+  const idRe = new RegExp("^" + prefix + "_d\\d+$");
+  const rawDeals = Array.isArray(b.deals) ? b.deals.slice(0, MAX_DEALS_PER_FLYER) : [];
+
+  // A deal keeps its id when it has a valid, unused one (so links to it keep working); new deals get the next
+  // number after every id this flyer has used, including deals removed in this very save, so a deleted deal's
+  // id is never handed to a different deal.
+  let max = 0;
+  ((existing && existing.deals) || []).forEach(d => {
+    if (d && idRe.test(d.deal_id || "")) max = Math.max(max, parseInt(d.deal_id.split("_d")[1], 10));
+  });
+  const seen = new Set();
+  rawDeals.forEach(d => {
+    const id = d && typeof d.deal_id === "string" ? d.deal_id : "";
+    if (idRe.test(id) && !seen.has(id)) { seen.add(id); max = Math.max(max, parseInt(id.split("_d")[1], 10)); }
+  });
+  const taken = new Set();
+
+  const deals = rawDeals.map(d => {
+    const x = d && typeof d === "object" ? d : {};
+    let id = typeof x.deal_id === "string" && idRe.test(x.deal_id) && !taken.has(x.deal_id) ? x.deal_id : null;
+    if (!id) { max += 1; id = prefix + "_d" + String(max).padStart(2, "0"); }
+    taken.add(id);
+    const n = x.nutrition && typeof x.nutrition === "object" ? x.nutrition : null;
+    const nutrition = n ? {
+      serving: cleanText(n.serving, 100),
+      calories: cleanNumber(n.calories), carbs_g: cleanNumber(n.carbs_g), sugar_g: cleanNumber(n.sugar_g),
+      protein_g: cleanNumber(n.protein_g), fat_g: cleanNumber(n.fat_g)
+    } : null;
+    return {
+      deal_id: id,
+      name: cleanText(x.name, 200) || "",
+      brand: cleanText(x.brand, 100),
+      description: cleanText(x.description, 1000),
+      category: x.category,
+      tags: cleanList(x.tags, 20, 50),
+      size: cleanText(x.size, 100),
+      price: cleanNumber(x.price),
+      price_unit: x.price_unit,
+      regular_price: cleanNumber(x.regular_price),
+      allergens: cleanList(x.allergens, 20, 50),
+      nutrition: nutrition && Object.values(nutrition).some(v => v != null) ? nutrition : null
+    };
+  });
+
+  return {
+    flyer_id: flyerId,
+    store: { name: cleanText(store.name, 200) || "", website: cleanText(store.website, 500), flyer_url: cleanText(store.flyer_url, 500) },
+    title: cleanText(b.title, 200) || "Flyer",
+    valid_from: cleanText(b.valid_from, 10),
+    valid_to: cleanText(b.valid_to, 10),
+    sample: b.sample === true,
+    deals
+  };
+}
+
+// null when fine, otherwise a message for the admin form (the same checks the index builder runs on every flyer file)
+function flyerShapeError(flyer, body) {
+  if (Array.isArray(body && body.deals) && body.deals.length > MAX_DEALS_PER_FLYER) {
+    return "A flyer can have at most " + MAX_DEALS_PER_FLYER + " deals";
+  }
+  const problems = validateFlyer(flyer, flyer.flyer_id);
+  return problems.length ? problems.map(p => p.replace(/^[^:]*: /, "")).join("; ") : null;
+}
+
+// The site's index is rebuilt from every flyer file, so it throws if some *other* hand-edited flyer is
+// malformed. The write itself already succeeded, so say exactly that instead of a bare 500.
+function rebuildFlyersOrExplain(res) {
+  try {
+    rebuildFlyerIndex();
+    return true;
+  } catch (e) {
+    res.status(422).json({ error: "Saved, but the site's flyer index couldn't be rebuilt: " + String(e.message).replace(/\s+/g, " ") });
+    return false;
+  }
+}
+
+app.get("/api/flyers", (req, res) => {
+  res.json(readFlyerFiles().map(({ flyer }) => toFlyerSummary(flyer)));
+});
+
+app.get("/api/flyers/:id", (req, res) => {
+  const file = flyerFilePath(req.params.id);
+  if (!fs.existsSync(file)) return res.status(404).json({ error: "Flyer not found" });
+  res.json(JSON.parse(fs.readFileSync(file, "utf8")));
+});
+
+app.post("/api/flyers", (req, res) => {
+  const flyerId = nextFlyerId(readFlyerFiles().map(f => f.flyer.flyer_id));
+  const flyer = flyerFromRequestBody(req.body, flyerId);
+  const shapeError = flyerShapeError(flyer, req.body);
+  if (shapeError) return res.status(400).json({ error: shapeError });
+
+  writeJsonAtomic(flyerFilePath(flyerId), flyer, { trailingNewline: true });
+  if (!rebuildFlyersOrExplain(res)) return;
+  res.status(201).json(flyer);
+});
+
+app.put("/api/flyers/:id", (req, res) => {
+  const file = flyerFilePath(req.params.id);
+  if (!fs.existsSync(file)) return res.status(404).json({ error: "Flyer not found" });
+  const flyer = flyerFromRequestBody(req.body, req.params.id, JSON.parse(fs.readFileSync(file, "utf8")));
+  const shapeError = flyerShapeError(flyer, req.body);
+  if (shapeError) return res.status(400).json({ error: shapeError });
+
+  writeJsonAtomic(file, flyer, { trailingNewline: true });
+  if (!rebuildFlyersOrExplain(res)) return;
+  res.json(flyer);
+});
+
+app.delete("/api/flyers/:id", (req, res) => {
+  const file = flyerFilePath(req.params.id);
+  if (!fs.existsSync(file)) return res.status(404).json({ error: "Flyer not found" });
+  moveToTrash("flyers", file);
+  if (!rebuildFlyersOrExplain(res)) return;
+  res.json({ ok: true });
+});
+
+// ------------------------------------------------------------------
 // Auto-tag preview / apply
 // ------------------------------------------------------------------
 
@@ -738,15 +881,17 @@ app.get("/api/trash", (req, res) => {
   res.json(listTrash());
 });
 
-const TRASH_ID_FIELD = { dishes: "dish_id", recipes: "recipe_id", restaurants: "place_id" };
-const TRASH_SINGULAR = { dishes: "dish", recipes: "recipe", restaurants: "restaurant" };
+const TRASH_ID_FIELD = { dishes: "dish_id", recipes: "recipe_id", restaurants: "place_id", flyers: "flyer_id" };
+const TRASH_SINGULAR = { dishes: "dish", recipes: "recipe", restaurants: "restaurant", flyers: "flyer" };
 function realFilePathFor(type, id) {
   if (type === "dishes") return dishFilePath(id);
   if (type === "recipes") return recipeFilePath(id);
+  if (type === "flyers") return flyerFilePath(id);
   return restaurantFilePath(id);
 }
 function rebuildIndexFor(type) {
   if (type === "recipes") rebuildRecipeIndex();
+  else if (type === "flyers") rebuildFlyerIndex();
   else rebuildIndex();
 }
 

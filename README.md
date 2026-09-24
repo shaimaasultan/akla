@@ -92,10 +92,16 @@ admin panel for managing dish data and automatic tagging.
   map links, opening hours). One created here gets an id like `local_001`, distinct from the `ChIJ…`
   ids collected from Google Places, and immediately shows up in the dish form's "served at" picker.
   Deleting a restaurant does not touch dishes that still list it as served there
+- **Flyers** table with create, edit, and delete for the public site's Flyers & Deals tab. A flyer is one store's
+  page: store name, website, official flyer link, title, optional valid-from / valid-until dates, and a
+  "Sample data" checkbox, plus an editable list of **deals** (name, food/drink, sale price and unit, regular
+  price, size, tags, allergens and optional nutrition per serving). A deal keeps its id when you edit it, and an
+  id is never reused for a different deal after you remove one. Saving rewrites the flyer file (standard
+  pretty-printed JSON) and regenerates `global-flyers.json`, so the public site updates immediately
 - Auto-Tag Runner — preview tag changes before writing them to disk
 - Tag Rules editor — edit the auto-tagger's keyword lists from the browser instead of source code
 - Run History log of every auto-tag pass
-- **Trash** — deleting a dish, recipe or restaurant moves it to `data/.trash/` instead of erasing it
+- **Trash** — deleting a dish, recipe, restaurant or flyer moves it to `data/.trash/` instead of erasing it
   right away; the Trash tab lists what's there with a Restore or a permanent "Delete forever". Not
   committed to git (a local undo buffer, not an archive) and not touched by the confirm dialog's old
   "this cannot be undone" wording — that now only applies to deleting forever
@@ -214,8 +220,9 @@ editing a recipe. Salt, pepper, oil, water and ice are treated as pantry items, 
 `deals` — each with a name, `food` or `drink` category, sale `price` and unit (`ea`, `lb`, `kg`, `100g`), an
 optional `regular_price` (used to show the saving) and optional per-serving `nutrition` (what the Diabetes /
 Fitness filters use). Set `"sample": false` on a flyer that holds real offers; `"sample": true` labels every one of its
-deals "Sample". `data/flyers/global-flyers.json` is generated from the flyer files — run `npm run rebuild-flyers`
-after editing one (it also checks the files and stops with a clear message if something is malformed).
+deals "Sample". `data/flyers/global-flyers.json` is generated from the flyer files. The admin panel's **Flyers**
+tab does all of this for you and rebuilds it on every save; if you edit a flyer file by hand instead, run
+`npm run rebuild-flyers` (it also checks the files and stops with a clear message if something is malformed).
 
 ## Scripts
 

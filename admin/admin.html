@@ -38,6 +38,9 @@
   <button class="admin-tab" type="button" data-tab="restaurants" role="tab" aria-selected="false">
     <span class="msi" aria-hidden="true">storefront</span> Restaurants
   </button>
+  <button class="admin-tab" type="button" data-tab="flyers" role="tab" aria-selected="false">
+    <span class="msi" aria-hidden="true">local_offer</span> Flyers
+  </button>
   <button class="admin-tab" type="button" data-tab="autotag" role="tab" aria-selected="false">
     <span class="msi" aria-hidden="true">sell</span> Auto-Tag Runner
   </button>
@@ -58,6 +61,9 @@
   </button>
   <button class="admin-tab" type="button" data-tab="restaurantform" role="tab" aria-selected="false">
     <span class="msi" aria-hidden="true">add_circle</span> <span id="restaurantFormTabLabel">New Restaurant</span>
+  </button>
+  <button class="admin-tab" type="button" data-tab="flyerform" role="tab" aria-selected="false">
+    <span class="msi" aria-hidden="true">add_circle</span> <span id="flyerFormTabLabel">New Flyer</span>
   </button>
 </nav>
 
@@ -179,6 +185,39 @@
     </div>
   </section>
 
+  <!-- ============================= FLYERS ============================= -->
+  <section id="tab-flyers" class="admin-panel" role="tabpanel" hidden>
+    <h3 class="admin-panel-header"><span class="msi" aria-hidden="true">local_offer</span> Flyers</h3>
+    <p class="admin-hint">Each flyer is one store's list of food and drink deals, shown on the public site's
+      <strong>Flyers</strong> tab. Changes appear there straight away. A flyer with an end date disappears from
+      the site once that date passes; flyers marked <em>Sample</em> show a "Sample" label on every deal.</p>
+    <div class="admin-toolbar">
+      <input id="flyerSearchBox" type="text" placeholder="Search flyers by store or title...">
+      <span class="admin-toolbar-spacer"></span>
+      <button id="newFlyerBtn" class="admin-btn admin-btn-primary" type="button">
+        <span class="msi" aria-hidden="true">add</span> New Flyer
+      </button>
+    </div>
+
+    <div class="admin-table-wrap">
+      <table class="admin-table">
+        <thead>
+          <tr>
+            <th>Store</th>
+            <th>Title</th>
+            <th>Valid</th>
+            <th>Deals</th>
+            <th>Data</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody id="flyersTableBody">
+          <tr><td colspan="6" class="admin-table-empty">Loading flyers…</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
   <!-- ============================= AUTO-TAG RUNNER ============================= -->
   <section id="tab-autotag" class="admin-panel" role="tabpanel" hidden>
     <h3 class="admin-panel-header"><span class="msi" aria-hidden="true">sell</span> Auto-Tag Runner</h3>
@@ -241,7 +280,7 @@
   <!-- ============================= TRASH ============================= -->
   <section id="tab-trash" class="admin-panel" role="tabpanel" hidden>
     <h3 class="admin-panel-header"><span class="msi" aria-hidden="true">delete</span> Trash</h3>
-    <p class="admin-hint">Deleting a dish, recipe or restaurant moves it here instead of erasing it right
+    <p class="admin-hint">Deleting a dish, recipe, restaurant or flyer moves it here instead of erasing it right
       away. Restore it to undo the delete, or remove it forever. "Back Up Now" includes whatever's
       still here, but it's never committed to git — it only lives on this machine.</p>
     <div class="admin-table-wrap">
@@ -484,6 +523,62 @@
         <button id="restaurantFormCancelBtn" class="admin-btn" type="button">Cancel</button>
         <button id="restaurantFormSubmitBtn" class="admin-btn admin-btn-primary" type="submit">
           <span class="msi" aria-hidden="true">check</span> <span id="restaurantFormSubmitLabel">Create Restaurant</span>
+        </button>
+      </div>
+    </form>
+  </section>
+
+  <!-- ============================= NEW / EDIT FLYER ============================= -->
+  <section id="tab-flyerform" class="admin-panel" role="tabpanel" hidden>
+    <h3 class="admin-panel-header"><span class="msi" aria-hidden="true">add_circle</span> <span id="flyerFormPanelTitle">New Flyer</span></h3>
+    <form id="flyerForm">
+      <input type="hidden" id="flFormMode" value="create">
+      <input type="hidden" id="flFormId" value="">
+
+      <div class="admin-form-grid admin-flyer-grid">
+        <label class="admin-field">
+          <span>Store name</span>
+          <input id="flStoreName" type="text" required maxlength="200" placeholder="e.g. Walmart Canada">
+        </label>
+        <label class="admin-field">
+          <span>Flyer title</span>
+          <input id="flTitle" type="text" maxlength="200" placeholder="e.g. Weekly flyer">
+        </label>
+        <label class="admin-field">
+          <span>Store website</span>
+          <input id="flWebsite" type="url" placeholder="https://...">
+        </label>
+        <label class="admin-field">
+          <span>Official flyer page</span>
+          <input id="flFlyerUrl" type="url" placeholder="https://...">
+        </label>
+        <label class="admin-field">
+          <span>Valid from</span>
+          <input id="flValidFrom" type="date">
+        </label>
+        <label class="admin-field">
+          <span>Valid until (hidden from the site after this date)</span>
+          <input id="flValidTo" type="date">
+        </label>
+      </div>
+
+      <label class="admin-check-filter">
+        <input type="checkbox" id="flSample"> Sample data: example items and prices, not real offers (every deal shows a "Sample" label)
+      </label>
+
+      <h4>Deals</h4>
+      <p class="admin-hint">Price and nutrition are optional extras: add a regular price to show the saving, and
+        nutrition per serving so the public site's Diabetes-friendly and Fitness-friendly filters can check the deal
+        (a deal with no nutrition is hidden while either filter is on).</p>
+      <div id="flDealRows" class="admin-deals"></div>
+      <button id="addDealBtn" class="admin-btn admin-btn-small" type="button">
+        <span class="msi" aria-hidden="true">add</span> Add deal
+      </button>
+
+      <div class="admin-form-actions">
+        <button id="flyerFormCancelBtn" class="admin-btn" type="button">Cancel</button>
+        <button id="flyerFormSubmitBtn" class="admin-btn admin-btn-primary" type="submit">
+          <span class="msi" aria-hidden="true">check</span> <span id="flyerFormSubmitLabel">Create Flyer</span>
         </button>
       </div>
     </form>

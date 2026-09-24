@@ -591,3 +591,97 @@ h4 {
   align-items: center;
   gap: var(--spacing-md);
 }
+
+/* ---------- Flyer form: store details + a list of collapsible deal cards ---------- */
+.admin-field select {
+  padding: var(--spacing-sm) var(--spacing-md);
+  border: 1.5px solid var(--border-color);
+  border-radius: var(--border-radius-md);
+  font-family: var(--font-primary);
+  font-weight: 400;
+  color: var(--text-primary);
+  background: var(--bg-primary);
+}
+
+.admin-flyer-grid,
+.admin-deal-grid {
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+}
+
+.admin-deals {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-md);
+  margin-bottom: var(--spacing-md);
+}
+
+.admin-deal {
+  border: 1.5px solid var(--border-color);
+  border-left: 4px solid var(--accent);
+  border-radius: var(--border-radius-md);
+  padding: var(--spacing-md) var(--spacing-lg);
+  background: var(--bg-secondary);
+}
+
+.admin-deal > summary {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-md);
+  cursor: pointer;
+  list-style: none;
+}
+
+.admin-deal > summary::-webkit-details-marker {
+  display: none;
+}
+
+.admin-deal > summary::before {
+  content: "\25B8";
+  color: var(--text-secondary);
+  transition: transform var(--transition-fast);
+}
+
+.admin-deal[open] > summary::before {
+  transform: rotate(90deg);
+}
+
+.admin-deal-title {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-weight: 700;
+}
+
+.admin-deal-cost {
+  color: var(--success-color);
+  font-weight: 700;
+}
+
+.admin-deal[open] > summary {
+  margin-bottom: var(--spacing-md);
+}
+
+.admin-deal-wide {
+  grid-column: span 2;
+}
+
+.admin-deal-nutrition {
+  margin-top: var(--spacing-sm);
+  padding-top: var(--spacing-md);
+  border-top: 1px dashed var(--border-color);
+}
+
+.admin-deal-nutrition-title {
+  margin-bottom: var(--spacing-sm);
+  color: var(--text-secondary);
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+@media (max-width: 560px) {
+  .admin-deal-wide {
+    grid-column: auto;
+  }
+}

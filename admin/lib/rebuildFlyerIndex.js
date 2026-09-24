@@ -15,6 +15,31 @@ function isFlyerFile(name) {
   return /^flyer_[A-Za-z0-9_-]+\.json$/.test(name);
 }
 
+// Ids arrive in URLs (/api/flyers/:id), so they must not be able to point outside data/flyers
+function flyerFilePath(flyerId) {
+  if (typeof flyerId !== "string" || !/^flyer_[A-Za-z0-9_-]{1,100}$/.test(flyerId)) {
+    const err = new Error("Invalid id");
+    err.status = 400;
+    throw err;
+  }
+  return path.join(FLYER_DIR, `${flyerId}.json`);
+}
+
+// flyer_007 -> the next free flyer_NNN (three digits, like the dish ids)
+function nextFlyerId(flyerIds) {
+  let max = 0;
+  for (const id of flyerIds) {
+    const m = /^flyer_(\d+)$/.exec(id || "");
+    if (m) max = Math.max(max, parseInt(m[1], 10));
+  }
+  return `flyer_${String(max + 1).padStart(3, "0")}`;
+}
+
+// flyer_007 -> "f007": deal ids inside it look like f007_d01, so they can't collide with another flyer's
+function dealIdPrefix(flyerId) {
+  return "f" + String(flyerId).replace(/^flyer_/, "");
+}
+
 function readFlyerFiles() {
   if (!fs.existsSync(FLYER_DIR)) return [];
   return fs.readdirSync(FLYER_DIR)
@@ -38,18 +63,21 @@ function validateFlyer(flyer, file) {
   for (const key of ["valid_from", "valid_to"]) {
     if (flyer[key] != null && !DATE_RE.test(flyer[key])) at(`${key} must be YYYY-MM-DD or null`);
   }
+  if (DATE_RE.test(flyer.valid_from || "") && DATE_RE.test(flyer.valid_to || "") && flyer.valid_from > flyer.valid_to) {
+    at("valid_from is after valid_to");
+  }
   if (!Array.isArray(flyer.deals)) return errs.concat(`${file}: deals must be an array`);
   flyer.deals.forEach((d, i) => {
     const where = `deals[${i}]`;
     if (!ID_RE.test(d.deal_id || "")) at(`${where}.deal_id is missing or has invalid characters`);
     if (typeof d.name !== "string" || !d.name.trim()) at(`${where}.name is required`);
     if (!CATEGORIES.has(d.category)) at(`${where}.category must be "food" or "drink"`);
-    if (typeof d.price !== "number" || !(d.price >= 0)) at(`${where}.price must be a number`);
+    if (!Number.isFinite(d.price) || !(d.price >= 0)) at(`${where}.price must be a number`);
     if (!UNITS.has(d.price_unit)) at(`${where}.price_unit must be one of ${[...UNITS].join(", ")}`);
-    if (d.regular_price != null && typeof d.regular_price !== "number") at(`${where}.regular_price must be a number or null`);
+    if (d.regular_price != null && !Number.isFinite(d.regular_price)) at(`${where}.regular_price must be a number or null`);
     if (d.nutrition != null) {
       for (const k of ["calories", "carbs_g", "sugar_g", "protein_g", "fat_g"]) {
-        if (d.nutrition[k] != null && typeof d.nutrition[k] !== "number") at(`${where}.nutrition.${k} must be a number or null`);
+        if (d.nutrition[k] != null && !Number.isFinite(d.nutrition[k])) at(`${where}.nutrition.${k} must be a number or null`);
       }
     }
   });
@@ -108,7 +136,7 @@ function rebuildFlyerIndex() {
   return { flyers: flyers.length, deals: deals.length };
 }
 
-module.exports = { rebuildFlyerIndex, validateFlyer, FLYER_DIR };
+module.exports = { rebuildFlyerIndex, validateFlyer, readFlyerFiles, flyerFilePath, nextFlyerId, dealIdPrefix, FLYER_DIR };
 
 // `node admin/lib/rebuildFlyerIndex.js` (or `npm run rebuild-flyers`)
 if (require.main === module) {
