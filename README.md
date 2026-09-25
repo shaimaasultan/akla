@@ -145,6 +145,7 @@ Akla/
 │   └── flyers/                      One JSON file per store flyer, plus the generated global-flyers.json index
 ├── images/                          Dish photos
 ├── autoTagDishs/                    CLI auto-tagging script + wrapper scripts (bat/ps1/py)
+├── tools/demo-video/                npm run demo-video: records a demo video of the site (record-demo.js, encoder.html, remux-mp4.js)
 ├── admin/                           Admin panel
 │   ├── server.js                    Express app + JSON API
 │   ├── admin.html / admin.js / admin.css
@@ -238,9 +239,24 @@ tab does all of this for you and rebuilds it on every save; if you edit a flyer 
 | `npm run auto-tag` | Run the auto-tagger once from the CLI |
 | `npm run rebuild-recipes` | Rebuild `data/recipes/global-recipes.json` after adding or editing a recipe file |
 | `npm run rebuild-flyers` | Validate the flyer files and rebuild `data/flyers/global-flyers.json` after adding or editing a flyer |
+| `npm run demo-video` | Record a ~2-minute demo video of the site to `recordings/akla-demo.mp4` (git-ignored). Needs Chrome or Edge installed; takes about 4 minutes. See below |
 | `npm run estimate-nutrition` | Re-estimate every recipe's calories and nutrition per serving from its ingredients (then rebuilds the index) |
 | `npm run backup` | Copy `data/` and `images/` to a timestamped folder under `backups/` (also available as "Back Up Now" in the admin panel) |
 | `npm run validate` | Syntax-check the auto-tagger script |
+
+## Demo video
+
+`npm run demo-video` records a walkthrough of the public site with a title card, a caption for each feature, a
+visible cursor and an end card, and saves it as a 1280×720 MP4 in `recordings/akla-demo.mp4`. It needs only Node
+and an installed Chrome or Edge (no ffmpeg). It starts its own copy of the site on port 4100, so an app you
+already have running on port 4000 is not touched, and it uses a throwaway browser profile, so your favourites,
+votes and settings are not affected. Recording and encoding both happen in real time, so a run takes about 4 minutes.
+
+- Change what the video shows: edit the `tour()` function in `tools/demo-video/record-demo.js` (each `cap("...")`
+  starts a new caption).
+- Change the title card, captions style or end card: `tools/demo-video/encoder.html`.
+- Options: `DEMO_PORT=4200` if port 4100 is busy, `SITE=http://localhost:4000/ui.html` to record a site that's
+  already running, `OUT=path/to/file.mp4`, and `CHROME=path/to/browser` to pick the browser.
 
 ## Security
 

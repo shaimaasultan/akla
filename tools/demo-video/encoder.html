@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<!-- Encoder page for tools/demo-video/record-demo.js: replays the captured site frames onto a canvas with a title
+     card, captions and an end card, records the canvas with MediaRecorder, and posts the MP4 back. -->
+<html>
+<head>
+<meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;600;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,500,1,0" rel="stylesheet">
+<style>html,body{margin:0;background:#000}canvas{display:block}</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<script>
+(async () => {
+  const m = await (await fetch('/manifest')).json();
+  const { W, H } = m;
+  const canvas = document.getElementById('c');
+  canvas.width = W; canvas.height = H;
+  const ctx = canvas.getContext('2d');
+
+  const ACCENT = '#E8643C';
+  const FONT = '"Hanken Grotesk", "Segoe UI", Arial, sans-serif';
+  try {
+    await Promise.race([
+      Promise.all([document.fonts.load('800 80px "Hanken Grotesk"'), document.fonts.load('600 30px "Hanken Grotesk"'),
+                   document.fonts.load('400 22px "Hanken Grotesk"'), document.fonts.load('48px "Material Symbols Outlined"')]),
+      new Promise(r => setTimeout(r, 5000))
+    ]);
+  } catch (e) { /* fall back to system fonts */ }
+  const iconsOk = document.fonts.check('48px "Material Symbols Outlined"');
+
+  const TITLE = 3.8, END = 5.0, FADE = 0.7;
+  const tour = m.tEnd - m.tStart;
+  const TOTAL = TITLE + tour + END;
+
+  // ---- frames: fetched + decoded a little ahead of where playback is
+  const times = m.frames;
+  const cache = new Map();
+  const loading = new Map();
+  function load(i) {
+    if (i < 0 || i >= times.length || cache.has(i) || loading.has(i)) return;
+    loading.set(i, fetch('/f/' + i).then(r => r.blob()).then(b => createImageBitmap(b)).then(bm => { cache.set(i, bm); loading.delete(i); }));
+  }
+  function frameAt(t) {           // index of the last frame at or before wall time t
+    let lo = 0, hi = times.length - 1, ans = 0;
+    while (lo <= hi) { const mid = (lo + hi) >> 1; if (times[mid] <= t) { ans = mid; lo = mid + 1; } else hi = mid - 1; }
+    return ans;
+  }
+  let lastBitmap = null;
+  function bitmapFor(i) {
+    for (let k = i + 1; k < i + 45; k++) load(k);
+    load(i);
+    for (const key of cache.keys()) if (key < i - 3) { cache.get(key).close(); cache.delete(key); }
+    let j = i;
+    while (j >= 0 && !cache.has(j)) j--;      // not decoded yet: show the newest one we have
+    if (j >= 0) lastBitmap = cache.get(j);
+    return lastBitmap;
+  }
+  for (let k = 0; k < 60; k++) load(k);
+  await Promise.all([...loading.values()]);
+
+  // ---- drawing helpers
+  function rr(x, y, w, h, r) { ctx.beginPath(); ctx.roundRect(x, y, w, h, r); }
+  function brandMark(cx, cy, size) {
+    ctx.fillStyle = ACCENT;
+    rr(cx - size / 2, cy - size / 2, size, size, size * 0.24); ctx.fill();
+    ctx.fillStyle = '#fff'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    if (iconsOk) { ctx.font = `${Math.round(size * 0.62)}px "Material Symbols Outlined"`; ctx.fillText('restaurant', cx, cy + size * 0.02); }
+    else { ctx.font = `800 ${Math.round(size * 0.55)}px ${FONT}`; ctx.fillText('A', cx, cy + size * 0.03); }
+  }
+  function background() {
+    const g = ctx.createLinearGradient(0, 0, W, H);
+    g.addColorStop(0, '#2b1a12'); g.addColorStop(0.55, '#4a2417'); g.addColorStop(1, '#8a3a1f');
+    ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+    ctx.globalAlpha = 0.12; ctx.fillStyle = ACCENT;
+    ctx.beginPath(); ctx.arc(W * 0.86, H * 0.16, 260, 0, Math.PI * 2); ctx.fill();
+    ctx.beginPath(); ctx.arc(W * 0.08, H * 0.92, 200, 0, Math.PI * 2); ctx.fill();
+    ctx.globalAlpha = 1;
+  }
+  function titleCard(a) {
+    ctx.save(); ctx.globalAlpha = a;
+    background();
+    brandMark(W / 2, H / 2 - 120, 96);
+    ctx.fillStyle = '#fff'; ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic';
+    ctx.font = `800 84px ${FONT}`; ctx.fillText('AKLA', W / 2, H / 2 + 20);
+    ctx.font = `600 32px ${FONT}`; ctx.fillStyle = '#ffd9c9'; ctx.fillText('Global Menu Viewer', W / 2, H / 2 + 72);
+    ctx.font = `400 24px ${FONT}`; ctx.fillStyle = 'rgba(255,255,255,.85)';
+    ctx.fillText('Find dishes, recipes and drinks that fit you', W / 2, H / 2 + 128);
+    ctx.restore();
+  }
+  function endCard(a) {
+    ctx.save(); ctx.globalAlpha = a;
+    background();
+    brandMark(W / 2, 150, 80);
+    ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic';
+    ctx.fillStyle = '#fff'; ctx.font = `800 60px ${FONT}`; ctx.fillText('AKLA', W / 2, 262);
+    ctx.fillStyle = '#ffd9c9'; ctx.font = `600 26px ${FONT}`; ctx.fillText('Global Menu Viewer', W / 2, 304);
+    const lines = ['Dishes, recipes, drinks and restaurants in one place',
+                   'Diabetes-friendly and fitness-friendly filters',
+                   'Ask by voice, or tell it what is in your kitchen'];
+    ctx.font = `400 25px ${FONT}`;
+    lines.forEach((l, i) => {
+      const y = 392 + i * 52;
+      const w = ctx.measureText(l).width;
+      ctx.fillStyle = ACCENT; ctx.beginPath(); ctx.arc(W / 2 - w / 2 - 22, y - 8, 6, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = 'rgba(255,255,255,.92)'; ctx.fillText(l, W / 2 + 4, y);
+    });
+    ctx.restore();
+  }
+  function caption(text, a) {
+    if (!text || a <= 0) return;
+    ctx.save(); ctx.globalAlpha = a;
+    ctx.font = `600 27px ${FONT}`;
+    const w = Math.min(W - 80, ctx.measureText(text).width + 60), h = 56;
+    const x = (W - w) / 2, y = H - h - 34;
+    ctx.shadowColor = 'rgba(0,0,0,.35)'; ctx.shadowBlur = 18; ctx.shadowOffsetY = 4;
+    ctx.fillStyle = 'rgba(24,18,14,.84)'; rr(x, y, w, h, h / 2); ctx.fill();
+    ctx.shadowColor = 'transparent';
+    ctx.fillStyle = ACCENT; rr(x + 18, y + h / 2 - 5, 10, 10, 5); ctx.fill();
+    ctx.fillStyle = '#fff'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.fillText(text, W / 2 + 8, y + h / 2 + 1);
+    ctx.restore();
+  }
+  function captionAt(t) {         // { text, alpha } for wall time t
+    const cs = m.captions;
+    for (let i = cs.length - 1; i >= 0; i--) {
+      if (cs[i].t <= t) {
+        if (!cs[i].text) return null;
+        const next = cs[i + 1] ? cs[i + 1].t : m.tEnd;
+        const a = Math.min(1, (t - cs[i].t) / 0.35, (next - t) / 0.35);
+        return { text: cs[i].text, alpha: Math.max(0, a) };
+      }
+    }
+    return null;
+  }
+  function tourFrame(t) {
+    const bm = bitmapFor(frameAt(t));
+    if (bm) ctx.drawImage(bm, 0, 0, W, H); else { ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, W, H); }
+  }
+
+  function draw(vt) {
+    if (vt < TITLE) {
+      tourFrame(m.tStart);
+      const a = vt < TITLE - FADE ? 1 : 1 - (vt - (TITLE - FADE)) / FADE;
+      titleCard(a);
+      if (vt < 0.4) { ctx.fillStyle = `rgba(0,0,0,${1 - vt / 0.4})`; ctx.fillRect(0, 0, W, H); }
+    } else if (vt < TITLE + tour) {
+      const t = m.tStart + (vt - TITLE);
+      tourFrame(t);
+      const c = captionAt(t);
+      if (c) caption(c.text, c.alpha);
+    } else {
+      tourFrame(m.tEnd);
+      const e = vt - TITLE - tour;
+      endCard(Math.min(1, e / FADE));
+      if (e > END - 0.5) { ctx.fillStyle = `rgba(0,0,0,${Math.min(1, (e - (END - 0.5)) / 0.5)})`; ctx.fillRect(0, 0, W, H); }
+    }
+  }
+
+  // ---- record the canvas in real time
+  const types = ['video/mp4;codecs=avc1.640028', 'video/mp4;codecs=avc1.4d0028', 'video/mp4;codecs=avc1', 'video/mp4',
+                 'video/webm;codecs=vp9', 'video/webm'];
+  const mime = types.find(t => MediaRecorder.isTypeSupported(t));
+  window.__encInfo = { mime, iconsOk, frames: times.length, total: TOTAL };
+  draw(0);
+  const stream = canvas.captureStream(30);
+  const rec = new MediaRecorder(stream, { mimeType: mime, videoBitsPerSecond: 8_000_000 });
+  const chunks = [];
+  rec.ondataavailable = e => { if (e.data.size) chunks.push(e.data); };
+  const stopped = new Promise(r => { rec.onstop = r; });
+
+  rec.start(1000);
+  const t0 = performance.now();
+  await new Promise(resolve => {
+    const tick = () => {
+      const vt = (performance.now() - t0) / 1000;
+      if (vt >= TOTAL) { draw(TOTAL - 0.001); return resolve(); }
+      draw(vt);
+      setTimeout(tick, 1000 / 60);
+    };
+    tick();
+  });
+  await new Promise(r => setTimeout(r, 300));
+  rec.stop();
+  await stopped;
+  const blob = new Blob(chunks, { type: mime });
+  const ext = mime.startsWith('video/mp4') ? 'mp4' : 'webm';
+  await fetch('/upload?ext=' + ext + '&mime=' + encodeURIComponent(mime), { method: 'POST', body: blob });
+  window.__done = true;
+})().catch(e => { window.__encInfo = { error: String(e && e.stack || e) }; fetch('/upload?ext=err', { method: 'POST', body: String(e && e.stack || e) }); });
+</script>
+</body>
+</html>

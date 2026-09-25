@@ -10,6 +10,7 @@
     "rebuild-flyers": "node admin/lib/rebuildFlyerIndex.js",
     "estimate-nutrition": "node admin/lib/estimateRecipeNutrition.js",
     "backup": "node admin/lib/backup.js",
+    "demo-video": "node tools/demo-video/record-demo.js",
     "validate": "node -c autoTagDishs/autoTagDishes.js && echo 'Syntax OK'"
   },
   "keywords": [
