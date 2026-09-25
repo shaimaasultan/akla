@@ -17,7 +17,8 @@ const { readHistory, appendRun } = require("./lib/history.js");
 const { writeFileAtomic, writeJsonAtomic } = require("./lib/atomicWrite.js");
 const { rebuildRecipeIndex, readRecipeFiles, recipeFilePath } = require("./lib/rebuildRecipeIndex.js");
 const { estimateRecipe } = require("./lib/estimateRecipeNutrition.js");
-const { rebuildFlyerIndex, validateFlyer, readFlyerFiles, flyerFilePath, nextFlyerId, dealIdPrefix } = require("./lib/rebuildFlyerIndex.js");
+const { rebuildFlyerIndex, validateFlyer, readFlyerFiles, flyerFilePath, nextFlyerId, dealIdPrefix,
+        LOGO_RE, PAGE_RE, MAX_PAGES } = require("./lib/rebuildFlyerIndex.js");
 const { moveToTrash, listTrash, trashFilePath, checkType: checkTrashType } = require("./lib/trash.js");
 const { runBackup } = require("./lib/backup.js");
 
@@ -623,13 +624,25 @@ function flyerFromRequestBody(body, flyerId, existing) {
     };
   });
 
+  // The logo and the flyer's page images are set by the upload endpoints below; a plain save may keep, drop or
+  // reorder them but can only name files in the two upload folders. A save that doesn't mention them (an older
+  // client, a script) leaves them exactly as they were.
+  const has = (obj, key) => Object.prototype.hasOwnProperty.call(obj, key);
+  const logo = has(store, "logo")
+    ? (typeof store.logo === "string" && LOGO_RE.test(store.logo) ? store.logo : null)
+    : ((existing && existing.store && existing.store.logo) || null);
+  const pages = has(b, "pages")
+    ? [...new Set((Array.isArray(b.pages) ? b.pages : []).filter(p => typeof p === "string" && PAGE_RE.test(p)))].slice(0, MAX_PAGES)
+    : ((existing && existing.pages) || []);
+
   return {
     flyer_id: flyerId,
-    store: { name: cleanText(store.name, 200) || "", website: cleanText(store.website, 500), flyer_url: cleanText(store.flyer_url, 500) },
+    store: { name: cleanText(store.name, 200) || "", website: cleanText(store.website, 500), flyer_url: cleanText(store.flyer_url, 500), logo },
     title: cleanText(b.title, 200) || "Flyer",
     valid_from: cleanText(b.valid_from, 10),
     valid_to: cleanText(b.valid_to, 10),
     sample: b.sample === true,
+    pages,
     deals
   };
 }
@@ -686,6 +699,88 @@ app.put("/api/flyers/:id", (req, res) => {
   writeJsonAtomic(file, flyer, { trailingNewline: true });
   if (!rebuildFlyersOrExplain(res)) return;
   res.json(flyer);
+});
+
+// ---- store logo and flyer page images (files stay on this machine: images/stores and images/flyers are git-ignored) ----
+
+// The upload filter above trusts the browser's declared type; for these two endpoints also check the file's
+// own first bytes really are that image type, so a renamed non-image can't be saved under an image name.
+function imageMatchesType(buf, mime) {
+  if (!Buffer.isBuffer(buf) || buf.length < 12) return false;
+  if (mime === "image/png") return buf.subarray(0, 8).equals(Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]));
+  if (mime === "image/jpeg") return buf[0] === 0xff && buf[1] === 0xd8 && buf[2] === 0xff;
+  if (mime === "image/gif") return buf.subarray(0, 4).toString("latin1") === "GIF8";
+  if (mime === "image/webp") return buf.subarray(0, 4).toString("latin1") === "RIFF" && buf.subarray(8, 12).toString("latin1") === "WEBP";
+  return false;
+}
+
+const FLYER_IMAGE_EXT = { "image/png": "png", "image/jpeg": "jpg", "image/webp": "webp", "image/gif": "gif" };
+const flyerPagesUpload = multer({
+  storage: multer.memoryStorage(),
+  limits: { fileSize: 8 * 1024 * 1024, files: 12, fields: 5, parts: 20 },
+  fileFilter: (req, file, cb) => {
+    if (!FLYER_IMAGE_EXT[file.mimetype]) {
+      return cb(Object.assign(new Error("Unsupported image type — use PNG, JPEG, WEBP or GIF"), { status: 400 }));
+    }
+    cb(null, true);
+  }
+});
+
+function readFlyerOr404(req, res) {
+  const file = flyerFilePath(req.params.id);
+  if (!fs.existsSync(file)) { res.status(404).json({ error: "Flyer not found" }); return null; }
+  return { file, flyer: JSON.parse(fs.readFileSync(file, "utf8")) };
+}
+
+app.post("/api/flyers/:id/logo", upload.single("image"), (req, res) => {
+  const found = readFlyerOr404(req, res);
+  if (!found) return;
+  if (!req.file) return res.status(400).json({ error: "Choose an image to upload" });
+  if (!imageMatchesType(req.file.buffer, req.file.mimetype)) return res.status(400).json({ error: "That file isn't a valid image" });
+
+  const { file, flyer } = found;
+  const rel = `./images/stores/${flyer.flyer_id}.${FLYER_IMAGE_EXT[req.file.mimetype]}`;
+  fs.mkdirSync(path.join(IMAGES_DIR, "stores"), { recursive: true });
+  writeFileAtomic(path.join(IMAGES_DIR, "stores", path.basename(rel)), req.file.buffer);
+  // a logo re-uploaded as a different image type would otherwise leave the old file behind
+  const old = flyer.store && flyer.store.logo;
+  if (old && old !== rel && LOGO_RE.test(old)) { try { fs.unlinkSync(path.join(IMAGES_DIR, "stores", path.basename(old))); } catch (e) { /* already gone */ } }
+
+  flyer.store.logo = rel;
+  writeJsonAtomic(file, flyer, { trailingNewline: true });
+  if (!rebuildFlyersOrExplain(res)) return;
+  res.json(flyer);
+});
+
+app.post("/api/flyers/:id/pages", flyerPagesUpload.array("images", 12), (req, res) => {
+  const found = readFlyerOr404(req, res);
+  if (!found) return;
+  const files = req.files || [];
+  if (!files.length) return res.status(400).json({ error: "Choose at least one image to upload" });
+  const { file, flyer } = found;
+  flyer.pages = flyer.pages || [];
+  if (flyer.pages.length + files.length > MAX_PAGES) {
+    return res.status(400).json({ error: `A flyer can have at most ${MAX_PAGES} pages (it has ${flyer.pages.length})` });
+  }
+  if (files.some(f => !imageMatchesType(f.buffer, f.mimetype))) return res.status(400).json({ error: "One of those files isn't a valid image" });
+
+  fs.mkdirSync(path.join(IMAGES_DIR, "flyers"), { recursive: true });
+  // page numbers keep counting up and never reuse a name, even one whose page was removed from the list
+  let n = 0;
+  for (const f of fs.readdirSync(path.join(IMAGES_DIR, "flyers"))) {
+    const m = new RegExp("^" + flyer.flyer_id + "_p(\\d+)\\.").exec(f);
+    if (m) n = Math.max(n, parseInt(m[1], 10));
+  }
+  for (const f of flyer.pages) { const m = /_p(\d+)\./.exec(f); if (m) n = Math.max(n, parseInt(m[1], 10)); }
+  for (const f of files) {
+    n += 1;
+    const name = `${flyer.flyer_id}_p${String(n).padStart(2, "0")}.${FLYER_IMAGE_EXT[f.mimetype]}`;
+    writeFileAtomic(path.join(IMAGES_DIR, "flyers", name), f.buffer);
+    flyer.pages.push(`./images/flyers/${name}`);
+  }
+  writeJsonAtomic(file, flyer, { trailingNewline: true });
+  if (!rebuildFlyersOrExplain(res)) return;
+  res.status(201).json(flyer);
 });
 
 app.delete("/api/flyers/:id", (req, res) => {

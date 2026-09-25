@@ -10,6 +10,11 @@ const ID_RE = /^[A-Za-z0-9_-]{1,120}$/;
 const DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
 const CATEGORIES = new Set(["food", "drink"]);
 const UNITS = new Set(["ea", "lb", "kg", "100g"]);
+// Uploaded store logos and flyer page images live in these two folders only (the admin panel chooses the
+// file names), so a flyer file can't point at an arbitrary path or a javascript: URL
+const LOGO_RE = /^\.\/images\/stores\/[A-Za-z0-9_-]{1,100}\.(png|jpg|webp|gif)$/;
+const PAGE_RE = /^\.\/images\/flyers\/[A-Za-z0-9_-]{1,100}\.(png|jpg|webp|gif)$/;
+const MAX_PAGES = 30;
 
 function isFlyerFile(name) {
   return /^flyer_[A-Za-z0-9_-]+\.json$/.test(name);
@@ -59,6 +64,11 @@ function validateFlyer(flyer, file) {
   for (const key of ["website", "flyer_url"]) {
     const v = flyer.store && flyer.store[key];
     if (v != null && !/^https?:\/\//i.test(v)) at(`store.${key} must be an http(s) URL or null`);
+  }
+  if (flyer.store && flyer.store.logo != null && !LOGO_RE.test(flyer.store.logo)) at("store.logo must be an uploaded image under ./images/stores/ or null");
+  if (flyer.pages != null) {
+    if (!Array.isArray(flyer.pages) || flyer.pages.length > MAX_PAGES) at(`pages must be a list of at most ${MAX_PAGES} images`);
+    else if (flyer.pages.some(p => !PAGE_RE.test(p))) at("every page must be an uploaded image under ./images/flyers/");
   }
   for (const key of ["valid_from", "valid_to"]) {
     if (flyer[key] != null && !DATE_RE.test(flyer[key])) at(`${key} must be YYYY-MM-DD or null`);
@@ -111,6 +121,8 @@ function rebuildFlyerIndex() {
       store_name: flyer.store.name,
       store_website: flyer.store.website || null,
       flyer_url: flyer.store.flyer_url || null,
+      store_logo: flyer.store.logo || null,
+      pages: flyer.pages || [],
       title: flyer.title || "Flyer",
       valid_from: flyer.valid_from || null,
       valid_to: flyer.valid_to || null,
@@ -125,6 +137,7 @@ function rebuildFlyerIndex() {
         store_name: flyer.store.name,
         store_website: flyer.store.website || null,
         flyer_url: flyer.store.flyer_url || null,
+        store_logo: flyer.store.logo || null,
         valid_from: flyer.valid_from || null,
         valid_to: flyer.valid_to || null,
         sample: flyer.sample === true
@@ -136,7 +149,8 @@ function rebuildFlyerIndex() {
   return { flyers: flyers.length, deals: deals.length };
 }
 
-module.exports = { rebuildFlyerIndex, validateFlyer, readFlyerFiles, flyerFilePath, nextFlyerId, dealIdPrefix, FLYER_DIR };
+module.exports = { rebuildFlyerIndex, validateFlyer, readFlyerFiles, flyerFilePath, nextFlyerId, dealIdPrefix, FLYER_DIR,
+                   LOGO_RE, PAGE_RE, MAX_PAGES };
 
 // `node admin/lib/rebuildFlyerIndex.js` (or `npm run rebuild-flyers`)
 if (require.main === module) {

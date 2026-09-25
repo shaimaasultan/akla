@@ -4,8 +4,10 @@
   "store": {
     "name": "string",
     "website": "string | null (https://...)",
-    "flyer_url": "string | null (the store's own official flyer page, https://...)"
+    "flyer_url": "string | null (the store's own official flyer page, https://...)",
+    "logo": "string | null (./images/stores/<flyer_id>.png|jpg|webp|gif — set by the admin panel's logo upload; git-ignored)"
   },
+  "pages": "[string] (flyer page images, ./images/flyers/<flyer_id>_pNN.png|jpg|webp|gif, in display order — set by the admin panel's page upload; git-ignored; up to 30)",
   "title": "string (e.g. \"Weekly flyer\")",
   "valid_from": "YYYY-MM-DD | null",
   "valid_to": "YYYY-MM-DD | null (a flyer past this date is hidden from the site; null = never hidden)",

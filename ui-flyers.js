@@ -132,6 +132,15 @@ if (typeof document !== 'undefined') (function flyersUi() {
       </div>`;
   }
 
+  // The store's uploaded logo, or a two-letter monogram when there isn't one (or the file is missing:
+  // onerror removes the <img>, which lets the monogram show — see .store-badge in ui-modern.css)
+  function storeBadgeHtml(name, logo) {
+    const words = String(name || '?').split(/\s+/).filter(Boolean);
+    const initials = (words.length > 1 ? words[0][0] + words[1][0] : words[0].slice(0, 2)).toUpperCase();
+    const src = logo && safeUrl(logo);
+    return `<span class="store-badge">${src ? `<img class="store-logo" src="${src}" alt="${escapeHtml(name)} logo" loading="lazy" onerror="this.remove()">` : ''}<span class="store-mono" aria-hidden="true">${escapeHtml(initials)}</span></span>`;
+  }
+
   const categoryLabel = c => c === 'drink' ? 'Drinks' : 'Food';
   const categoryIcon = c => c === 'drink' ? 'local_cafe' : 'restaurant';
   const sampleBadge = deal => deal.sample
@@ -145,7 +154,7 @@ if (typeof document !== 'undefined') (function flyersUi() {
     return `
       <a class="deal-card" role="listitem" href="#/deal/${encodeURIComponent(deal.deal_id)}">
         <div class="deal-card-top">
-          <span class="deal-store">${msi('storefront')} ${escapeHtml(deal.store_name)}</span>
+          <span class="deal-store">${storeBadgeHtml(deal.store_name, deal.store_logo)} ${escapeHtml(deal.store_name)}</span>
           ${sampleBadge(deal)}
         </div>
         <h4 class="deal-name">${escapeHtml(deal.name)}</h4>
@@ -189,11 +198,15 @@ if (typeof document !== 'undefined') (function flyersUi() {
       return `
         <div class="flyer-store${active ? ' is-active' : ''}">
           <button class="flyer-store-btn" type="button" data-store="${escapeHtml(f.store_name)}" aria-pressed="${active}">
+            ${storeBadgeHtml(f.store_name, f.store_logo)}
             <span class="flyer-store-name">${escapeHtml(f.store_name)}</span>
             <span class="flyer-store-count">${counts[f.store_name] || 0}</span>
           </button>
           <div class="flyer-store-sub">${escapeHtml(f.title)}${dates ? ` · ${escapeHtml(dates)}` : ''}</div>
-          ${link ? `<a class="flyer-store-link" href="${link}" target="_blank" rel="noopener noreferrer">${msi('open_in_new')} Official flyer</a>` : ''}
+          <div class="flyer-store-links">
+            ${(f.pages || []).length ? `<a class="flyer-store-link" href="#/flyer/${encodeURIComponent(f.flyer_id)}">${msi('photo_library')} Flyer pages (${f.pages.length})</a>` : ''}
+            ${link ? `<a class="flyer-store-link" href="${link}" target="_blank" rel="noopener noreferrer">${msi('open_in_new')} Official flyer</a>` : ''}
+          </div>
         </div>`;
     }).join('');
     wrap.querySelectorAll('.flyer-store-btn').forEach(btn => {
@@ -292,7 +305,7 @@ if (typeof document !== 'undefined') (function flyersUi() {
     wrap.innerHTML = `
       <div class="view-panel deal-hero">
         <div class="deal-hero-top">
-          <span class="deal-store">${msi('storefront')} ${escapeHtml(deal.store_name)}</span>
+          <span class="deal-store">${storeBadgeHtml(deal.store_name, deal.store_logo)} ${escapeHtml(deal.store_name)}</span>
           ${sampleBadge(deal)}
         </div>
         <h2 class="deal-hero-name">${escapeHtml(deal.name)}</h2>
@@ -328,6 +341,57 @@ if (typeof document !== 'undefined') (function flyersUi() {
       </div>`;
   }
 
+  // ---- one flyer: the store's own pages, credited to the store ----
+  async function renderFlyerPage(id) {
+    const wrap = $('flyerPage');
+    if (!wrap) return;
+    wrap.innerHTML = '<div class="view-panel"><div class="skeleton-detail"><div class="skeleton-line skeleton-line-title" style="width:50%;height:24px;"></div><div class="skeleton-line" style="width:80%;"></div></div></div>';
+    try { await ensureIndex(); } catch (e) { /* shown below */ }
+    if (currentRoute.view !== 'flyer' || currentRoute.id !== id) return;
+    const flyer = index && index.flyers.find(f => f.flyer_id === id);
+    if (!flyer) {
+      wrap.innerHTML = '<div class="view-panel"><div class="empty-state"><div>That flyer couldn\'t be found.</div></div></div>';
+      return;
+    }
+    document.title = `${flyer.store_name} flyer – Akla`;
+
+    const dates = validityText(flyer);
+    const ended = !isDealCurrent(flyer, todayStr());
+    const link = flyer.flyer_url && safeUrl(flyer.flyer_url);
+    const dealCount = index.deals.filter(d => d.flyer_id === flyer.flyer_id).length;
+    const pages = (flyer.pages || []).map(p => safeUrl(p)).filter(Boolean);
+    const store = escapeHtml(flyer.store_name);
+
+    wrap.innerHTML = `
+      <div class="view-panel flyer-view-head">
+        <div class="flyer-view-title">
+          ${storeBadgeHtml(flyer.store_name, flyer.store_logo)}
+          <div>
+            <h2 class="deal-hero-name">${store}</h2>
+            <div class="deal-size">${escapeHtml(flyer.title)}${dates ? ` · ${escapeHtml(dates)}` : ''}</div>
+          </div>
+        </div>
+        ${ended ? `<p class="deal-disclaimer">${msi('schedule')} This flyer has ended.</p>` : ''}
+        <div class="deal-where-links">
+          ${dealCount ? `<button id="flyerSeeDealsBtn" class="restaurant-link flyer-link-btn" type="button">${msi('local_offer')} See the ${dealCount} deal${dealCount === 1 ? '' : 's'} from this flyer</button>` : ''}
+          ${link ? `<a class="restaurant-link" href="${link}" target="_blank" rel="noopener noreferrer">${msi('open_in_new')} Open the official flyer</a>` : ''}
+        </div>
+        <p class="deal-disclaimer">${msi('info')} Flyer pages and the logo belong to ${store} and are shown here for reference, credited to the store. Prices and availability vary by store location and can change: check the official flyer before you go.</p>
+      </div>
+      <div class="view-panel">
+        <h3>${msi('photo_library')} Flyer pages</h3>
+        ${pages.length ? `<div class="flyer-pages">${pages.map((src, i) => `
+          <a class="flyer-page" href="${src}" target="_blank" rel="noopener noreferrer" title="Open page ${i + 1} full size">
+            <img class="flyer-page-img" src="${src}" alt="${store} flyer, page ${i + 1} of ${pages.length}" loading="lazy" onerror="this.closest('.flyer-page').remove()">
+            <span class="flyer-page-num">Page ${i + 1}</span>
+          </a>`).join('')}</div>`
+          : `<p class="deal-disclaimer">${msi('info')} No flyer pages have been added for this flyer yet.</p>`}
+      </div>`;
+
+    const seeDeals = $('flyerSeeDealsBtn');
+    if (seeDeals) seeDeals.onclick = () => { state = { ...emptyState(), store: flyer.store_name }; save(); navigate('flyers'); };
+  }
+
   // ---- wiring ----
   const box = $('flyerSearchBox');
   if (box) box.addEventListener('input', () => { state.search = box.value.trim(); save(); renderFlyersPage(); });
@@ -341,4 +405,5 @@ if (typeof document !== 'undefined') (function flyersUi() {
 
   window.renderFlyersPage = renderFlyersPage;
   window.renderDealPage = renderDealPage;
+  window.renderFlyerPage = renderFlyerPage;
 })();

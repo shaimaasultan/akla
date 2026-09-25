@@ -825,6 +825,46 @@ const flValidFrom = document.getElementById('flValidFrom');
 const flValidTo = document.getElementById('flValidTo');
 const flSample = document.getElementById('flSample');
 const flDealRows = document.getElementById('flDealRows');
+const flLogoFile = document.getElementById('flLogoFile');
+const flLogoPreview = document.getElementById('flLogoPreview');
+const flLogoRemoveBtn = document.getElementById('flLogoRemoveBtn');
+const flPagesFile = document.getElementById('flPagesFile');
+const flPageList = document.getElementById('flPageList');
+
+// What the form currently says about the logo and the page order. New uploads are sent after the save
+// (a flyer has no id until it exists), and are added after these.
+let flLogo = null;
+let flPages = [];
+
+function renderFlyerMedia() {
+  const logoUrl = flLogo && resolveImageUrl(flLogo);
+  flLogoPreview.hidden = !logoUrl;
+  if (logoUrl) flLogoPreview.src = logoUrl;
+  flLogoRemoveBtn.hidden = !flLogo;
+
+  flPageList.innerHTML = '';
+  flPages.forEach((p, i) => {
+    const item = document.createElement('div');
+    item.className = 'admin-page-item';
+    item.innerHTML = `
+      <img src="${escapeHtml(resolveImageUrl(p))}" alt="Flyer page ${i + 1}">
+      <div class="admin-page-item-bar">
+        <span>Page ${i + 1}</span>
+        <button type="button" class="admin-btn admin-btn-icon" data-move="-1" title="Move earlier" ${i === 0 ? 'disabled' : ''}>${msi('arrow_back')}</button>
+        <button type="button" class="admin-btn admin-btn-icon" data-move="1" title="Move later" ${i === flPages.length - 1 ? 'disabled' : ''}>${msi('arrow_forward')}</button>
+        <button type="button" class="admin-btn admin-btn-icon admin-btn-danger" data-remove title="Remove this page">${msi('close')}</button>
+      </div>`;
+    item.querySelector('[data-remove]').addEventListener('click', () => { flPages.splice(i, 1); renderFlyerMedia(); });
+    item.querySelectorAll('[data-move]').forEach(btn => btn.addEventListener('click', () => {
+      const j = i + Number(btn.dataset.move);
+      [flPages[i], flPages[j]] = [flPages[j], flPages[i]];
+      renderFlyerMedia();
+    }));
+    flPageList.appendChild(item);
+  });
+}
+
+flLogoRemoveBtn.addEventListener('click', () => { flLogo = null; flLogoFile.value = ''; renderFlyerMedia(); });
 
 const dealField = (row, f) => row.querySelector(`[data-f="${f}"]`);
 const commaList = text => text.split(',').map(s => s.trim()).filter(Boolean);
@@ -946,6 +986,12 @@ function openFlyerForm(mode, flyer) {
   // a brand-new flyer is assumed to hold real offers: sample data is the exception
   flSample.checked = flyer ? flyer.sample === true : false;
 
+  flLogo = (flyer && flyer.store.logo) || null;
+  flPages = (flyer && flyer.pages ? flyer.pages : []).slice();
+  flLogoFile.value = '';
+  flPagesFile.value = '';
+  renderFlyerMedia();
+
   flDealRows.innerHTML = '';
   if (flyer) flyer.deals.forEach(d => addDealRow(d));
   else addDealRow(null);
@@ -972,25 +1018,51 @@ flyerForm.addEventListener('submit', async (e) => {
   }
 
   const payload = {
-    store: { name: flStoreName.value, website: flWebsite.value, flyer_url: flFlyerUrl.value },
+    store: { name: flStoreName.value, website: flWebsite.value, flyer_url: flFlyerUrl.value, logo: flLogo },
     title: flTitle.value,
     valid_from: flValidFrom.value,
     valid_to: flValidTo.value,
     sample: flSample.checked,
+    pages: flPages,
     deals: parsed.deals
   };
 
   const mode = flFormMode.value;
   const url = mode === 'create' ? '/api/flyers' : `/api/flyers/${flFormId.value}`;
 
+  let saved = null;
   try {
-    await apiJson(url, mode === 'create' ? 'POST' : 'PUT', payload);
-    showToast(mode === 'create' ? 'Flyer created' : 'Flyer saved');
-    await loadFlyers();
-    switchTab('flyers');
+    saved = await apiJson(url, mode === 'create' ? 'POST' : 'PUT', payload);
   } catch (err) {
     showToast(err.message, true);
+    return;
   }
+
+  // The flyer is saved; now send any newly chosen logo / pages. If one of these fails the flyer itself is
+  // already in place, so say so and stay on the form (its files are still chosen) instead of losing the work.
+  try {
+    if (flLogoFile.files[0]) {
+      const fd = new FormData();
+      fd.append('image', flLogoFile.files[0]);
+      await api(`/api/flyers/${saved.flyer_id}/logo`, { method: 'POST', body: fd });
+    }
+    if (flPagesFile.files.length) {
+      const fd = new FormData();
+      Array.from(flPagesFile.files).forEach(f => fd.append('images', f));
+      await api(`/api/flyers/${saved.flyer_id}/pages`, { method: 'POST', body: fd });
+    }
+  } catch (err) {
+    flFormMode.value = 'edit';       // it exists now: saving again must update it, not create a duplicate
+    flFormId.value = saved.flyer_id;
+    flyerFormSubmitLabel.textContent = 'Save Changes';
+    await loadFlyers().catch(() => {});
+    showToast(`Flyer saved, but an image upload failed: ${err.message}`, true);
+    return;
+  }
+
+  showToast(mode === 'create' ? 'Flyer created' : 'Flyer saved');
+  await loadFlyers();
+  switchTab('flyers');
 });
 
 // ------------------------------------------------------------------

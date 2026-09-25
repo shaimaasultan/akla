@@ -1626,14 +1626,15 @@ async function renderRestaurantPage(placeId) {
 //   #/dish/<id>         full dish page + where to eat
 //   #/flyers            food & drink deals from store flyers
 //   #/deal/<id>         one flyer deal
+//   #/flyer/<id>        one store flyer's pages
 // Hash routes keep Back, refresh and shared links working with no server support.
 // ============================================================
-const VALID_VIEWS = ['dishes', 'search', 'restaurants', 'restaurant', 'dish', 'recipes', 'recipe', 'drinks', 'flyers', 'deal'];
+const VALID_VIEWS = ['dishes', 'search', 'restaurants', 'restaurant', 'dish', 'recipes', 'recipe', 'drinks', 'flyers', 'deal', 'flyer'];
 const PAGE_TITLES = {
   dishes: 'Dishes – Akla', search: 'Search & Filter – Akla', restaurants: 'Restaurants – Akla',
   restaurant: 'Restaurant – Akla', dish: 'Dish – Akla',
   recipes: 'Recipe ideas – Akla', recipe: 'Recipe – Akla', drinks: 'Drinks – Akla',
-  flyers: 'Flyers & Deals – Akla', deal: 'Deal – Akla'
+  flyers: 'Flyers & Deals – Akla', deal: 'Deal – Akla', flyer: 'Flyer – Akla'
 };
 let currentRoute = { view: 'dishes', id: null };
 let routerStarted = false;
@@ -1715,8 +1716,8 @@ async function route() {
   currentRoute = parseRoute();
   const { view, id } = currentRoute;
 
-  if ((view === 'dish' || view === 'restaurant' || view === 'deal') && !id) {
-    navigate(view === 'dish' ? 'dishes' : view === 'deal' ? 'flyers' : 'restaurants');
+  if ((view === 'dish' || view === 'restaurant' || view === 'deal' || view === 'flyer') && !id) {
+    navigate(view === 'dish' ? 'dishes' : (view === 'deal' || view === 'flyer') ? 'flyers' : 'restaurants');
     return;
   }
 
@@ -1734,7 +1735,7 @@ async function route() {
 
   // A dish page belongs under "Dishes", a restaurant page under "Restaurants"
   // (a recipe page starts under "Recipes"; ui-recipes.js moves it to "Drinks" for a drink once it has loaded)
-  setActiveNavTab(view === 'dish' ? 'dishes' : view === 'restaurant' ? 'restaurants' : view === 'recipe' ? 'recipes' : view === 'deal' ? 'flyers' : view);
+  setActiveNavTab(view === 'dish' ? 'dishes' : view === 'restaurant' ? 'restaurants' : view === 'recipe' ? 'recipes' : (view === 'deal' || view === 'flyer') ? 'flyers' : view);
 
   // The chips bar belongs to the list pages (dish filters on Dishes / Search & Filter, the name
   // filter on Restaurants); the price/calorie sliders only make sense for dish lists
@@ -1770,6 +1771,8 @@ async function route() {
     await renderFlyersPage();           // ui-flyers.js
   } else if (view === 'deal') {
     await renderDealPage(id);           // ui-flyers.js
+  } else if (view === 'flyer') {
+    await renderFlyerPage(id);          // ui-flyers.js
   } else if (view === 'dish') {
     currentSelectedDishId = id;
     galleryIndex = 0;

@@ -6,3 +6,7 @@ data/votes.json
 data/votes.json.tmp
 data/.trash/
 backups/
+# Store logos and flyer page photos uploaded in the admin Flyers tab belong to the stores, so they stay on
+# this machine and are not pushed to GitHub. Remove these two lines only if you have permission to publish them.
+images/stores/
+images/flyers/

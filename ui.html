@@ -8,11 +8,11 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..24,400,0..1,0" rel="stylesheet">
-  <link rel="stylesheet" href="./css/ui-modern.css?v=2026-09-tools65">
+  <link rel="stylesheet" href="./css/ui-modern.css?v=2026-09-tools67">
   <link rel="icon" type="image/svg+xml" href="./images/favicon.svg">
   <!-- Applies the saved theme + accent before the first paint (no light flash for dark-mode
        users) and defines tuneAccent(), which keeps accent colours readable in both themes -->
-  <script src="./ui-theme.js?v=2026-09-tools65"></script>
+  <script src="./ui-theme.js?v=2026-09-tools67"></script>
 </head>
 <body>
 
@@ -85,7 +85,8 @@
   <a class="nav-tab" href="#/recipes" data-route="recipes"><span class="msi" aria-hidden="true">menu_book</span> Recipes</a>
   <a class="nav-tab" href="#/drinks" data-route="drinks"><span class="msi" aria-hidden="true">local_cafe</span> Drinks</a>
   <a class="nav-tab" href="#/restaurants" data-route="restaurants"><span class="msi" aria-hidden="true">storefront</span> Restaurants</a>
-  <a class="nav-tab" href="#/flyers" data-route="flyers"><span class="msi" aria-hidden="true">local_offer</span> Flyers</a>
+  <!-- Flyers tab is hidden for now (remove the "hidden" attribute to show it again); the page still works at #/flyers -->
+  <a class="nav-tab" href="#/flyers" data-route="flyers" hidden><span class="msi" aria-hidden="true">local_offer</span> Flyers</a>
   <a class="nav-tab" href="#/search" data-route="search"><span class="msi" aria-hidden="true">search</span> Search<span class="nav-extra"> &amp; Filter</span></a>
   <!-- On wide screens the price/calorie sliders are moved in here (see placeFilterSliders() in ui-render.js) -->
   <div id="navFilters"></div>
@@ -406,6 +407,12 @@
     </div>
   </section>
 
+  <!-- FLYER: one store's flyer pages, credited to the store -->
+  <section id="view-flyer" class="view" aria-label="Flyer" hidden>
+    <button class="back-btn" type="button" data-back="flyers"><span class="msi" aria-hidden="true">arrow_back</span> Back</button>
+    <div id="flyerPage"></div>
+  </section>
+
   <!-- DEAL: one flyer deal -->
   <section id="view-deal" class="view" aria-label="Deal" hidden>
     <button class="back-btn" type="button" data-back="flyers"><span class="msi" aria-hidden="true">arrow_back</span> Back</button>
@@ -434,15 +441,15 @@
   </section>
 </main>
 
-<script src="config.js?v=2026-09-tools65"></script>
-<script src="ui-votes.js?v=2026-09-tools65"></script>
-<script src="ui-loader.js?v=2026-09-tools65"></script>
-<script src="ui-controller.js?v=2026-09-tools65"></script>
-<script src="ui-render.js?v=2026-09-tools65"></script>
-<script src="ui-voice.js?v=2026-09-tools65"></script>
-<script src="ui-recipes.js?v=2026-09-tools65"></script>
-<script src="ui-fitness.js?v=2026-09-tools65"></script>
-<script src="ui-flyers.js?v=2026-09-tools65"></script>
+<script src="config.js?v=2026-09-tools67"></script>
+<script src="ui-votes.js?v=2026-09-tools67"></script>
+<script src="ui-loader.js?v=2026-09-tools67"></script>
+<script src="ui-controller.js?v=2026-09-tools67"></script>
+<script src="ui-render.js?v=2026-09-tools67"></script>
+<script src="ui-voice.js?v=2026-09-tools67"></script>
+<script src="ui-recipes.js?v=2026-09-tools67"></script>
+<script src="ui-fitness.js?v=2026-09-tools67"></script>
+<script src="ui-flyers.js?v=2026-09-tools67"></script>
 
 <script>
   document.getElementById("refreshBtn").onclick = async () => {

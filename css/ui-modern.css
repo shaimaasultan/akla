@@ -683,6 +683,10 @@ input[type="range"]::-moz-range-thumb:hover {
   transition: all var(--transition-fast);
 }
 
+.nav-tab[hidden] {
+  display: none;
+}
+
 .nav-tab:hover {
   border-color: var(--accent-line);
   color: var(--text-primary);
@@ -4147,6 +4151,119 @@ html[data-theme="dark"] .flyer-store {
 .flyer-store-sub {
   color: var(--text-secondary);
   font-size: 0.78rem;
+}
+
+/* The store's logo (uploaded in the admin) or, without one, a two-letter monogram in its place */
+.store-badge {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: var(--border-radius-md);
+  background: var(--bg-primary);
+  border: 1px solid var(--border-color);
+  overflow: hidden;
+  vertical-align: middle;
+}
+
+.store-logo {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  padding: 2px;
+  background: #fff;   /* logos are drawn for light backgrounds, so they stay on white in dark mode too */
+}
+
+.store-badge .store-logo + .store-mono {
+  display: none;
+}
+
+.store-mono {
+  color: var(--accent-text);
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.2px;
+}
+
+.flyer-view-title .store-badge {
+  width: 52px;
+  height: 52px;
+}
+
+.flyer-view-title .store-mono {
+  font-size: 1rem;
+}
+
+.deal-store .store-badge {
+  width: 24px;
+  height: 24px;
+}
+
+.flyer-store-btn .store-badge {
+  width: 26px;
+  height: 26px;
+}
+
+.flyer-store-btn .flyer-store-name {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.flyer-store-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacing-xs) var(--spacing-md);
+}
+
+.flyer-view-head {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-md);
+}
+
+.flyer-view-title {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-md);
+}
+
+.flyer-link-btn {
+  border: 0;
+  background: none;
+  padding: 0;
+  font: inherit;
+  cursor: pointer;
+}
+
+.flyer-pages {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(280px, 100%), 1fr));
+  gap: var(--spacing-lg);
+}
+
+.flyer-page {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-xs);
+  color: var(--text-secondary);
+  font-size: 0.8rem;
+  text-decoration: none;
+}
+
+.flyer-page-img {
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--border-color);
+  border-radius: var(--border-radius-md);
+  box-shadow: var(--shadow-sm);
+  background: #fff;
+}
+
+.flyer-page:hover .flyer-page-img {
+  box-shadow: var(--shadow-md);
 }
 
 .flyer-store-link {

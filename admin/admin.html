@@ -566,6 +566,29 @@
         <input type="checkbox" id="flSample"> Sample data: example items and prices, not real offers (every deal shows a "Sample" label)
       </label>
 
+      <h4>Store logo &amp; flyer pages</h4>
+      <p class="admin-hint">The logo and pages belong to the store: only add ones you have the right to show. They
+        appear on the site credited to the store, are saved in <code>images/stores</code> and
+        <code>images/flyers</code> on this machine, and are <strong>not pushed to git</strong> (see
+        <code>.gitignore</code>).</p>
+      <div class="admin-form-grid admin-flyer-grid">
+        <div class="admin-field">
+          <span>Store logo (PNG, JPEG, WEBP or GIF)</span>
+          <div class="admin-media-row">
+            <img id="flLogoPreview" class="admin-logo-preview" alt="Store logo" hidden>
+            <input id="flLogoFile" type="file" accept="image/png,image/jpeg,image/webp,image/gif">
+            <button id="flLogoRemoveBtn" class="admin-btn admin-btn-small" type="button" hidden>
+              <span class="msi" aria-hidden="true">close</span> Remove logo
+            </button>
+          </div>
+        </div>
+        <div class="admin-field">
+          <span>Add flyer pages (up to 12 at a time, 8 MB each)</span>
+          <input id="flPagesFile" type="file" multiple accept="image/png,image/jpeg,image/webp,image/gif">
+        </div>
+      </div>
+      <div id="flPageList" class="admin-page-list"></div>
+
       <h4>Deals</h4>
       <p class="admin-hint">Price and nutrition are optional extras: add a regular price to show the saving, and
         nutrition per serving so the public site's Diabetes-friendly and Fitness-friendly filters can check the deal

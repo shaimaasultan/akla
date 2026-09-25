@@ -5,6 +5,8 @@
       "store_name": "Walmart Canada",
       "store_website": "https://www.walmart.ca",
       "flyer_url": "https://www.walmart.ca/en/flyer",
+      "store_logo": null,
+      "pages": [],
       "title": "Weekly flyer",
       "valid_from": null,
       "valid_to": null,
@@ -16,6 +18,8 @@
       "store_name": "No Frills",
       "store_website": "https://www.nofrills.ca",
       "flyer_url": "https://www.nofrills.ca/en/print-flyer",
+      "store_logo": null,
+      "pages": [],
       "title": "Weekly flyer",
       "valid_from": null,
       "valid_to": null,
@@ -27,6 +31,8 @@
       "store_name": "Canadian Tire",
       "store_website": "https://www.canadiantire.ca",
       "flyer_url": "https://www.canadiantire.ca/en/flyer.html",
+      "store_logo": null,
+      "pages": [],
       "title": "Weekly flyer (food & drink picks)",
       "valid_from": null,
       "valid_to": null,
@@ -38,6 +44,8 @@
       "store_name": "Metro",
       "store_website": "https://www.metro.ca",
       "flyer_url": "https://www.metro.ca/en/flyer",
+      "store_logo": null,
+      "pages": [],
       "title": "Weekly flyer",
       "valid_from": null,
       "valid_to": null,
@@ -49,6 +57,8 @@
       "store_name": "Costco",
       "store_website": "https://www.costco.ca",
       "flyer_url": "https://www.costco.ca/grocery-household.html",
+      "store_logo": null,
+      "pages": [],
       "title": "Warehouse savings (monthly)",
       "valid_from": null,
       "valid_to": null,
@@ -84,6 +94,7 @@
       "store_name": "Walmart Canada",
       "store_website": "https://www.walmart.ca",
       "flyer_url": "https://www.walmart.ca/en/flyer",
+      "store_logo": null,
       "valid_from": null,
       "valid_to": null,
       "sample": true
@@ -117,6 +128,7 @@
       "store_name": "Walmart Canada",
       "store_website": "https://www.walmart.ca",
       "flyer_url": "https://www.walmart.ca/en/flyer",
+      "store_logo": null,
       "valid_from": null,
       "valid_to": null,
       "sample": true
@@ -148,6 +160,7 @@
       "store_name": "Walmart Canada",
       "store_website": "https://www.walmart.ca",
       "flyer_url": "https://www.walmart.ca/en/flyer",
+      "store_logo": null,
       "valid_from": null,
       "valid_to": null,
       "sample": true
@@ -179,6 +192,7 @@
       "store_name": "Walmart Canada",
       "store_website": "https://www.walmart.ca",
       "flyer_url": "https://www.walmart.ca/en/flyer",
+      "store_logo": null,
       "valid_from": null,
       "valid_to": null,
       "sample": true
@@ -212,6 +226,7 @@
       "store_name": "Walmart Canada",
       "store_website": "https://www.walmart.ca",
       "flyer_url": "https://www.walmart.ca/en/flyer",
+      "store_logo": null,
       "valid_from": null,
       "valid_to": null,
       "sample": true
@@ -245,6 +260,7 @@
       "store_name": "No Frills",
       "store_website": "https://www.nofrills.ca",
       "flyer_url": "https://www.nofrills.ca/en/print-flyer",
+      "store_logo": null,
       "valid_from": null,
       "valid_to": null,
       "sample": true
@@ -276,6 +292,7 @@
       "store_name": "No Frills",
       "store_website": "https://www.nofrills.ca",
       "flyer_url": "https://www.nofrills.ca/en/print-flyer",
+      "store_logo": null,
       "valid_from": null,
       "valid_to": null,
       "sample": true
@@ -307,6 +324,7 @@
       "store_name": "No Frills",
       "store_website": "https://www.nofrills.ca",
       "flyer_url": "https://www.nofrills.ca/en/print-flyer",
+      "store_logo": null,
       "valid_from": null,
       "valid_to": null,
       "sample": true
@@ -338,6 +356,7 @@
       "store_name": "No Frills",
       "store_website": "https://www.nofrills.ca",
       "flyer_url": "https://www.nofrills.ca/en/print-flyer",
+      "store_logo": null,
       "valid_from": null,
       "valid_to": null,
       "sample": true
@@ -371,6 +390,7 @@
       "store_name": "No Frills",
       "store_website": "https://www.nofrills.ca",
       "flyer_url": "https://www.nofrills.ca/en/print-flyer",
+      "store_logo": null,
       "valid_from": null,
       "valid_to": null,
       "sample": true
@@ -402,6 +422,7 @@
       "store_name": "Canadian Tire",
       "store_website": "https://www.canadiantire.ca",
       "flyer_url": "https://www.canadiantire.ca/en/flyer.html",
+      "store_logo": null,
       "valid_from": null,
       "valid_to": null,
       "sample": true
@@ -433,6 +454,7 @@
       "store_name": "Canadian Tire",
       "store_website": "https://www.canadiantire.ca",
       "flyer_url": "https://www.canadiantire.ca/en/flyer.html",
+      "store_logo": null,
       "valid_from": null,
       "valid_to": null,
       "sample": true
@@ -466,6 +488,7 @@
       "store_name": "Canadian Tire",
       "store_website": "https://www.canadiantire.ca",
       "flyer_url": "https://www.canadiantire.ca/en/flyer.html",
+      "store_logo": null,
       "valid_from": null,
       "valid_to": null,
       "sample": true
@@ -497,6 +520,7 @@
       "store_name": "Canadian Tire",
       "store_website": "https://www.canadiantire.ca",
       "flyer_url": "https://www.canadiantire.ca/en/flyer.html",
+      "store_logo": null,
       "valid_from": null,
       "valid_to": null,
       "sample": true
@@ -528,6 +552,7 @@
       "store_name": "Metro",
       "store_website": "https://www.metro.ca",
       "flyer_url": "https://www.metro.ca/en/flyer",
+      "store_logo": null,
       "valid_from": null,
       "valid_to": null,
       "sample": true
@@ -559,6 +584,7 @@
       "store_name": "Metro",
       "store_website": "https://www.metro.ca",
       "flyer_url": "https://www.metro.ca/en/flyer",
+      "store_logo": null,
       "valid_from": null,
       "valid_to": null,
       "sample": true
@@ -592,6 +618,7 @@
       "store_name": "Metro",
       "store_website": "https://www.metro.ca",
       "flyer_url": "https://www.metro.ca/en/flyer",
+      "store_logo": null,
       "valid_from": null,
       "valid_to": null,
       "sample": true
@@ -625,6 +652,7 @@
       "store_name": "Metro",
       "store_website": "https://www.metro.ca",
       "flyer_url": "https://www.metro.ca/en/flyer",
+      "store_logo": null,
       "valid_from": null,
       "valid_to": null,
       "sample": true
@@ -656,6 +684,7 @@
       "store_name": "Metro",
       "store_website": "https://www.metro.ca",
       "flyer_url": "https://www.metro.ca/en/flyer",
+      "store_logo": null,
       "valid_from": null,
       "valid_to": null,
       "sample": true
@@ -688,6 +717,7 @@
       "store_name": "Costco",
       "store_website": "https://www.costco.ca",
       "flyer_url": "https://www.costco.ca/grocery-household.html",
+      "store_logo": null,
       "valid_from": null,
       "valid_to": null,
       "sample": true
@@ -722,6 +752,7 @@
       "store_name": "Costco",
       "store_website": "https://www.costco.ca",
       "flyer_url": "https://www.costco.ca/grocery-household.html",
+      "store_logo": null,
       "valid_from": null,
       "valid_to": null,
       "sample": true
@@ -754,6 +785,7 @@
       "store_name": "Costco",
       "store_website": "https://www.costco.ca",
       "flyer_url": "https://www.costco.ca/grocery-household.html",
+      "store_logo": null,
       "valid_from": null,
       "valid_to": null,
       "sample": true
@@ -789,6 +821,7 @@
       "store_name": "Costco",
       "store_website": "https://www.costco.ca",
       "flyer_url": "https://www.costco.ca/grocery-household.html",
+      "store_logo": null,
       "valid_from": null,
       "valid_to": null,
       "sample": true
@@ -823,6 +856,7 @@
       "store_name": "Costco",
       "store_website": "https://www.costco.ca",
       "flyer_url": "https://www.costco.ca/grocery-household.html",
+      "store_logo": null,
       "valid_from": null,
       "valid_to": null,
       "sample": true
@@ -855,6 +889,7 @@
       "store_name": "Costco",
       "store_website": "https://www.costco.ca",
       "flyer_url": "https://www.costco.ca/grocery-household.html",
+      "store_logo": null,
       "valid_from": null,
       "valid_to": null,
       "sample": true

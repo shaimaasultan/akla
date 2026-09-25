@@ -73,7 +73,9 @@ admin panel for managing dish data and automatic tagging.
   savings, price, calories, name or store, and open any deal for its details (sale and regular price, how much
   you save, nutrition per serving, allergens) with a link to the store's own official flyer. The shared
   **Diabetes-friendly** and **Fitness-friendly** toggles work here too, with the same "Within your limits" badge;
-  a deal with no nutrition figures is hidden while either is on. A flyer with an end date disappears from the
+  a deal with no nutrition figures is hidden while either is on. Every card carries its store's **logo** (or a
+  two-letter monogram until one is uploaded), and a store card links to **Flyer pages**: the store's own flyer
+  pages, gathered in one place and credited to the store. A flyer with an end date disappears from the
   site once that date passes. **The bundled deals are labelled "Sample"**: the items and prices are examples, not
   real offers, because store flyers change weekly and can't be copied automatically. Replace them with real
   ones (see Data model) and the labels go away
@@ -96,7 +98,11 @@ admin panel for managing dish data and automatic tagging.
   page: store name, website, official flyer link, title, optional valid-from / valid-until dates, and a
   "Sample data" checkbox, plus an editable list of **deals** (name, food/drink, sale price and unit, regular
   price, size, tags, allergens and optional nutrition per serving). A deal keeps its id when you edit it, and an
-  id is never reused for a different deal after you remove one. Saving rewrites the flyer file (standard
+  id is never reused for a different deal after you remove one. You can also upload the store's **logo** and the
+  flyer's **pages** (photos or scans; PNG, JPEG, WEBP or GIF, checked by their actual contents) and reorder or remove
+  pages. **The logo and pages belong to the store**, so they are saved only on your machine (`images/stores/`,
+  `images/flyers/`) and are git-ignored: they are not pushed to GitHub unless you delete those two lines from
+  `.gitignore`. Only add ones you have the right to show. Saving rewrites the flyer file (standard
   pretty-printed JSON) and regenerates `global-flyers.json`, so the public site updates immediately
 - Auto-Tag Runner — preview tag changes before writing them to disk
 - Tag Rules editor — edit the auto-tagger's keyword lists from the browser instead of source code
